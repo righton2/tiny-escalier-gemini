@@ -1,6 +1,6 @@
 {
   "name": "Escalier Tiny — Plans PDF",
-  "description": "Visualiseur des quatre documents PDF du projet de construction Escalier Tiny (plan A850, v14.101).",
+  "description": "Visualiseur des quatre documents PDF du projet de construction Escalier Tiny (plan A850, v15).",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -12,13 +12,15 @@ import model as M
 W, H = 11.69, 8.27
 GOLD, ORANGE, BLEU, PALE, ALT = "#b8964a", "#f28c28", "#9ed9ea", "#fbf8ec", "#efefec"
 def _edition():
-    """« 14.38 » = VERSION du modèle + nombre de commits depuis le dernier changement de VERSION. Sans historique Git : « 14 »."""
+    """« 15 » quand VERSION est incrémentée localement ou sans historique Git ; « 15.N » après commits depuis le tag."""
     import subprocess
     git = lambda *a: subprocess.check_output(["git", "-C", os.path.dirname(os.path.abspath(__file__)), *a], text=True, stderr=subprocess.DEVNULL).strip()
     try:
         if git("rev-parse", "--is-shallow-repository") == "true": return str(M.VERSION)
-        base = git("log", "-G", "^VERSION *=", "-n1", "--format=%H", "--", ":/model/model.py")
-        return f"{M.VERSION}.{git('rev-list', '--count', base + '..HEAD')}" if base else str(M.VERSION)
+        base = git("log", "-G", f"^VERSION *= *{M.VERSION}\\b", "-n1", "--format=%H", "--", ":/model/model.py")
+        if not base: return str(M.VERSION)
+        cnt = git("rev-list", "--count", base + "..HEAD")
+        return f"{M.VERSION}.{cnt}" if cnt and cnt != "0" else str(M.VERSION)
     except (OSError, subprocess.CalledProcessError): return str(M.VERSION)
 EDITION = _edition()
 def pied():
@@ -29,10 +31,15 @@ def lieu(g):
     d = [(deb, v) for v, deb in CTX["debuts"].items() if deb <= g]
     if not d: return "", g
     deb, v = max(d); return v, g - deb + 1
-def folio(g, depuis):
-    """renvoi vers la page g écrit sur la page « depuis » : « p.4 » dans le même document, sinon « B p.4 »"""
+def ref_tag(g):
+    """page globale -> 'A:3.2' (ou fallback 'A p.4' si page liminaire)."""
+    r = CTX.get("ref_de_page", {}).get(g)
+    if r and ":" in r: return r
     v, p = lieu(g)
-    return f"p.{p}" if v == lieu(depuis)[0] else f"{v} p.{p}"
+    return f"{v} p.{p}" if v else f"p.{p}"
+def folio(g, depuis):
+    """renvoi explicite Fichier:Chapitre (ex. 'B:1.1', 'A:4.4')"""
+    return ref_tag(g)
 DRAW = (0.04, 0.13, 0.92, 0.77)          # x, y, w, h (fraction) ; bas 0.13 : en dessous = encadrés
 
 def mm(v):
@@ -206,6 +213,25 @@ def style(grp):
 
 JOUE_IDS = ("J6", "J7", "J8", "J9")
 
+def joue_patch(vue, **kwargs):
+    """Patch de la joue unique J6 : avec vraie découpe ouverte de la fenêtre N5 en vue EST."""
+    from matplotlib.path import Path
+    from matplotlib.patches import PathPatch
+    ext = joue_poly(vue)
+    if vue != "EST":
+        return Polygon(ext, **kwargs)
+    wy0, wy1 = M.PIECES["CM7"].box[3] + 15, M.PIECES["CM6"].box[2] - 15   # 390 -> 535.5
+    wz0, wz1 = M.PIECES["M5"].box[5] + 15, M.PIECES["M6"].box[4] - 15     # 1140 -> 1314
+    hole = [(-wy1, wz0), (-wy1, wz1), (-wy0, wz1), (-wy0, wz0)]           # orientation inverse pour percer le trou
+    # Assurer un sens opposé au contour extérieur
+    area = lambda pts: sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
+    if (area(ext) > 0) == (area(hole) > 0):
+        hole = hole[::-1]
+    verts = list(ext) + [ext[0]] + hole + [hole[0]]
+    codes = [Path.MOVETO] + [Path.LINETO] * (len(ext) - 1) + [Path.CLOSEPOLY] + \
+            [Path.MOVETO] + [Path.LINETO] * (len(hole) - 1) + [Path.CLOSEPOLY]
+    return PathPatch(Path(verts, codes), **kwargs)
+
 def joue_poly(vue):
     """Contour unifié de la joue unique J6 (J6–J9 fusionnées, sans lignes internes)."""
     bx = [M.PIECES[j].box for j in JOUE_IDS]
@@ -255,22 +281,28 @@ def draw_evier(a, vue, zorder=5.2, show_robinet=True, alpha=0.9, dashed=False):
         a.add_patch(Rectangle((kx0, 900), kx1 - kx0, 12, fc="#eef6f9", ec=ec_b, lw=0.6, alpha=alpha, zorder=zorder + 0.05))
 
 def draw_vue(pg, a, vue, pieces=None, ossature=False, evier=False):
-    """trace la vue ; retourne les limites (h, z)"""
+    """trace la vue ; l'évier est trié à sa vraie profondeur (jamais devant l'escalier en vue SUD)."""
     pcs = {k: p for k, p in M.PIECES.items() if pieces is None or k in pieces}
     merge_j = all(j in pcs for j in JOUE_IDS)
     for h0, h1, z0, z1 in mezzanine_rect(vue):
         a.add_patch(Rectangle((h0, z0), h1 - h0, z1 - z0, fc="#cfcfcf", ec="#555", lw=0.4, hatch="\\\\", zorder=1 if vue == "SUD" else 4, alpha=1 if vue == "SUD" else 0.8))
-    for i, (k, p) in enumerate(sorted(pcs.items(), key=lambda kv: VUES[vue]["key"](kv[1].box))):
+    items = [(k, p.box, p.grp, False) for k, p in pcs.items()]
+    if evier:
+        E = M.EVIER; kx0, kx1, ky0, ky1 = E["contour"]
+        items.append(("EVIER", (kx0, kx1, ky0, ky1, E["bac_z"][0], 900 + E["robinet"]["hauteur"]), "ENV", True))
+    for i, (k, bx, grp, is_ev) in enumerate(sorted(items, key=lambda it: VUES[vue]["key"](it[1]))):
+        zi = 2 + i * 1e-3
+        if is_ev:
+            draw_evier(a, vue, zorder=zi)
+            continue
         if merge_j and k in ("J7", "J8", "J9"):
             continue
-        fc, hatch = style(p.grp)
+        fc, hatch = style(grp)
         if merge_j and k == "J6":
-            a.add_patch(Polygon(joue_poly(vue), fc=fc, ec="#222", lw=0.35, hatch=hatch or None, zorder=2 + i * 1e-3))
+            a.add_patch(joue_patch(vue, fc=fc, ec="#222", lw=0.35, hatch=hatch or None, zorder=zi))
             continue
-        h0, h1, z0, z1 = box_rect(vue, p.box)
-        a.add_patch(Rectangle((h0, z0), h1 - h0, z1 - z0, fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=2 + i * 1e-3))
-    if evier:
-        draw_evier(a, vue, zorder=3.8 if vue == "EST" else 3.5)
+        h0, h1, z0, z1 = box_rect(vue, bx)
+        a.add_patch(Rectangle((h0, z0), h1 - h0, z1 - z0, fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
     if ossature and vue == "EST":
         for k, (d, y0, y1, z0, z1, sec, role) in M.OSSATURE.items():
             a.add_patch(Rectangle((-y1, z0), y1 - y0, z1 - z0, fc=ORANGE, ec="#a55a00", lw=0.3, alpha=0.5, zorder=1.5))
@@ -284,21 +316,26 @@ def draw_vue(pg, a, vue, pieces=None, ossature=False, evier=False):
 def draw_dessus(pg, a, evier=False):
     P = M.MEZZANINE
     a.add_patch(Polygon([(x, -y) for x, y in P["plancher_poly"]], fc="none", ec="#777", lw=0.5, hatch="\\\\", zorder=5))
-    items = sorted(M.PIECES.items(), key=lambda kv: kv[1].box[5])
-    for i, (k, p) in enumerate(items):
+    items = [(k, p.box, p.grp, False) for k, p in M.PIECES.items()]
+    if evier:
+        E = M.EVIER; kx0, kx1, ky0, ky1 = E["contour"]
+        items.append(("EVIER", (kx0, kx1, ky0, ky1, E["bac_z"][0], 912), "ENV", True))
+    for i, (k, bx, grp, is_ev) in enumerate(sorted(items, key=lambda it: it[1][5])):
+        zi = 2 + i * 1e-3
+        if is_ev:
+            draw_evier(a, "DESSUS", zorder=zi)
+            continue
         if k in ("J7", "J8", "J9"): continue
-        x0, x1, y0, y1, z0, z1 = p.box; fc, hatch = style(p.grp)
+        x0, x1, y0, y1, z0, z1 = bx; fc, hatch = style(grp)
         if k == "J6":
-            a.add_patch(Polygon(joue_poly("DESSUS"), fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=2 + i * 1e-3))
+            a.add_patch(Polygon(joue_poly("DESSUS"), fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
         elif k in M.OBLIQUES:
             o = M.OBLIQUES[k]; lo = o[1]
             if o[0] == "const": poly = [(x0, M.pi(x0, lo)), (x1, M.pi(x1, lo)), (x1, y1), (x0, y1)]
             else: hi = o[2]; poly = [(x0, M.pi(x0, lo)), (x1, M.pi(x1, lo)), (x1, M.pi(x1, hi)), (x0, M.pi(x0, hi))]
-            a.add_patch(Polygon([(x, -y) for x, y in poly], fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=2 + i * 1e-3))
+            a.add_patch(Polygon([(x, -y) for x, y in poly], fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
         else:
-            a.add_patch(Rectangle((x0, -y1), x1 - x0, y1 - y0, fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=2 + i * 1e-3))
-    if evier:
-        draw_evier(a, "DESSUS", zorder=4.6)
+            a.add_patch(Rectangle((x0, -y1), x1 - x0, y1 - y0, fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
     a.set_xlim(-100, 2400); a.set_ylim(-1100, 1000)
     return a
 
@@ -317,7 +354,7 @@ def table(pg, a, cols, rows, widths, y0=0.97, rh=0.052, fs=7.5):
 
 # ---- ajouts : graduations, cotes, encadrés, astérisques, coupes --------------------------------------------
 NOTE_COL = {"CONSEIL": "#4f9d5d", "INFO": "#3b78b0", "NE PAS OUBLIER": "#d9b500", "ATTENTION": "#c0504d"}
-CTX = {"pages": {}, "total": 0, "elem": {}, "vu": {}, "vol": "", "noms": {}, "debuts": {}}   # 1re passe : réf -> page ; ID -> page du tableau ; ID -> pages des plans
+CTX = {"pages": {}, "total": 0, "elem": {}, "vu": {}, "vol": "", "noms": {}, "debuts": {}, "ref_de_page": {}}
 
 def ticks(a, xt, yt, xl="", yl="", xfmt=None, yfmt=None):
     a.axis("on")
@@ -404,9 +441,8 @@ def draw_cut(pg, a, axis, val, mode, label=True):
     for k, p in M.PIECES.items():
         if mode == "X" and k in ("J7", "J8", "J9"): continue
         if mode == "X" and k == "J6":
-            pts = joue_poly("EST")
-            if any(j in cut for j in JOUE_IDS): a.add_patch(Polygon(pts, fc=M.GROUPES[p.grp][0], ec="#000", lw=0.7, hatch="////", zorder=3))
-            else: a.add_patch(Polygon(pts, fc="#f4f4f4", ec="#aaa", lw=0.3, zorder=1))
+            if any(j in cut for j in JOUE_IDS): a.add_patch(joue_patch("EST", fc=M.GROUPES[p.grp][0], ec="#000", lw=0.7, hatch="////", zorder=3))
+            else: a.add_patch(joue_patch("EST", fc="#f4f4f4", ec="#aaa", lw=0.3, zorder=1))
             continue
         if mode == "Z" and k in M.OBLIQUES:
             o = M.OBLIQUES[k]; x0, x1, y0, y1 = p.box[:4]
@@ -524,23 +560,25 @@ def side_labels(pg, a, items, xl=None, xr=None, mid=None, fs=6.2):
             pg.texts.append(t)
 
 def renvois(gs, depuis):
-    """colonne « voir » : pages groupées par document (« 7,9 », « C p.8,9 », « 17, C p.4 »)"""
-    d = {}
+    """colonne « voir » : codes explicites Fichier:Chapitre (ex. 'A:1.2, C:1.4')"""
+    out = []
     for g in gs:
-        v, p = lieu(g); d.setdefault("" if v == lieu(depuis)[0] else f"{v} p.", []).append(str(p))
-    return ", ".join(k + ",".join(ps) for k, ps in d.items()) or "—"
+        tag = ref_tag(g)
+        if tag not in out:
+            out.append(tag)
+    return ", ".join(out) or "—"
 
 def legend(pg, rect, entries, ref, page, note="", xn=0.20):
-    """légende encadrée : ID en gras, nom, page du tableau (« p. ») et autres plans montrant l'élément (« voir »)"""
+    """légende encadrée : ID en gras, nom, référence du tableau (« Fichier:Chapitre ») et autres plans (« Fichier:Chapitre »)"""
     for e in entries: CTX["vu"].setdefault(e[0], set()).add(page)
     a = pg.fig.add_axes(rect); a.set_xlim(0, 1); a.set_ylim(0, 1); a.axis("off")
     hin = rect[3] * H; rh = min(0.19, (hin - 0.3) / max(1, len(entries) + (1 if note else 0))) / hin
     fs = min(6.5, rh * hin * 72 * 0.62); used = rh * (len(entries) + (1 if note else 0)) + 0.3 / hin
     a.add_patch(Rectangle((0, 1 - used), 1, used, fc="none", ec="#555", lw=0.7))
     a.add_patch(Rectangle((0, 1 - 0.22 / hin), 1, 0.22 / hin, fc="#222", ec="none"))
-    for x, s, ha in ((0.03, "LÉGENDE", "left"), (0.79, "tableau", "right"), (0.97, "voir", "right")):
+    for x, s, ha in ((0.03, "LÉGENDE", "left"), (0.72, "tableau", "right"), (0.97, "voir", "right")):
         pg.text(a, x, 1 - 0.11 / hin, s, fontsize=6.5, color="white", weight="bold", va="center", ha=ha)
-    nmax = max(6, int(rect[2] * W * 0.40 * (0.74 - xn) / 0.54 / (fs * 0.0084)))      # xn : début de la colonne « nom »
+    nmax = max(6, int(rect[2] * W * 0.40 * (0.64 - xn) / 0.54 / (fs * 0.0084)))      # xn : début de la colonne « nom »
     y = 1 - 0.26 / hin
     for i, e in enumerate(entries):
         k, name = e[0], u(e[1]); y -= rh
@@ -549,7 +587,7 @@ def legend(pg, rect, entries, ref, page, note="", xn=0.20):
         if len(name) > nmax: name = name[:nmax - 1].rstrip() + "…"
         pg.text(a, 0.03, y + rh / 2, f"{k} :", fontsize=fs, weight="bold", va="center")
         pg.text(a, xn, y + rh / 2, name, fontsize=fs, va="center")
-        pg.text(a, 0.79, y + rh / 2, folio(tab, page) if tab else "—", fontsize=fs, va="center", ha="right")
+        pg.text(a, 0.72, y + rh / 2, folio(tab, page) if tab else "—", fontsize=fs, va="center", ha="right")
         pg.text(a, 0.97, y + rh / 2, renvois(autres[:2], page), fontsize=fs, va="center", ha="right")
     if note: pg.text(a, 0.03, y - rh / 2, note, fontsize=fs, va="center", color="#555", style="italic")
 

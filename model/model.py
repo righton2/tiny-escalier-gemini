@@ -1,4 +1,4 @@
-"""Modèle de pièces de l'escalier Tiny A850 — SOURCE UNIQUE DES COTES (v14).
+"""Modèle de pièces de l'escalier Tiny A850 — SOURCE UNIQUE DES COTES (v15).
 
 Repère (mm) : X depuis le mur gauche vers l'est ; Y le long du mur, Y=0 au nez de mezzanine
 AU MUR, Y>0 vers le salon (sud), mezzanine/évier à Y<0, paroi SDB à Y=-920 ; Z au-dessus du
@@ -7,7 +7,7 @@ sont données par leur boîte englobante ; Π : Y = 0,1348·X.
 Une décision n'existe que si elle est dans ce fichier. Modifier ici, puis lancer tools/check.py.
 """
 from collections import namedtuple
-VERSION = 14                      # version du modèle = numéro du PDF « Escalier Tiny - étude complète vN.pdf »
+VERSION = 15                      # version du modèle = numéro du PDF « Escalier Tiny - <Doc> vN.pdf »
 K = 0.1348
 def pi(x, off=0): return K * x + off
 P = namedtuple("P", "grp mat desc box role")   # groupe, matériau, désignation, boîte, rôle
@@ -218,11 +218,11 @@ NICHES = [("N1", "1050–1238", "36–204", "E7", "dessous M1", "CM2", "CM1", "C
           ("N2", "850–1038", "36–228", "E8", "E1", "CM3", "CM2", "CI2"),
           ("N3", "850–1038", "240–429", "E1", "dessous M2", "CM3", "CM2", "CI3"),
           ("N4", "450–638", "666–879", "E2", "dessous M4", "J5-J6", "CM4", "CI4")]
-# Ancrage unique de chaque astérisque de vigilance : référence de chapitre du PDF
-ANCRES = {"V5": "1.1", "V8": "1.1", "V14": "1.1", "V24": "2.1", "V10": "3.1", "V12": "3.2", "V13": "3.2",
-          "V3": "3.4", "V6": "3.4", "V9": "3.4", "V11": "3.4", "V21": "3.4", "V25": "4.1",
-          "V1": "4.2", "V2": "4.2", "V4": "4.2", "V7": "4.2", "V16": "4.6", "V17": "4.6", "V18": "4.6",
-          "V19": "4.6", "V20": "4.6", "V23": "4.6", "V26": "4.7", "V22": "6", "V15": "6"}
+# Ancrage unique de chaque astérisque de vigilance : code explicite Doc:Chapitre (v15)
+ANCRES = {"V5": "A:1.1", "V8": "A:1.1", "V14": "A:1.1", "V24": "A:2.1", "V10": "C:1.1", "V12": "C:1.4", "V13": "C:1.4",
+          "V3": "C:2.1", "V6": "C:2.1", "V9": "C:2.1", "V11": "C:2.1", "V21": "C:2.1", "V25": "A:3.1",
+          "V1": "A:3.2", "V2": "A:3.2", "V4": "A:3.2", "V7": "A:3.2", "V16": "A:4.1", "V17": "A:4.1", "V18": "A:4.1",
+          "V19": "A:4.1", "V20": "A:4.1", "V23": "A:4.1", "V26": "D:1.1", "V22": "C:3.1", "V15": "C:3.4"}
 # Tiroirs (caisses) : enveloppes CT1-CT3 ; pièces indicatives (2 flancs, arrière, fond) — épaisseurs hypothèses
 
 def collisions():

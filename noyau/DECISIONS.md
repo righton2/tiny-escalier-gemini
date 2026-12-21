@@ -1,43 +1,43 @@
-# Décisions en attente — Escalier Tiny (v14, 14/12/2026)
-*Une ligne = une décision ou action = un chat. Ordre = ordre de déblocage. Chaque résultat est écrit dans `model/model.py` ou le noyau, contrôlé par `check.py`, puis poussé **après accord d'Henri**. Cotes : `model/model.py` prévaut. Pages « p. » = rendu de test v14 d'avant le lot D (53 p.) ; le PDF compte maintenant 51 p. : à remettre à jour à la relecture finale (D21). Importance : ●●● bloque la structure ou la sécurité · ●● bloque une découpe ou un achat · ● confort, forme.*
+# Décisions et suivi — Escalier Tiny (v15, 21/12/2026)
+*Une ligne = une décision ou action. Chaque résultat validé est écrit dans `model/model.py` et `noyau/NOYAU.md`, contrôlé par `check.py`. Les renvois suivent la nouvelle numérotation unique **`Fichier:Chapitre`** (ex. `A:3.2`, `B:4.1`, `C:1.4`, `D:2.1`). Cotes : `model/model.py` prévaut. Importance : ●●● bloque la structure ou la sécurité · ●● bloque une découpe ou un achat · ● confort, forme.*
 
 ## Suivi
 | # | Décision ou action | Dépend de | Imp. | Pages | État |
 |---|---|---|---|---|---|
 | | **A. Relevés sur place (tu mesures, le chat corrige le modèle)** | | | | |
-| D01 | Cotes mezzanine et S1 (V8) | — | ●●● | 4, 14, 19, 48 | FAIT (16/12) ; reste le contrôle des vis hautes 4×30 dans S1 de 35 |
-| D02 | Relevé ossature, fenêtres, plancher (V24, V13) | — | ●●● | 11-13, 17, 49 | FAIT (17/12), corrigé les 19 et 20/12 |
+| D01 | Cotes mezzanine et S1 (V8) | — | ●●● | A:1.1, C:1.6, D:2.1 | FAIT (16/12) ; contrôle vis hautes 4×30 dans S1 de 35 au montage |
+| D02 | Relevé ossature, fenêtres, plancher (V24, V13) | — | ●●● | A:2.1–A:2.3, C:1.4, D:2.1 | FAIT (21/12) : Fen-S recalée Y 873→1428, Fen-C ouvrant 40 mm validé IRL, sol 4:C (MS + L1/L2 X 1200) |
 | | **B. Trancher les décisions** | | | | |
-| D03 | Tiroir T1 et lisse L2 (V25) | — | ●● | 22, 49 | FAIT (20/12) : option C, L2 raccourcie X 836–1238 |
-| D04 | Liaison M4/plan : W1, W2 à 17° (V3) | — | ●● | A 19-20, C 7, 10, 12, D 5 | FAIT (20/12) : option A, vis en biais 17° + colle PU |
-| D05 | Panneau LM et frigo Beldeko : données (V23, V18) | — | ●● | 32-33, 49 | FAIT (16/12) |
-| D06 | Finition du plan (V22, V19) | — | ●● | 32, 46, 49 | À FAIRE |
-| D07 | Appui avant de Tv4 : pied visible AP2 (V17) | D05 | ●●● | 18-19, 32-33, 48 | FAIT (16/12) ; reste vis du pied et rail (voir fiche) |
-| D08 | Tenue de CL2 posée seule | — | ●●● | 6, 9, 46 | FAIT (17/12) : étai de montage |
-| D09 | Convention « 85 boîtes » | — | ● | 4, 26-31, 53 | À FAIRE |
-| D10 | Platines : vis basses et dépassement (V6, V5) | D01 | ●● | 19-20, 48 | À FAIRE |
-| D11 | Vis de Tm6 (V10) | D02 | ●● | 15-16, 48 | À FAIRE |
-| D12 | Planchers des niches N1/N2 (V1) | — | ●● | 23, 48 | À FAIRE |
-| D13 | Linteau de J6 (V7) | — | ●● | 23, 48 | À FAIRE |
-| D14 | Porte PP : paumelles et jeu (V9) | — | ●● | 20, 22, 48 | À FAIRE |
-| D29 | Erreurs et incohérences à corriger (liste du 17/12) | — ; point 10-11 : D02 | ●●● | — | FAIT (14 points sur 14, 17/12) |
+| D03 | Tiroir T1, lisse L2 et coulisses 45 kg (V25) | — | ●● | A:3.1, B:4.4, C:1.4 | FAIT (20–21/12) : L2 X 836–1238, coulisses 500 mm 45 kg (17:A), CT1–CT3 = 361 mm (jeu 13,5/côté) |
+| D04 | Liaison M4/plan : W1, W2 à 17° (V3) | — | ●● | A:4.1, B:4.4, C:3.3 | FAIT (20/12) : option A, vis en biais 17° + colle PU (essai chute avant perçage PT) |
+| D05 | Panneau LM et frigo Beldeko : données (V23, V18) | — | ●● | A:4.1, B:2.1, D:2.1 | FAIT (16/12) |
+| D06 | Finition du plan (V22, V19) | — | ●● | B:2.3, C:3.1, D:2.1 | À FAIRE (choix produit époxy+PU / stratifié / vernis) |
+| D07 | Appui avant de Tv4 : pied visible AP2 (V17) | D05 | ●●● | A:4.2, C:3.3 | FAIT (16/12 + 3:A) : 2 vis 4×40 haut + pion/MS bas, Tv4 sur chant |
+| D08 | Tenue de CL2 posée seule | — | ●●● | A:1.5, C:3.3–C:3.4 | FAIT (17/12) : étai de montage jusqu'en phase 4d |
+| D09 | Convention de comptage « 87 boîtes » | — | ● | A:1.1, B:1.1 | FAIT (v15) : 87 boîtes (85 sans PL1/PL2 ; E6→M5, AP1/AP3/AP4/Tv5 ajoutés) |
+| D10 | Platines et cornière acier TQ1 (V6, V5, V12) | D01 | ●● | B:4.4–B:4.5, C:1.4, C:3.4 | FAIT (5:A + 16:C) : TQ1 40×40×3 soudée à PL1/PL2 (0 débord X), 4×25 dans M8, 4×30 dans S1 |
+| D11 | Vis de Tm6 (V10) | D02 | ●● | C:1.2, C:2.1, D:2.1 | À VÉRIFIER (F14–F15 en 5×80 + D3 proposées dans V1) |
+| D12 | Planchers des niches N1/N2 (V1) | — | ●● | A:3.2, D:2.1 | À VÉRIFIER (portée libre P9 sur 460 mm) |
+| D13 | Linteau de J6 et fenêtre N5 (V7) | — | ●● | B:4.1, D:2.1 | À VÉRIFIER (fenêtre N5 ouverte ; linteau 15 mm + colle D3 sous M6) |
+| D14 | Porte PP et fixation FM3 (V9) | — | ●● | C:1.3, C:2.3, C:3.4 | FAIT (18:A + 2:B) : PP 418 mm (jeu 3 mm, 3 paumelles), 4 équerres EQ1–EQ4 40×40×2 sur V3 |
+| D29 | Erreurs et incohérences corrigées (dont CM6b, J6, E6) | — | ●●● | tout | FAIT (v14–v15) : 14/14 + CM6b supprimée + E6→M5 (19:A) + J6 fusionnée avec fenêtre N5 |
 | | **C. Meuble cuisine, AP1, Tv5** | | | | |
-| D15 | Évier, Fen-C, réseaux (KC1, KC2, KC7) | D02 | ●●● | 34-35 | FAIT (17/12) ; évier positionné le 20/12 ; restent languette de l'évier et référence du robinet (voir fiche) |
-| D16 | Structure et façade du meuble (KC3, KC4) | D15 | ●● | 34-35 | FAIT (18/12) : cadre sapin et deux portes ; reste la géométrisation (D19) |
-| D17 | Crédence (KC6) | D15, D06 | ● | 34-35 | À FAIRE |
-| D18 | Position d'AP1 (KC5) | D05, D16 | ●●● | 33-35 | À FAIRE |
-| D19 | Géométriser meuble, AP1, Tv5 ; charges (V16) | D07, D15-D18 | ●●● | 32-35, 48 | EN COURS : évier fait le 20/12 ; restent meuble, AP1, AP3, Tv5 |
-| D20 | Fixation de L7 (V21) | D02, D19 | ●●● | 20, 32-33, 48 | À FAIRE |
+| D15 | Évier, Fen-C, réseaux (KC1, KC2, KC7) | D02 | ●●● | A:4.3, B:2.5, D:1.2 | FAIT (17–20/12) ; restent languette d'évier et référence du robinet |
+| D16 | Structure et façade du meuble (KC3, KC4) | D15 | ●● | A:4.2, D:1.2 | FAIT (18/12 + 3:A) : cadre sapin modélisé ; restent 4 charnières des 2 portes |
+| D17 | Crédence (KC6) | D15, D06 | ● | D:1.2 | À FAIRE |
+| D18 | Position d'AP1 (KC5) | D05, D16 | ●●● | A:4.2, C:3.3 | FAIT (3:A) : AP1 à Y −377→−350 (niche frigo 600 mm) |
+| D19 | Géométriser meuble, AP1, AP3, AP4, Tv5 (V16) | D07, D15–D18 | ●●● | A:4.1–A:4.2, C:3.3 | FAIT (3:A) ; contrôle flèche sous charge au montage |
+| D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.3, D:2.1 | À VÉRIFIER (entraxes MC1/MC2 ; pose impérative avant frigo et plan) |
 | | **D. Finalisation** | | | | |
-| D21 | Mise en page : lots A à D, puis relecture finale | lots : A, B, C faits, D à faire ; relecture : D01-D20 | ●● | 1, 5-10, 13-14, 18-19 | À FAIRE |
-| D22 | Débit réel et épaisseurs des tiroirs | D21 | ●● | 36-45 | À FAIRE |
-| D23 | Relecture croisée par ton collègue | D22 | ●● | tout | À FAIRE |
-| D24 | Jalon v15 | D23 | ● | — | À FAIRE |
-| D25 | PDF final (feu vert) | D24 | ●●● | tout | À FAIRE |
-| D27 | Découpage du PDF en 4 documents (`gen/reg.py` : VOLS) | — | ● | tout | FAIT (17/12) |
-| D28 | Document C : fiches de fabrication et de pose, une par étape | D01-D20, D27 | ●●● | C | À FAIRE (avant D23) |
+| D21 | Mise en page, chapitrage unique `Doc:Chapitre`, tri évier | D01–D20 | ●● | tout | FAIT (v15) : chapitres sans doublon, évier trié en profondeur, N5 ouverte en 2D/3D |
+| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.5 | FAIT (v15) : rotation 90°, fournitures/outillage complets, ateliers B:4.1–B:4.5 |
+| D23 | Relecture croisée chantier | D22 | ●● | tout | À FAIRE |
+| D24 | Jalon v15 | D21–D22 | ● | tout | FAIT (v15, 21/12/2026) |
+| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (rendu v15 dans le preview) |
+| D27 | Découpage en 4 documents (`gen/reg.py`) | — | ● | tout | FAIT (17/12, numérotation v15) |
+| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.5 | FAIT (v15) : 4 fiches détaillées A1–A9 / phases 0–6 + check-list qualité |
 | | **E. Reporté** | | | | |
-| D26 | Garde-corps (V15) | à voir plus tard | ●●● | 7, 46, 48 | REPORTÉ |
+| D26 | Garde-corps en cordes (V15) | à voir plus tard | ●●● | C:3.4, D:2.1 | REPORTÉ |
 
 Bloc B : sans dépendance sauf D07, D10, D11 ; à prendre si un relevé n'est pas possible tout de suite.
 

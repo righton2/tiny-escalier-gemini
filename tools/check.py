@@ -116,7 +116,7 @@ chk("ossature : sections cohérentes (y0<y1, z0<z1)", all(v[1] < v[2] and v[3] <
 tot = collections.Counter()
 for f in m.FIXATIONS: tot[f[1]] += f[2]
 att = {"5×80": 15, "5×70": 23, "4×50": 3, "4×40": 5, "4×25": 4, "4×30": 4, "équerre 40×40×2": 4, "soudure": 2, "paumelle de surface": 3}
-chk("vis et fixations conformes aux comptes validés (v14)", dict(tot) == att, f"{dict(tot)}")
+chk("vis et fixations conformes aux comptes validés (v15)", dict(tot) == att, f"{dict(tot)}")
 
 # vigilances
 vp = os.path.join(os.path.dirname(__file__), "..", "model", "vigilances.json")

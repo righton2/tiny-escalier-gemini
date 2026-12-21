@@ -83,7 +83,7 @@ type SearchTab = 'all' | 'pieces' | 'chapters' | 'vigilances';
 const DOC_META: Record<string, { title: string; subtitle: string }> = {
   A: { title: 'Plans et légendes', subtitle: 'Vues, support, éléments, plan de travail' },
   B: { title: 'Débit et achats', subtitle: 'Liste des éléments, débit, calepinage' },
-  C: { title: 'Fabrication et pose', subtitle: 'Fixations, coupes, ordre de pose' },
+  C: { title: 'Fabrication et pose', subtitle: 'Fixations, coupes, guide pas à pas' },
   D: { title: 'Suivi', subtitle: 'Meuble cuisine, vigilances V1–V26' },
 };
 
@@ -660,7 +660,7 @@ export default function App() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Pièce (M5, TQ1), chapitre, V12…"
+                  placeholder="Pièce (M5, TQ1), chap. (A:3.2), V12…"
                   className="w-full rounded border border-[#c9c6bc] bg-white py-1.5 pl-8 pr-7 text-xs text-[#111] placeholder:text-[#888] focus:border-[#b8964a] focus:outline-none"
                 />
                 {searchQuery && (
@@ -751,7 +751,7 @@ export default function App() {
                                 onClick={() => jumpTo(p.tablePage!.docId, p.tablePage!.page)}
                                 className="rounded border border-[#b8964a]/60 bg-[#b8964a]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#5c4814] hover:bg-[#b8964a] hover:text-[#111] cursor-pointer"
                               >
-                                Tab {p.tablePage.docId} p.{p.tablePage.page}
+                                Tab {p.tablePage.ref ?? p.tablePage.docId} p.{p.tablePage.page}
                               </button>
                             )}
                             {p.planPages.slice(0, expanded ? 8 : 3).map((pl) => (
@@ -761,7 +761,7 @@ export default function App() {
                                 onClick={() => jumpTo(pl.docId, pl.page)}
                                 className="rounded border border-[#d4d2c9] bg-[#f8f7f3] px-1.5 py-0.5 text-[10px] font-medium text-[#333] hover:border-[#111] hover:bg-[#111] hover:text-white cursor-pointer"
                               >
-                                {pl.docId} p.{pl.page}
+                                {pl.ref ? `${pl.ref} (p.${pl.page})` : `${pl.docId} p.${pl.page}`}
                               </button>
                             ))}
                           </div>

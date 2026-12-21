@@ -17,13 +17,19 @@ from matplotlib.backends.backend_pdf import PdfPages
 def run(plan):
     """plan = [(document, [chapitres])]. Pages numérotées en continu en interne ; lib.lieu() donne la page du document."""
     pages, n = [], 1
+    CTX["ref_de_page"] = {}
     for v, refs in plan:
         CTX["vol"] = v
         if v: CTX["debuts"][v] = n
         for r in refs:
             fn = CH[r][1]
             if not fn: continue
-            CTX["pages"][r] = n; ps = fn(n); pages += [(v, r, n + k, p) for k, p in enumerate(ps)]; n += len(ps)
+            CTX["pages"][r] = n
+            ps = fn(n)
+            for k, p in enumerate(ps):
+                CTX["ref_de_page"][n + k] = r
+            pages += [(v, r, n + k, p) for k, p in enumerate(ps)]
+            n += len(ps)
     CTX["total"] = n - 1
     return pages
 

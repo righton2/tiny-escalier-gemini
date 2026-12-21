@@ -1,9 +1,9 @@
 [
   {
     "id": "A",
-    "filename": "Escalier Tiny - A Plans et légendes v14.101.pdf",
-    "url": "/pdfs/Escalier Tiny - A Plans et légendes v14.101.pdf",
-    "sizeLabel": "0.39 Mo",
+    "filename": "Escalier Tiny - A Plans et légendes v15.pdf",
+    "url": "/pdfs/Escalier Tiny - A Plans et légendes v15.pdf",
+    "sizeLabel": "0.40 Mo",
     "pageCount": 22,
     "pages": [
       "/pdf-pages/A/page-01.png",
@@ -32,8 +32,8 @@
   },
   {
     "id": "B",
-    "filename": "Escalier Tiny - B Débit et achats v14.101.pdf",
-    "url": "/pdfs/Escalier Tiny - B Débit et achats v14.101.pdf",
+    "filename": "Escalier Tiny - B Débit et achats v15.pdf",
+    "url": "/pdfs/Escalier Tiny - B Débit et achats v15.pdf",
     "sizeLabel": "0.22 Mo",
     "pageCount": 26,
     "pages": [
@@ -67,10 +67,10 @@
   },
   {
     "id": "C",
-    "filename": "Escalier Tiny - C Fabrication et pose v14.101.pdf",
-    "url": "/pdfs/Escalier Tiny - C Fabrication et pose v14.101.pdf",
-    "sizeLabel": "0.27 Mo",
-    "pageCount": 14,
+    "filename": "Escalier Tiny - C Fabrication et pose v15.pdf",
+    "url": "/pdfs/Escalier Tiny - C Fabrication et pose v15.pdf",
+    "sizeLabel": "0.30 Mo",
+    "pageCount": 17,
     "pages": [
       "/pdf-pages/C/page-01.png",
       "/pdf-pages/C/page-02.png",
@@ -85,13 +85,16 @@
       "/pdf-pages/C/page-11.png",
       "/pdf-pages/C/page-12.png",
       "/pdf-pages/C/page-13.png",
-      "/pdf-pages/C/page-14.png"
+      "/pdf-pages/C/page-14.png",
+      "/pdf-pages/C/page-15.png",
+      "/pdf-pages/C/page-16.png",
+      "/pdf-pages/C/page-17.png"
     ]
   },
   {
     "id": "D",
-    "filename": "Escalier Tiny - D Suivi v14.101.pdf",
-    "url": "/pdfs/Escalier Tiny - D Suivi v14.101.pdf",
+    "filename": "Escalier Tiny - D Suivi v15.pdf",
+    "url": "/pdfs/Escalier Tiny - D Suivi v15.pdf",
     "sizeLabel": "0.15 Mo",
     "pageCount": 8,
     "pages": [

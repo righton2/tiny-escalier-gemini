@@ -16,7 +16,7 @@ def loc(g):
     return {"docId": v, "page": p}
 
 def main():
-    out_path = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "public", "search-index.json"))
+    out_path = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "public", "search-index.json"))
     CTX["noms"] = {v: nom for v, (nom, _) in VOLS.items()}
     plan = [(v, l.split(",")) for v, (_, l) in VOLS.items()]
     pages = B.run(plan)
@@ -59,7 +59,7 @@ def main():
     ch7_pages = {}
     for v, r, g, pg in pages:
         lv, lp = lib.lieu(g)
-        if r not in LIMINAIRES and r not in ("4.5", "7"):
+        if r not in LIMINAIRES and r not in ("B:1.1", "D:2.1"):
             texts = [t.get_text() for ax in pg.fig.axes for t in ax.texts] + [t.get_text() for t in pg.fig.texts]
             joined = " ".join(texts)
             for tok in set(re.findall(r"\b[A-Z][A-Za-z0-9]{0,5}\b", joined)):
@@ -68,7 +68,7 @@ def main():
         for t in pg.fig.texts:
             for m in re.findall(r"\*(V\d+)\b", t.get_text()):
                 ast_pages[m] = {"docId": lv, "page": lp, "ref": r}
-        if r == "7":
+        if r == "D:2.1":
             for t in pg.fig.texts + [t for ax in pg.fig.axes for t in ax.texts]:
                 txt = t.get_text().strip()
                 if re.fullmatch(r"V\d{1,2}", txt):
@@ -114,7 +114,7 @@ def main():
         "y": f"{E['contour'][2]:g}–{E['contour'][3]:g}",
         "z": f"{E['bac_z'][0]:g}–{E['bac_z'][1]:g}",
         "tablePage": loc(CTX["elem"]["EVIER"]) if "EVIER" in CTX["elem"] else None,
-        "planPages": [{"docId": "A", "page": chap_ranges[("A", "4.6")]["page"] + 1, "ref": "4.6"}],
+        "planPages": [{"docId": "A", "page": chap_ranges[("A", "A:4.3")]["page"], "ref": "A:4.3"}],
     })
     pieces.append({
         "id": "ROBINET", "grp": "ENV", "mat": "—", "desc": "Robinet col de cygne",
@@ -122,7 +122,7 @@ def main():
         "dims": f"ø{R['percage']:g} × {R['hauteur']:g} mm",
         "x": f"{R['x']:g}", "y": f"{R['y']:g}", "z": f"900–{900 + R['hauteur']:g}",
         "tablePage": loc(CTX["elem"]["ROBINET"]) if "ROBINET" in CTX["elem"] else None,
-        "planPages": [{"docId": "A", "page": chap_ranges[("A", "4.6")]["page"] + 1, "ref": "4.6"}],
+        "planPages": [{"docId": "A", "page": chap_ranges[("A", "A:4.3")]["page"], "ref": "A:4.3"}],
     })
     pieces.append({
         "id": "TRINGLE", "grp": "ENV", "mat": "Tube Ø25", "desc": "Tringle de penderie",
@@ -130,7 +130,7 @@ def main():
         "dims": f"Ø{tr['diam']} × L {tr['x'][1] - tr['x'][0]:g} mm",
         "x": f"{tr['x'][0]:g}–{tr['x'][1]:g}", "y": f"{tr['y']:g}", "z": f"{tr['z']:g}",
         "tablePage": None,
-        "planPages": [{"docId": "A", "page": chap_ranges[("A", "4.1")]["page"], "ref": "4.1"}],
+        "planPages": [{"docId": "A", "page": chap_ranges[("A", "A:3.1")]["page"], "ref": "A:3.1"}],
     })
 
     # Vigilances V1–V26

@@ -1,12 +1,16 @@
-# Bouton « Générer le PDF » : onglet Actions > Générer le PDF > Run workflow.
+# Bouton « Générer les 4 PDF » : onglet Actions > Générer les 4 PDF > Run workflow.
 # Les 4 PDF (A, B, C, D) se téléchargent dans la section « Artifacts » de l'exécution.
-name: Générer le PDF
+name: Générer les 4 PDF
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: ['.github/workflows/pdf.yml']   # se teste seul quand ce fichier change
+    branches: [main, master]
+    paths:
+      - 'model/**'
+      - 'gen/**'
+      - 'tools/**'
+      - '.github/workflows/pdf.yml'
 
 permissions:
   contents: read
@@ -18,11 +22,13 @@ jobs:
     env:
       MATPLOTLIBRC: ${{ github.workspace }}/../matplotlibrc
     steps:
-      - uses: actions/checkout@v5
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v5
         with:
-          fetch-depth: 0   # historique complet : sert au numéro de version
+          fetch-depth: 0
 
-      - uses: actions/setup-python@v6
+      - name: Configurer Python
+        uses: actions/setup-python@v6
         with:
           python-version: '3.13'
 
@@ -38,13 +44,16 @@ jobs:
 
       - name: Générer les 4 PDF
         id: build
-        run: python gen/build.py
+        run: |
+          mkdir -p out-pdfs
+          python gen/build.py -d out-pdfs
 
       - name: Mettre le PDF A en téléchargement
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
         uses: actions/upload-artifact@v7
         with:
-          path: 'Escalier Tiny - A * v*.pdf'
+          name: Escalier-Tiny-A-Plans
+          path: 'out-pdfs/Escalier Tiny - A * v*.pdf'
           archive: false
           if-no-files-found: error
           retention-days: 90
@@ -53,7 +62,8 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
         uses: actions/upload-artifact@v7
         with:
-          path: 'Escalier Tiny - B * v*.pdf'
+          name: Escalier-Tiny-B-Debit
+          path: 'out-pdfs/Escalier Tiny - B * v*.pdf'
           archive: false
           if-no-files-found: error
           retention-days: 90
@@ -62,7 +72,8 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
         uses: actions/upload-artifact@v7
         with:
-          path: 'Escalier Tiny - C * v*.pdf'
+          name: Escalier-Tiny-C-Pose
+          path: 'out-pdfs/Escalier Tiny - C * v*.pdf'
           archive: false
           if-no-files-found: error
           retention-days: 90
@@ -71,7 +82,8 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
         uses: actions/upload-artifact@v7
         with:
-          path: 'Escalier Tiny - D * v*.pdf'
+          name: Escalier-Tiny-D-Suivi
+          path: 'out-pdfs/Escalier Tiny - D * v*.pdf'
           archive: false
           if-no-files-found: error
           retention-days: 90

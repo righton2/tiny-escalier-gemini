@@ -120,21 +120,31 @@ def _subtract_intervals(base, holes):
     return [(a, b) for a, b in segs if b - a > 0.5]
 
 def _joue_virtual_boxes(keys):
-    """Découpe visuellement J6 et J7 aux niveaux Z de M5 (1104, 1125) pour supprimer tout cycle de tri avec M5/CM6/J5."""
+    """Découpe visuellement J6 (fenêtre N5 ouverte) et J7 aux niveaux Z de M5 (1104, 1125) pour supprimer tout cycle de tri."""
     out = {}
     z_m5_0, z_m5_1 = M.PIECES["M5"].box[4], M.PIECES["M5"].box[5]
+    wy0, wy1 = M.PIECES["CM7"].box[3] + 15, M.PIECES["CM6"].box[2] - 15   # 390 -> 535.5
+    wz0, wz1 = M.PIECES["M5"].box[5] + 15, M.PIECES["M6"].box[4] - 15     # 1140 -> 1314
     for k in keys:
         b = M.PIECES[k].box
-        if k in ("J6", "J7") and b[4] < z_m5_0 and b[5] > z_m5_1:
-            out[f"{k}#b"] = (k, (b[0], b[1], b[2], b[3], b[4], z_m5_0))
-            out[f"{k}#m"] = (k, (b[0], b[1], b[2], b[3], z_m5_0, z_m5_1))
-            out[f"{k}#h"] = (k, (b[0], b[1], b[2], b[3], z_m5_1, b[5]))
+        if k == "J6" and b[4] < z_m5_0 and b[5] > z_m5_1:
+            out["J6#b"] = (k, (b[0], b[1], b[2], b[3], b[4], z_m5_0))
+            out["J6#m"] = (k, (b[0], b[1], b[2], b[3], z_m5_0, z_m5_1))
+            # Tranche haute de J6 découpée autour de la fenêtre ouverte de la niche N5
+            out["J6#hsill"] = (k, (b[0], b[1], b[2], b[3], z_m5_1, wz0))
+            out["J6#hn"] = (k, (b[0], b[1], b[2], wy0, wz0, wz1))
+            out["J6#hs"] = (k, (b[0], b[1], wy1, b[3], wz0, wz1))
+            out["J6#ht"] = (k, (b[0], b[1], b[2], b[3], wz1, b[5]))
+        elif k == "J7" and b[4] < z_m5_0 and b[5] > z_m5_1:
+            out["J7#b"] = (k, (b[0], b[1], b[2], b[3], b[4], z_m5_0))
+            out["J7#m"] = (k, (b[0], b[1], b[2], b[3], z_m5_0, z_m5_1))
+            out["J7#h"] = (k, (b[0], b[1], b[2], b[3], z_m5_1, b[5]))
         else:
             out[k] = (k, b)
     return out
 
 def _order_boxes(cam, B):
-    """Tri topologique far -> near sur un dict {id: box}, avec gestion exacte de TQ1 ↔ PL1/PL2."""
+    """Tri topologique far -> near sur un dict {id: box}, avec gestion exacte de TQ1 ↔ PL1/PL2 et de l'évier."""
     c = CAM[cam]; ids = list(B.keys())
     def front(a, b):
         return a[0] >= b[1] - 1e-6 or (a[2] >= b[3] - 1e-6 if c["fy"] > 0 else a[3] <= b[2] + 1e-6) or a[4] >= b[5] - 1e-6
@@ -161,6 +171,13 @@ def _order_boxes(cam, B):
             lst.append("J7#b")
         if cam == "SE" and k in ("CL2", "PS", "L4") and "LM" in B and "LM" not in lst:
             lst.append("LM")
+        # Évier : bac sous PT, rebord sur PT, robinet sur rebord ; en SE tout l'escalier (Y >= 63) passe devant l'évier (Y <= -123)
+        if k == "EVIER#rim" and "PT" in B and "PT" not in lst:
+            lst.append("PT")
+        if k == "EVIER#rob" and "EVIER#rim" in B and "EVIER#rim" not in lst:
+            lst.append("EVIER#rim")
+        if k == "PT" and "EVIER#bac" in B and "EVIER#bac" not in lst:
+            lst.append("EVIER#bac")
         behind[k] = lst
     out, seen = [], set()
     def visit(k):
@@ -179,8 +196,6 @@ def _stroke_joue_slice_edges(a, cam, b, all_j_boxes, ec, lw, z):
     others = [ob for ob in all_j_boxes if ob != b]
     # Bas (z=z0) et haut (z=z1) sur la face EST
     for zc in (z0, z1):
-        holes = [(ob[2], ob[3]) for ob in others if abs(ob[4] - zc) < 0.5 or abs(ob[5] - zc) < 0.5]
-        # N'exclure que les tranches réellement accolées de l'autre côté du plan zc
         adj_holes = [(ob[2], ob[3]) for ob in others if (zc == z0 and abs(ob[5] - z0) < 0.5) or (zc == z1 and abs(ob[4] - z1) < 0.5)]
         for ya, yb in _subtract_intervals((y0, y1), adj_holes):
             p0, p1 = proj(cam, xf, ya, zc), proj(cam, xf, yb, zc)
@@ -191,7 +206,7 @@ def _stroke_joue_slice_edges(a, cam, b, all_j_boxes, ec, lw, z):
         for za, zb in _subtract_intervals((z0, z1), adj_holes):
             p0, p1 = proj(cam, xf, yc, za), proj(cam, xf, yc, zb)
             a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
-    # Arêtes de la tranche de 15 mm (faces supérieure, nord et sud) non cachées par une tranche voisine
+    # Arêtes intérieures de la tranche 15 mm (épaisseur vue à travers l'ouverture N5 ou au-dessus des gradins)
     if not any(abs(ob[4] - z1) < 0.5 and ob[2] <= y0 + 0.5 and ob[3] >= y1 - 0.5 for ob in others):
         adj_y = [(ob[2], ob[3]) for ob in others if abs(ob[4] - z1) < 0.5]
         for ya, yb in _subtract_intervals((y0, y1), adj_y):
@@ -217,6 +232,23 @@ def _draw_tq1_angle_iso(a, cam, color, ec, lw, z):
         solid(a, cam, leg_h, z1 - 3, z1, color, ec=ec, lw=lw, z=z)
         solid(a, cam, leg_v, z0, z1, color, ec=ec, lw=lw, z=z + 2e-4)
 
+def _draw_evier_part(a, cam, vid, color_mode, zi):
+    E = M.EVIER; R = E["robinet"]
+    kx0, kx1, ky0, ky1 = E["contour"]; cx0, cx1, cy0, cy1 = E["decoupe"]
+    bz0, bz1 = E["bac_z"]; bp = color_mode == "blueprint"
+    rim_fc = "#ffffff" if bp else "#eef6f9"; rim_ec = "#222222" if bp else "#246680"
+    bac_fc = "#e2e2e2" if bp else "#c8e4ef"
+    if vid == "EVIER#bac":
+        solid(a, cam, [(cx0, cy0), (cx1, cy0), (cx1, cy1), (cx0, cy1)], bz0, bz1, bac_fc, ec=rim_ec, lw=0.35, z=zi, alpha=0.58)
+    elif vid == "EVIER#rim":
+        solid(a, cam, [(kx0, ky0), (kx1, ky0), (kx1, ky1), (kx0, ky1)], 900, 912, rim_fc, ec=rim_ec, lw=0.45, z=zi, alpha=0.95)
+        a.add_patch(Polygon([proj(cam, x, y, 912.4) for x, y in ((cx0, cy0), (cx1, cy0), (cx1, cy1), (cx0, cy1))],
+                            fc=bac_fc, ec=rim_ec, lw=0.45, zorder=zi + 2e-4, alpha=0.95))
+    elif vid == "EVIER#rob":
+        rx, ry = R["x"], R["y"]; r_ = 11
+        solid(a, cam, [(rx - r_, ry - r_), (rx + r_, ry - r_), (rx + r_, ry + r_), (rx - r_, ry + r_)],
+              912, 900 + R["hauteur"], rim_fc, ec=rim_ec, lw=0.4, z=zi, alpha=0.96)
+
 def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=False, mezzanine=True,
              ylim=(-950, 1000), zmax=2200, ids=None, evier=False, alpha_keys=None):
     """color_mode : 'gris' (gris du groupe), 'bois' (couverture bois), 'blueprint' (couverture : traits noirs sur fond blanc, gris clairs, impression laser noir et blanc)"""
@@ -241,17 +273,27 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
             a.add_patch(Polygon([proj(cam, -1, y0, z0), proj(cam, -1, y1, z0), proj(cam, -1, y1, z1), proj(cam, -1, y0, z1)],
                                 fc=pal["fen_fc"] if bp else "#9ed9ea", ec=pal["fen_ec"] if bp else "#3b8aa3", lw=0.6, alpha=pal["fen_a"] if bp else 0.65, zorder=0.9))
     vmap = _joue_virtual_boxes(keys) if merge_j else {k: (k, M.PIECES[k].box) for k in keys}
+    if evier:
+        E = M.EVIER; R = E["robinet"]
+        kx0, kx1, ky0, ky1 = E["contour"]; cx0, cx1, cy0, cy1 = E["decoupe"]
+        bz0, bz1 = E["bac_z"]; rx, ry = R["x"], R["y"]; r_ = 11
+        vmap["EVIER#bac"] = ("EVIER", (cx0, cx1, cy0, cy1, bz0, bz1))
+        vmap["EVIER#rim"] = ("EVIER", (kx0, kx1, ky0, ky1, 900, 912))
+        vmap["EVIER#rob"] = ("EVIER", (rx - r_, rx + r_, ry - r_, ry + r_, 912, 900 + R["hauteur"]))
     B = {vid: bx for vid, (_, bx) in vmap.items()}
     all_j_boxes = [bx for vid, (orig, bx) in vmap.items() if orig in ("J6", "J7", "J8", "J9")] if merge_j else []
     for i, vid in enumerate(_order_boxes(cam, B)):
         k, bx = vmap[vid]
+        zi = 2 + i * 1e-3
+        if k == "EVIER":
+            _draw_evier_part(a, cam, vid, color_mode, zi)
+            continue
         p = M.PIECES[k]
         if bp: col = pal.get(p.grp, pal["autre"])
         elif color_mode == "bois": col = WOOD["Sapin"] if p.mat.startswith("Sapin") else mat_color(p.mat)
         else: col = M.GROUPES[p.grp][0]
         if k == "FRIGO" and color_mode == "bois": col = "#fafafa"
         alp = alpha_keys.get(k, 1.0)
-        zi = 2 + i * 1e-3
         if k == "TQ1":
             _draw_tq1_angle_iso(a, cam, col, EC, LW, zi)
         elif merge_j and k in ("J6", "J7", "J8", "J9"):
@@ -259,8 +301,6 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
             _stroke_joue_slice_edges(a, cam, bx, all_j_boxes, EC, LW, zi + 4e-4)
         else:
             solid(a, cam, piece_poly(k), bx[4], bx[5], col, ec=EC, lw=LW, z=zi, alpha=alp)
-    if evier:
-        draw_evier_iso(a, cam, color_mode=color_mode, z=3.9)
     if mezzanine:                                        # au-dessus de tout : peinte en dernier, en transparence
         P = M.MEZZANINE; xm = 1400; yn = max(ylim[0], min(y for _, y in P["plancher_poly"])); g = color_mode == "gris"
         solid(a, cam, [(0, M.pi(0, 0) - P["S1_ep"]), (xm, M.pi(xm) - P["S1_ep"]), (xm, M.pi(xm)), (0, 0)], P["S1_z"][0], P["S1_z"][1], pal["s1"] if bp else "#b8b8b8" if g else "#cfa968", ec=EC, lw=LW, z=4.0, alpha=0.55)
