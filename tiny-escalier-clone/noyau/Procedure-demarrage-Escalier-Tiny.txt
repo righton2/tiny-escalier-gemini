@@ -1,0 +1,114 @@
+PROCÉDURE — NOUVEAU CHAT « ESCALIER TINY » (plan A850)
+Dépôt : https://github.com/righton2/tiny-escalier (branche main)
+Version : v14 — 13/12/2026 (VERSION dans model/model.py ; jalons = étiquettes Git vN)
+
+====================================================================
+1. AVANT DE COMMENCER (à vérifier une seule fois)
+====================================================================
+[ ] Le dépôt righton2/tiny-escalier est PUBLIC (permet le clone sans identifiants).
+[ ] Le connecteur GitHub est connecté à ton compte (paramètres > connecteurs).
+[ ] L'application GitHub de Claude est installée sur le dépôt, avec écriture sur le contenu
+    (GitHub > Settings > Applications > Installed GitHub Apps).
+[ ] Les archives (dossier intégral v14, historique, anciens dossiers) sont sur ton PC : ne les joins JAMAIS
+    par défaut (≈ 50 000 jetons).
+
+====================================================================
+2. MESSAGE À COLLER DANS UN NOUVEAU CHAT
+====================================================================
+Applique le noyau (righton2/tiny-escalier) : D01
+(remplace D01 par la fiche voulue de noyau/DECISIONS.md, ou écris une seule demande précise)
+
+Le chat : clone et met à jour le dépôt, lance tools/check.py et gen/build.py --status, te fait un état
+en 5 lignes, traite la demande, puis te prévient et ATTEND TON ACCORD avant tout push.
+
+====================================================================
+2bis. RÈGLES DE PUSH (accès complet accordé : un échec du connecteur est anormal)
+====================================================================
+A. Accord
+- Le chat ne pousse JAMAIS sans ton accord : il te tient d'abord informé des dernières décisions et choix qui vont être poussés, puis te propose les boutons VALIDER / ANNULER.
+- Après ANNULER : pour chaque action non poussée, OUI (mise en attente dans noyau/DECISIONS.md) ou NON (abandon).
+B. Périmètre
+- Le chat ne pousse QUE ce que vous avez validé ensemble : il te présente la liste « à pousser » et la liste « douteux ».
+- Doute ou oubli : il ne pousse pas ce point, te le signale et te propose « oui / non » avant d'agir.
+C. Exécution
+- Voie d'écriture : le connecteur GitHub, directement, en un seul commit sur main (git push est systématiquement refusé faute d'identifiants) ; s'il échoue, section 3.
+- Un seul chat modifie le dépôt à la fois (sinon : commits qui se croisent).
+- Sans connecteur GitHub, un chat ne peut pas pousser : connecte-le.
+- Après le push, le chat vérifie le commit sur main et te donne le message du commit.
+D. Autre problème (incohérence, accès refusé, versioning, fusion…)
+- Le chat explique l'erreur et propose une solution, sans écraser le dépôt sans ton accord.
+
+====================================================================
+2ter. VERSIONS
+====================================================================
+- Une seule version : VERSION dans model/model.py ; le PDF s'appelle « Escalier Tiny - étude complète vN.pdf ».
+- L'historique = les commits Git. Un jalon validé (décisions en bloc ou PDF final) = version incrémentée + étiquette Git vN.
+- Dis « version suivante » pour demander ce jalon ; le chat propose le numéro et attend ta validation.
+
+====================================================================
+3. SI LE PUSH ÉCHOUE (dans cet ordre, sans sauter d'étape)
+====================================================================
+- 1. Rapport : erreur exacte, liste « mis à jour / NON mis à jour », cause probable (droit d'écriture de l'application GitHub de Claude sur le dépôt, protection de main, commit de base périmé, connecteur déconnecté).
+- 2. Le chat te propose toujours de connecter (ou reconnecter) le connecteur GitHub, puis termine le push.
+- 3. En dernier recours : zip des fichiers non poussés + patch, livrés en fichiers téléchargeables, + lien d'envoi cliquable :
+  https://github.com/righton2/tiny-escalier/upload/main
+  Décompresse le zip, glisse les fichiers et dossiers sur la page, colle le message de commit fourni, valide.
+  (Avant : vérifie que le dernier commit de main est bien celui indiqué par le chat.)
+
+====================================================================
+4. ÉCONOMISER UN MAXIMUM DE JETONS
+====================================================================
+A. Ce que tu envoies
+ 1. N'envoie JAMAIS l'ancien dossier intégral (≈ 50 000 jetons) : le chat lit lui-même le noyau (≈ 6 000) et model.py (≈ 5 000) dans GitHub.
+ 2. Ne joins pas les archives, les anciens dossiers ni d'anciens PDF, sauf pour retrouver POURQUOI une
+    décision a été prise.
+ 3. Pas de capture d'écran si un texte suffit : cite le fichier ou le chapitre (ex. « chapters_b.py,
+    4.5 », « vue SUD ») et décris le défaut en une phrase.
+ 4. Une capture est utile seulement pour un défaut visuel précis : recadre-la sur la zone concernée.
+
+B. Comment tu demandes
+ 5. UNE action par chat ou par message, avec le fichier visé et le résultat attendu.
+    Exemple : « Vue SUD (chapitre 1.4) : agrandir et ajouter les cotes X de M1 à M8. »
+ 6. Un chat par action ou décision (ordre de noyau/DECISIONS.md).
+ 7. Demande des REMPLACEMENTS ciblés (« remplace X par Y dans model.py »), jamais la réécriture
+    d'un fichier ou du dossier.
+ 8. « Réponds juste à ce point » : le chat traite ce seul point, sans élargir ni reformuler.
+ 9. Ne demande pas de récapitulatif de ce qui vient d'être fait : le commit et son message suffisent.
+10. Une décision n'existe que si elle est dans model/model.py : fais-la y écrire, puis donne ton accord pour pousser.
+
+C. Génération et relecture
+11. Aucun PDF complet pendant les retouches : demande seulement les chapitres touchés
+    (gen/build.py --only 1.4,4.5 -o test.pdf).
+12. Relecture visuelle par planches de 4 pages, en basse résolution, au lieu d'une page à la fois.
+13. PDF final UNIQUEMENT sur ton feu vert explicite (« feu vert »).
+14. Le contrôle automatique (check.py, chevauchements, astérisques) tourne avant toute relecture :
+    ne relis pas un rendu qui ne passe pas les contrôles.
+
+D. Gestion des chats
+15. Plus un chat est long, plus CHAQUE message coûte (tout l'historique est relu). Ouvre un nouveau
+    chat dès qu'une tâche est terminée ou qu'un chat devient long.
+16. Les scripts et rendus de test ne survivent pas à un chat : tout ce qui compte est dans le dépôt
+    (c'est la seule source des cotes).
+17. En fin de chat, demande : « Mets à jour le noyau (état) et pousse-le » seulement si une décision
+    a été validée ou si le modèle a changé.
+18. Pour les petites retouches (texte, un chiffre), baisse le niveau de réflexion du modèle si ton
+    interface le propose (sélecteur à côté du modèle) : « Élevé » est utile pour les calculs
+    de conception, pas pour une retouche de libellé.
+
+E. Règles déjà dans le noyau (rappel)
+19. Valider AVANT de générer. Pas de prix ni de liens non vérifiés. Poids minimal à chaque décision.
+20. Le noyau ne doit pas dépasser ≈ 8 000 jetons (tools/check.py le vérifie : ≤ 32 000 caractères).
+
+====================================================================
+5. MODÈLES DE DEMANDE (prochaine action)
+====================================================================
+a) Décision ou action de la liste :
+   « Applique le noyau (righton2/tiny-escalier) : D03 »
+b) Meuble cuisine / AP1 / Tv5 :
+   « À partir de mes réponses KC1–KC7 ci-dessous, géométrise le meuble cuisine, AP1 et Tv5 dans model.py,
+     lance check.py (0 collision). »
+c) Retouche de mise en page :
+   « Rends en test les chapitres 1.4 et 1.5. Défauts : [liste courte]. Montre-moi une planche de
+     4 pages. Corrige, relance les contrôles. »
+d) PDF final :
+   « Feu vert : génère Escalier Tiny - étude complète v15.pdf et envoie-le-moi. »

@@ -1,0 +1,210 @@
+[
+ {
+  "code": "V1",
+  "titre": "fond des niches N1 et N2 (planchers E7, E8)",
+  "probleme": "N1 et N2 sont au sol et n'avaient aucun fond (Z 27 = dessus des lisses L1/L2, qui ne couvrent que les bouts) ; CI1/CI2 n'avaient aucun appui.",
+  "solution": "planchers E7 (N1) et E8 (N2), P9, Z 27–36, Y 300–850, collés contre les contremarches et posés sur L1/L2 ; hauteur intérieure 168 (N1) et 192 (N2). **Reste à vérifier :** tenue d'un P9 sur 460 de portée libre (Y 345–805) sous charge. Repli : lisse L6 (sapin, Z 0–27, Y 569–581) sous la CI, ou P12.",
+  "texte": "**Problème :** N1 et N2 sont au sol et n'avaient aucun fond (Z 27 = dessus des lisses L1/L2, qui ne couvrent que les bouts) ; CI1/CI2 n'avaient aucun appui. **Solution provisoire :** planchers E7 (N1) et E8 (N2), P9, Z 27–36, Y 300–850, collés contre les contremarches et posés sur L1/L2 ; hauteur intérieure 168 (N1) et 192 (N2). **Reste à vérifier :** tenue d'un P9 sur 460 de portée libre (Y 345–805) sous charge. Repli : lisse L6 (sapin, Z 0–27, Y 569–581) sous la CI, ou P12.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V2",
+  "titre": "avancée du plan de travail et ouverture nord de N4 (17 mm)",
+  "probleme": "**Problème (v8) :** l'avancée (Z 862–900) masquait les 17 derniers mm (Z 862–879) de l'ouverture nord de N4. **v10 : disparaît** avec le plan en une couche de 18 (PTa à Z 882–900, ouverture de N4 jusqu'à Z 879) ; hauteur utile nord de N4 : 213 sur toute la largeur. Redevient d'actualité si Henri revient à un plan de 38 (dessous 862).",
+  "solution": "",
+  "texte": "**Problème (v8) :** l'avancée (Z 862–900) masquait les 17 derniers mm (Z 862–879) de l'ouverture nord de N4. **v10 : disparaît** avec le plan en une couche de 18 (PTa à Z 882–900, ouverture de N4 jusqu'à Z 879) ; hauteur utile nord de N4 : 213 sur toute la largeur. Redevient d'actualité si Henri revient à un plan de 38 (dessous 862).",
+  "statut": "À VOIR PLUS TARD"
+ },
+ {
+  "code": "V3",
+  "titre": "liaison M4 / plan de travail (W1, W2)",
+  "probleme": "avec le plan de 18 (PTa à Z 882–900), la colle PU ne touche le chant de M4 que sur 18 des 21 (M4 Z 879–900) ; Ta14 (Z 861–879) n'est plus touché par l'avancée.",
+  "solution": "**Décision D04 (Henri, 20/12 : option A) :** W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis le dessus de PTa (Y ≈ 280), tête noyée et bouchée, + colle PU ; avant-trou Ø 2,5 dans M4, trou de passage dans PTa, gabarit d'angle 17°. Marge de la pointe sous M4 : 6,4 mm (≈ 4,7 mm à ±2°). **Reste à faire :** essai de perçage à 17° sur une chute de CP bouleau 21 avant de percer PT.",
+  "texte": "**Décision D04 (20/12) :** W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis le dessus de PTa (Y ≈ 280), tête noyée et bouchée, + colle PU. Marge de la pointe sous M4 : 6,4 mm (≈ 4,7 mm à ±2°). Avant-trou Ø 2,5 dans M4, gabarit d'angle 17°. **À faire :** essai sur chute de CP bouleau 21 avant perçage définitif de PT.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V4",
+  "titre": "rigidité de la volée 1 sans les joues J1, J2, J4",
+  "probleme": "J1, J2 et J4 contribuaient à la rigidité de la volée 1 ; aucun calcul de structure.",
+  "solution": "CI1 à CI4 collées sur 4 bords (chaque niche = petit caisson fermé), J3 conservée. **À faire :** contrôle à la main (poussée latérale en X) avant le collage définitif de M1 à M4. Repli : joue nord partielle sur la niche la plus faible.",
+  "texte": "**Problème :** J1, J2 et J4 contribuaient à la rigidité de la volée 1 ; aucun calcul de structure. **Compensation :** CI1 à CI4 collées sur 4 bords (chaque niche = petit caisson fermé), J3 conservée. **À faire :** contrôle à la main (poussée latérale en X) avant le collage définitif de M1 à M4. Repli : joue nord partielle sur la niche la plus faible.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V5",
+  "titre": "platines dépassant au-dessus de M8",
+  "probleme": "**Problème :** PL1/PL2 dépassent d'environ 190 au-dessus de M8 (Z 1800 → 1990) : encombrement au passage du pied ; ≈ 135 restent ouverts sous S1 (coffrage annulé, il pourra revenir). **Décision d'Henri :** signaler, ne pas bloquer.",
+  "solution": "",
+  "texte": "**Problème :** PL1/PL2 dépassent d'environ 190 au-dessus de M8 (Z 1800 → 1990) : encombrement au passage du pied ; ≈ 135 restent ouverts sous S1 (coffrage annulé, il pourra revenir). **Décision d'Henri :** signaler, ne pas bloquer.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V6",
+  "titre": "fixation basse des platines PL1/PL2 (soudée sur TQ1)",
+  "probleme": "Choix 16:C appliqué : les platines acier PL1/PL2 (40×3, alignées dans TQ1 à X 35–75 et 375–415, 0 mm débord) sont soudées sur la cornière acier TQ1 40×40×3.",
+  "solution": "Cordons de soudure bas sur cornière TQ1 (meulés proprement) ; en haut, 2 vis 4×30 par platine dans S1 (Z 1955, 1980).",
+  "texte": "**Décision 16:C appliquée.** PL1/PL2 alignées à l’intérieur de TQ1 (X 35–75 et 375–415, 0 mm débord) et soudées sur la cornière acier 40×40×3 ; fixation haute inchangée (4×30 dans S1 à Z 1955 et 1980).",
+  "statut": "RÉGLÉ"
+ },
+ {
+  "code": "V7",
+  "titre": "linteau de J6 de 15",
+  "probleme": "**Problème :** fenêtre N5 dans J6 : Y 390–535,5 × Z 1140–1314 (M5 prolongée à Z 1125 + 15 mm de bois bas), linteau Z 1314–1329 de 15 × 15 sur 145,5 de portée. Colle D3 sous M6 obligatoire. Repli : linteau de 25 (fenêtre jusqu’à Z 1304).",
+  "solution": "linteau de 25 (fenêtre jusqu'à Z 1304).",
+  "texte": "**Problème :** fenêtre N5 dans J6 : Y 390–535,5 × Z 1140–1314 (145,5 × 174 mm après prolongation de M5 à Z 1125), linteau Z 1314–1329 de 15 × 15 sur 145,5 de portée. Il n’appuie que la rive est de M6, portée par CM7 et CM6 ; colle D3 sous M6 obligatoire. **Repli :** linteau de 25 (fenêtre jusqu’à Z 1304).",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V8",
+  "titre": "cotes de la mezzanine (relevées au mètre le 16/12)",
+  "probleme": "**Relevé au mètre (Henri, 16/12) :** dessus du plancher **2030**, CP **14**, dessous de S1 **1934**, épaisseur de S1 en Y **35**, rive au mur **1905**. **Conséquences :** dernière contremarche (M8 → plancher) **230** ; espace M8 → dessous de S1 ≈ 134 ; vis hautes des platines (Z 1955, 1980) à 21 du bord bas de S1. **Reste à vérifier :** les vis hautes 4×30 des platines entrent dans S1 de 35 d'épaisseur en Y : 4×30 moins 3 de platine = 27 dans le bois, réserve ≈ 8 mm : 4×30 conservées, à contrôler au montage.",
+  "solution": "",
+  "texte": "**Relevé au mètre (Henri, 16/12) :** dessus du plancher **2030**, CP **14**, dessous de S1 **1934**, épaisseur de S1 en Y **35**, rive au mur **1905**. **Conséquences :** dernière contremarche (M8 → plancher) **230** ; espace M8 → dessous de S1 ≈ 134 ; vis hautes des platines (Z 1955, 1980) à 21 du bord bas de S1. **Reste à vérifier :** les vis hautes 4×30 des platines entrent dans S1 de 35 d'épaisseur en Y : 4×30 moins 3 de platine = 27 dans le bois, réserve ≈ 8 mm : 4×30 conservées, à contrôler au montage.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V9",
+  "titre": "jeu entre FM3 et la porte PP (réglé 18:A)",
+  "probleme": "Porte PP réduite de 3 mm côté FM3 (X 30–448, largeur 418 mm) pour laisser un jeu de 3 mm dédié aux 3 paumelles de surface (Z 180, 565, 950).",
+  "solution": "PP X 30–448 (418 × 1071 × 15 mm), fixée par 3 paumelles de surface sur FM3 ; F10–F13 remplacées par 4 équerres plates 40×40×2 sur le plat de V3 (2:B).",
+  "texte": "**Décisions 18:A et 2:B appliquées.** Porte PP réduite à X 30–448 (418 mm, jeu 3 mm côté FM3) avec 3 paumelles de surface (Z 180, 565, 950). FM3 fixée sur le plat de V3 par 4 équerres plates 40×40×2 (vis 4×30) à Z 200, 450, 700 et 950.",
+  "statut": "RÉGLÉ"
+ },
+ {
+  "code": "V10",
+  "titre": "fixation de Tm6",
+  "probleme": "**Problème :** seul V1 (Y 400–435, relevé 20/12) se trouve derrière Tm6 (Y 375–550,5 en v12, Z 1284–1329). **Proposition (à vérifier) :** F14 et F15, 5×80, Y 417, Z 1295 et 1318, + colle D3 ; deux vis pour éviter le pivotement.",
+  "solution": "",
+  "texte": "**Problème :** seul V1 (Y 400–435, relevé 20/12) se trouve derrière Tm6 (Y 375–550,5 en v12, Z 1284–1329). **Proposition (à vérifier) :** F14 et F15, 5×80, Y 417, Z 1295 et 1318, + colle D3 ; deux vis pour éviter le pivotement.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V11",
+  "titre": "liaisons Lc2 et Lc3",
+  "probleme": "**Problème :** seul CL2 touche FM2 (Lc2 prévoyait 4 vis à Y 40–340, sans panneau à ces Y) ; Lc3 relie un « montant de porte » qui n'existe pas. **Proposition (à vérifier) :** Lc2 = colle D3 sur les 3 faces de l'entaille, sans vis ; Lc3 supprimée.",
+  "solution": "",
+  "texte": "**Problème :** seul CL2 touche FM2 (Lc2 prévoyait 4 vis à Y 40–340, sans panneau à ces Y) ; Lc3 relie un « montant de porte » qui n'existe pas. **Proposition (à vérifier) :** Lc2 = colle D3 sur les 3 faces de l'entaille, sans vis ; Lc3 supprimée.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V12",
+  "titre": "cornière acier TQ1 soudée sous M8 (réglé 5:A + 16:C)",
+  "probleme": "TQ1 bois remplacé par une cornière acier 40×40×3 (X 30–420, Z 1739–1779, L 393 mm) soudée aux platines PL1/PL2 (0 mm débord en X).",
+  "solution": "Fixation sous M8 (bouleau 21 mm) par 4 vis 4×25 tête plate/fraisée par dessous (X 100, 190, 280, 350), sans gêner l’étagère du haut (E5).",
+  "texte": "**Décisions 5:A et 16:C appliquées.** TQ1 en cornière acier 40×40×3 soudée aux platines PL1/PL2 (alignées X 35–75 et 375–415, 0 mm débord). Fixation sous M8 par 4 vis 4×25 par dessous (bouleau 21 mm), étagère haute dégagée.",
+  "statut": "RÉGLÉ"
+ },
+ {
+  "code": "V13",
+  "titre": "fixation au sol des lisses (réglé 4:C)",
+  "probleme": "Plancher peuplier 24 mm sur solives non localisées, isolant laine de bois dessous. Vis d’extrémité de L1/L2 trop près du bout à X 1225 (13 mm).",
+  "solution": "Mastic-colle MS-polymère en continu + 23 vis 5×70 (LM, L1–L5) ; vis d’extrémité de L1/L2 reculées à X 1200 (marge de 38 mm du bout).",
+  "texte": "**Décision 4:C appliquée.** Lisses LM et L1–L5 collées au mastic-colle MS-polymère + vissées 5×70 dans le plancher peuplier 24 mm (le dépassement dans la laine de bois sous plancher est accepté). Vis d’extrémité L1/L2 reculées à X 1200 (38 mm du bout).",
+  "statut": "RÉGLÉ"
+ },
+ {
+  "code": "V14",
+  "titre": "plan de travail porteur",
+  "probleme": "**Décision (Henri, 12/12/2026) : VALIDÉ.** CP **Twin Okoumé CTBX 18**, **une couche** (dessous Z 882, jeu frigo 64), à la place du nid d'abeille et de la proposition v9 « 2 CP 18 collés ». Le plan, prolongé jusqu'à Y −920, porte J8, J9 (et indirectement C7-C8). **Problème à résoudre :** classe de collage CTBX acquise, mais **noyau en peuplier** (eau, vis, chants) et **rigidité d'une seule couche de 18** : renforts nécessaires (V16, V17), étanchéité (V19), vissage (V20). **Le tasseau 27×45 (Z 817–862) sur la face nord de CL2 proposé en v9 est abandonné** : remplacé par Tv6. Le frigo reste sous le plan : il ne doit pas le porter.",
+  "solution": "",
+  "texte": "**Décision (Henri, 12/12/2026) : VALIDÉ.** CP **Twin Okoumé CTBX 18**, **une couche** (dessous Z 882, jeu frigo 64), à la place du nid d'abeille et de la proposition v9 « 2 CP 18 collés ». Le plan, prolongé jusqu'à Y −920, porte J8, J9 (et indirectement C7-C8). **Problème à résoudre :** classe de collage CTBX acquise, mais **noyau en peuplier** (eau, vis, chants) et **rigidité d'une seule couche de 18** : renforts nécessaires (V16, V17), étanchéité (V19), vissage (V20). **Le tasseau 27×45 (Z 817–862) sur la face nord de CL2 proposé en v9 est abandonné** : remplacé par Tv6. Le frigo reste sous le plan : il ne doit pas le porter.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V15",
+  "titre": "garde-corps / main courante",
+  "probleme": "le bord sud de M5 (Z 1125) est ouvert côté salon (Y 850) ; rien n'est prévu.",
+  "solution": "un garde-corps sera nécessaire, **à voir plus tard**.",
+  "texte": "**Problème :** le bord sud de M5 (Z 1125) est ouvert côté salon (Y 850) ; rien n'est prévu. **Statut :** un garde-corps sera nécessaire, **à voir plus tard**.",
+  "statut": "À VOIR PLUS TARD"
+ },
+ {
+  "code": "V16",
+  "titre": "descente de charges de J8/J9 et appuis cuisine (3:A)",
+  "probleme": "J8/J9 et E3–E5 reposent sur le plan au-dessus du frigo. Tv5, AP1, AP3 et AP4 sont désormais modélisés en sapin 27×45 (3:A).",
+  "solution": "Tv5 (reprise sous J8/J9, en butée sur Tv6, jeu 37 mm frigo), AP1 (Y −377→−350), AP2 (2 vis 4×40 sous Tv4 + pion/colle MS au sol), AP3 (Y −920→−893) et AP4 (sous L7 contre pare-vapeur sans le percer).",
+  "texte": "**Décision 3:A appliquée.** Tv5, AP1, AP3 et AP4 ajoutés au modèle en sapin 27×45 ; AP2 liaison haute = 2 vis 4×40 (ou équerre) sous Tv4, basse = pion + colle MS. **Reste à contrôler en chantier :** la rigidité effective et la flèche sous charge.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V17",
+  "titre": "appui avant de Tv4 au-dessus du frigo : portée et flèche",
+  "probleme": "Portée libre ≈ 613 mm entre AP1 (Y −350) et AP2 (Y 263–290) sous Tv4 sur chant 27×45.",
+  "solution": "AP1, AP2 et AP3 modélisés (3:A) ; liaisons haute/basse de AP2 définies (2 vis 4×40 en haut, pion + colle MS au sol).",
+  "texte": "**Décision 3:A appliquée.** Tv4 sur chant 27×45 repose sur AP1 (Y −377→−350), AP2 (Y 263–290, 2 vis 4×40 en haut + pion/colle MS au sol) et AP3 (Y −920→−893). Contrôler la flèche sous charge avant collage définitif.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V18",
+  "titre": "jeu et ventilation du frigo",
+  "probleme": "frigo Beldeko encastrable sous plan 595 × 545 × 818 (notice reçue) : niche de 600 de large, ≥ 550 de profondeur et 820-900 de haut (ici 600 × 600 × 882), ventilation frontale par le socle > 200 cm². Jeu de 64 sous le plan, 19 sous Tv4 (sur chant) et 37 sous L7, Tv5 et Tv6 (27 de haut), pieds au plus bas. **À vérifier :** socle dégagé (aucune plinthe devant), prise de courant accessible en permanence (pas derrière le frigo), charnière à droite (côté évier) ou porte réversible ; dégagement exigé par la notice au-dessus du frigo.",
+  "solution": "avant du frigo à X 600 (arrière à X 55), pieds au plus bas ; AP1 à Y −350 (niche de 600) ; Tv4 sur chant (jeu 19), L7, Tv5, Tv6 plats (27).",
+  "texte": "**Problème :** frigo Beldeko encastrable sous plan 595 × 545 × 818 (notice reçue) : niche de 600 de large, ≥ 550 de profondeur et 820-900 de haut (ici 600 × 600 × 882), ventilation frontale par le socle > 200 cm². Jeu de 64 sous le plan, 19 sous Tv4 (sur chant) et 37 sous L7, Tv5 et Tv6 (27 de haut), pieds au plus bas. **À vérifier :** socle dégagé (aucune plinthe devant), prise de courant accessible en permanence (pas derrière le frigo), charnière à droite (côté évier) ou porte réversible ; dégagement exigé par la notice au-dessus du frigo. **Solution provisoire :** avant du frigo à X 600 (arrière à X 55), pieds au plus bas ; AP1 à Y −350 (niche de 600) ; Tv4 sur chant (jeu 19), L7, Tv5, Tv6 plats (27).",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V19",
+  "titre": "étanchéité de la découpe d'évier et des chants",
+  "probleme": "le noyau de peuplier craint l'eau ; la découpe du bac, la rainure de la paillasse, le perçage du robinet et tous les chants sont à imprégner à cœur avant la pose, avec silicone sanitaire au mur et à l'évier.",
+  "solution": "primaire époxy puis finition polyuréthane (option A, V22).",
+  "texte": "**Problème :** le noyau de peuplier craint l'eau ; la découpe du bac, la rainure de la paillasse, le perçage du robinet et tous les chants sont à imprégner à cœur avant la pose, avec silicone sanitaire au mur et à l'évier. **Solution provisoire :** primaire époxy puis finition polyuréthane (option A, V22).",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V20",
+  "titre": "vissage dans un CP à noyau de peuplier",
+  "probleme": "tenue des vis moyenne dans le chant et le noyau.",
+  "solution": "avant-trous, jamais de vis dans le chant, vissage depuis les tasseaux vers le plan, colle D3.",
+  "texte": "**Problème :** tenue des vis moyenne dans le chant et le noyau. **Solution provisoire :** avant-trous, jamais de vis dans le chant, vissage depuis les tasseaux vers le plan, colle D3.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V21",
+  "titre": "fixation de L7 dans l'ossature",
+  "probleme": "le plan va à **Y −920** (validé) : L7 (Y −950→223) ne rencontre que **MC1** (Y −195 → −160, relevé 20/12, derrière le frigo) et **MC2**, montant de rive (Y −950→−915, 35 de large dont 5 hors de la cloison SDB, au bout). V1 (Y 400–435) est derrière CL2 et la penderie, hors plage. **Le schéma confirme la cavité vide entre MC1 et MC2 (≈ 720)** : L7 n'y a aucun appui mural ; ossature montée et isolée (pas de traverse ajoutée) ; chaque vis perce le pare-vapeur ; jeu de 64 sous le plan et de 37 sous L7 au-dessus du frigo : pas d'accès au tournevis une fois le frigo en place.",
+  "solution": "L7 vissée **avant** le frigo et le plan ; vis 5×80 + patchs Tescon ou butyle, 2 vis par montant décalées (L7 fait 27 de haut), vis dans MC2 (35 de large, relevé 17/12) : découper la cloison SDB, qui en couvre 30, et prolonger L7 jusqu'à Y −950 (encoche 30 × 45 × 27) ; entre MC1 et MC2, L7 est **portée par le meuble et collée au plan** (chap. 4.7, V26) ; appui complémentaire par Tv6 côté escalier ; entraxes à définir.",
+  "texte": "**Problème :** le plan va à **Y −920** (validé) : L7 (Y −950→223) ne rencontre que **MC1** (Y −195 → −160, relevé 20/12, derrière le frigo) et **MC2**, montant de rive (Y −950→−915, 35 de large dont 5 hors de la cloison SDB, au bout). V1 (Y 400–435) est derrière CL2 et la penderie, hors plage. **Le schéma confirme la cavité vide entre MC1 et MC2 (≈ 720)** : L7 n'y a aucun appui mural ; ossature montée et isolée (pas de traverse ajoutée) ; chaque vis perce le pare-vapeur ; jeu de 64 sous le plan et de 37 sous L7 au-dessus du frigo : pas d'accès au tournevis une fois le frigo en place. **Solution provisoire :** L7 vissée **avant** le frigo et le plan ; vis 5×80 + patchs Tescon ou butyle, 2 vis par montant décalées (L7 fait 27 de haut), vis dans MC2 (35 de large, relevé 17/12) : découper la cloison SDB, qui en couvre 30, et prolonger L7 jusqu'à Y −950 (encoche 30 × 45 × 27) ; entre MC1 et MC2, L7 est **portée par le meuble et collée au plan** (chap. 4.7, V26) ; appui complémentaire par Tv6 côté escalier ; entraxes à définir.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V22",
+  "titre": "finition du plan non choisie",
+  "probleme": "**Problème :** décision de Henri attendue entre A (primaire époxy + polyuréthane bi-composant, recommandée), B (stratifié compact collé) et C (vernis marine).",
+  "solution": "",
+  "texte": "**Problème :** décision de Henri attendue entre A (primaire époxy + polyuréthane bi-composant, recommandée), B (stratifié compact collé) et C (vernis marine).",
+  "statut": "OUVERT"
+ },
+ {
+  "code": "V23",
+  "titre": "données du CP okoumé du plan",
+  "probleme": "**Problème :** données du CP okoumé 18 reçues : densité 510 kg/m³ (fiche du panneau LM réf. 65508716, 27,45 kg), module de flexion 3 340 N/mm² et résistance 23,5 N/mm² dans le sens // (DoP Malvaux Marine Okoumé BS1088, à confirmer si c'est bien le produit LM). Poids du plan ≈ 6,4 kg (9,0 kg/m²). **À vérifier :** épaisseur réelle (18 nominal) au pied à coulisse à la réception.",
+  "solution": "",
+  "texte": "**Problème :** données du CP okoumé 18 reçues : densité 510 kg/m³ (fiche du panneau LM réf. 65508716, 27,45 kg), module de flexion 3 340 N/mm² et résistance 23,5 N/mm² dans le sens // (DoP Malvaux Marine Okoumé BS1088, à confirmer si c'est bien le produit LM). Poids du plan ≈ 6,4 kg (9,0 kg/m²). **À vérifier :** épaisseur réelle (18 nominal) au pied à coulisse à la réception.",
+  "statut": "À VÉRIFIER"
+ },
+ {
+  "code": "V24",
+  "titre": "relevé d'ossature (consolidé 21/12)",
+  "probleme": "ossature recalée sur le relevé final (17–20/12) et conflit V3/Fen-S résolu (21/12) : MC2 Y −950→−915, MC1 Y −195→−160, V1 Y 400→435, V3 Y 838→873 ; Fen-C Y −915→−195 (Z 1222→1736, ouvrant ép. 40 mm validé IRL), Fen-S Y 873→1428 (Z 1222→1695, calée au nu de V3) ; TR3 Z 977→1015, TR2 Z 1015→1051 ; mur d'aplomb, sol de niveau, plancher peuplier 24 sur solives (non localisées). Crédence PVC 5 côté cuisine (vis horizontale 5×80 dans L7 : 80 − 45 mm de largeur en X − 5 mm de crédence = 30 mm de prise dans le montant).",
+  "solution": "trous tests Ø2 avant toute fixation (phase 0 du chap. 6). **Reste ouvert :** position et sens des solives (V13).",
+  "texte": "Ossature consolidée (relevé final 17–20/12, correction Fen-S du 21/12) : MC2 Y −950→−915, MC1 Y −195→−160, V1 Y 400→435, V3 Y 838→873 ; Fen-C Y −915→−195 (Z 1222→1736, ouvrant 40 mm validé IRL) ; Fen-S Y 873→1428 (Z 1222→1695, calée au nu de V3) ; TR3 Z 977→1015, TR2 Z 1015→1051. Plancher peuplier 24 sur solives non localisées. Crédence PVC 5 côté cuisine : vis horizontale 5×80 à travers L7 (45 mm en X) + 5 mm = 30 mm de prise dans l'ossature. **À faire :** trous tests Ø2 (phase 0).",
+  "statut": "OUVERT"
+ },
+ {
+  "code": "V25",
+  "titre": "tiroir T1 (bas), lisse L2 et coulisses 45 kg (réglé D03 + 17:A)",
+  "probleme": "L2 raccourcie sous CM3–CM1 (X 836–1238) ; ancien jeu latéral CT1–CT3 de 13 mm/côté pour coulisses 12,7 mm (marge 0,3 mm trop faible).",
+  "solution": "Coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm). Caisses CT1–CT3 réduites de 1 mm → 361 mm (X 463,5–824,5), jeu 13,5 mm/côté. Vis L2 d’extrémité reculée à X 1200 (4:C).",
+  "texte": "**Décisions D03, 4:C et 17:A appliquées.** L2 raccourcie (X 836–1238, vis sol X 900/1100/1200 + MS). Caisses CT1–CT3 largeur 361 mm (jeu 13,5 mm/côté) pour coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm, tolérance cale 0,8 mm).",
+  "statut": "RÉGLÉ"
+ },
+ {
+  "code": "V26",
+  "titre": "meuble cuisine : cadre modélisé, finitions ouvertes",
+  "probleme": "Cadre sapin autoportant modélisé (AP1, AP3, AP4, Tv5 — décision 3:A) et positions d’évier validées. Restent : languette de l’évier, référence du robinet, charnières des 2 portes et crédence (KC6).",
+  "solution": "Relever la languette d’évier (hauteur, épaisseur), choisir le robinet (h ≤ 302 + 0,84·x), acheter 4 charnières pour les 2 portes et définir la crédence (KC6).",
+  "texte": "**Décision 3:A appliquée (AP1, AP3, AP4 et Tv5 modélisés en sapin 27×45).** Évier 757×450 et robinet ø35 validés. **Reste ouvert :** cotes de la languette d’évier, référence du robinet, 4 charnières des 2 portes (KC4) et crédence (KC6).",
+  "statut": "OUVERT"
+ }
+]

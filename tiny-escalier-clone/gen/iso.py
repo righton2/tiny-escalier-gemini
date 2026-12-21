@@ -1,0 +1,319 @@
+"""Perspectives axonométriques (SE / NE) : projection, tri de profondeur par relation d'ordre des boîtes, faces ombrées.
+Aucune cote ici : tout vient de model/model.py."""
+import math
+from matplotlib.patches import Polygon
+import lib
+from lib import M
+
+PHI = math.radians(24)
+S2 = math.sqrt(2) / 2
+CAM = {  # r = vecteur écran-droite (x,y), d = vers l'observateur ; faces visibles : +x, (+y | -y), +z
+ "SE": dict(r=(S2, -S2), d=(S2, S2), fy=+1, shade=(1.0, 0.92, 0.80)),
+ "NE": dict(r=(-S2, -S2), d=(S2, -S2), fy=-1, shade=(1.0, 0.92, 0.80)),
+}
+WOOD = {"CP bouleau 21": "#e9d1a3", "CP peuplier 15": "#dfc596", "CP 12": "#dfc596", "P9": "#dfc596", "P6": "#dfc596",
+        "Sapin": "#cfa968", "Acier": "#7d838a", "CP Twin": "#8d9096", "—": "#f4f4f4"}
+
+def proj(cam, x, y, z):
+    c = CAM[cam]; sx = c["r"][0] * x + c["r"][1] * y; dd = c["d"][0] * x + c["d"][1] * y
+    return sx, z * math.cos(PHI) - dd * math.sin(PHI)
+
+def piece_poly(k):
+    """polygone (x,y) de la pièce : forme réelle pour les pièces obliques, rectangle sinon"""
+    x0, x1, y0, y1, z0, z1 = M.PIECES[k].box
+    if k in M.OBLIQUES:
+        o = M.OBLIQUES[k]; lo = o[1]
+        if o[0] == "const": return [(x0, M.pi(x0, lo)), (x1, M.pi(x1, lo)), (x1, y1), (x0, y1)]
+        return [(x0, M.pi(x0, lo)), (x1, M.pi(x1, lo)), (x1, M.pi(x1, o[2])), (x0, M.pi(x0, o[2]))]
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+def mat_color(mat):
+    for k, v in WOOD.items():
+        if mat.startswith(k): return v
+    return "#cccccc"
+
+def shade(hexc, f):
+    h = hexc.lstrip("#"); r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02x%02x%02x" % tuple(min(255, int(c * f)) for c in (r, g, b))
+
+def solid(a, cam, poly, z0, z1, color, ec="#333", lw=0.25, z=2, alpha=1.0, hatch=None):
+    """extrusion d'un polygone (x,y) entre z0 et z1 : dessus + parois tournées vers l'observateur"""
+    c = CAM[cam]; sh = c["shade"]; n = len(poly)
+    area = sum(poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1] for i in range(n))
+    sgn = 1 if area > 0 else -1
+    for i in range(n):
+        (xa, ya), (xb, yb) = poly[i], poly[(i + 1) % n]
+        nx, ny = sgn * (yb - ya), -sgn * (xb - xa)           # normale sortante
+        if nx * c["d"][0] + ny * c["d"][1] <= 1e-9: continue
+        f = sh[1] if abs(nx) >= abs(ny) else sh[2]
+        pts = [proj(cam, xa, ya, z0), proj(cam, xb, yb, z0), proj(cam, xb, yb, z1), proj(cam, xa, ya, z1)]
+        a.add_patch(Polygon(pts, fc=shade(color, f), ec=ec, lw=lw, zorder=z, alpha=alpha))
+    a.add_patch(Polygon([proj(cam, x, y, z1) for x, y in poly], fc=shade(color, sh[0]), ec=ec, lw=lw, zorder=z, alpha=alpha, hatch=hatch))
+
+def order(cam, keys):
+    """tri topologique far -> near ; A devant B si A est séparée de B du côté de l'observateur"""
+    c = CAM[cam]; B = {k: M.PIECES[k].box for k in keys}
+    def front(a, b):
+        return a[0] >= b[1] or (a[2] >= b[3] if c["fy"] > 0 else a[3] <= b[2]) or a[4] >= b[5]
+    def ivals(b):
+        """projection d'une boîte sur les 3 normales d'arêtes de son hexagone écran"""
+        pts = [proj(cam, x, y, z) for x in b[0:2] for y in b[2:4] for z in b[4:6]]
+        e = [(1.0, 0.0)] + [(-v[1], v[0]) for v in (proj(cam, 1, 0, 0), proj(cam, 0, 1, 0))]
+        return [(min(a * x + b_ * y for x, y in pts), max(a * x + b_ * y for x, y in pts)) for a, b_ in e]
+    I = {k: ivals(B[k]) for k in keys}
+    def recouvre(j, k):                                  # les deux silhouettes se superposent à l'écran
+        return all(min(u1, v1) - max(u0, v0) > 0.5 for (u0, u1), (v0, v1) in zip(I[j], I[k]))
+    behind = {k: [j for j in keys if j != k and recouvre(j, k) and front(B[k], B[j]) and not front(B[j], B[k])] for k in keys}
+    out, seen = [], set()
+    def visit(k):
+        if k in seen: return
+        seen.add(k)
+        for j in behind[k]: visit(j)
+        out.append(k)
+    for k in sorted(keys, key=lambda k: (B[k][4], B[k][0] * c["d"][0] + B[k][2] * c["d"][1])): visit(k)
+    return out
+
+def bounds(cam, keys):
+    pts = [proj(cam, x, y, z) for k in keys for x in M.PIECES[k].box[0:2] for y in M.PIECES[k].box[2:4] for z in M.PIECES[k].box[4:6]]
+    return pts
+
+def draw_evier_iso(a, cam, color_mode="gris", z=3.95, alpha=0.92):
+    """Dessine l'évier (rebord, bac sous plan et robinet) en perspective."""
+    E = M.EVIER; R = E["robinet"]
+    kx0, kx1, ky0, ky1 = E["contour"]; cx0, cx1, cy0, cy1 = E["decoupe"]
+    bz0, bz1 = E["bac_z"]; bp = color_mode == "blueprint"
+    rim_fc = "#ffffff" if bp else "#eef6f9"; rim_ec = "#333333" if bp else "#246680"
+    bac_fc = "#e2e2e2" if bp else "#c8e4ef"
+    # bac sous le plan (visible en transparence/liseré)
+    solid(a, cam, [(cx0, cy0), (cx1, cy0), (cx1, cy1), (cx0, cy1)], bz0, bz1, bac_fc, ec=rim_ec, lw=0.35, z=1.9, alpha=0.55)
+    # rebord posé sur le plan
+    solid(a, cam, [(kx0, ky0), (kx1, ky0), (kx1, ky1), (kx0, ky1)], 900, 912, rim_fc, ec=rim_ec, lw=0.45, z=z, alpha=alpha)
+    # découpe bac
+    a.add_patch(Polygon([proj(cam, x, y, 912.5) for x, y in ((cx0, cy0), (cx1, cy0), (cx1, cy1), (cx0, cy1))],
+                        fc=bac_fc, ec=rim_ec, lw=0.45, zorder=z + 0.05, alpha=alpha))
+    # robinet (colonne verticale simple)
+    rx, ry = R["x"], R["y"]; r_ = 11
+    solid(a, cam, [(rx - r_, ry - r_), (rx + r_, ry - r_), (rx + r_, ry + r_), (rx - r_, ry + r_)], 912, 900 + R["hauteur"], rim_fc, ec=rim_ec, lw=0.4, z=z + 0.1, alpha=alpha)
+
+def _joue_yz_contour():
+    bx = [M.PIECES[j].box for j in ("J6", "J7", "J8", "J9")]
+    Z = sorted({b[i] for b in bx for i in (4, 5)})
+    haut, bas = [], []
+    for za, zb in zip(Z, Z[1:]):
+        act = [b for b in bx if b[4] <= za and b[5] >= zb]
+        lo, hi = min(b[2] for b in act), max(b[3] for b in act)
+        bas += [(hi, za), (hi, zb)]; haut += [(lo, za), (lo, zb)]
+    return bas + haut[::-1]
+
+def _subtract_intervals(base, holes):
+    """Retourne les sous-intervalles de base=(a, b) non couverts par les intervalles de holes."""
+    segs = [base]
+    for ha, hb in holes:
+        nxt = []
+        for sa, sb in segs:
+            if hb <= sa + 1e-6 or ha >= sb - 1e-6:
+                nxt.append((sa, sb))
+            else:
+                if ha > sa + 1e-6: nxt.append((sa, ha))
+                if hb < sb - 1e-6: nxt.append((hb, sb))
+        segs = nxt
+    return [(a, b) for a, b in segs if b - a > 0.5]
+
+def _joue_virtual_boxes(keys):
+    """Découpe visuellement J6 et J7 aux niveaux Z de M5 (1104, 1125) pour supprimer tout cycle de tri avec M5/CM6/J5."""
+    out = {}
+    z_m5_0, z_m5_1 = M.PIECES["M5"].box[4], M.PIECES["M5"].box[5]
+    for k in keys:
+        b = M.PIECES[k].box
+        if k in ("J6", "J7") and b[4] < z_m5_0 and b[5] > z_m5_1:
+            out[f"{k}#b"] = (k, (b[0], b[1], b[2], b[3], b[4], z_m5_0))
+            out[f"{k}#m"] = (k, (b[0], b[1], b[2], b[3], z_m5_0, z_m5_1))
+            out[f"{k}#h"] = (k, (b[0], b[1], b[2], b[3], z_m5_1, b[5]))
+        else:
+            out[k] = (k, b)
+    return out
+
+def _order_boxes(cam, B):
+    """Tri topologique far -> near sur un dict {id: box}, avec gestion exacte de TQ1 ↔ PL1/PL2."""
+    c = CAM[cam]; ids = list(B.keys())
+    def front(a, b):
+        return a[0] >= b[1] - 1e-6 or (a[2] >= b[3] - 1e-6 if c["fy"] > 0 else a[3] <= b[2] + 1e-6) or a[4] >= b[5] - 1e-6
+    def ivals(b):
+        pts = [proj(cam, x, y, z) for x in b[0:2] for y in b[2:4] for z in b[4:6]]
+        e = [(1.0, 0.0)] + [(-v[1], v[0]) for v in (proj(cam, 1, 0, 0), proj(cam, 0, 1, 0))]
+        return [(min(a * x + b_ * y for x, y in pts), max(a * x + b_ * y for x, y in pts)) for a, b_ in e]
+    I = {k: ivals(B[k]) for k in ids}
+    def recouvre(j, k):
+        return all(min(u1, v1) - max(u0, v0) > 0.5 for (u0, u1), (v0, v1) in zip(I[j], I[k]))
+    behind = {}
+    for k in ids:
+        lst = [j for j in ids if j != k and recouvre(j, k) and front(B[k], B[j]) and not front(B[j], B[k])]
+        # PL1/PL2 sont soudées sur la face NORD de TQ1 :
+        # en SE, TQ1 est devant PL1/PL2 ; en NE, PL1/PL2 sont devant TQ1.
+        if cam == "SE" and k == "TQ1":
+            lst += [pl for pl in ("PL1", "PL2") if pl in B and pl not in lst]
+        elif cam == "NE" and k in ("PL1", "PL2") and "TQ1" in B and "TQ1" not in lst:
+            lst.append("TQ1")
+        # CM6 et M5 : sécurité explicite (CM6 posée sur M5)
+        if k == "CM6" and "M5" in B and "M5" not in lst:
+            lst.append("M5")
+        if cam == "NE" and k == "M5" and "J7#b" in B and "J7#b" not in lst:
+            lst.append("J7#b")
+        if cam == "SE" and k in ("CL2", "PS", "L4") and "LM" in B and "LM" not in lst:
+            lst.append("LM")
+        behind[k] = lst
+    out, seen = [], set()
+    def visit(k):
+        if k in seen: return
+        seen.add(k)
+        for j in behind[k]: visit(j)
+        out.append(k)
+    for k in sorted(ids, key=lambda k: (B[k][4], B[k][0] * c["d"][0] + B[k][2] * c["d"][1])):
+        visit(k)
+    return out
+
+def _stroke_joue_slice_edges(a, cam, b, all_j_boxes, ec, lw, z):
+    """Trace uniquement les arêtes EXTÉRIEURES d'une tranche de la joue unique J6 à sa vraie profondeur z."""
+    x0, x1, y0, y1, z0, z1 = b
+    xf = x1  # face EST (+X) visible en SE et NE
+    others = [ob for ob in all_j_boxes if ob != b]
+    # Bas (z=z0) et haut (z=z1) sur la face EST
+    for zc in (z0, z1):
+        holes = [(ob[2], ob[3]) for ob in others if abs(ob[4] - zc) < 0.5 or abs(ob[5] - zc) < 0.5]
+        # N'exclure que les tranches réellement accolées de l'autre côté du plan zc
+        adj_holes = [(ob[2], ob[3]) for ob in others if (zc == z0 and abs(ob[5] - z0) < 0.5) or (zc == z1 and abs(ob[4] - z1) < 0.5)]
+        for ya, yb in _subtract_intervals((y0, y1), adj_holes):
+            p0, p1 = proj(cam, xf, ya, zc), proj(cam, xf, yb, zc)
+            a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+    # Côtés verticaux (y=y0 et y=y1) sur la face EST
+    for yc in (y0, y1):
+        adj_holes = [(ob[4], ob[5]) for ob in others if (yc == y0 and abs(ob[3] - y0) < 0.5) or (yc == y1 and abs(ob[2] - y1) < 0.5)]
+        for za, zb in _subtract_intervals((z0, z1), adj_holes):
+            p0, p1 = proj(cam, xf, yc, za), proj(cam, xf, yc, zb)
+            a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+    # Arêtes de la tranche de 15 mm (faces supérieure, nord et sud) non cachées par une tranche voisine
+    if not any(abs(ob[4] - z1) < 0.5 and ob[2] <= y0 + 0.5 and ob[3] >= y1 - 0.5 for ob in others):
+        adj_y = [(ob[2], ob[3]) for ob in others if abs(ob[4] - z1) < 0.5]
+        for ya, yb in _subtract_intervals((y0, y1), adj_y):
+            p0, p1 = proj(cam, x0, ya, z1), proj(cam, x0, yb, z1)
+            a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+        for yc in (y0, y1):
+            if not any(abs(ob[4] - z1) < 0.5 and ((yc == y0 and abs(ob[3] - y0) < 0.5) or (yc == y1 and abs(ob[2] - y1) < 0.5)) for ob in others):
+                p0, p1 = proj(cam, x0, yc, z1), proj(cam, x1, yc, z1)
+                a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+
+def _draw_tq1_angle_iso(a, cam, color, ec, lw, z):
+    """Dessine la vraie cornière acier L 40×40×3 (TQ1) le long du nez oblique."""
+    x0, x1 = M.PIECES["TQ1"].box[0], M.PIECES["TQ1"].box[1]
+    z0, z1 = M.PIECES["TQ1"].box[4], M.PIECES["TQ1"].box[5]
+    # Aile verticale (3 mm, Z 1739–1779, soudée contre PL1/PL2)
+    leg_v = [(x0, M.pi(x0, 3)), (x1, M.pi(x1, 3)), (x1, M.pi(x1, 6)), (x0, M.pi(x0, 6))]
+    # Aile horizontale (3 mm, Z 1776–1779, sous M8)
+    leg_h = [(x0, M.pi(x0, 3)), (x1, M.pi(x1, 3)), (x1, M.pi(x1, 40)), (x0, M.pi(x0, 40))]
+    if cam == "SE":
+        solid(a, cam, leg_v, z0, z1, color, ec=ec, lw=lw, z=z)
+        solid(a, cam, leg_h, z1 - 3, z1, color, ec=ec, lw=lw, z=z + 2e-4)
+    else:
+        solid(a, cam, leg_h, z1 - 3, z1, color, ec=ec, lw=lw, z=z)
+        solid(a, cam, leg_v, z0, z1, color, ec=ec, lw=lw, z=z + 2e-4)
+
+def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=False, mezzanine=True,
+             ylim=(-950, 1000), zmax=2200, ids=None, evier=False, alpha_keys=None):
+    """color_mode : 'gris' (gris du groupe), 'bois' (couverture bois), 'blueprint' (couverture : traits noirs sur fond blanc, gris clairs, impression laser noir et blanc)"""
+    keys = list(keys or M.PIECES.keys())
+    alpha_keys = alpha_keys or {}
+    pal = PAL.get(color_mode); bp = pal is not None
+    EC, LW = (pal["ec"], pal["lw"]) if bp else ("#333", 0.25)
+    merge_j = all(j in keys for j in ("J6", "J7", "J8", "J9"))
+    # sol (plancher Z=0) : bande de repère
+    floor = [(0, ylim[0]), (1400, ylim[0]), (1400, ylim[1]), (0, ylim[1])]
+    a.add_patch(Polygon([proj(cam, x, y, 0) for x, y in floor], fc=pal["sol"] if bp else "#e8e8e8" if color_mode == "gris" else "#efe9dc", ec=pal["bord"] if bp else "#aaa", lw=0.3, zorder=0.5))
+    # mur gauche : plan X = 0 (+ prismes d'ossature X -45 -> 0)
+    wall = [(0, ylim[0], 0), (0, ylim[1], 0), (0, ylim[1], zmax), (0, ylim[0], zmax)]
+    a.add_patch(Polygon([proj(cam, *p) for p in wall], fc=pal["mur"] if bp else "#f3f3f3" if color_mode == "gris" else "#ebe6da", ec=pal["bord"] if bp else "#bbb", lw=0.3, zorder=0.6))
+    if ossature:
+        for k, (d, y0, y1, z0, z1, sec, role) in M.OSSATURE.items():
+            yy0, yy1 = max(y0, ylim[0]), min(y1, ylim[1]); zz1 = min(z1, zmax)
+            if yy0 < yy1 and z0 < zz1:
+                solid(a, cam, [(-45, yy0), (0, yy0), (0, yy1), (-45, yy1)], z0, zz1, pal["oss"] if bp else M_OR, ec=pal["oss_ec"] if bp else "#a55a00", lw=0.25, z=0.8, alpha=pal["oss_a"] if bp else 0.45)
+    if fenetres:
+        for k, (y0, y1, z0, z1) in M.FENETRES.items():
+            a.add_patch(Polygon([proj(cam, -1, y0, z0), proj(cam, -1, y1, z0), proj(cam, -1, y1, z1), proj(cam, -1, y0, z1)],
+                                fc=pal["fen_fc"] if bp else "#9ed9ea", ec=pal["fen_ec"] if bp else "#3b8aa3", lw=0.6, alpha=pal["fen_a"] if bp else 0.65, zorder=0.9))
+    vmap = _joue_virtual_boxes(keys) if merge_j else {k: (k, M.PIECES[k].box) for k in keys}
+    B = {vid: bx for vid, (_, bx) in vmap.items()}
+    all_j_boxes = [bx for vid, (orig, bx) in vmap.items() if orig in ("J6", "J7", "J8", "J9")] if merge_j else []
+    for i, vid in enumerate(_order_boxes(cam, B)):
+        k, bx = vmap[vid]
+        p = M.PIECES[k]
+        if bp: col = pal.get(p.grp, pal["autre"])
+        elif color_mode == "bois": col = WOOD["Sapin"] if p.mat.startswith("Sapin") else mat_color(p.mat)
+        else: col = M.GROUPES[p.grp][0]
+        if k == "FRIGO" and color_mode == "bois": col = "#fafafa"
+        alp = alpha_keys.get(k, 1.0)
+        zi = 2 + i * 1e-3
+        if k == "TQ1":
+            _draw_tq1_angle_iso(a, cam, col, EC, LW, zi)
+        elif merge_j and k in ("J6", "J7", "J8", "J9"):
+            solid(a, cam, piece_poly(k), bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
+            _stroke_joue_slice_edges(a, cam, bx, all_j_boxes, EC, LW, zi + 4e-4)
+        else:
+            solid(a, cam, piece_poly(k), bx[4], bx[5], col, ec=EC, lw=LW, z=zi, alpha=alp)
+    if evier:
+        draw_evier_iso(a, cam, color_mode=color_mode, z=3.9)
+    if mezzanine:                                        # au-dessus de tout : peinte en dernier, en transparence
+        P = M.MEZZANINE; xm = 1400; yn = max(ylim[0], min(y for _, y in P["plancher_poly"])); g = color_mode == "gris"
+        solid(a, cam, [(0, M.pi(0, 0) - P["S1_ep"]), (xm, M.pi(xm) - P["S1_ep"]), (xm, M.pi(xm)), (0, 0)], P["S1_z"][0], P["S1_z"][1], pal["s1"] if bp else "#b8b8b8" if g else "#cfa968", ec=EC, lw=LW, z=4.0, alpha=0.55)
+        solid(a, cam, [(0, 0), (xm, M.pi(xm)), (xm, yn), (0, yn)], P["plancher_z"][0], P["plancher_z"][1], pal["mz"] if bp else "#c9c9c9" if g else "#d9c9a8", ec=pal["mz_ec"] if bp else "#777", z=4.1, alpha=pal["mz_a"] if bp else 0.45, hatch="////" if g or bp else None)
+    a.iso_keys = keys
+    pts = [proj(cam, x, y, z) for x in (0, 1400) for y in ylim for z in (0, zmax)]
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    a.set_xlim(min(xs) - 60, max(xs) + 60); a.set_ylim(min(ys) - 60, max(ys) + 60)
+    return a
+
+M_OR = "#f28c28"
+
+
+def triad_iso(pg, a, cam, origin=None, L=None):
+    """repère de la perspective : mêmes directions que le dessin, posé contre lui"""
+    x0, y0 = proj(cam, 0, 0, 0); v = []
+    for d, n in (((1, 0, 0), "X"), ((0, 1, 0), "Y"), ((0, 0, 1), "Z")):
+        x, y = proj(cam, *d); v.append((x - x0, y - y0, n))
+    m = max(math.hypot(dx, dy) for dx, dy, _ in v)
+    pg.triad(a, None, [(dx / m, dy / m, n) for dx, dy, n in v], 0)
+
+def visible_point(cam, k, keys):
+    """point écran d'une face tournée vers l'observateur que rien ne masque (hors mezzanine transparente), sinon None"""
+    c = CAM[cam]; d = (c["d"][0], c["d"][1], math.tan(PHI)); x0, x1, y0, y1, z0, z1 = M.PIECES[k].box
+    mid = lambda a, b: [a + (b - a) * t for t in (0.5, 0.3, 0.7, 0.12, 0.88)]
+    pts = [(x, y, z1) for x in mid(x0, x1) for y in mid(y0, y1)]
+    pts += [(x1, y, z) for y in mid(y0, y1) for z in mid(z0, z1)]
+    pts += [(x, y1 if c["fy"] > 0 else y0, z) for x in mid(x0, x1) for z in mid(z0, z1)]
+    def masque(p):
+        for j in keys:
+            if j == k: continue
+            b = M.PIECES[j].box; lo, hi = 0.5, 1e9
+            for i in range(3):
+                t0 = (b[2 * i] - p[i]) / d[i]; t1 = (b[2 * i + 1] - p[i]) / d[i]
+                lo = max(lo, min(t0, t1)); hi = min(hi, max(t0, t1))
+            if hi - lo > 1: return True
+        return False
+    for p in pts:
+        if not masque(p): return proj(cam, *p)
+    return None
+
+def label_ids(pg, a, cam, ids, unit=None):
+    """étiquettes courtes (flèche fine) posées uniquement sur une partie visible de la pièce ; retourne les ID posés"""
+    posees = []
+    for k in ids:
+        p = visible_point(cam, k, a.iso_keys)
+        if p and lib.auto_label(pg, a, k, p, unit=unit, fs=6.5): posees.append(k)
+    return posees
+
+_NB_SAPIN = "#bdbdbd"
+PAL = {
+ "blueprint": dict(sol="#f5f5f5", mur="#fbfbfb", oss="#b5b5b5", autre="#ececec", PL="#8c8c8c", M="#d2d2d2", PT="#c6c6c6", ENV="#ffffff",
+                      **{g: _NB_SAPIN for g in ("L", "LM", "Tv", "Tm", "Ta", "FM", "TQ", "LL")},
+                      ec="#000000", lw=0.55, bord="#777777", oss_ec="#555555", oss_a=0.55, fen_fc="#ffffff", fen_ec="#000000", fen_a=0.9,
+                      s1="#c8c8c8", mz="#dcdcdc", mz_ec="#444444", mz_a=0.45),
+}
