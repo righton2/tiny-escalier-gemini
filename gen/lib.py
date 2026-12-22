@@ -232,6 +232,42 @@ def joue_patch(vue, **kwargs):
             [Path.MOVETO] + [Path.LINETO] * (len(hole) - 1) + [Path.CLOSEPOLY]
     return PathPatch(Path(verts, codes), **kwargs)
 
+def cl2_patch(vue, **kwargs):
+    """Patch de CL2 ajourée (2 fenêtres X 45–405, Z 1110–1314 et 1332–1524) en vues SUD et NORD."""
+    from matplotlib.path import Path
+    from matplotlib.patches import PathPatch
+    b = M.PIECES["CL2"].box
+    if vue not in ("SUD", "NORD"):
+        h0, h1, z0, z1 = box_rect(vue, b)
+        return Rectangle((h0, z0), h1 - h0, z1 - z0, **kwargs)
+    sgn = 1 if vue == "SUD" else -1
+    hx = lambda x: sgn * x
+    x0, x1 = min(hx(b[0]), hx(b[1])), max(hx(b[0]), hx(b[1]))
+    ext = [(x0, b[4]), (x1, b[4]), (x1, b[5]), (x0, b[5])]
+    h0, h1 = min(hx(45), hx(405)), max(hx(45), hx(405))
+    holes = [[(h0, z0), (h0, z1), (h1, z1), (h1, z0)] for z0, z1 in ((1110, 1314), (1332, 1524))]
+    area = lambda pts: sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
+    verts = list(ext) + [ext[0]]
+    codes = [Path.MOVETO] + [Path.LINETO] * (len(ext) - 1) + [Path.CLOSEPOLY]
+    for hl in holes:
+        if (area(ext) > 0) == (area(hl) > 0):
+            hl = hl[::-1]
+        verts += hl + [hl[0]]
+        codes += [Path.MOVETO] + [Path.LINETO] * (len(hl) - 1) + [Path.CLOSEPOLY]
+    return PathPatch(Path(verts, codes), **kwargs)
+
+def e_poly(k):
+    """Polygone (x, y) réel des étagères obliques E3 (encoches CL2 15mm) et E4 (rétrécie 360mm Y 250–363)."""
+    b = M.PIECES[k].box
+    x0, x1, _, y1, _, _ = b
+    if k == "E3":
+        return [(x0, M.pi(x0, 3)), (x1, M.pi(x1, 3)), (x1, 250), (405, 250), (405, 265), (x1, 265), (x1, y1), (x0, y1), (x0, 265), (45, 265), (45, 250), (x0, 250)]
+    if k == "E4":
+        return [(x0, M.pi(x0, 3)), (x1, M.pi(x1, 3)), (x1, 250), (405, 250), (405, y1), (45, y1), (45, 250), (x0, 250)]
+    o = M.OBLIQUES[k]; lo = o[1]
+    if o[0] == "const": return [(x0, M.pi(x0, lo)), (x1, M.pi(x1, lo)), (x1, y1), (x0, y1)]
+    return [(x0, M.pi(x0, lo)), (x1, M.pi(x1, lo)), (x1, M.pi(x1, o[2])), (x0, M.pi(x0, o[2]))]
+
 def joue_poly(vue):
     """Contour unifié de la joue unique J6 (J6–J9 fusionnées, sans lignes internes)."""
     bx = [M.PIECES[j].box for j in JOUE_IDS]
@@ -301,6 +337,9 @@ def draw_vue(pg, a, vue, pieces=None, ossature=False, evier=False):
         if merge_j and k == "J6":
             a.add_patch(joue_patch(vue, fc=fc, ec="#222", lw=0.35, hatch=hatch or None, zorder=zi))
             continue
+        if k == "CL2" and vue in ("SUD", "NORD"):
+            a.add_patch(cl2_patch(vue, fc=fc, ec="#222", lw=0.35, hatch=hatch or None, zorder=zi))
+            continue
         h0, h1, z0, z1 = box_rect(vue, bx)
         a.add_patch(Rectangle((h0, z0), h1 - h0, z1 - z0, fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
     if ossature and vue == "EST":
@@ -330,9 +369,7 @@ def draw_dessus(pg, a, evier=False):
         if k == "J6":
             a.add_patch(Polygon(joue_poly("DESSUS"), fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
         elif k in M.OBLIQUES:
-            o = M.OBLIQUES[k]; lo = o[1]
-            if o[0] == "const": poly = [(x0, M.pi(x0, lo)), (x1, M.pi(x1, lo)), (x1, y1), (x0, y1)]
-            else: hi = o[2]; poly = [(x0, M.pi(x0, lo)), (x1, M.pi(x1, lo)), (x1, M.pi(x1, hi)), (x0, M.pi(x0, hi))]
+            poly = e_poly(k)
             a.add_patch(Polygon([(x, -y) for x, y in poly], fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
         else:
             a.add_patch(Rectangle((x0, -y1), x1 - x0, y1 - y0, fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
@@ -422,11 +459,14 @@ def cut_rects(axis, val, keys=None):
     return out
 
 def cut_box(axis, val, k, b):
-    """boîte effective d'une pièce k coupée par axis=val : section réelle pour les pièces obliques en coupe X"""
+    """boîte effective d'une pièce k coupée par axis=val : section réelle pour les pièces obliques/entaillées en coupe X"""
     if axis == 0 and k in M.OBLIQUES:
         o = M.OBLIQUES[k]
         y0 = M.pi(val, o[1])
-        y1 = b[3] if o[0] == "const" else M.pi(val, o[2])
+        if k == "E4":
+            y1 = b[3] if 45 < val < 405 else 250
+        else:
+            y1 = b[3] if o[0] == "const" else M.pi(val, o[2])
         return (b[0], b[1], y0, y1, b[4], b[5])
     return b
 
@@ -444,11 +484,23 @@ def draw_cut(pg, a, axis, val, mode, label=True):
             if any(j in cut for j in JOUE_IDS): a.add_patch(joue_patch("EST", fc=M.GROUPES[p.grp][0], ec="#000", lw=0.7, hatch="////", zorder=3))
             else: a.add_patch(joue_patch("EST", fc="#f4f4f4", ec="#aaa", lw=0.3, zorder=1))
             continue
+        if k == "CL2":
+            bx = p.box
+            if mode == "X" and k in cut and 45 < val < 405:
+                for z0, z1 in ((bx[4], 1110), (1314, 1332), (1524, bx[5])):
+                    h0, h1, v0, v1 = rect((bx[0], bx[1], bx[2], bx[3], z0, z1))
+                    a.add_patch(Rectangle((h0, v0), h1 - h0, v1 - v0, fc=M.GROUPES[p.grp][0], ec="#000", lw=0.7, hatch="////", zorder=3))
+                continue
+            if mode == "Z" and k in cut and (1110 < val < 1314 or 1332 < val < 1524):
+                a.add_patch(Rectangle((45, -bx[3]), 360, bx[3] - bx[2], fc="none", ec="#aaa", lw=0.3, ls=":", zorder=1))
+                for xa, xb in ((0, 45), (405, 435)):
+                    a.add_patch(Rectangle((xa, -bx[3]), xb - xa, bx[3] - bx[2], fc=M.GROUPES[p.grp][0], ec="#000", lw=0.7, hatch="////", zorder=3))
+                continue
+            if mode == "Y" and k not in cut:
+                a.add_patch(cl2_patch("SUD", fc="#f4f4f4", ec="#aaa", lw=0.25, zorder=1))
+                continue
         if mode == "Z" and k in M.OBLIQUES:
-            o = M.OBLIQUES[k]; x0, x1, y0, y1 = p.box[:4]
-            if o[0] == "const": poly = [(x0, M.pi(x0, o[1])), (x1, M.pi(x1, o[1])), (x1, y1), (x0, y1)]
-            else: poly = [(x0, M.pi(x0, o[1])), (x1, M.pi(x1, o[1])), (x1, M.pi(x1, o[2])), (x0, M.pi(x0, o[2]))]
-            pts = [(x, -y) for x, y in poly]
+            pts = [(x, -y) for x, y in e_poly(k)]
             if k in cut: a.add_patch(Polygon(pts, fc=M.GROUPES[p.grp][0], ec="#000", lw=0.7, hatch="////", zorder=3))
             else: a.add_patch(Polygon(pts, fc="#f4f4f4", ec="#aaa", lw=0.25, zorder=1))
             continue
@@ -466,22 +518,35 @@ def mezz_cut(x):
     return [(-n, -min(y for _, y in P["plancher_poly"]), *P["plancher_z"]), (-n, -(n - P["S1_ep"]), *P["S1_z"])]
 
 import textwrap, math
-def auto_label(pg, a, text, target, unit=None, fs=6.5, offs=None, bg=True):
+def auto_label(pg, a, text, target, unit=None, fs=6.5, offs=None, bg=True, dot=True):
     """texte au bout d'une flèche fine (sans cadre, fond très clair), placé sans recouvrir un autre texte ni sortir de l'axe"""
     a.apply_aspect(); r = pg.fig.canvas.get_renderer(); xl, yl = a.get_xlim(), a.get_ylim()
     unit = unit or (xl[1] - xl[0]) / 24
     offs = offs or [(-1, 1), (1, 1), (-1, -1), (1, -1), (0, 1.5), (0, -1.5), (-2, 0), (2, 0), (-2, 1), (2, 1), (-2, -1), (2, -1)]
     axbb = a.get_window_extent(r)
-    for sc in (1.0, 1.7, 2.5, 3.5, 5.0):
+    for sc in (1.0, 1.5, 2.2, 3.0, 4.2, 5.5):
         for dx, dy in offs:
             t = a.text(target[0] + dx * unit * sc, target[1] + dy * unit * sc, text, fontsize=fs, ha="center", va="center", zorder=9,
-                       bbox=dict(fc=PALE, ec="none", pad=0.5) if bg else None)
+                       bbox=dict(fc=PALE, ec="none", pad=0.45) if bg else None)
             bb = t.get_window_extent(r)
             if all(not bb.overlaps(o.get_window_extent(r)) for o in pg.texts if o.get_text()) and \
                axbb.x0 + 2 < bb.x0 and bb.x1 < axbb.x1 - 2 and axbb.y0 + 2 < bb.y0 and bb.y1 < axbb.y1 - 2:
                 a.annotate("", xy=target, xytext=(t.get_position()), arrowprops=dict(arrowstyle="-", lw=0.4, color="#444", shrinkA=3, shrinkB=0), zorder=8)
+                if dot: a.plot([target[0]], [target[1]], marker="o", ms=1.4, color="#111", zorder=8.8)
                 pg.texts.append(t); return t
             t.remove()
+    return None
+
+def inline_label(pg, a, text, x, y, fs=5.8, fc=PALE, pad=0.4, color="#111"):
+    """pose une étiquette directement sur l'élément (sans flèche) si elle ne recouvre aucun texte existant"""
+    a.apply_aspect(); r = pg.fig.canvas.get_renderer(); axbb = a.get_window_extent(r)
+    t = a.text(x, y, text, fontsize=fs, ha="center", va="center", weight="bold", color=color, zorder=9.2,
+               bbox=dict(fc=fc, ec="none", pad=pad) if fc else None)
+    bb = t.get_window_extent(r)
+    if all(not bb.overlaps(o.get_window_extent(r)) for o in pg.texts if o.get_text()) and \
+       axbb.x0 + 2 < bb.x0 and bb.x1 < axbb.x1 - 2 and axbb.y0 + 2 < bb.y0 and bb.y1 < axbb.y1 - 2:
+        pg.texts.append(t); return t
+    t.remove()
     return None
 
 def table_pages(ref, titre, n, cols, rows, widths, fs=6.2, maxrows=99, ast=None, note=None, sub="", grp=None, ratio=0.92):
@@ -569,27 +634,67 @@ def renvois(gs, depuis):
     return ", ".join(out) or "—"
 
 def legend(pg, rect, entries, ref, page, note="", xn=0.20):
-    """légende encadrée : ID en gras, nom, référence du tableau (« Fichier:Chapitre ») et autres plans (« Fichier:Chapitre »)"""
+    """légende encadrée sans troncature : ID en gras, description complète (retour à la ligne si besoin), tableau et renvois"""
     for e in entries: CTX["vu"].setdefault(e[0], set()).add(page)
     a = pg.fig.add_axes(rect); a.set_xlim(0, 1); a.set_ylim(0, 1); a.axis("off")
-    hin = rect[3] * H; rh = min(0.19, (hin - 0.3) / max(1, len(entries) + (1 if note else 0))) / hin
-    fs = min(6.5, rh * hin * 72 * 0.62); used = rh * (len(entries) + (1 if note else 0)) + 0.3 / hin
+    win, hin = rect[2] * W, rect[3] * H
+    hh = 0.22 / hin
+    xv = 0.975
+    raw = []
+    for e in entries:
+        k, name = e[0], u(e[1])
+        tab = e[2] if len(e) > 2 else CTX["elem"].get({"J7": "J6", "J9": "J6", "J8": "J6"}.get(k, k))
+        autres = sorted(CTX["vu"].get(k, set()) - {page})
+        raw.append((k, name, folio(tab, page) if tab else "—", renvois(autres[:2], page)))
+    layout = None
+    for fs in (6.4, 6.0, 5.6, 5.2, 4.9, 4.6, 4.3, 4.0, 3.7):
+        id_w = max([((len(f"{k} :") * 0.65 * fs) / 72) / win for k, *_ in raw] + [0.05])
+        voir_w = max([((len(s) * 0.63 * fs) / 72) / win for _, _, _, s in raw] + [((len("voir") * 0.68 * 6.4) / 72) / win])
+        tab_w = max([((len(s) * 0.63 * fs) / 72) / win for _, _, s, _ in raw] + [((len("tableau") * 0.68 * 6.4) / 72) / win])
+        xt = xv - voir_w - 0.032
+        x_desc_end = xt - tab_w - 0.025
+        x_nom = max(xn, 0.028 + id_w + 0.018)
+        if x_desc_end - x_nom < 0.22:
+            x_nom = min(x_nom, 0.028 + id_w + 0.012)
+        cw = max(10, int(((x_desc_end - x_nom) * win) / (fs * 0.0082)))
+        lh = (fs * 1.24 / 72) / hin
+        rpad = max(0.025 / hin, lh * 0.28)
+        rows = []
+        for k, name, tb, rv in raw:
+            lines = textwrap.wrap(name, cw) or [""]
+            rows.append((k, lines, tb, rv, len(lines) * lh + rpad))
+        nlines = textwrap.wrap(note, max(16, int((0.94 * win) / (fs * 0.0076)))) if note else []
+        nh = (len(nlines) * lh + rpad) if nlines else 0.0
+        total = hh + 0.025 / hin + sum(r[4] for r in rows) + nh + 0.02 / hin
+        if total <= 0.995 or fs <= 3.7:
+            extra = max(0.0, min(0.185 / hin - (lh + rpad), (0.98 - total) / max(1, len(rows))))
+            rows = [(k, lines, tb, rv, rh + extra) for k, lines, tb, rv, rh in rows]
+            used = hh + 0.025 / hin + sum(r[4] for r in rows) + nh + 0.02 / hin
+            layout = (fs, x_nom, xt, lh, rpad, rows, nlines, nh, min(1.0, used))
+            break
+    fs, x_nom, xt, lh, rpad, rows, nlines, nh, used = layout
     a.add_patch(Rectangle((0, 1 - used), 1, used, fc="none", ec="#555", lw=0.7))
-    a.add_patch(Rectangle((0, 1 - 0.22 / hin), 1, 0.22 / hin, fc="#222", ec="none"))
-    for x, s, ha in ((0.03, "LÉGENDE", "left"), (0.72, "tableau", "right"), (0.97, "voir", "right")):
-        pg.text(a, x, 1 - 0.11 / hin, s, fontsize=6.5, color="white", weight="bold", va="center", ha=ha)
-    nmax = max(6, int(rect[2] * W * 0.40 * (0.64 - xn) / 0.54 / (fs * 0.0084)))      # xn : début de la colonne « nom »
-    y = 1 - 0.26 / hin
-    for i, e in enumerate(entries):
-        k, name = e[0], u(e[1]); y -= rh
+    a.add_patch(Rectangle((0, 1 - hh), 1, hh, fc="#222", ec="none"))
+    for x, s, ha in ((0.028, "LÉGENDE", "left"), (xt, "tableau", "right"), (xv, "voir", "right")):
+        pg.text(a, x, 1 - hh / 2, s, fontsize=6.4, color="white", weight="bold", va="center", ha=ha)
+    y = 1 - hh - 0.025 / hin
+    for i, (k, lines, tb, rv, rh) in enumerate(rows):
+        y -= rh
         if i % 2 == 0: a.add_patch(Rectangle((0.008, y), 0.984, rh, fc=ALT, ec="none"))
-        tab = e[2] if len(e) > 2 else CTX["elem"].get({"J7": "J6", "J9": "J6", "J8": "J6"}.get(k, k)); autres = sorted(CTX["vu"].get(k, set()) - {page})
-        if len(name) > nmax: name = name[:nmax - 1].rstrip() + "…"
-        pg.text(a, 0.03, y + rh / 2, f"{k} :", fontsize=fs, weight="bold", va="center")
-        pg.text(a, xn, y + rh / 2, name, fontsize=fs, va="center")
-        pg.text(a, 0.72, y + rh / 2, folio(tab, page) if tab else "—", fontsize=fs, va="center", ha="right")
-        pg.text(a, 0.97, y + rh / 2, renvois(autres[:2], page), fontsize=fs, va="center", ha="right")
-    if note: pg.text(a, 0.03, y - rh / 2, note, fontsize=fs, va="center", color="#555", style="italic")
+        if len(lines) == 1:
+            yc = y + rh / 2
+            pg.text(a, 0.028, yc, f"{k} :", fontsize=fs, weight="bold", va="center")
+            pg.text(a, x_nom, yc, lines[0], fontsize=fs, va="center")
+            pg.text(a, xt, yc, tb, fontsize=fs, va="center", ha="right")
+            pg.text(a, xv, yc, rv, fontsize=fs, va="center", ha="right")
+        else:
+            yt = y + rh - rpad * 0.45
+            pg.text(a, 0.028, yt, f"{k} :", fontsize=fs, weight="bold", va="top")
+            pg.text(a, x_nom, yt, "\n".join(lines), fontsize=fs, va="top", linespacing=1.18)
+            pg.text(a, xt, yt, tb, fontsize=fs, va="top", ha="right")
+            pg.text(a, xv, yt, rv, fontsize=fs, va="top", ha="right")
+    if nlines:
+        pg.text(a, 0.028, y - rpad * 0.35, "\n".join(nlines), fontsize=fs, va="top", color="#555", style="italic", linespacing=1.15)
 
 # ---- cotes et vis (maquette lot C) ------------------------------------------------------------------------
 VIS_COUL = {"5×80": "#d62728", "5×70": "#1f4fd8", "4×60": "#1a9641", "4×50": "#e0218a",
@@ -601,16 +706,30 @@ def vis(a, x, y, t, ms=6.4):
     a.plot([x], [y], marker="+", ms=ms, mec=VIS_COUL[t], mew=1.0, zorder=8.6, ls="none")
 
 def legende_vis(pg, rect, lignes):
-    """lignes = [(type, texte)] ; encadré avec le symbole de chaque type"""
+    """lignes = [(type, texte)] ; encadré avec le symbole de chaque type et retour à la ligne si besoin"""
     a = pg.fig.add_axes(rect); a.set_xlim(0, 1); a.set_ylim(0, 1); a.axis("off")
-    n = len(lignes) + 1
+    win, hin = rect[2] * W, rect[3] * H
+    hh = min(0.24 / hin, 1 / (len(lignes) + 1.15))
+    fs = 6.0 if len(lignes) <= 2 else 5.8
+    cw = max(18, int((0.71 * win) / (fs * 0.0080)))
+    wrapped = [(t, textwrap.wrap(s, cw) or [""]) for t, s in lignes]
+    if sum(len(ls) for _, ls in wrapped) * (fs * 1.25 / 72) > (hin * (1 - hh)) * 0.92:
+        fs = 5.3
+        cw = max(20, int((0.71 * win) / (fs * 0.0080)))
+        wrapped = [(t, textwrap.wrap(s, cw) or [""]) for t, s in lignes]
     a.add_patch(Rectangle((0, 0), 1, 1, fc="none", ec="#555", lw=0.7))
-    a.add_patch(Rectangle((0, 1 - 1 / n), 1, 1 / n, fc="#222", ec="none"))
-    pg.text(a, 0.04, 1 - 0.5 / n, "VIS (une couleur par type)", fontsize=6.5, color="white", weight="bold", va="center")
-    for i, (t, s) in enumerate(lignes):
-        y = 1 - (i + 1.5) / n
-        vis(a, 0.06, y, t)
-        pg.text(a, 0.12, y, t, fontsize=6.5, weight="bold", va="center"); pg.text(a, 0.28, y, s, fontsize=6.5, va="center")
+    a.add_patch(Rectangle((0, 1 - hh), 1, hh, fc="#222", ec="none"))
+    pg.text(a, 0.04, 1 - hh / 2, "VIS (une couleur par type)", fontsize=6.3, color="white", weight="bold", va="center")
+    tot_l = sum(max(1, len(ls)) for _, ls in wrapped)
+    step = (1 - hh) / max(1, tot_l)
+    cur = 1 - hh
+    for t, ls in wrapped:
+        row_h = len(ls) * step
+        yc = cur - row_h / 2
+        vis(a, 0.06, yc, t)
+        pg.text(a, 0.115, yc, t, fontsize=fs, weight="bold", va="center")
+        pg.text(a, 0.26, yc, "\n".join(ls), fontsize=fs, va="center", linespacing=1.15)
+        cur -= row_h
 
 def chaine(pg, a, pts, at, horiz=True, fs=5.8, col="#333", cote=1):
     """cotes cumulées depuis l'origine : pts = [(position, point_de_la_vis)] ; at = ordonnée (ou abscisse) de la ligne

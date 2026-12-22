@@ -17,8 +17,8 @@ def inter(a, b):
 B = {k: p.box for k, p in m.PIECES.items()}
 N = len(B)
 chk("VERSION définie (entier) et citée dans le titre du noyau", isinstance(m.VERSION, int) and f"état v{m.VERSION}" in open(os.path.join(os.path.dirname(__file__), "..", "noyau", "NOYAU.md"), encoding="utf-8").read().split("\n")[0], str(m.VERSION))
-chk("nombre de boîtes = 87 (E6→M5, AP1/AP3/AP4/Tv5 ajoutés)", N == 87, str(N))
-chk("sans PL1/PL2 = 85", N - len([k for k in m.PLATINES if k in B]) == 85)
+chk("nombre de boîtes = 89 (ajout Ta15/Ta16 pour E3/E4 prolongées)", N == 89, str(N))
+chk("sans PL1/PL2 = 87", N - len([k for k in m.PLATINES if k in B]) == 87)
 chk("boîtes bien formées (x0<x1…)", all(b[0] < b[1] and b[2] < b[3] and b[4] < b[5] for b in B.values()))
 
 # collisions
@@ -45,7 +45,7 @@ else:
 
 # emprise de l'escalier
 esc = [k for k in B if k not in m.ENVIRONNEMENT and k not in m.PLAN_DE_TRAVAIL]
-chk("escalier = 73 boîtes", len(esc) == 73, str(len(esc)))
+chk("escalier = 75 boîtes", len(esc) == 75, str(len(esc)))
 ymax = max(B[k][3] for k in esc); xmin = min(B[k][0] for k in B)
 chk("Ymax escalier ≤ 850 (avant Fen-S)", ymax <= 850, str(ymax))
 chk("Xmin = 0 (rien dans le mur)", xmin >= 0, str(xmin))
@@ -74,6 +74,8 @@ chk("PL1/PL2 contenues dans TQ1 en X (0 mm débord)", all(B[k][0] >= B["TQ1"][0]
     f"PL1 {B['PL1'][:2]} / PL2 {B['PL2'][:2]} vs TQ1 {B['TQ1'][:2]}")
 chk("porte PP : jeu 3 mm côté FM3 (paumelles surface)", B["PP"][0] - B["FM3"][1] == 3, f"{B['PP'][0] - B['FM3'][1]} mm")
 chk("E6 supprimée et M5 prolongée (Y 363–850)", "E6" not in B and B["M5"][2] == 363 and B["M5"][3] == 850)
+chk("E3/E4 prolongées à Y 363 avec appuis arrière Ta15/Ta16",
+    B["E3"][3] == 363 and B["E4"][3] == 363 and B["Ta15"] == (0, 435, 345, 363, 1092, 1110) and B["Ta16"] == (45, 405, 345, 363, 1314, 1332))
 chk("cuisine : AP1, AP3, AP4 et Tv5 modélisés", all(k in B for k in ("AP1", "AP3", "AP4", "Tv5")))
 l_marges = [min(x - B[lk][0], B[lk][1] - x) for x, y in m.SOLVIS for lk in ("L1", "L2") if B[lk][0] <= x <= B[lk][1] and B[lk][2] <= y <= B[lk][3]]
 chk("vis sol L1/L2 : marge bout ≥ 35 mm", bool(l_marges) and min(l_marges) >= 35, f"min {min(l_marges):.0f} mm")

@@ -14,13 +14,14 @@
 | D06 | Finition du plan (V22, V19) | — | ●● | B:2.3, C:3.1, D:2.1 | À FAIRE (choix produit époxy+PU / stratifié / vernis) |
 | D07 | Appui avant de Tv4 : pied visible AP2 (V17) | D05 | ●●● | A:4.2, C:3.3 | FAIT (16/12 + 3:A) : 2 vis 4×40 haut + pion/MS bas, Tv4 sur chant |
 | D08 | Tenue de CL2 posée seule | — | ●●● | A:1.5, C:3.3–C:3.4 | FAIT (17/12) : étai de montage jusqu'en phase 4d |
-| D09 | Convention de comptage « 87 boîtes » | — | ● | A:1.1, B:1.1 | FAIT (v15) : 87 boîtes (85 sans PL1/PL2 ; E6→M5, AP1/AP3/AP4/Tv5 ajoutés) |
+| D09 | Convention de comptage « 89 boîtes (87 sans PL1/PL2) » | — | ● | A:1.1, B:1.1 | FAIT (v15) : 89 boîtes (87 sans PL1/PL2 ; E6→M5, AP1/AP3/AP4/Tv5, Ta15/Ta16 ajoutés) |
 | D10 | Platines et cornière acier TQ1 (V6, V5, V12) | D01 | ●● | B:4.4–B:4.5, C:1.4, C:3.4 | FAIT (5:A + 16:C) : TQ1 40×40×3 soudée à PL1/PL2 (0 débord X), 4×25 dans M8, 4×30 dans S1 |
 | D11 | Vis de Tm6 (V10) | D02 | ●● | C:1.2, C:2.1, D:2.1 | À VÉRIFIER (F14–F15 en 5×80 + D3 proposées dans V1) |
 | D12 | Planchers des niches N1/N2 (V1) | — | ●● | A:3.2, D:2.1 | À VÉRIFIER (portée libre P9 sur 460 mm) |
 | D13 | Linteau de J6 et fenêtre N5 (V7) | — | ●● | B:4.1, D:2.1 | À VÉRIFIER (fenêtre N5 ouverte ; linteau 15 mm + colle D3 sous M6) |
 | D14 | Porte PP et fixation FM3 (V9) | — | ●● | C:1.3, C:2.3, C:3.4 | FAIT (18:A + 2:B) : PP 418 mm (jeu 3 mm, 3 paumelles), 4 équerres EQ1–EQ4 40×40×2 sur V3 |
 | D29 | Erreurs et incohérences corrigées (dont CM6b, J6, E6) | — | ●●● | tout | FAIT (v14–v15) : 14/14 + CM6b supprimée + E6→M5 (19:A) + J6 fusionnée avec fenêtre N5 |
+| D30 | CL2 ajourée, E3/E4 prolongées à Y 363, Ta15/Ta16 | D08 | ●●● | A:1.6, A:3.1–3.2, B:4.2–4.3, C:3.4 | FAIT (21/12) : 2 fenêtres 360mm (Z 1110–1314, 1332–1524) ; E3 encoches 15mm ; E4 360mm Y 250–363 |
 | | **C. Meuble cuisine, AP1, Tv5** | | | | |
 | D15 | Évier, Fen-C, réseaux (KC1, KC2, KC7) | D02 | ●●● | A:4.3, B:2.5, D:1.2 | FAIT (17–20/12) ; restent languette d'évier et référence du robinet |
 | D16 | Structure et façade du meuble (KC3, KC4) | D15 | ●● | A:4.2, D:1.2 | FAIT (18/12 + 3:A) : cadre sapin modélisé ; restent 4 charnières des 2 portes |
@@ -57,9 +58,9 @@ Bloc B : sans dépendance sauf D07, D10, D11 ; à prendre si un relevé n'est pa
 
 **D07 — Appui avant de Tv4 (FAIT 16/12 : pied visible AP2).** Contexte : rail avant plat (27) au-dessus du frigo, jeu sous Tv4 de 37 ; Tv4 bute sur Ta14 mais n'y repose pas (la charge ≈ 55 kg ne passait que par des vis dans un taquet 18×18 collé). Quatre solutions comparées (schéma du 16/12) : about sur Ta14, équerre cachée (traction dans le CP de M4), cornière, **pied visible (retenu)**. Décision : **AP2** = pied sapin 27×45, X 555–600, Y 263–290, Z 0–837, dans l'interstice Y 250–300, à peindre comme l'escalier ; Ta14 reste en cadrage de N4 et en butée de positionnement. Charge critique de flambement ≈ 1 t pour ≈ 55 kg. Modèle : 85 boîtes (83 sans PL1/PL2), V16 et V17 réécrites. **Rail Tv4 sur chant 27×45 (VALIDÉ 16/12)** : X 573–600, Z 837–882, jeu 19 au frigo, flèche divisée par ≈ 2,8 (≈ 2,7 mm sous 100 kg contre ≈ 7,6 à plat, indicatif) ; dégagement de la notice à confirmer (V18). **Reste à décider :** vis de liaison haute (sous Tv4) et basse (sol : dépend du plancher, D02).
 
-**D08 — CL2 (FAIT 17/12 : étai de montage, option A).** Contexte : au sol, posée en premier (phase 4), porte Tv6. Problème : tenue avant liaison non vérifiée. Décision d'Henri : étai de montage (tasseaux de chantier au sol et sur FM2), retiré quand Tv6 est collée et vissée et que PT est posée et vissée ; pas de fixation au sol (poids, trous, V13). En service, CL2 est tenue par M7, E3/E4 sur Ta1/Ta3, PT/Tv6 et la colle sur FM2 (contacts du modèle ; fixations à confirmer au tableau 3.4). Modèle : rôle de CL2 ; phase 4 du chap. 6.
+**D08 — CL2 (FAIT 17/12 : étai de montage ; ajourée 21/12 : D30).** Contexte : au sol, posée en premier (phase 4), porte Tv6. Décision d'Henri : étai de montage jusqu'en phase 4d ; puis (21/12) CL2 pleine Z 27–1110 (penderie fermée) et ajourée au-dessus par 2 fenêtres `360 mm` (`X 45–405`, `Z 1110–1314` et `1332–1524` ; montants `45`/`30`, linteaux `18`/`30`) pour prolonger **E3** (encoches `45×15`/`30×15` sur `Ta15`) et **E4** (rétrécie `360 mm` sur `Y 250–363` sur `Ta16`) jusqu'à `Y 363`.
 
-**D09 — Convention de comptage.** « 85 boîtes, PL1/PL2 et AP2 comprises (83 sans PL1/PL2) » est PROPOSÉ : à valider. Enjeu : lisibilité du dossier et contrôles de `check.py`.
+**D09 — Convention de comptage.** « 89 boîtes (87 sans PL1/PL2) » validée avec l'ajout de Ta15 et Ta16 (`tools/check.py`).
 
 **D10 — Platines.** Contexte : PL1/PL2 droites dans le canal, vis basses dans TQ1. Problème : V6 demande encore confirmation de la vis basse (4×25, déjà dans le modèle) ; dépassement au-dessus de M8 signalé, non bloquant. Enjeu : attache haute de l'escalier. Conséquence : clore V6, garder ou rouvrir le coffrage (V5).
 

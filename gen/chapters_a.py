@@ -12,6 +12,8 @@ def nom_oss(k):
     if k in M.FENETRES: return "Fenêtre (ouverture)"
     if k in M.OSSATURE: return M.OSSATURE[k][0]
     if k in ("J7", "J8", "J9"): return "Joue J6 (pièce unique)"
+    if k == "N5": return "Niche N5 (fenêtre dans J6, Z 1140–1314)"
+    if k in ("N1", "N2", "N3", "N4"): return f"Niche {k} (tableau des niches)"
     if k == "EVIER": return "Évier 757 × 450mm (bac + robinet)"
     return "Mezzanine (plancher et S1)" if k == "Mezz." else M.PIECES[k].desc
 
@@ -89,13 +91,17 @@ def cover(n):
                bbox=dict(fc=BG, ec="none", pad=1.5))
     cote3((0, 850, 0), (1250, 850, 0), (0, 260, 0), "1250")
     cote3((1250, 0, 0), (1250, 850, 0), (260, 0, 0), "850")
-    cote3((1250, 850, 0), (1250, 850, M.MEZZANINE["plancher_z"][1]), (260, 0, 0), str(M.MEZZANINE["plancher_z"][1]))
-    xl, yl = a.get_xlim(), a.get_ylim(); a.set_xlim(xl[0] - 120, xl[1] + 60); a.set_ylim(yl[0] - 60, yl[1])
-    ox, oy = a.get_xlim()[0] + 330, a.get_ylim()[0] + 330                  # repère X Y Z, blanc, en bas à gauche du dessin
-    for d, nom in (((1, 0, 0), "X"), ((0, 1, 0), "Y"), ((0, 0, 1), "Z")):
-        dx, dy = iso.proj("SE", *d); dx0, dy0 = iso.proj("SE", 0, 0, 0); vx, vy = (dx - dx0) * 260, (dy - dy0) * 260
-        a.annotate("", xy=(ox + vx, oy + vy), xytext=(ox, oy), arrowprops=dict(arrowstyle="->", lw=1.0, color=LN, shrinkA=0, shrinkB=0), zorder=9)
-        a.text(ox + vx * 1.25, oy + vy * 1.25, nom, color=LN, fontsize=8, weight="bold", ha="center", va="center", zorder=9)
+    cote3((1400, -920, 0), (1400, -920, M.MEZZANINE["plancher_z"][1]), (180, 0, 0), str(M.MEZZANINE["plancher_z"][1]))
+    xl, yl = a.get_xlim(), a.get_ylim(); a.set_xlim(xl[0] - 80, xl[1] + 240); a.set_ylim(yl[0] - 80, yl[1] + 20)
+    # repère X Y Z décalé à gauche dans la zone blanche du calque, sans toucher le dessin ni la cote 1250
+    ox_in, oy_in = 3.05, 2.35
+    dx0, dy0 = iso.proj("SE", 0, 0, 0)
+    vecs = [(iso.proj("SE", *d)[0] - dx0, iso.proj("SE", *d)[1] - dy0, nom) for d, nom in (((1, 0, 0), "X"), ((0, 1, 0), "Y"), ((0, 0, 1), "Z"))]
+    vm = max(math.hypot(vx, vy) for vx, vy, _ in vecs)
+    for vx, vy, nom in vecs:
+        ux, uy = vx / vm * 0.42, vy / vm * 0.42
+        g.annotate("", xy=(ox_in + ux, oy_in + uy), xytext=(ox_in, oy_in), arrowprops=dict(arrowstyle="->", lw=1.1, color=LN, shrinkA=0, shrinkB=0), zorder=9)
+        g.text(ox_in + ux * 1.24, oy_in + uy * 1.24, nom, color=LN, fontsize=8, weight="bold", ha="center", va="center", zorder=9)
     g.text(Wi - 0.55, Hi - 0.62, "perspective sud-est", fontsize=7.5, color=AC, ha="right", va="center", style="italic")
     return [pg]
 
@@ -216,11 +222,90 @@ def persp(ref, cam, titre, n, sub):
     iso.draw_iso(pg, a, cam, keys=KEYS_ESC, ossature=True, fenetres=True, evier=True)
     iso.triad_iso(pg, a, cam)
     pg.text(a, 0.5, 0.995, f"perspective {cam} (observateur au {'sud-est' if cam == 'SE' else 'nord-est'}) ; mur gauche et mezzanine en transparence", transform=a.transAxes, ha="center", fontsize=7)
-    ids = iso.label_ids(pg, a, cam, ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "PT", "FRIGO", "CL2", "T1", "L7", "PL1", "J6"])
-    fen = [k for k, (y0, y1, z0, z1) in M.FENETRES.items() if auto_label(pg, a, k, iso.proj(cam, -1, (y0 + y1) / 2, z1 - 60), fs=6.5)]
-    cx0, cx1, cy0, cy1 = M.EVIER["decoupe"]
-    ev_lbl = [("EVIER", "Évier 757 × 450mm (bac + robinet)")] if auto_label(pg, a, "EVIER", iso.proj(cam, (cx0 + cx1) / 2, (cy0 + cy1) / 2, 935), fs=6.0) else []
-    lib.legend(pg, lib.LEG, [(k, nom_oss(k)) for k in ids + fen] + ev_lbl, ref, n, note="orange : ossature ; bleu : fenêtres ; bleu pâle : évier")
+    if cam == "SE":
+        vis_ids = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8",
+                   "CM1", "CM2", "CM3", "CM4", "CM6", "CM7", "CM8",
+                   "T1", "T2", "T3", "PP", "J5", "J6", "PT", "FRIGO", "PL1", "PL2"]
+        targets = {
+            "M1": (1150, 440, 225), "M2": (950, 440, 450), "M3": (750, 440, 675), "M4": (550, 440, 900),
+            "M5": (225, 680, 1125), "M6": (225, 470, 1350), "M7": (225, 280, 1575), "M8": (225, 115, 1800),
+            "CM1": (1250, 600, 102), "CM2": (1050, 600, 325), "CM3": (850, 600, 550), "CM4": (650, 600, 770),
+            "CM6": (190, 562.5, 1230), "CM7": (190, 375, 1445), "CM8": (190, 187.5, 1675),
+            "T1": (644, 850, 137), "T2": (644, 850, 355), "T3": (644, 850, 558),
+            "PP": (239, 850, 565), "J5": (450, 700, 1000), "J6": (450, 310, 1210),
+            "PT": (535, 35, 900),
+            "FRIGO": (545, -60, 480),
+            "PL1": (55, M.pi(55, 1.5), 1875), "PL2": (395, M.pi(395, 1.5), 1875),
+        }
+        offs = {
+            "M3": [(-0.9, 1.1), (-1.4, 0.6), (0.0, 1.3)],
+            "M5": [(-1.5, 0.3), (-2.0, 0.8), (-1.4, -0.5)],
+            "M6": [(-1.5, 0.4), (-2.0, 0.9), (-1.4, -0.4)],
+            "M7": [(-1.5, 0.4), (-2.0, 0.9), (-1.4, -0.4)],
+            "M8": [(-1.3, 1.2), (-1.8, 0.6), (0.8, 1.6)],
+            "CM1": [(1.5, -0.8), (1.9, -0.2), (0.9, -1.4)],
+            "CM2": [(1.6, -0.5), (2.0, 0.2), (1.1, -1.2)],
+            "CM3": [(1.6, -0.3), (2.0, 0.4), (1.2, 1.0)],
+            "CM4": [(1.7, -0.2), (1.9, 0.5), (1.3, -1.0)],
+            "CM6": [(-1.7, 0.2), (-2.2, 0.7), (-1.4, -0.6)],
+            "CM7": [(-1.7, 0.3), (-2.2, 0.8), (-1.4, -0.5)],
+            "CM8": [(-1.7, 0.3), (-2.2, 0.8), (-1.4, -0.5)],
+            "T1": [(-1.6, -0.7), (-2.2, -0.2), (-1.2, -1.3)],
+            "T2": [(-1.8, -0.4), (-2.3, -0.8), (-1.3, -1.1)],
+            "T3": [(-1.9, 0.0), (-2.3, -0.5), (-1.4, 0.7)],
+            "PP": [(-1.9, -0.5), (-2.4, 0.1), (-1.4, -1.2)],
+            "J5": [(1.5, 0.5), (2.0, 0.0), (1.0, 1.2)],
+            "J6": [(1.7, -0.2), (2.2, 0.4), (1.2, 1.0)],
+            "PT": [(1.6, 0.7), (2.0, -0.3), (1.1, 1.3)],
+            "FRIGO": [(1.5, -0.2), (1.6, 0.5), (1.0, -1.0)],
+            "PL1": [(-1.6, 1.2), (-2.2, 0.6), (-1.0, 1.9)],
+            "PL2": [(-1.2, 1.7), (0.8, 2.0), (-1.9, 1.1)],
+        }
+        ids = iso.label_ids(pg, a, cam, vis_ids, fs=5.6, targets=targets, offs=offs)
+        nic_pts = {
+            "N1": ((1144, 850, 120), [(-0.4, -1.5), (1.2, -1.3), (-1.3, -1.2)]),
+            "N2": ((944, 850, 132), [(-0.8, -1.6), (0.6, -1.7), (-1.5, -1.1)]),
+            "N3": ((944, 850, 335), [(-1.5, -0.8), (-2.1, -0.4), (-1.1, -1.3)]),
+            "N4": ((544, 850, 772), [(-1.6, 0.5), (-2.2, 0.1), (-1.3, 1.2)]),
+            "N5": ((450, 462.75, 1227), [(1.6, -0.3), (2.2, 0.2), (1.1, -1.0)]),
+        }
+        nics = [nm for nm, (pt, of) in nic_pts.items() if auto_label(pg, a, nm, iso.proj(cam, *pt), fs=5.6, offs=of)]
+        fen_cfg = {
+            "Fen-C": ((-1, -860, 1340), [(1.6, -0.8), (2.2, -0.3), (1.2, -1.5)]),
+            "Fen-S": ((-1, 1020, 1520), [(0.0, 1.2), (1.3, 0.4), (0.0, -1.2), (1.5, -0.5)]),
+        }
+        fen = [k for k, (pt, of) in fen_cfg.items() if auto_label(pg, a, k, iso.proj(cam, *pt), fs=5.8, offs=of)]
+        ev_lbl = [("EVIER", nom_oss("EVIER"))] if auto_label(pg, a, "EVIER", iso.proj(cam, 410, -660, 912), fs=5.8, offs=[(1.6, 0.6), (1.0, 1.4), (2.1, -0.2)]) else []
+        all_ids = ids + nics + fen
+    else:
+        vis_ids = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8",
+                   "E3", "E4", "E5", "CL2", "CM8", "J6", "PT", "L7", "Tv4", "AP1", "AP3", "AP4", "FRIGO", "PL1", "PL2"]
+        targets = {
+            "PT": (535, 35, 900),
+            "PL1": (55, M.pi(55, 1.5), 1875),
+            "PL2": (395, M.pi(395, 1.5), 1875),
+            "E3": (220, 160, 1116), "E4": (220, 160, 1338), "E5": (220, 130, 1560),
+            "CM8": (200, 175.5, 1675), "CL2": (220, 250, 960),
+            "AP1": (580, -363, 420), "AP3": (580, -906, 420), "AP4": (14, -898, 420),
+            "Tv4": (586, -200, 860), "L7": (22, -935, 868),
+        }
+        offs = {
+            "PL1": [(-1.4, 1.4), (-1.8, 0.8), (0.8, 1.8)],
+            "PL2": [(-1.2, 1.6), (-1.8, 1.0), (0.9, 1.7)],
+            "PT": [(-1.3, 1.1), (-1.8, 0.4), (0.6, 1.6)],
+            "AP3": [(1.6, -0.4), (2.0, -0.9), (1.0, -1.3)],
+            "AP4": [(-1.4, -0.3), (-1.0, -1.2), (1.3, -0.6)],
+        }
+        ids = iso.label_ids(pg, a, cam, vis_ids, fs=5.8, targets=targets, offs=offs)
+        fen_cfg = {
+            "Fen-C": ((-1, -680, 1500), [(-1.4, 0.4), (-1.4, -0.6), (0.0, 1.3), (-0.8, 1.1)]),
+            "Fen-S": ((-1, 1150, 1630), [(-1.4, 0.8), (-1.8, 0.2), (0.8, 1.4)]),
+        }
+        fen = [k for k, (pt, of) in fen_cfg.items() if auto_label(pg, a, k, iso.proj(cam, *pt), fs=5.8, offs=of)]
+        cx0, cx1, cy0, cy1 = M.EVIER["decoupe"]
+        ev_lbl = [("EVIER", nom_oss("EVIER"))] if auto_label(pg, a, "EVIER", iso.proj(cam, (cx0 + cx1) / 2, (cy0 + cy1) / 2, 912), fs=5.8) else []
+        all_ids = ids + fen
+    lib.legend(pg, lib.LEG, [(k, nom_oss(k)) for k in all_ids] + ev_lbl, ref, n, note="orange : ossature ; bleu : fenêtres ; bleu pâle : évier")
     return [pg]
 @chap("A:1.2", "Perspective depuis le sud-est", late=True)
 def c12(n): return persp("A:1.2", "SE", "Perspective depuis le sud-est", n, "Vue d'ensemble, côté salon")
@@ -244,8 +329,8 @@ def cotes_vue(pg, a, vue):
         lib.cotes(pg, a, [(R["M1"][0], R["M1"][1], 0)], -190, -60)
         lib.cotes(pg, a, rises(0), 70, 80, horiz=False)
         for k, (y0, y1, z0, z1) in M.FENETRES.items():
-            zm = (z0 + z1) / 2; h0, h1 = -y1, -y0
-            lib.cotes(pg, a, [(h0, h1, z0 + (z1 - z0) * 0.2)], z0 + (z1 - z0) * 0.2, 1, fs=5.5)
+            h0, h1 = -y1, -y0
+            lib.cotes(pg, a, [(h0, h1, z0 + (z1 - z0) * 0.13)], z0 + (z1 - z0) * 0.13, 1, fs=5.5)
             lib.cotes(pg, a, [(z0, z1, h0)], (h0 + h1) / 2 + (h1 - h0) * 0.28, 1, horiz=False, fs=5.5)
         hs = sorted({v for k in mar for v in R[k][:2]} | {v for k, (y0, y1, z0, z1) in M.FENETRES.items() for v in (-y1, -y0)})
     zt = zs + [z_pl] + ([v for _, (y0, y1, z0, z1) in M.FENETRES.items() for v in (z0, z1)] if vue == "EST" else [])
@@ -282,18 +367,49 @@ def vue_page(ref, vue, titre, n, sub, ossature=False, evier=False):
     lib.clip(a, xw, yw, marges)
     return pg, a, xw, yw
 
-def etiquetes(pg, a, items, xw, ref, n, xl=True, xr=False, mid=None, note=""):
+def etiquetes(pg, a, items, xw, ref, n, xl=True, xr=False, mid=None, note="", fs=6.0, leg_ids=None):
     """étiquettes en marge (colonne gauche et/ou droite de la fenêtre xw) + légende encadrée à droite"""
-    lib.side_labels(pg, a, items, xl=xw[0] - 45 if xl else None, xr=xw[1] + 45 if xr else None, mid=mid)
-    lib.legend(pg, lib.LEG, [(k, nom_oss(k)) for k, _ in items], ref, n, note=note)
+    lib.side_labels(pg, a, items, xl=xw[0] - 45 if xl else None, xr=xw[1] + 45 if xr else None, mid=mid, fs=fs)
+    ids = leg_ids if leg_ids is not None else [k for k, _ in items]
+    lib.legend(pg, lib.LEG, [(k, nom_oss(k)) for k in ids], ref, n, note=note)
 
 @chap("A:1.4", "Vue SUD", late=True)
 def c14(n):
     pg, a, xw, yw = vue_page("A:1.4", "SUD", "Vue SUD — depuis le salon", n, "Façade des marches et des caissons")
-    items = []
-    for k in ("M1", "M4", "M5", "M8", "PP", "T1", "PL1"):
-        b = M.PIECES[k].box; items.append((k, ((b[0] + b[1]) / 2, (b[4] + b[5]) / 2)))
-    etiquetes(pg, a, items, xw, "A:1.4", n)
+    pts = {}
+    for k in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "PP", "T1", "T2", "T3", "J5", "J6", "PL1", "PL2"):
+        b = M.PIECES[k].box
+        if k == "J5": pts[k] = (b[1], 990)
+        elif k == "J6": pts[k] = (b[1], 1450)
+        elif k == "PL2": pts[k] = (b[1], (b[4] + b[5]) / 2)
+        else: pts[k] = ((b[0] + b[1]) / 2, (b[4] + b[5]) / 2)
+    for k, z_ in (("CM1", 102), ("CM2", 320), ("CM3", 550), ("CM4", 770)):
+        b = M.PIECES[k].box; pts[k] = ((b[0] + b[1]) / 2, z_)
+    for nm, x, z, *_ in M.NICHES:
+        x0, x1 = (float(v) for v in x.split("–")); z0, z1 = (float(v) for v in z.split("–"))
+        pts[nm] = ((x0 + x1) / 2, (z0 + z1) / 2)
+    placed = set()
+    for k in ("PP", "T1", "T2", "T3", "N1", "N2", "N3", "N4"):
+        if lib.inline_label(pg, a, k, *pts[k], fs=5.8, fc=None):
+            placed.add(k)
+    local_offs = {
+        "M4": [(0.0, 1.0), (-0.5, 1.15), (0.6, 1.0)],
+        "M3": [(0.0, 1.0), (-0.5, 1.15), (0.6, 1.0)],
+        "M2": [(0.0, 1.0), (-0.5, 1.15), (0.6, 1.0)],
+        "M1": [(0.0, 1.0), (-0.5, 1.15), (0.6, 1.0)],
+        "CM4": [(1.1, 0.9), (1.3, 0.4), (0.7, 1.5)],
+        "CM3": [(1.1, 0.9), (1.3, 0.4), (0.7, 1.5)],
+        "CM2": [(1.1, 0.9), (1.3, 0.4), (0.7, 1.5)],
+        "CM1": [(0.55, 0.35), (0.55, 0.95), (-0.2, 2.0)],
+        "J5": [(1.2, 1.1), (1.5, 0.6), (0.8, 1.5)],
+        "J6": [(1.4, 0.0), (1.4, 0.6), (1.4, -0.6)],
+        "PL2": [(1.3, 0.0), (1.3, -0.6), (1.3, 0.6)],
+    }
+    for k, of in local_offs.items():
+        if auto_label(pg, a, k, pts[k], unit=105, fs=5.6, offs=of):
+            placed.add(k)
+    items = [(k, pts[k]) for k in pts if k not in placed]
+    etiquetes(pg, a, items, xw, "A:1.4", n, fs=5.7, leg_ids=list(pts))
     pg.note("INFO", "Le mur gauche est vu par la tranche : les fenêtres n'apparaissent pas sur cette vue (voir A:1.5, A:2.3 et C:1.6).")
     return [pg]
 @chap("A:1.5", "Vue EST", late=True)
@@ -301,23 +417,37 @@ def c15(n):
     pg, a, xw, yw = vue_page("A:1.5", "EST", "Vue EST — depuis l'entrée", n, "Profil de la volée, de la mezzanine et du mur", ossature=True, evier=True)
     nez = M.pi(450, 0); bout = max(y for _, y in M.MEZZANINE["S1_poly"])
     pg.note("INFO", f"Nez oblique (A:2.4) : la mezzanine vue de l'est dépasse jusqu'à Y {lib.mm(bout)} ; au droit de l'escalier elle s'arrête à Y {lib.mm(round(nez))} au plus. Ouverture N5 visible dans J6.")
-    items = [(k, (-(y0 + y1) / 2, (z0 + z1) / 2)) for k, (y0, y1, z0, z1) in M.FENETRES.items()]
-    for k in ("M8", "M5", "M2", "PT", "FRIGO", "CL2", "J6", "T1"):
+    all_pts = [(k, (-(y0 + y1) / 2, (z0 + z1) / 2)) for k, (y0, y1, z0, z1) in M.FENETRES.items()]
+    for k in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "J5", "J6", "PTa", "Tv4", "AP1", "AP2", "AP3", "FRIGO", "PL2"):
         p = lib.visible("EST", k)
-        if p: items.append((k, p))
-    E = M.EVIER; items.append(("EVIER", (-(E["contour"][2] + E["contour"][3]) / 2, 906)))
-    etiquetes(pg, a, items, xw, "A:1.5", n, xl=True, xr=True, mid=0, note="orange : ossature ; bleu : fenêtres ; bleu pâle : évier")
+        if p: all_pts.append((k, p))
+    all_pts.append(("PT", (-40, 891)))
+    all_pts.append(("N5", (-462.75, 1227)))
+    E = M.EVIER; all_pts.append(("EVIER", (-(E["contour"][2] + E["contour"][3]) / 2, 906)))
+    inline_pos = {"FRIGO": (-100, 420), "J5": (-705, 1000), "N5": (-468, 1227), "J6": (-280, 1450),
+                  "Fen-S": (-1075, 1560), "Fen-C": (560, 1560)}
+    placed = {k for k, pos in inline_pos.items() if lib.inline_label(pg, a, k, *pos, fs=5.7, fc=None)}
+    items = [(k, p) for k, p in all_pts if k not in placed]
+    etiquetes(pg, a, items, xw, "A:1.5", n, xl=True, xr=True, mid=0, note="orange : ossature ; bleu : fenêtres ; bleu pâle : évier", fs=5.7, leg_ids=[k for k, _ in all_pts])
     return [pg]
 @chap("A:1.6", "Vue NORD", late=True)
 def c16(n):
     pg, a, xw, yw = vue_page("A:1.6", "NORD", "Vue NORD — depuis la cuisine, mur à droite", n, "Vue depuis la cuisine, mur à droite", evier=True)
-    items = []
-    for k in ("M8", "E5", "E3", "M5", "CL2", "PT"):
+    all_pts = []
+    for k in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "J3", "E5", "E4", "E3", "CM8", "TQ1", "CL2", "Tv4", "AP3", "PL1", "PL2"):
         p = lib.visible("NORD", k)
-        if p: items.append((k, p))
-    E = M.EVIER; items.append(("EVIER", (-(E["decoupe"][0] + E["decoupe"][1]) / 2, 775)))
-    etiquetes(pg, a, items, xw, "A:1.6", n, xl=False, xr=True, note="bleu pâle : évier et robinet (bac sous le plan)")
-    pg.note("INFO", "Cadre cuisine détaillé en A:4.2 ; décisions façades/crédence en D:1.1–D:1.2. Fen-C est vue par la tranche.")
+        if p: all_pts.append((k, p))
+    all_pts.append(("PT", (-580, 891)))
+    E = M.EVIER; all_pts.append(("EVIER", (-(E["decoupe"][0] + E["decoupe"][1]) / 2, 775)))
+    inline_pos = {"J3": (-502, 340), "CM8": (-225, 1665), "EVIER": (-335, 766)}
+    placed = {k for k, pos in inline_pos.items() if lib.inline_label(pg, a, k, *pos, fs=5.7, fc=lib.PALE if k == "J3" else None)}
+    pt_map = dict(all_pts)
+    for k in ("M1", "M2", "M3", "M4"):
+        if k in pt_map and auto_label(pg, a, k, pt_map[k], unit=105, fs=5.6, offs=[(0.0, 1.15), (-0.5, 1.15)]):
+            placed.add(k)
+    items = [(k, p) for k, p in all_pts if k not in placed]
+    etiquetes(pg, a, items, xw, "A:1.6", n, xl=False, xr=True, note="bleu pâle : évier et robinet (bac sous le plan)", fs=5.7, leg_ids=[k for k, _ in all_pts])
+    pg.note("INFO", "CL2 ajourée au-dessus d'E3 (2 fenêtres 360mm, E3–E4 prolongées Y 363mm ; B:4.3). Cadre cuisine en A:4.2 ; décisions cuisine en D:1.1–D:1.2.")
     return [pg]
 
 def dessus_page(ref, titre, n, sub="", xl=(-120, 2400), yl=(-1100, 1000), keys=None, alpha_panels=False, evier=False):
@@ -342,14 +472,14 @@ def c17(n):
         pg.text(a, (x0 + x1) / 2, -(y0 + y1) / 2 + (0 if k != "M8" else -20), f"{k}\nZ {lib.mm(z1)}", fontsize=6, ha="center", va="center", zorder=9, bbox=dict(fc=lib.PALE, ec="none", pad=0.6))
     pg.triad(a, None, [(1, 0, "X"), (0, 1, "−Y")], 0)
     giron_450 = f"{187.5 - M.pi(450, 3):.1f}".replace(".", ",")
-    pg.text(t if False else a, 0.5, 1.01, f"mezzanine hachurée ; Z = dessus de marche ; M8 : bord nord oblique (giron utile {giron_450}mm à X 450mm)", transform=a.transAxes, ha="center", fontsize=6.4)
+    pg.text(a, 0.5, 1.01, f"mezzanine hachurée ; Z = dessus de marche ; M8 : bord nord oblique (giron utile {giron_450}mm à X 450mm)", transform=a.transAxes, ha="center", fontsize=6.4)
     mg = lib.marge(lib.PLAN, (1830, 2230), cols=1); lib.clip(a, xw, yw, (0, mg))
-    items = []
-    for k in ("M1", "M4", "M5", "M8", "PT", "FRIGO", "CL2"):
-        p = lib.visible("DESSUS", k)
-        if p: items.append((k, p))
-    E = M.EVIER; items.append(("EVIER", ((E["decoupe"][0] + E["decoupe"][1]) / 2, -(E["decoupe"][2] + E["decoupe"][3]) / 2)))
-    etiquetes(pg, a, items, xw, "A:1.7", n, xl=False, xr=True, note="bleu pâle : évier, bac, rainure U et robinet")
+    # M1..M8 sont déjà inscrits sur chaque marche ; évier écrit dans son bac
+    E = M.EVIER; ev_pt = ((E["decoupe"][0] + E["decoupe"][1]) / 2, -(E["decoupe"][2] + E["decoupe"][3]) / 2)
+    items = [("PTa", (525, -275)), ("PT", (300, 40))]
+    if not lib.inline_label(pg, a, "EVIER", *ev_pt, fs=5.8, fc=lib.PALE, pad=0.6):
+        items.append(("EVIER", ev_pt))
+    etiquetes(pg, a, items, xw, "A:1.7", n, xl=False, xr=True, note="bleu pâle : évier, bac, rainure U et robinet", fs=5.8, leg_ids=mar + ["PTa", "PT", "EVIER"])
     return [pg]
 
 # ------------------------------------------------------------------ chapitre 2
@@ -373,17 +503,21 @@ def c21(n):
     lib.positions(a, [-v for m in M.OSSATURE.values() for v in m[1:3]] + [-v for f in M.FENETRES.values() for v in f[:2]],
                   [v for m in M.OSSATURE.values() for v in m[3:5]] + [M.PLAFOND_Z], fx=lambda v: f"{-v:g}", tol=34, rot=90)
     lib.clip(a, (-1480, 970), (-100, 2850), (330, 330))
-    items = []
+    all_pts = []
     for k, (d, y0, y1, z0, z1, sec, role) in M.OSSATURE.items():
         h = -(y0 + y1) / 2; v = (z0 + z1) / 2
-        if y1 - y0 > z1 - z0: h = -y1 + (y1 - y0) * 0.25           # traverses : point au quart, hors montants
+        if k == "LB": h = -1300
+        elif k == "R1": h = 700
+        elif y1 - y0 > z1 - z0: h = -y1 + (y1 - y0) * 0.25           # traverses : point au quart, hors montants
         else: v = z0 + (z1 - z0) * 0.62
-        items.append((k, (min(max(h, -1470), 960), v)))
+        all_pts.append((k, (min(max(h, -1470), 960), v)))
     for k, (y0, y1, z0, z1) in M.FENETRES.items():
-        items.append((k, ((max(-y1, -1480) + min(-y0, 970)) / 2, (z0 + z1) / 2)))
-    items.append(("Mezz.", (600, sum(M.MEZZANINE["plancher_z"]) / 2)))
-    lib.side_labels(pg, a, items, xl=-1540, xr=1030, mid=0)
-    lib.legend(pg, (0.74, 0.23, 0.245, 0.65), [(k, nom_oss(k)) for k, _ in items], "A:2.1", n)
+        all_pts.append((k, ((max(-y1, -1480) + min(-y0, 970)) / 2, (z0 + z1) / 2)))
+    all_pts.append(("Mezz.", (600, sum(M.MEZZANINE["plancher_z"]) / 2)))
+    inline_pos = {"Fen-S": (-1150, 1550), "Fen-C": (560, 1550)}
+    placed = {k for k, pos in inline_pos.items() if lib.inline_label(pg, a, k, *pos, fs=5.8, fc=None)}
+    lib.side_labels(pg, a, [i for i in all_pts if i[0] not in placed], xl=-1540, xr=1030, mid=0)
+    lib.legend(pg, (0.74, 0.23, 0.245, 0.65), [(k, nom_oss(k)) for k, _ in all_pts], "A:2.1", n)
     pg.triad(a, None, [(-1, 0, "Y"), (0, 1, "Z")], 0) ; pg.ast("A:2.1")
     pg.text(a, 0.5, 1.02, "vue EST : salon à gauche, mezzanine à droite ; relevé D02 consolidé (17–21/12/2026)", transform=a.transAxes, ha="center", fontsize=7)
     return [pg]
@@ -410,18 +544,22 @@ def c23_coupeE(n):
         items.append((k, (-22, (max(-y1, -1000) + min(-y0, 1000)) / 2)))
     for k in M.PIECES:
         if k in cut:
-            x0, x1, y0, y1, *_ = M.PIECES[k].box; items.append((k, ((x0 + x1) / 2, -(y0 + y1) / 2)))
+            x0, x1, y0, y1, *_ = M.PIECES[k].box
+            items.append((k, (22.5, -(y0 + y1) / 2) if k == "CL2" else ((x0 + x1) / 2, -(y0 + y1) / 2)))
     b.plot([0, 1300, 1300, 0, 0], [0, -M.pi(1300), 920, 920, 0], color="#555", lw=0.6, ls=":")   # mezzanine (pointillés)
-    items.append(("Mezz.", (900, 600)))
+    all_items = list(items) + [("Mezz.", (850, 620))]
+    side_items = list(items)
+    if not lib.inline_label(pe, b, "Mezz.", 850, 620, fs=6.0, fc=None):
+        side_items.append(("Mezz.", (900, 600)))
     ticks(b, list(range(0, 1500, 250)), list(range(-1000, 1001, 250)), "X (mm)", "Y (mm) : mezzanine en haut", yfmt=FMT_Y)
     ck = [k for k in M.PIECES if k in cut]; Rz = lib.rects("DESSUS", ck)
     lib.cotes(pe, b, [(r[0], r[1], r[2]) for r in Rz.values()], -930, -60, minlen=130)
     lib.cotes(pe, b, [(r[2], r[3], r[1]) for r in Rz.values()], 520, 70, horiz=False, minlen=130)
     lib.positions(b, [v for r in Rz.values() for v in r[:2]] + [-45], [v for r in Rz.values() for v in r[2:]] + [-920, 0], fy=FMT_Y, tol=25)
     lib.clip(b, (-60, 1350), (-1100, 1000), (260, 0))
-    lib.side_labels(pe, b, [i for i in items if i[1][0] < 0], xl=-120)
-    lib.side_labels(pe, b, [i for i in items if i[1][0] >= 0], xr=1080)
-    lib.legend(pe, (0.74, 0.3, 0.245, 0.58), [(k, nom_oss(k)) for k, _ in items], "A:2.3", n)
+    lib.side_labels(pe, b, [i for i in side_items if i[1][0] < 0], xl=-120)
+    lib.side_labels(pe, b, [i for i in side_items if i[1][0] >= 0], xr=1080)
+    lib.legend(pe, (0.74, 0.3, 0.245, 0.58), [(k, nom_oss(k)) for k, _ in all_items], "A:2.3", n)
     pe.triad(b, None, [(1, 0, "X"), (0, 1, "−Y")], 0)
     pe.text(b, 0.5, 1.02, "coupe E (Z = 1500mm), vue de dessus ; mezzanine en pointillés ; mur à gauche", transform=b.transAxes, ha="center", fontsize=7)
     entr = lambda k1, k2: f"{((M.OSSATURE[k2][1] + M.OSSATURE[k2][2]) - (M.OSSATURE[k1][1] + M.OSSATURE[k1][2])) / 2:g}mm"
@@ -469,9 +607,9 @@ def c24(n):
 
 # ------------------------------------------------------------------ Document C, chap. 1 : Fixation
 _C1_CFG = (
-    ("C:1.1", (-1100, 1100), (-250, 2850), "Fixation murale : vue EST, ossature transparente", "Position des vis F1 à F15 et EQ1–EQ4 sur l'ossature"),
-    ("C:1.2", (-920, 170), (900, 1400), "Zoom sur les tasseaux muraux FM1, FM2 et Tm6", "Cotes des tasseaux et positions des vis 5×80"),
-    ("C:1.3", (-960, -690), (-80, 1140), "Zoom sur le tasseau mural FM3 et EQ1–EQ4", "4 équerres plates 40×40×2 sur plat V3 (F10–F13, 2:B)"),
+    ("C:1.1", (-1100, 1100), (-250, 2850), "Fixation murale : vue EST, ossature transparente", "Tasseaux muraux, équerres EQ1–EQ4 et repérage des vis (détail C:2.1)"),
+    ("C:1.2", (-920, 170), (900, 1400), "Zoom sur les tasseaux muraux FM1, FM2 et Tm6", "Cotes des tasseaux et entraxes des vis 5×80 (détail C:2.1)"),
+    ("C:1.3", (-960, -690), (-80, 1220), "Zoom sur le tasseau mural FM3 et EQ1–EQ4", "4 équerres plates 40×40×2 sur plat V3 (2:B, détail C:2.1)"),
 )
 
 def _c1_page(z, n):
@@ -482,30 +620,32 @@ def _c1_page(z, n):
     if z == 0: ticks(a, list(range(-1000, 1001, 250)), list(range(0, 2850, 250)), "Y (mm)", "Z (mm)", xfmt=lambda v: f"{-v:g}")
     else: ticks(a, list(range(-900, 1, 100)), list(range(0, 1401, 100)), "Y (mm)", "Z (mm)", xfmt=lambda v: f"{-v:g}")
     items, ent = [], []
+    # Vis représentées par leur symbole uniquement (pas de flèches vers chaque vis : détail en C:2.1)
     for ref_f, y, zz, cible, el in M.FPOINTS:
-        eq = el == "FM3"
-        if eq:
+        if el == "FM3":
             idx = int(ref_f[1:]) - 9  # F10->1 .. F13->4
             eq_id = f"EQ{idx}"
             a.add_patch(Rectangle((-870, zz - 20), 40, 40, fc="#c7ccd2", ec="#222", lw=0.85, zorder=5.2))
             for dh, dz in ((-863, zz - 11), (-863, zz + 11), (-837, zz - 11), (-837, zz + 11)):
                 a.plot(dh, dz, marker="o", ms=2.1 if z == 0 else 3.2, mfc="white", mec="#111", mew=0.65, zorder=5.4)
             if xl[0] < -850 < xl[1] and yl[0] < zz < yl[1]:
-                lbl = f"{eq_id}/{ref_f}" if z == 2 else eq_id
-                items.append((lbl, (-850, zz)))
-                ent.append((lbl, f"Équerre plate 40×40×2 + 4×30 sur plat {cible} ({el})"))
+                items.append((eq_id, (-850, zz)))
+                ent.append((eq_id, f"Équerre plate 40×40×2 + 4 vis 4×30 sur plat {cible} ({el})"))
         else:
             lib.vis(a, -y, zz, "5×80", ms=4.2 if z == 0 else 6.4)
-            if xl[0] < -y < xl[1] and yl[0] < zz < yl[1]:
-                items.append((ref_f, (-y, zz)))
-                ent.append((ref_f, f"Vis 5×80 dans {cible} ({el})"))
     for k in P_:
         h0, h1, z0, z1 = lib.box_rect("EST", M.PIECES[k].box); h0, h1, z0, z1 = max(h0, xl[0]), min(h1, xl[1]), max(z0, yl[0]), min(z1, yl[1])
         if h0 < h1 and z0 < z1: items.append((k, ((h0 + h1) / 2, (z0 + z1) / 2))); ent.append((k, M.PIECES[k].desc))
+    for ok in (("V1", "V3", "TR2", "TR3") if z == 0 else ("V1", "TR2", "TR3") if z == 1 else ()):
+        _, y0, y1, z0, z1, *_ = M.OSSATURE[ok]
+        h = max(xl[0] + 15, min(xl[1] - 15, -(y0 + y1) / 2))
+        v = z0 + (z1 - z0) * (0.72 if ok.startswith("V") else 0.5)
+        if xl[0] < h < xl[1] and yl[0] < v < yl[1]:
+            items.append((ok, (h, v))); ent.append((ok, M.OSSATURE[ok][0]))
     if z == 0:
         lib.cotes(pg, a, [(-P_[k][3], -P_[k][2], P_[k][5]) for k in ("FM1", "FM2")], 750, -110)
         lib.cotes(pg, a, [(0, P_["FM3"][5], -P_["FM3"][3])], -960, -90, horiz=False)
-        lib.positions(a, [-850, -805, -400, 0], [0, 1059, 1329], fx=lambda v: f"{-v:g}")
+        lib.positions(a, [-850, -805, -400, 0], [0, P_["FM3"][5], 1329], fx=lambda v: f"{-v:g}")
     elif z == 1:
         f_ = [p for p in M.FPOINTS if p[4] != "FM3"]
         lib.cotes(pg, a, [(-P_[k][3], -P_[k][2], P_[k][5]) for k in ("FM1", "FM2")], 1200, 70)
@@ -515,22 +655,32 @@ def _c1_page(z, n):
         lib.cotes(pg, a, [(P_["Tm6"][4], P_["Tm6"][5], -P_["Tm6"][3])], -590, -40, horiz=False)
         lib.chaine(pg, a, [(-y, zz) for _, y, zz, _, el in f_ if el != "Tm6"], 945, cote=-1)
         lib.chaine(pg, a, [(zz, -y) for _, y, zz, _, el in f_ if el == "Tm6" or y in (60, 500)], 80, horiz=False)
-        lib.positions(a, [-800, -550.5, -400, -375, 0], [P_[k][i] for k in ("FM1", "FM2", "Tm6") for i in (4, 5)], fx=lambda v: f"{-v:g}")
+        lib.positions(a, [-800, -550.5, -400, 0], [P_[k][i] for k in ("FM1", "FM2", "Tm6") for i in (4, 5)], fx=lambda v: f"{-v:g}", tol=18, tolx=24)
     else:
         f3 = [p for p in M.FPOINTS if p[4] == "FM3"]
         lib.cotes(pg, a, [(0, P_["FM3"][5], -P_["FM3"][3])], -925, -35, horiz=False)
         lib.cotes(pg, a, [(-P_["FM3"][3], -P_["FM3"][2], 0)], -40, -40)
         lib.chaine(pg, a, [(zz, -y) for _, y, zz, *_ in f3], -740, horiz=False)
         lib.positions(a, [-870, -830, -805], [0] + [p[2] for p in f3] + [P_["FM3"][5]], fx=lambda v: f"{-v:g}")
-        pg.text(a, -850, 1085, "V3 (plat Y 838–873)", fontsize=5.3, color="#a55a00", ha="center", va="bottom", weight="bold")
+        pg.text(a, -850, 1130, "V3 (plat Y 838–873)", fontsize=5.3, color="#a55a00", ha="center", va="bottom", weight="bold")
     mg = lib.marge(lib.PLAN, (xl[1] - xl[0], yl[1] - yl[0])); lib.clip(a, xl, yl, (mg, mg))
-    lib.side_labels(pg, a, items, xl=xl[0] - 45, xr=xl[1] + 45, mid=(xl[0] + xl[1]) / 2)
-    lib.legend(pg, lib.LEG, ent, ref, n, note="orange : ossature ; gris : EQ1–EQ4", xn=0.29 if z == 2 else 0.16)
-    lib.legende_vis(pg, (0.725, 0.13, 0.265, 0.068), [("5×80", "F1–F9, F14–F15 ; L7 : 4 vis (V21)"),
-                                                      ("4×30", "EQ1–EQ4 (F10–F13) : équerres 40×40×2")])
+    lib.side_labels(pg, a, items, xl=xl[0] - 45, xr=xl[1] + 45, mid=-550 if z == 0 else (xl[0] + xl[1]) / 2)
+    lib.legend(pg, (0.725, 0.255, 0.265, 0.635), ent, ref, n, note="orange : ossature ; gris : EQ1–EQ4", xn=0.19)
+    vis_lignes = [
+        [("5×80", "11 vis ici (FM1: 5, FM2: 4, Tm6: 2) + 4 sur L7 — C:2.1"),
+         ("4×30", "16 vis : 4 par équerre EQ1–EQ4 (F10–F13) — C:2.1")],
+        [("5×80", "11 vis ici (FM1: 5, FM2: 4, Tm6: 2) — détail C:2.1"),
+         ("4×30", "4 vis sur EQ4 (16 au total sur EQ1–EQ4) — C:2.1")],
+        [("4×30", "16 vis : 4 par équerre EQ1–EQ4 (F10–F13) — C:2.1"),
+         ("5×80", "2 vis visibles ici (FM1) / 11 au total — C:2.1")],
+    ][z]
+    lib.legende_vis(pg, (0.725, 0.13, 0.265, 0.105), vis_lignes)
     pg.triad(a, (xl[1] - (xl[1] - xl[0]) * .06, yl[0] + (yl[1] - yl[0]) * .75), [(-1, 0, "Y"), (0, 1, "Z")], (yl[1] - yl[0]) * .06)
     if z == 0:
         pg.ast("C:1.1")
+        pg.note("INFO", "Emplacement détaillé de chaque vis (F1 à F15, L7) dans le tableau C:2.1 ; zooms en C:1.2 et C:1.3.")
+    elif z == 1:
+        pg.note("INFO", "Positions exactes des 11 vis 5×80 (F1–F9, F14–F15) dans le tableau C:2.1.")
     elif z == 2:
         pg.note("INFO", "EQ1–EQ4 (F10–F13, 2:B) : 4 équerres plates acier 40×40×2 à cheval sur FM3 et le plat de V3 (Z 200/450/700/950, vis 4×30). Tableau C:2.1, pose phase 1 (C:3.2).")
     return [pg]
@@ -569,21 +719,25 @@ def c_14(n):
     lib.cotes(pg, a, [(B["TQ1"][0], B["TQ1"][1], -60)], -115, 40)
     lib.cotes(pg, a, [(-B["L5"][3], -B["L5"][2], B["L5"][0])], 340, -80, horiz=False)
     lib.cotes(pg, a, [(-B[k][3], -B[k][2], B[k][1]) for k in ("L1", "L2")], 1270, 45, horiz=False)
-    lib.positions(a, [0, 27, 45, 72, 405, 450, 600, 1200, 1238], [-v for v in (-950, -195, 223, 250, 300, 400, 800, 850)], fy=FMT_Y, tol=38, tolx=34)
+    lib.positions(a, [0, 27, 45, 72, 405, 450, 600, 1238], [-v for v in (-950, -195, 223, 250, 300, 400, 850)], fy=FMT_Y, tol=38, tolx=34)
     pg.triad(a, (1300, 820), [(1, 0, "X"), (0, 1, "−Y")], 120)
     items, ent = [], []
     for k in [k for k, p in M.PIECES.items() if p.grp in ("L", "LM", "TQ", "PL")] + ["PTa", "L7", "AP1", "AP2", "AP3", "AP4", "Tv5"]:
         x0, x1, y0, y1, *_ = M.PIECES[k].box; p = lib.visible("DESSUS", k)
         if p is None: cachee(a, k); p = ((x0 + x1) / 2, -(y0 + y1) / 2)
         items.append((k, p)); ent.append((k, M.PIECES[k].desc))
-    E = M.EVIER; items.append(("EVIER", ((E["decoupe"][0] + E["decoupe"][1]) / 2, -(E["decoupe"][2] + E["decoupe"][3]) / 2)))
+    E = M.EVIER; ev_pt = ((E["decoupe"][0] + E["decoupe"][1]) / 2, -(E["decoupe"][2] + E["decoupe"][3]) / 2)
     ent.append(("EVIER", "Évier 757 × 450mm (bac + robinet)"))
     mg = lib.marge(lib.PLAN, (1830, 2000)); lib.clip(a, xw, yw, (0, mg))
     a.set_position([0.045, 0.165, 0.66, 0.715])
+    if not lib.inline_label(pg, a, "EVIER", *ev_pt, fs=5.8, fc=lib.PALE, pad=0.6):
+        items.append(("EVIER", ev_pt))
     lib.side_labels(pg, a, items, xr=xw[1] + 45)
-    lib.legend(pg, lib.LEG, ent, "C:1.4", n, note="tirets : cachée ; orange : MC1/MC2 ; bleu pâle : évier")
+    lib.legend(pg, (0.725, 0.275, 0.265, 0.615), ent, "C:1.4", n, note="tirets : cachée ; orange : MC1/MC2 ; bleu pâle : évier")
     nb = len(M.SOLVIS)
-    lib.legende_vis(pg, (0.725, 0.13, 0.265, 0.115), [("5×70", f"{nb} : LM, L1–L5 → sol (+MS)"), ("4×25", f"{len(tq)} : cornière TQ1 → M8"),
-                                                      ("4×40", f"{len(M.M5_VIS)} : M5 → FM1"), ("4×50", f"{len(M.W_VIS)} : PTa → M4, en biais")])
-    pg.ast("C:1.4"); pg.note("INFO", "Sol (4:C) : voir fiche pas à pas C:3.2 (phase 2) pour le mastic-colle MS et le retrait des vis de bout L1/L2 à X 1200mm. TQ1 soudée à PL1/PL2 (B:4.5, 5:A, 16:C). L7 : 4×5×80 (V21).")
+    lib.legende_vis(pg, (0.725, 0.13, 0.265, 0.13), [("5×70", f"{nb} vis : LM, L1–L5 → sol (+MS) — C:2.1"),
+                                                      ("4×25", f"{len(tq)} vis : cornière TQ1 → M8 — C:2.1"),
+                                                      ("4×40", f"{len(M.M5_VIS)} vis : M5 → FM1 (+2 AP2-haut) — C:2.1"),
+                                                      ("4×50", f"{len(M.W_VIS)} vis : PTa → M4, en biais — C:2.1")])
+    pg.ast("C:1.4"); pg.note("INFO", "Sol (4:C) : voir fiche pas à pas C:3.2 (phase 2) pour le mastic-colle MS et le retrait des vis de bout L1/L2 à X 1200mm. TQ1 soudée à PL1/PL2 (B:4.5, 5:A, 16:C). Détails des vis : tableau C:2.1.")
     return [pg]

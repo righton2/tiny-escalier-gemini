@@ -19,7 +19,9 @@ def proj(cam, x, y, z):
     return sx, z * math.cos(PHI) - dd * math.sin(PHI)
 
 def piece_poly(k):
-    """polygone (x,y) de la pièce : forme réelle pour les pièces obliques, rectangle sinon"""
+    """polygone (x,y) de la pièce : forme réelle pour les pièces obliques/entaillées, rectangle sinon"""
+    if k in ("E3", "E4"):
+        return lib.e_poly(k)
     x0, x1, y0, y1, z0, z1 = M.PIECES[k].box
     if k in M.OBLIQUES:
         o = M.OBLIQUES[k]; lo = o[1]
@@ -119,26 +121,42 @@ def _subtract_intervals(base, holes):
         segs = nxt
     return [(a, b) for a, b in segs if b - a > 0.5]
 
-def _joue_virtual_boxes(keys):
-    """Découpe visuellement J6 (fenêtre N5 ouverte) et J7 aux niveaux Z de M5 (1104, 1125) pour supprimer tout cycle de tri."""
+def _joue_virtual_boxes(keys, merge_j=True):
+    """Découpe visuellement J6 (fenêtre N5 ouverte), J7, M5 (entaille J6), CL2 (2 fenêtres 360mm) et E3/E4 pour supprimer tout cycle ou chevauchement 3D."""
     out = {}
     z_m5_0, z_m5_1 = M.PIECES["M5"].box[4], M.PIECES["M5"].box[5]
     wy0, wy1 = M.PIECES["CM7"].box[3] + 15, M.PIECES["CM6"].box[2] - 15   # 390 -> 535.5
     wz0, wz1 = M.PIECES["M5"].box[5] + 15, M.PIECES["M6"].box[4] - 15     # 1140 -> 1314
+    j6x0, j6y1 = M.PIECES["J6"].box[0], M.PIECES["J6"].box[3]             # 435, 562.5
     for k in keys:
         b = M.PIECES[k].box
-        if k == "J6" and b[4] < z_m5_0 and b[5] > z_m5_1:
+        if merge_j and k == "J6" and b[4] < z_m5_0 and b[5] > z_m5_1:
             out["J6#b"] = (k, (b[0], b[1], b[2], b[3], b[4], z_m5_0))
             out["J6#m"] = (k, (b[0], b[1], b[2], b[3], z_m5_0, z_m5_1))
-            # Tranche haute de J6 découpée autour de la fenêtre ouverte de la niche N5
             out["J6#hsill"] = (k, (b[0], b[1], b[2], b[3], z_m5_1, wz0))
             out["J6#hn"] = (k, (b[0], b[1], b[2], wy0, wz0, wz1))
             out["J6#hs"] = (k, (b[0], b[1], wy1, b[3], wz0, wz1))
             out["J6#ht"] = (k, (b[0], b[1], b[2], b[3], wz1, b[5]))
-        elif k == "J7" and b[4] < z_m5_0 and b[5] > z_m5_1:
+        elif merge_j and k == "J7" and b[4] < z_m5_0 and b[5] > z_m5_1:
             out["J7#b"] = (k, (b[0], b[1], b[2], b[3], b[4], z_m5_0))
             out["J7#m"] = (k, (b[0], b[1], b[2], b[3], z_m5_0, z_m5_1))
             out["J7#h"] = (k, (b[0], b[1], b[2], b[3], z_m5_1, b[5]))
+        elif merge_j and k == "M5":
+            out["M5#n"] = (k, (b[0], j6x0, b[2], j6y1, b[4], b[5]))
+            out["M5#s"] = (k, (b[0], b[1], j6y1, b[3], b[4], b[5]))
+        elif k == "CL2":
+            out["CL2#b"] = (k, (b[0], b[1], b[2], b[3], b[4], 1110))
+            out["CL2#lw"] = (k, (0, 45, b[2], b[3], 1110, 1524))
+            out["CL2#le"] = (k, (405, 435, b[2], b[3], 1110, 1524))
+            out["CL2#mid"] = (k, (45, 405, b[2], b[3], 1314, 1332))
+            out["CL2#top"] = (k, (b[0], b[1], b[2], b[3], 1524, b[5]))
+        elif k == "E3":
+            out["E3#n"] = (k, (b[0], b[1], b[2], 250, b[4], b[5]))
+            out["E3#m"] = (k, (45, 405, 250, 265, b[4], b[5]))
+            out["E3#s"] = (k, (b[0], b[1], 265, b[3], b[4], b[5]))
+        elif k == "E4":
+            out["E4#n"] = (k, (b[0], b[1], b[2], 250, b[4], b[5]))
+            out["E4#s"] = (k, (45, 405, 250, b[3], b[4], b[5]))
         else:
             out[k] = (k, b)
     return out
@@ -165,11 +183,12 @@ def _order_boxes(cam, B):
         elif cam == "NE" and k in ("PL1", "PL2") and "TQ1" in B and "TQ1" not in lst:
             lst.append("TQ1")
         # CM6 et M5 : sécurité explicite (CM6 posée sur M5)
-        if k == "CM6" and "M5" in B and "M5" not in lst:
-            lst.append("M5")
-        if cam == "NE" and k == "M5" and "J7#b" in B and "J7#b" not in lst:
-            lst.append("J7#b")
-        if cam == "SE" and k in ("CL2", "PS", "L4") and "LM" in B and "LM" not in lst:
+        for m5id in ("M5", "M5#n"):
+            if k == "CM6" and m5id in B and m5id not in lst:
+                lst.append(m5id)
+            if cam == "NE" and k == m5id and "J7#b" in B and "J7#b" not in lst:
+                lst.append("J7#b")
+        if cam == "SE" and k in ("CL2", "CL2#b", "PS", "L4") and "LM" in B and "LM" not in lst:
             lst.append("LM")
         # Évier : bac sous PT, rebord sur PT, robinet sur rebord ; en SE tout l'escalier (Y >= 63) passe devant l'évier (Y <= -123)
         if k == "EVIER#rim" and "PT" in B and "PT" not in lst:
@@ -190,8 +209,9 @@ def _order_boxes(cam, B):
     return out
 
 def _stroke_joue_slice_edges(a, cam, b, all_j_boxes, ec, lw, z):
-    """Trace uniquement les arêtes EXTÉRIEURES d'une tranche de la joue unique J6 à sa vraie profondeur z."""
+    """Trace uniquement les arêtes EXTÉRIEURES d'une tranche de la joue unique J6 (y compris épaisseur 15 mm autour de N5) à sa vraie profondeur z."""
     x0, x1, y0, y1, z0, z1 = b
+    fy = CAM[cam]["fy"]
     xf = x1  # face EST (+X) visible en SE et NE
     others = [ob for ob in all_j_boxes if ob != b]
     # Bas (z=z0) et haut (z=z1) sur la face EST
@@ -200,13 +220,20 @@ def _stroke_joue_slice_edges(a, cam, b, all_j_boxes, ec, lw, z):
         for ya, yb in _subtract_intervals((y0, y1), adj_holes):
             p0, p1 = proj(cam, xf, ya, zc), proj(cam, xf, yb, zc)
             a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
-    # Côtés verticaux (y=y0 et y=y1) sur la face EST
+    # Côtés verticaux (y=y0 et y=y1) sur la face EST et épaisseur 15 mm des faces latérales exposées à la caméra
     for yc in (y0, y1):
         adj_holes = [(ob[4], ob[5]) for ob in others if (yc == y0 and abs(ob[3] - y0) < 0.5) or (yc == y1 and abs(ob[2] - y1) < 0.5)]
-        for za, zb in _subtract_intervals((z0, z1), adj_holes):
+        segs = _subtract_intervals((z0, z1), adj_holes)
+        for za, zb in segs:
             p0, p1 = proj(cam, xf, yc, za), proj(cam, xf, yc, zb)
             a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
-    # Arêtes intérieures de la tranche 15 mm (épaisseur vue à travers l'ouverture N5 ou au-dessus des gradins)
+            if (yc == y1 and fy > 0) or (yc == y0 and fy < 0):
+                p0b, p1b = proj(cam, x0, yc, za), proj(cam, x0, yc, zb)
+                a.plot([p0b[0], p1b[0]], [p0b[1], p1b[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+                for zend in (za, zb):
+                    q0, q1 = proj(cam, x0, yc, zend), proj(cam, x1, yc, zend)
+                    a.plot([q0[0], q1[0]], [q0[1], q1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+    # Arêtes intérieures de la tranche 15 mm sur le dessus exposé (fenêtre N5 et sommet des gradins)
     if not any(abs(ob[4] - z1) < 0.5 and ob[2] <= y0 + 0.5 and ob[3] >= y1 - 0.5 for ob in others):
         adj_y = [(ob[2], ob[3]) for ob in others if abs(ob[4] - z1) < 0.5]
         for ya, yb in _subtract_intervals((y0, y1), adj_y):
@@ -216,6 +243,57 @@ def _stroke_joue_slice_edges(a, cam, b, all_j_boxes, ec, lw, z):
             if not any(abs(ob[4] - z1) < 0.5 and ((yc == y0 and abs(ob[3] - y0) < 0.5) or (yc == y1 and abs(ob[2] - y1) < 0.5)) for ob in others):
                 p0, p1 = proj(cam, x0, yc, z1), proj(cam, x1, yc, z1)
                 a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+
+def _stroke_m5_slice_edges(a, cam, vid, b, ec, lw, z):
+    """Trace les arêtes extérieures de M5 entaillée sans trait de couture entre M5#n et M5#s."""
+    x0, x1, y0, y1, z0, z1 = b
+    fy = CAM[cam]["fy"]
+    if vid == "M5#n":
+        # Arêtes hautes de la partie nord (hors joint y=y1 avec M5#s)
+        segs = [((x0, y0, z1), (x1, y0, z1)), ((x0, y0, z1), (x0, y1, z1)), ((x1, y0, z1), (x1, y1, z1))]
+        if fy < 0:  # face nord (-Y) visible en NE
+            segs += [((x0, y0, z0), (x1, y0, z0)), ((x0, y0, z0), (x0, y0, z1)), ((x1, y0, z0), (x1, y0, z1))]
+    else:
+        j6x0 = M.PIECES["J6"].box[0]
+        segs = [((x0, y1, z1), (x1, y1, z1)), ((x0, y0, z1), (x0, y1, z1)), ((x1, y0, z1), (x1, y1, z1)),
+                ((j6x0, y0, z1), (x1, y0, z1)),
+                # face EST (+X) visible en SE et NE
+                ((x1, y0, z0), (x1, y1, z0)), ((x1, y0, z0), (x1, y0, z1)), ((x1, y1, z0), (x1, y1, z1))]
+        if fy > 0:  # face sud (+Y) visible en SE
+            segs += [((x0, y1, z0), (x1, y1, z0)), ((x0, y1, z0), (x0, y1, z1))]
+    for p, q in segs:
+        p0, p1 = proj(cam, *p), proj(cam, *q)
+        a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+
+def _stroke_cl2_slice_edges(a, cam, vid, b, ec, lw, z):
+    """Trace les arêtes extérieures de CL2 ajourée sans trait de couture interne entre ses montants et linteaux."""
+    x0, x1, y0, y1, z0, z1 = b
+    fy = CAM[cam]["fy"]
+    yc = y1 if fy > 0 else y0
+    segs = []
+    if vid == "CL2#b":
+        segs += [((x0, yc, z0), (x1, yc, z0)), ((45, yc, z1), (405, yc, z1)),
+                 ((x0, yc, z0), (x0, yc, z1)), ((x1, yc, z0), (x1, yc, z1)),
+                 ((45, y0, z1), (405, y0, z1)), ((45, y1, z1), (405, y1, z1)),
+                 ((x1, y0, z0), (x1, y1, z0)), ((x1, y0, z0), (x1, y0, z1)), ((x1, y1, z0), (x1, y1, z1))]
+    elif vid == "CL2#lw":
+        segs += [((x0, yc, z0), (x0, yc, z1)), ((x1, yc, z0), (x1, yc, z1)), ((x1, y0, z0), (x1, y0, z1)), ((x1, y1, z0), (x1, y1, z1)),
+                 ((x1, y0, 1314), (x1, y0, 1332)), ((x1, y1, 1314), (x1, y1, 1332))]
+    elif vid == "CL2#le":
+        segs += [((x0, yc, z0), (x0, yc, z1)), ((x1, yc, z0), (x1, yc, z1)),
+                 ((x1, y0, z0), (x1, y0, z1)), ((x1, y1, z0), (x1, y1, z1))]
+    elif vid == "CL2#mid":
+        segs += [((x0, yc, z0), (x1, yc, z0)), ((x0, yc, z1), (x1, yc, z1)),
+                 ((x0, y0 if fy < 0 else y1, z0), (x1, y0 if fy < 0 else y1, z0)),
+                 ((x0, y0, z1), (x1, y0, z1)), ((x0, y1, z1), (x1, y1, z1))]
+    elif vid == "CL2#top":
+        segs += [((45, yc, z0), (405, yc, z0)), ((x0, yc, z1), (x1, yc, z1)),
+                 ((x0, yc, z0), (x0, yc, z1)), ((x1, yc, z0), (x1, yc, z1)),
+                 ((x1, y0, z0), (x1, y1, z0)), ((x1, y0, z0), (x1, y0, z1)), ((x1, y1, z0), (x1, y1, z1)),
+                 ((x0, y0 if fy < 0 else y1, z1), (x1, y0 if fy < 0 else y1, z1))]
+    for p, q in segs:
+        p0, p1 = proj(cam, *p), proj(cam, *q)
+        a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
 
 def _draw_tq1_angle_iso(a, cam, color, ec, lw, z):
     """Dessine la vraie cornière acier L 40×40×3 (TQ1) le long du nez oblique."""
@@ -272,7 +350,7 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
         for k, (y0, y1, z0, z1) in M.FENETRES.items():
             a.add_patch(Polygon([proj(cam, -1, y0, z0), proj(cam, -1, y1, z0), proj(cam, -1, y1, z1), proj(cam, -1, y0, z1)],
                                 fc=pal["fen_fc"] if bp else "#9ed9ea", ec=pal["fen_ec"] if bp else "#3b8aa3", lw=0.6, alpha=pal["fen_a"] if bp else 0.65, zorder=0.9))
-    vmap = _joue_virtual_boxes(keys) if merge_j else {k: (k, M.PIECES[k].box) for k in keys}
+    vmap = _joue_virtual_boxes(keys, merge_j=merge_j)
     if evier:
         E = M.EVIER; R = E["robinet"]
         kx0, kx1, ky0, ky1 = E["contour"]; cx0, cx1, cy0, cy1 = E["decoupe"]
@@ -297,8 +375,23 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
         if k == "TQ1":
             _draw_tq1_angle_iso(a, cam, col, EC, LW, zi)
         elif merge_j and k in ("J6", "J7", "J8", "J9"):
-            solid(a, cam, piece_poly(k), bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
+            jpoly = [(bx[0], bx[2]), (bx[1], bx[2]), (bx[1], bx[3]), (bx[0], bx[3])]
+            solid(a, cam, jpoly, bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
             _stroke_joue_slice_edges(a, cam, bx, all_j_boxes, EC, LW, zi + 4e-4)
+        elif merge_j and k == "M5":
+            mpoly = [(bx[0], bx[2]), (bx[1], bx[2]), (bx[1], bx[3]), (bx[0], bx[3])]
+            solid(a, cam, mpoly, bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
+            _stroke_m5_slice_edges(a, cam, vid, bx, EC, LW, zi + 4e-4)
+        elif k == "CL2":
+            cpoly = [(bx[0], bx[2]), (bx[1], bx[2]), (bx[1], bx[3]), (bx[0], bx[3])]
+            solid(a, cam, cpoly, bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
+            _stroke_cl2_slice_edges(a, cam, vid, bx, EC, LW, zi + 4e-4)
+        elif k in ("E3", "E4"):
+            if vid.endswith("#n"):
+                epoly = [(bx[0], M.pi(bx[0], 3)), (bx[1], M.pi(bx[1], 3)), (bx[1], bx[3]), (bx[0], bx[3])]
+            else:
+                epoly = [(bx[0], bx[2]), (bx[1], bx[2]), (bx[1], bx[3]), (bx[0], bx[3])]
+            solid(a, cam, epoly, bx[4], bx[5], col, ec=EC, lw=LW, z=zi, alpha=alp)
         else:
             solid(a, cam, piece_poly(k), bx[4], bx[5], col, ec=EC, lw=LW, z=zi, alpha=alp)
     if mezzanine:                                        # au-dessus de tout : peinte en dernier, en transparence
@@ -322,17 +415,22 @@ def triad_iso(pg, a, cam, origin=None, L=None):
     m = max(math.hypot(dx, dy) for dx, dy, _ in v)
     pg.triad(a, None, [(dx / m, dy / m, n) for dx, dy, n in v], 0)
 
-def visible_point(cam, k, keys):
+def visible_point(cam, k, keys, evier=True):
     """point écran d'une face tournée vers l'observateur que rien ne masque (hors mezzanine transparente), sinon None"""
     c = CAM[cam]; d = (c["d"][0], c["d"][1], math.tan(PHI)); x0, x1, y0, y1, z0, z1 = M.PIECES[k].box
     mid = lambda a, b: [a + (b - a) * t for t in (0.5, 0.3, 0.7, 0.12, 0.88)]
     pts = [(x, y, z1) for x in mid(x0, x1) for y in mid(y0, y1)]
     pts += [(x1, y, z) for y in mid(y0, y1) for z in mid(z0, z1)]
     pts += [(x, y1 if c["fy"] > 0 else y0, z) for x in mid(x0, x1) for z in mid(z0, z1)]
+    occl = [(j, M.PIECES[j].box) for j in keys if j != k]
+    if evier:
+        E = M.EVIER; R = E["robinet"]; kx0, kx1, ky0, ky1 = E["contour"]; cx0, cx1, cy0, cy1 = E["decoupe"]
+        occl += [("EVIER#rim", (kx0, kx1, ky0, ky1, 900, 912)),
+                 ("EVIER#bac", (cx0, cx1, cy0, cy1, E["bac_z"][0], E["bac_z"][1])),
+                 ("EVIER#rob", (R["x"] - 11, R["x"] + 11, R["y"] - 11, R["y"] + 11, 912, 900 + R["hauteur"]))]
     def masque(p):
-        for j in keys:
-            if j == k: continue
-            b = M.PIECES[j].box; lo, hi = 0.5, 1e9
+        for _, b in occl:
+            lo, hi = 0.5, 1e9
             for i in range(3):
                 t0 = (b[2 * i] - p[i]) / d[i]; t1 = (b[2 * i + 1] - p[i]) / d[i]
                 lo = max(lo, min(t0, t1)); hi = min(hi, max(t0, t1))
@@ -342,12 +440,14 @@ def visible_point(cam, k, keys):
         if not masque(p): return proj(cam, *p)
     return None
 
-def label_ids(pg, a, cam, ids, unit=None):
+def label_ids(pg, a, cam, ids, unit=None, fs=6.2, targets=None, offs=None, evier=True):
     """étiquettes courtes (flèche fine) posées uniquement sur une partie visible de la pièce ; retourne les ID posés"""
     posees = []
+    targets = targets or {}
+    offs = offs or {}
     for k in ids:
-        p = visible_point(cam, k, a.iso_keys)
-        if p and lib.auto_label(pg, a, k, p, unit=unit, fs=6.5): posees.append(k)
+        p = proj(cam, *targets[k]) if k in targets else visible_point(cam, k, a.iso_keys, evier=evier)
+        if p and lib.auto_label(pg, a, k, p, unit=unit, fs=fs, offs=offs.get(k)): posees.append(k)
     return posees
 
 _NB_SAPIN = "#bdbdbd"
