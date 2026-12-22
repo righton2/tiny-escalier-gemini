@@ -647,31 +647,61 @@ def legend(pg, rect, entries, ref, page, note="", xn=0.20):
         autres = sorted(CTX["vu"].get(k, set()) - {page})
         raw.append((k, name, folio(tab, page) if tab else "—", renvois(autres[:2], page)))
     layout = None
-    for fs in (6.4, 6.0, 5.6, 5.2, 4.9, 4.6, 4.3, 4.0, 3.7):
-        id_w = max([((len(f"{k} :") * 0.65 * fs) / 72) / win for k, *_ in raw] + [0.05])
-        voir_w = max([((len(s) * 0.63 * fs) / 72) / win for _, _, _, s in raw] + [((len("voir") * 0.68 * 6.4) / 72) / win])
-        tab_w = max([((len(s) * 0.63 * fs) / 72) / win for _, _, s, _ in raw] + [((len("tableau") * 0.68 * 6.4) / 72) / win])
+    rend = pg.fig.canvas.get_renderer()
+    def _fits(fs_val, x_nom_v, xt_v, rows_v, nlines_v, rpad_v):
+        temp = []
+        y_ = 1 - hh - 0.025 / hin
+        for k_, lines_, tb_, rv_, rh_ in rows_v:
+            y_ -= rh_
+            if len(lines_) == 1:
+                yc_ = y_ + rh_ / 2
+                temp.append(a.text(0.028, yc_, f"{k_} :", fontsize=fs_val, weight="bold", va="center"))
+                temp.append(a.text(x_nom_v, yc_, lines_[0], fontsize=fs_val, va="center"))
+                temp.append(a.text(xt_v, yc_, tb_, fontsize=fs_val, va="center", ha="right"))
+                temp.append(a.text(xv, yc_, rv_, fontsize=fs_val, va="center", ha="right"))
+            else:
+                yt_ = y_ + rh_ - rpad_v * 0.45
+                temp.append(a.text(0.028, yt_, f"{k_} :", fontsize=fs_val, weight="bold", va="top"))
+                temp.append(a.text(x_nom_v, yt_, "\n".join(lines_), fontsize=fs_val, va="top", linespacing=1.12))
+                temp.append(a.text(xt_v, yt_, tb_, fontsize=fs_val, va="top", ha="right"))
+                temp.append(a.text(xv, yt_, rv_, fontsize=fs_val, va="top", ha="right"))
+        if nlines_v:
+            temp.append(a.text(0.028, y_ - rpad_v * 0.35, "\n".join(nlines_v), fontsize=fs_val, va="top", color="#555", style="italic", linespacing=1.12))
+        bbs = [t.get_window_extent(rend) for t in temp]
+        ok = True
+        for i_ in range(len(bbs)):
+            for j_ in range(i_ + 1, len(bbs)):
+                if bbs[i_].overlaps(bbs[j_]):
+                    ok = False; break
+            if not ok: break
+        for t in temp: t.remove()
+        return ok
+    for fs in (6.4, 6.0, 5.6, 5.2, 4.9, 4.6, 4.3, 4.0, 3.7, 3.4, 3.1):
+        id_w = max([((len(f"{k} :") * 0.68 * fs) / 72) / win for k, *_ in raw] + [0.05])
+        voir_w = max([((len(s) * 0.66 * fs) / 72) / win for _, _, _, s in raw] + [((len("voir") * 0.72 * 6.4) / 72) / win])
+        tab_w = max([((len(s) * 0.66 * fs) / 72) / win for _, _, s, _ in raw] + [((len("tableau") * 0.72 * 6.4) / 72) / win])
         xt = xv - voir_w - 0.032
         x_desc_end = xt - tab_w - 0.025
         x_nom = max(xn, 0.028 + id_w + 0.018)
         if x_desc_end - x_nom < 0.22:
             x_nom = min(x_nom, 0.028 + id_w + 0.012)
-        cw = max(10, int(((x_desc_end - x_nom) * win) / (fs * 0.0082)))
-        lh = (fs * 1.24 / 72) / hin
-        rpad = max(0.025 / hin, lh * 0.28)
+        cw = max(10, int(((x_desc_end - x_nom) * win) / (fs * 0.0085)))
+        lh = (fs * 1.48 / 72) / hin
+        rpad = max(0.028 / hin, lh * 0.28)
         rows = []
         for k, name, tb, rv in raw:
             lines = textwrap.wrap(name, cw) or [""]
             rows.append((k, lines, tb, rv, len(lines) * lh + rpad))
-        nlines = textwrap.wrap(note, max(16, int((0.94 * win) / (fs * 0.0076)))) if note else []
+        nlines = textwrap.wrap(note, max(16, int((0.94 * win) / (fs * 0.0079)))) if note else []
         nh = (len(nlines) * lh + rpad) if nlines else 0.0
         total = hh + 0.025 / hin + sum(r[4] for r in rows) + nh + 0.02 / hin
-        if total <= 0.995 or fs <= 3.7:
+        if total <= 0.995 or fs <= 3.1:
             extra = max(0.0, min(0.185 / hin - (lh + rpad), (0.98 - total) / max(1, len(rows))))
             rows = [(k, lines, tb, rv, rh + extra) for k, lines, tb, rv, rh in rows]
             used = hh + 0.025 / hin + sum(r[4] for r in rows) + nh + 0.02 / hin
-            layout = (fs, x_nom, xt, lh, rpad, rows, nlines, nh, min(1.0, used))
-            break
+            if _fits(fs, x_nom, xt, rows, nlines, rpad) or fs <= 3.1:
+                layout = (fs, x_nom, xt, lh, rpad, rows, nlines, nh, min(1.0, used))
+                break
     fs, x_nom, xt, lh, rpad, rows, nlines, nh, used = layout
     a.add_patch(Rectangle((0, 1 - used), 1, used, fc="none", ec="#555", lw=0.7))
     a.add_patch(Rectangle((0, 1 - hh), 1, hh, fc="#222", ec="none"))
@@ -690,11 +720,11 @@ def legend(pg, rect, entries, ref, page, note="", xn=0.20):
         else:
             yt = y + rh - rpad * 0.45
             pg.text(a, 0.028, yt, f"{k} :", fontsize=fs, weight="bold", va="top")
-            pg.text(a, x_nom, yt, "\n".join(lines), fontsize=fs, va="top", linespacing=1.18)
+            pg.text(a, x_nom, yt, "\n".join(lines), fontsize=fs, va="top", linespacing=1.12)
             pg.text(a, xt, yt, tb, fontsize=fs, va="top", ha="right")
             pg.text(a, xv, yt, rv, fontsize=fs, va="top", ha="right")
     if nlines:
-        pg.text(a, 0.028, y - rpad * 0.35, "\n".join(nlines), fontsize=fs, va="top", color="#555", style="italic", linespacing=1.15)
+        pg.text(a, 0.028, y - rpad * 0.35, "\n".join(nlines), fontsize=fs, va="top", color="#555", style="italic", linespacing=1.12)
 
 # ---- cotes et vis (maquette lot C) ------------------------------------------------------------------------
 VIS_COUL = {"5×80": "#d62728", "5×70": "#1f4fd8", "4×60": "#1a9641", "4×50": "#e0218a",
