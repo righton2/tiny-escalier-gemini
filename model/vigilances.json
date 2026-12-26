@@ -10,10 +10,10 @@
  {
   "code": "V2",
   "titre": "avancée du plan de travail et ouverture nord de N4 (17 mm)",
-  "probleme": "**Problème (v8) :** l'avancée (Z 862–900) masquait les 17 derniers mm (Z 862–879) de l'ouverture nord de N4. **v10 : disparaît** avec le plan en une couche de 18 (PTa à Z 882–900, ouverture de N4 jusqu'à Z 879) ; hauteur utile nord de N4 : 213 sur toute la largeur. Redevient d'actualité si Henri revient à un plan de 38 (dessous 862).",
-  "solution": "",
-  "texte": "**Problème (v8) :** l'avancée (Z 862–900) masquait les 17 derniers mm (Z 862–879) de l'ouverture nord de N4. **v10 : disparaît** avec le plan en une couche de 18 (PTa à Z 882–900, ouverture de N4 jusqu'à Z 879) ; hauteur utile nord de N4 : 213 sur toute la largeur. Redevient d'actualité si Henri revient à un plan de 38 (dessous 862).",
-  "statut": "À VOIR PLUS TARD"
+  "probleme": "L'ouverture nord de N4 (côté cuisine, Y = 300) était masquée par le frigo (Y −345→250) et l'avancée du plan de travail.",
+  "solution": "Fermée par le panneau FN4 en P6 (188 × 195 × 6 mm, X 450–638, Y 300–306, Z 666–861 sous Ta14), collé D3 sur 4 bords sans vis.",
+  "texte": "**Réglé (23/12) :** l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par **FN4** en P6 (188 × 195 × 6 mm, Z 666–861 sous Ta14, collé D3 sur E2, J7, CM4 et Ta14).",
+  "statut": "RÉGLÉ"
  },
  {
   "code": "V3",
@@ -67,8 +67,8 @@
   "code": "V9",
   "titre": "jeu entre FM3 et la porte PP (réglé 18:A)",
   "probleme": "Porte PP réduite de 3 mm côté FM3 (X 30–448, largeur 418 mm) pour laisser un jeu de 3 mm dédié aux 3 paumelles de surface (Z 180, 565, 950).",
-  "solution": "PP X 30–448 (418 × 1071 × 15 mm), fixée par 3 paumelles de surface sur FM3 ; F10–F13 remplacées par 4 équerres plates 40×40×2 sur le plat de V3 (2:B).",
-  "texte": "**Décisions 18:A et 2:B appliquées.** Porte PP réduite à X 30–448 (418 mm, jeu 3 mm côté FM3) avec 3 paumelles de surface (Z 180, 565, 950). FM3 fixée sur le plat de V3 par 4 équerres plates 40×40×2 (vis 4×30) à Z 200, 450, 700 et 950.",
+  "solution": "PP X 30–448 (418 × 1071 × 15 mm), fixée par 3 paumelles de surface sur FM3 ; F10–F13 réalisées par 4 équerres d'angle en L 25×20×2 (chant sud FM3 / plat V3, Z 220, 445, 670, 890).",
+  "texte": "**Décisions 18:A et équerres d'angle appliquées.** Porte PP réduite à X 30–448 (418 mm, jeu 3 mm côté FM3) avec 3 paumelles de surface (Z 180, 565, 950). FM3 (décroché 27 mm devant V3) fixée par 4 équerres d'angle en L 25×20×2 (aile 25 sur chant sud FM3 Y 850, aile 20 sur plat V3 Y 850–870, 4 vis 4×30/équerre) à Z 220, 445, 670 et 890, décalées des paumelles.",
   "statut": "RÉGLÉ"
  },
  {

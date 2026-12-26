@@ -2,8 +2,8 @@
   "edition": "15",
   "version": 15,
   "totalPages": 73,
-  "boxesTotal": 89,
-  "boxesNoPlatines": 87,
+  "boxesTotal": 95,
+  "boxesNoPlatines": 93,
   "chapters": [
     {
       "ref": "0c",
@@ -1964,6 +1964,53 @@
       ]
     },
     {
+      "id": "FN4",
+      "grp": "FN",
+      "mat": "P6",
+      "desc": "Fond de N4 (côté cuisine)",
+      "role": "Collé D3 sur 4 bords (E2, J7, CM4, Ta14), sans vis ; ferme N4 côté frigo",
+      "dims": "195 × 188 × 6 mm",
+      "x": "450–638",
+      "y": "300–306",
+      "z": "666–861",
+      "tablePage": {
+        "docId": "B",
+        "page": 5
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 9,
+          "ref": "A:1.6"
+        },
+        {
+          "docId": "A",
+          "page": 15,
+          "ref": "A:3.1"
+        },
+        {
+          "docId": "A",
+          "page": 16,
+          "ref": "A:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 18,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 25,
+          "ref": "B:4.4"
+        },
+        {
+          "docId": "C",
+          "page": 15,
+          "ref": "C:3.3"
+        }
+      ]
+    },
+    {
       "id": "FN5",
       "grp": "FN",
       "mat": "P6",
@@ -2027,6 +2074,11 @@
         },
         {
           "docId": "C",
+          "page": 6,
+          "ref": "C:1.3"
+        },
+        {
+          "docId": "C",
           "page": 9,
           "ref": "C:1.6"
         },
@@ -2034,11 +2086,6 @@
           "docId": "C",
           "page": 10,
           "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 12,
-          "ref": "C:2.3"
         }
       ]
     },
@@ -2208,13 +2255,159 @@
       ]
     },
     {
+      "id": "J10b",
+      "grp": "J",
+      "mat": "CP peuplier 15",
+      "desc": "Joue murale basse (sous FM2)",
+      "role": "Calée entre PT (Z 900) et FM2 (Z 975), contre CL2 (Y 250)",
+      "dims": "244 × 75 × 15 mm",
+      "x": "0–15",
+      "y": "6–250",
+      "z": "900–975",
+      "tablePage": {
+        "docId": "B",
+        "page": 7
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 9,
+          "ref": "A:1.6"
+        },
+        {
+          "docId": "A",
+          "page": 15,
+          "ref": "A:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 15,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 8,
+          "ref": "C:1.5"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 16,
+          "ref": "C:3.4"
+        }
+      ]
+    },
+    {
+      "id": "J10",
+      "grp": "J",
+      "mat": "CP peuplier 15",
+      "desc": "Joue murale C7–C8 (au-dessus FM2)",
+      "role": "Fixée sur FM2/TR3 (côté ossature) et CL2 ; porte E3–E5 via Ta17/Ta18/Ta6 ; pièce unique avec J10h",
+      "dims": "509 × 244 × 15 mm",
+      "x": "0–15",
+      "y": "6–250",
+      "z": "1045–1554",
+      "tablePage": {
+        "docId": "B",
+        "page": 7
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 9,
+          "ref": "A:1.6"
+        },
+        {
+          "docId": "A",
+          "page": 13,
+          "ref": "A:2.3"
+        },
+        {
+          "docId": "A",
+          "page": 15,
+          "ref": "A:3.1"
+        },
+        {
+          "docId": "A",
+          "page": 16,
+          "ref": "A:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 15,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:4.2"
+        },
+        {
+          "docId": "C",
+          "page": 8,
+          "ref": "C:1.5"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
+        }
+      ]
+    },
+    {
+      "id": "J10h",
+      "grp": "J",
+      "mat": "CP peuplier 15",
+      "desc": "Joue murale haute (sous M8)",
+      "role": "Prolongement en gradin de J10 jusqu'à M8 (Z 1779) ; 15mm libres avant TQ1",
+      "dims": "225 × 181.5 × 15 mm",
+      "x": "0–15",
+      "y": "6–188",
+      "z": "1554–1779",
+      "tablePage": {
+        "docId": "B",
+        "page": 7
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 9,
+          "ref": "A:1.6"
+        },
+        {
+          "docId": "A",
+          "page": 15,
+          "ref": "A:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 15,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 16,
+          "ref": "C:3.4"
+        }
+      ]
+    },
+    {
       "id": "E3",
       "grp": "E",
       "mat": "CP 12",
       "desc": "Étagère",
-      "role": "Coupée au nez (Π+3) et prolongée jusqu'à Y 363 contre M5 (encoches CL2 15mm) ; ferme le haut de la penderie",
-      "dims": "435 × 301.362 × 12 mm",
-      "x": "0–435",
+      "role": "Coupée au nez (Π+3), entre J10 et J6, prolongée à Y 363 (encoches CL2 30×15) ; ferme la penderie",
+      "dims": "420 × 301.362 × 12 mm",
+      "x": "15–435",
       "y": "62–363",
       "z": "1110–1122",
       "tablePage": {
@@ -2269,9 +2462,9 @@
       "grp": "E",
       "mat": "CP 12",
       "desc": "Étagère",
-      "role": "Coupée au nez (Π+3) et prolongée jusqu'à CM7 (Y 363), rétrécie à 360mm (X 45–405) sur Y 250–363",
-      "dims": "435 × 301.362 × 12 mm",
-      "x": "0–435",
+      "role": "Coupée au nez (Π+3), entre J10 et J6, prolongée à Y 363 (rétrécie 360mm X 45–405 sur Y 250–363)",
+      "dims": "420 × 301.362 × 12 mm",
+      "x": "15–435",
       "y": "62–363",
       "z": "1332–1344",
       "tablePage": {
@@ -2326,9 +2519,9 @@
       "grp": "E",
       "mat": "CP 12",
       "desc": "Étagère",
-      "role": "E3-E5 coupées au nez (Π+3)",
-      "dims": "435 × 125.862 × 12 mm",
-      "x": "0–435",
+      "role": "E3–E5 coupées au nez (Π+3), entre J10 et J6",
+      "dims": "420 × 125.862 × 12 mm",
+      "x": "15–435",
       "y": "62–188",
       "z": "1554–1566",
       "tablePage": {
@@ -2357,11 +2550,6 @@
           "ref": "A:3.1"
         },
         {
-          "docId": "A",
-          "page": 16,
-          "ref": "A:3.2"
-        },
-        {
           "docId": "B",
           "page": 16,
           "ref": "B:3.1"
@@ -2375,6 +2563,11 @@
           "docId": "B",
           "page": 26,
           "ref": "B:4.5"
+        },
+        {
+          "docId": "C",
+          "page": 9,
+          "ref": "C:1.6"
         }
       ]
     },
@@ -2383,9 +2576,9 @@
       "grp": "CM",
       "mat": "CP 12",
       "desc": "Contremarche / cloison",
-      "role": "",
-      "dims": "435 × 213 × 12 mm",
-      "x": "0–435",
+      "role": "Entre J10h et J6",
+      "dims": "420 × 213 × 12 mm",
+      "x": "15–435",
       "y": "176–188",
       "z": "1566–1779",
       "tablePage": {
@@ -2955,9 +3148,9 @@
       "grp": "Ta",
       "mat": "Sapin 15×18",
       "desc": "Taquet",
-      "role": "Porte E3, côté CL2",
-      "dims": "435 × 18 × 15 mm",
-      "x": "0–435",
+      "role": "Porte E3, côté CL2 (entre J10 et J6)",
+      "dims": "420 × 18 × 15 mm",
+      "x": "15–435",
       "y": "235–250",
       "z": "1092–1110",
       "tablePage": {
@@ -3014,9 +3207,9 @@
       "grp": "Ta",
       "mat": "Sapin 15×18",
       "desc": "Taquet",
-      "role": "Porte E4, côté CL2",
-      "dims": "435 × 18 × 15 mm",
-      "x": "0–435",
+      "role": "Porte E4, côté CL2 (entre J10 et J6)",
+      "dims": "420 × 18 × 15 mm",
+      "x": "15–435",
       "y": "235–250",
       "z": "1314–1332",
       "tablePage": {
@@ -3063,7 +3256,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3105,10 +3298,10 @@
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet",
-      "role": "Porte E5, côté mur",
-      "dims": "181.5 × 18 × 18 mm",
-      "x": "0–18",
-      "y": "6–188",
+      "role": "Porte E5, côté J10",
+      "dims": "179.5 × 18 × 18 mm",
+      "x": "15–33",
+      "y": "8–188",
       "z": "1536–1554",
       "tablePage": {
         "docId": "B",
@@ -3119,6 +3312,16 @@
           "docId": "B",
           "page": 20,
           "ref": "B:3.2"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 16,
+          "ref": "C:3.4"
         }
       ]
     },
@@ -3392,7 +3595,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3424,6 +3627,11 @@
         },
         {
           "docId": "A",
+          "page": 16,
+          "ref": "A:3.2"
+        },
+        {
+          "docId": "A",
           "page": 18,
           "ref": "A:3.4"
         },
@@ -3451,11 +3659,6 @@
           "docId": "C",
           "page": 12,
           "ref": "C:2.3"
-        },
-        {
-          "docId": "C",
-          "page": 15,
-          "ref": "C:3.3"
         }
       ]
     },
@@ -3465,8 +3668,8 @@
       "mat": "Sapin 18×18",
       "desc": "Taquet",
       "role": "Appui arrière E3 (contre M5 à Y 363)",
-      "dims": "435 × 18 × 18 mm",
-      "x": "0–435",
+      "dims": "420 × 18 × 18 mm",
+      "x": "15–435",
       "y": "345–363",
       "z": "1092–1110",
       "tablePage": {
@@ -3559,6 +3762,80 @@
       ]
     },
     {
+      "id": "Ta17",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Taquet",
+      "role": "Porte E3, côté J10",
+      "dims": "227 × 18 × 18 mm",
+      "x": "15–33",
+      "y": "8–235",
+      "z": "1092–1110",
+      "tablePage": {
+        "docId": "B",
+        "page": 8
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 20,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "C",
+          "page": 8,
+          "ref": "C:1.5"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 16,
+          "ref": "C:3.4"
+        }
+      ]
+    },
+    {
+      "id": "Ta18",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Taquet",
+      "role": "Porte E4, côté J10",
+      "dims": "227 × 18 × 18 mm",
+      "x": "15–33",
+      "y": "8–235",
+      "z": "1314–1332",
+      "tablePage": {
+        "docId": "B",
+        "page": 9
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 20,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "C",
+          "page": 8,
+          "ref": "C:1.5"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 16,
+          "ref": "C:3.4"
+        }
+      ]
+    },
+    {
       "id": "FM1",
       "grp": "FM",
       "mat": "Sapin 27",
@@ -3570,7 +3847,7 @@
       "z": "1020–1104",
       "tablePage": {
         "docId": "B",
-        "page": 8
+        "page": 9
       },
       "planPages": [
         {
@@ -3632,6 +3909,21 @@
       "planPages": [
         {
           "docId": "A",
+          "page": 9,
+          "ref": "A:1.6"
+        },
+        {
+          "docId": "A",
+          "page": 13,
+          "ref": "A:2.3"
+        },
+        {
+          "docId": "A",
+          "page": 15,
+          "ref": "A:3.1"
+        },
+        {
+          "docId": "A",
           "page": 17,
           "ref": "A:3.3"
         },
@@ -3654,21 +3946,6 @@
           "docId": "B",
           "page": 15,
           "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 21,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 24,
-          "ref": "B:4.3"
-        },
-        {
-          "docId": "C",
-          "page": 4,
-          "ref": "C:1.1"
         }
       ]
     },
@@ -3677,7 +3954,7 @@
       "grp": "FM",
       "mat": "Sapin 27",
       "desc": "Tasseau de fixation murale",
-      "role": "4 équerres plates 40×40×2 sur plat de V3 (2:B) ; monte sous M5",
+      "role": "4 équerres d'angle L 25×20×2 (chant sud FM3 / plat V3, Z 220/445/670/890) ; monte sous M5",
       "dims": "1104 × 45 × 27 mm",
       "x": "0–27",
       "y": "805–850",
@@ -4763,8 +5040,8 @@
     {
       "code": "V2",
       "titre": "avancée du plan de travail et ouverture nord de N4 (17 mm)",
-      "statut": "À VOIR PLUS TARD",
-      "texte": "Problème (v8) : l'avancée (Z 862–900) masquait les 17 derniers mm (Z 862–879) de l'ouverture nord de N4. v10 : disparaît avec le plan en une couche de 18 (PTa à Z 882–900, ouverture de N4 jusqu'à Z 879) ; hauteur utile nord de N4 : 213 sur toute la largeur. Redevient d'actualité si Henri revient à un plan de 38 (dessous 862).",
+      "statut": "RÉGLÉ",
+      "texte": "Réglé (23/12) : l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par FN4 en P6 (188 × 195 × 6 mm, Z 666–861 sous Ta14, collé D3 sur E2, J7, CM4 et Ta14).",
       "astRef": {
         "docId": "A",
         "page": 16,
@@ -4869,7 +5146,7 @@
       "code": "V9",
       "titre": "jeu entre FM3 et la porte PP (réglé 18:A)",
       "statut": "RÉGLÉ",
-      "texte": "Décisions 18:A et 2:B appliquées. Porte PP réduite à X 30–448 (418 mm, jeu 3 mm côté FM3) avec 3 paumelles de surface (Z 180, 565, 950). FM3 fixée sur le plat de V3 par 4 équerres plates 40×40×2 (vis 4×30) à Z 200, 450, 700 et 950.",
+      "texte": "Décisions 18:A et équerres d'angle appliquées. Porte PP réduite à X 30–448 (418 mm, jeu 3 mm côté FM3) avec 3 paumelles de surface (Z 180, 565, 950). FM3 (décroché 27 mm devant V3) fixée par 4 équerres d'angle en L 25×20×2 (aile 25 sur chant sud FM3 Y 850, aile 20 sur plat V3 Y 850–870, 4 vis 4×30/équerre) à Z 220, 445, 670 et 890, décalées des paumelles.",
       "astRef": {
         "docId": "C",
         "page": 10,

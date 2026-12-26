@@ -434,20 +434,20 @@ def c15(n):
 def c16(n):
     pg, a, xw, yw = vue_page("A:1.6", "NORD", "Vue NORD — depuis la cuisine, mur à droite", n, "Vue depuis la cuisine, mur à droite", evier=True)
     all_pts = []
-    for k in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "J3", "E5", "E4", "E3", "CM8", "TQ1", "CL2", "Tv4", "AP3", "PL1", "PL2"):
+    for k in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "J3", "FN4", "E5", "E4", "E3", "CM8", "TQ1", "CL2", "Tv4", "AP3", "PL1", "PL2"):
         p = lib.visible("NORD", k)
         if p: all_pts.append((k, p))
     all_pts.append(("PT", (-580, 891)))
     E = M.EVIER; all_pts.append(("EVIER", (-(E["decoupe"][0] + E["decoupe"][1]) / 2, 775)))
-    inline_pos = {"J3": (-502, 340), "CM8": (-225, 1665), "EVIER": (-335, 766)}
-    placed = {k for k, pos in inline_pos.items() if lib.inline_label(pg, a, k, *pos, fs=5.7, fc=lib.PALE if k == "J3" else None)}
+    inline_pos = {"J3": (-502, 340), "FN4": (-599, 760), "CM8": (-225, 1665), "EVIER": (-335, 766)}
+    placed = {k for k, pos in inline_pos.items() if lib.inline_label(pg, a, k, *pos, fs=5.2 if k == "FN4" else 5.7, fc=lib.PALE if k in ("J3", "FN4") else None)}
     pt_map = dict(all_pts)
     for k in ("M1", "M2", "M3", "M4"):
         if k in pt_map and auto_label(pg, a, k, pt_map[k], unit=105, fs=5.6, offs=[(0.0, 1.15), (-0.5, 1.15)]):
             placed.add(k)
     items = [(k, p) for k, p in all_pts if k not in placed]
     etiquetes(pg, a, items, xw, "A:1.6", n, xl=False, xr=True, note="bleu pâle : évier et robinet (bac sous le plan)", fs=5.7, leg_ids=[k for k, _ in all_pts])
-    pg.note("INFO", "CL2 ajourée au-dessus d'E3 (2 fenêtres 360mm, E3–E4 prolongées Y 363mm ; B:4.3). Cadre cuisine en A:4.2 ; décisions cuisine en D:1.1–D:1.2.")
+    pg.note("INFO", "CL2 ajourée au-dessus d'E3 (2 fenêtres 360mm, E3–E4 prolongées Y 363mm ; B:4.3). Joue murale J10/J10b/J10h (CP 15, X 0–15, PT→M8, passage FM2) :\nE3–E5 recalées à 420mm (X 15–435). Cadre cuisine en A:4.2 ; décisions cuisine en D:1.1–D:1.2.")
     return [pg]
 
 def dessus_page(ref, titre, n, sub="", xl=(-120, 2400), yl=(-1100, 1000), keys=None, alpha_panels=False, evier=False):
@@ -607,15 +607,16 @@ def c24(n):
 
 # ------------------------------------------------------------------ Document C, chap. 1 : Fixation
 _C1_CFG = (
-    ("C:1.1", (-1100, 1100), (-250, 2850), "Fixation murale : vue EST, ossature transparente", "Tasseaux muraux, équerres EQ1–EQ4 et repérage des vis (détail C:2.1)"),
+    ("C:1.1", (-1100, 1100), (-250, 2850), "Fixation murale : vue EST, ossature transparente", "Tasseaux muraux, équerres d'angle EQ1–EQ4 et repérage des vis (détail C:2.1)"),
     ("C:1.2", (-920, 170), (900, 1400), "Zoom sur les tasseaux muraux FM1, FM2 et Tm6", "Cotes des tasseaux et entraxes des vis 5×80 (détail C:2.1)"),
-    ("C:1.3", (-960, -690), (-80, 1220), "Zoom sur le tasseau mural FM3 et EQ1–EQ4", "4 équerres plates 40×40×2 sur plat V3 (2:B, détail C:2.1)"),
+    ("C:1.3", (-960, -690), (-80, 1220), "Zoom sur le tasseau mural FM3 et EQ1–EQ4", "4 équerres d'angle L 25×20×2 : chant sud FM3 / plat V3 (détail C:2.1)"),
 )
 
 def _c1_page(z, n):
     ref, xl, yl, title, sub = _C1_CFG[z]
     P_ = {k: M.PIECES[k].box for k in ("FM1", "FM2", "FM3", "Tm6")}
-    pg = Page(title, ref, n, sub=sub); a = pg.ax(lib.PLAN)
+    pg = Page(title, ref, n, sub=sub)
+    a = pg.ax((0.065, 0.13, 0.34, 0.73) if z == 2 else lib.PLAN)
     lib.draw_vue(pg, a, "EST", pieces={"FM1", "FM2", "FM3", "Tm6"}, ossature=True)
     if z == 0: ticks(a, list(range(-1000, 1001, 250)), list(range(0, 2850, 250)), "Y (mm)", "Z (mm)", xfmt=lambda v: f"{-v:g}")
     else: ticks(a, list(range(-900, 1, 100)), list(range(0, 1401, 100)), "Y (mm)", "Z (mm)", xfmt=lambda v: f"{-v:g}")
@@ -625,12 +626,14 @@ def _c1_page(z, n):
         if el == "FM3":
             idx = int(ref_f[1:]) - 9  # F10->1 .. F13->4
             eq_id = f"EQ{idx}"
-            a.add_patch(Rectangle((-870, zz - 20), 40, 40, fc="#c7ccd2", ec="#222", lw=0.85, zorder=5.2))
-            for dh, dz in ((-863, zz - 11), (-863, zz + 11), (-837, zz - 11), (-837, zz + 11)):
-                a.plot(dh, dz, marker="o", ms=2.1 if z == 0 else 3.2, mfc="white", mec="#111", mew=0.65, zorder=5.4)
-            if xl[0] < -850 < xl[1] and yl[0] < zz < yl[1]:
-                items.append((eq_id, (-850, zz)))
-                ent.append((eq_id, f"Équerre plate 40×40×2 + 4 vis 4×30 sur plat {cible} ({el})"))
+            # Équerre d'angle en L 25×20×2 : aile 20mm à plat sur V3 (Y 850→870) + tranche 2mm le long du chant sud FM3 (Y 850)
+            a.add_patch(Rectangle((-870, zz - 10), 20, 20, fc="#c7ccd2", ec="#222", lw=0.85, zorder=5.2))
+            a.add_patch(Rectangle((-852, zz - 10), 2, 20, fc="#6f7782", ec="#222", lw=0.6, zorder=5.35))
+            for dz in (-5, 5):
+                a.plot(-860, zz + dz, marker="o", ms=2.1 if z == 0 else 3.2, mfc="white", mec="#111", mew=0.65, zorder=5.45)
+            if xl[0] < -860 < xl[1] and yl[0] < zz < yl[1]:
+                items.append((eq_id, (-860, zz)))
+                ent.append((eq_id, f"Équerre d'angle L 25×20×2 + 4 vis 4×30 (chant sud {el} / plat {cible})"))
         else:
             lib.vis(a, -y, zz, "5×80", ms=4.2 if z == 0 else 6.4)
     for k in P_:
@@ -645,7 +648,7 @@ def _c1_page(z, n):
     if z == 0:
         lib.cotes(pg, a, [(-P_[k][3], -P_[k][2], P_[k][5]) for k in ("FM1", "FM2")], 750, -110)
         lib.cotes(pg, a, [(0, P_["FM3"][5], -P_["FM3"][3])], -960, -90, horiz=False)
-        lib.positions(a, [-850, -805, -400, 0], [0, P_["FM3"][5], 1329], fx=lambda v: f"{-v:g}")
+        lib.positions(a, [-860, -805, -400, 0], [0, P_["FM3"][5], 1329], fx=lambda v: f"{-v:g}")
     elif z == 1:
         f_ = [p for p in M.FPOINTS if p[4] != "FM3"]
         lib.cotes(pg, a, [(-P_[k][3], -P_[k][2], P_[k][5]) for k in ("FM1", "FM2")], 1200, 70)
@@ -661,17 +664,67 @@ def _c1_page(z, n):
         lib.cotes(pg, a, [(0, P_["FM3"][5], -P_["FM3"][3])], -925, -35, horiz=False)
         lib.cotes(pg, a, [(-P_["FM3"][3], -P_["FM3"][2], 0)], -40, -40)
         lib.chaine(pg, a, [(zz, -y) for _, y, zz, *_ in f3], -740, horiz=False)
-        lib.positions(a, [-870, -830, -805], [0] + [p[2] for p in f3] + [P_["FM3"][5]], fx=lambda v: f"{-v:g}")
-        pg.text(a, -850, 1130, "V3 (plat Y 838–873)", fontsize=5.3, color="#a55a00", ha="center", va="bottom", weight="bold")
+        lib.positions(a, [-870, -850, -805], [0] + [p[2] for p in f3] + [P_["FM3"][5]], fx=lambda v: f"{-v:g}")
+        pg.text(a, -856, 1130, "V3 (Y 838–873)", fontsize=5.3, color="#a55a00", ha="center", va="bottom", weight="bold")
+        # Repère discret des 3 paumelles de surface de PP (Z 180, 565, 950) pour confirmer le dégagement des équerres
+        for zp in (180, 565, 950):
+            a.plot([-805, -792], [zp, zp], color="#1f4fd8", lw=1.0, zorder=5.0)
+            a.plot(-792, zp, marker="s", ms=2.6, mfc="#dfe8ff", mec="#1f4fd8", mew=0.7, zorder=5.1)
+            pg.text(a, -788, zp, f"paum. {zp}" if zp == 565 else f"{zp}", fontsize=3.8, color="#1f4fd8", va="center", ha="left")
     mg = lib.marge(lib.PLAN, (xl[1] - xl[0], yl[1] - yl[0])); lib.clip(a, xl, yl, (mg, mg))
     lib.side_labels(pg, a, items, xl=xl[0] - 45, xr=xl[1] + 45, mid=-550 if z == 0 else (xl[0] + xl[1]) / 2)
+    if z == 2:
+        # Coupe de dessus (X–Y) au niveau d'une équerre : montre le décroché de 27mm entre V3 et FM3
+        a2 = pg.fig.add_axes((0.445, 0.34, 0.255, 0.38))
+        a2.set_aspect("equal", adjustable="box")
+        a2.set_xlim(-106, 78); a2.set_ylim(-902, -780)
+        a2.set_xticks([]); a2.set_yticks([])
+        for sp in a2.spines.values(): sp.set_color("#bbb"); sp.set_linewidth(0.7)
+        a2.set_title("Coupe de dessus (X–Y) à Z 220/445/670/890", fontsize=6.4, weight="bold", pad=6)
+        # V3 derrière le pare-vapeur (X -80..0, Y 838..873)
+        a2.add_patch(Rectangle((-80, -873), 80, 35, fc="#f6cfa4", ec="#a55a00", lw=0.85, zorder=2))
+        pg.text(a2, -42, -855.5, "V3\n(80×35)", fontsize=5.2, color="#7a3e00", ha="center", va="center", weight="bold", zorder=4)
+        # Pare-vapeur + bande Tescon (X = 0)
+        a2.plot([0, 0], [-892, -792], color="#2a2a2a", lw=1.4, zorder=3)
+        pg.text(a2, -3, -793, "pare-vapeur\n+ bande Tescon", fontsize=4.2, color="#444", ha="right", va="top")
+        # FM3 devant le mur (X 0..27, Y 805..850)
+        a2.add_patch(Rectangle((0, -850), 27, 45, fc="#3a3a3a", ec="#111", lw=0.85, zorder=3.2))
+        pg.text(a2, 13.5, -823, "FM3\n27×45", fontsize=4.9, color="white", ha="center", va="center", weight="bold", zorder=4)
+        # Porte PP (X 30..58 coupée, Y 835..850) -> jeu 3mm
+        a2.add_patch(Rectangle((30, -850), 28, 15, fc="#eef1f5", ec="#1f4fd8", lw=0.8, ls="--", zorder=2.8))
+        pg.text(a2, 44, -842.5, "PP", fontsize=4.7, color="#1f4fd8", ha="center", va="center", weight="bold", zorder=4)
+        a2.annotate("jeu 3", xy=(28.5, -834.5), xytext=(44, -821),
+                    fontsize=4.2, color="#1f4fd8", ha="center", va="bottom",
+                    arrowprops=dict(arrowstyle="-", lw=0.55, color="#1f4fd8", shrinkA=0, shrinkB=0))
+        # Équerre d'angle L 25×20×2 (aile 25 sur chant sud FM3 Y=850, aile 20 sur plat V3 X=0 Y=850..870)
+        a2.add_patch(Rectangle((0, -852), 25, 2, fc="#b9c0c8", ec="#111", lw=0.75, zorder=5))
+        a2.add_patch(Rectangle((0, -870), 2, 20, fc="#b9c0c8", ec="#111", lw=0.75, zorder=5))
+        # Vis 4×30 (2 dans chant FM3, 2 dans plat V3)
+        a2.plot([13, 13], [-852, -824], color="#8c5a2b", lw=1.4, zorder=5.4)
+        a2.plot([9, 17], [-852.8, -852.8], color="#8c5a2b", lw=1.6, zorder=5.5)
+        a2.plot([2, -26], [-860, -860], color="#8c5a2b", lw=1.4, zorder=5.4)
+        a2.plot([2.8, 2.8], [-856, -864], color="#8c5a2b", lw=1.6, zorder=5.5)
+        # Cotes clés
+        def _dim_h(x0, x1, y_, lbl, col="#333"):
+            a2.annotate("", xy=(x0, y_), xytext=(x1, y_), arrowprops=dict(arrowstyle="<->", lw=0.6, color=col, shrinkA=0, shrinkB=0))
+            a2.text((x0 + x1) / 2, y_ + 2.2, lbl, fontsize=4.4, ha="center", va="bottom", color=col)
+        def _dim_v(y0, y1, x_, lbl, ha="left", col="#333"):
+            a2.annotate("", xy=(x_, y0), xytext=(x_, y1), arrowprops=dict(arrowstyle="<->", lw=0.6, color=col, shrinkA=0, shrinkB=0))
+            a2.text(x_ + (2.4 if ha == "left" else -2.4), (y0 + y1) / 2, lbl, fontsize=4.4, ha=ha, va="center", color=col)
+        _dim_h(0, 27, -798, "27")
+        _dim_h(0, 25, -882, "aile 25", "#222")
+        _dim_v(-850, -805, 64, "45", "left")
+        _dim_v(-870, -850, 34, "aile 20", "left", "#222")
+        _dim_v(-873, -850, -88, "23", "right", "#a55a00")
+        a2.text(12, -894, "Fen-S à Y 873 →", fontsize=4.3, color="#555", ha="left", va="center")
+        a2.text(14, -858, "4×30", fontsize=4.0, color="#8c5a2b", ha="left", va="top")
+        pg.triad(a2, (-88, -800), [(1, 0, "X"), (0, -1, "Y")], 10)
     lib.legend(pg, (0.725, 0.255, 0.265, 0.635), ent, ref, n, note="orange : ossature ; gris : EQ1–EQ4", xn=0.19)
     vis_lignes = [
         [("5×80", "11 vis ici (FM1: 5, FM2: 4, Tm6: 2) + 4 sur L7 — C:2.1"),
-         ("4×30", "16 vis : 4 par équerre EQ1–EQ4 (F10–F13) — C:2.1")],
-        [("5×80", "11 vis ici (FM1: 5, FM2: 4, Tm6: 2) — détail C:2.1"),
-         ("4×30", "4 vis sur EQ4 (16 au total sur EQ1–EQ4) — C:2.1")],
-        [("4×30", "16 vis : 4 par équerre EQ1–EQ4 (F10–F13) — C:2.1"),
+         ("4×30", "16 vis : 4 par équerre L EQ1–EQ4 (F10–F13) — C:2.1")],
+        [("5×80", "11 vis ici (FM1: 5, FM2: 4, Tm6: 2) — détail C:2.1")],
+        [("4×30", "16 vis : 4 par équerre L EQ1–EQ4 (2 FM3 + 2 V3) — C:2.1"),
          ("5×80", "2 vis visibles ici (FM1) / 11 au total — C:2.1")],
     ][z]
     lib.legende_vis(pg, (0.725, 0.13, 0.265, 0.105), vis_lignes)
@@ -682,7 +735,7 @@ def _c1_page(z, n):
     elif z == 1:
         pg.note("INFO", "Positions exactes des 11 vis 5×80 (F1–F9, F14–F15) dans le tableau C:2.1.")
     elif z == 2:
-        pg.note("INFO", "EQ1–EQ4 (F10–F13, 2:B) : 4 équerres plates acier 40×40×2 à cheval sur FM3 et le plat de V3 (Z 200/450/700/950, vis 4×30). Tableau C:2.1, pose phase 1 (C:3.2).")
+        pg.note("INFO", "EQ1–EQ4 (F10–F13) : 4 équerres d'angle en L 25×20×2 (décroché FM3/V3 = 27mm) ; aile 25 sur chant sud FM3 (Y 850), aile 20 sur plat V3 (Y 850–870, patch étanche). Z 220/445/670/890 décalées des paumelles PP (180/565/950).")
     return [pg]
 
 @chap("C:1.1", "Fixation murale : vue EST d'ensemble", late=True)

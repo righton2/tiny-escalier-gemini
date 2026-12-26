@@ -52,15 +52,19 @@ PIECES = {
     'CL2': P('CL', 'CP peuplier 15', 'Cloison nord de C7', (0,435,250,265,27,1554), 'Au sol ; ajourée par 2 fenêtres 360mm (Z 1110–1314 et 1332–1524 ; pleine Z 27–1110) ; entaille FM2 ; étayée (D08)'),
     'CM7': P('CM', 'CP 12', 'Contremarche / cloison', (0,435,363,375,1125,1554), 'Repose sur M5 prolongée (Z 1125)'),
     'CM6': P('CM', 'CP 12', 'Contremarche / cloison', (0,435,550.5,562.5,1125,1329), 'Pièce unique (CM6b supprimée), repose sur M5 à Z 1125'),
+    'FN4': P('FN', 'P6', 'Fond de N4 (côté cuisine)', (450,638,300,306,666,861), 'Collé D3 sur 4 bords (E2, J7, CM4, Ta14), sans vis ; ferme N4 côté frigo'),
     'FN5': P('FN', 'P6', 'Fond de N5', (21,27,375,550.5,1125,1284), 'Collé D3, sans vis ; repose sur M5 à Z 1125'),
     'PP': P('PP', 'CP peuplier 15', 'Porte de penderie', (30,448,835,850,30,1101), 'Jeu 3mm côté FM3 pour paumelles de surface (18:A)'),
     'PS': P('PS', 'P9', 'Plancher de penderie', (0,435,265,805,27,36), 'Échancrure pour FM3 (PS + PSb)'),
     'J8': P('J', 'CP peuplier 15', 'Zone de J6 (boîte de contrôle)', (435,450,63,187.5,900,1779), 'Zone haute de la joue unique J6 (sur le plan, sous M8)'),
     'J9': P('J', 'CP peuplier 15', 'Zone de J6 (boîte de contrôle)', (435,450,187.5,250,900,1554), 'Zone intermédiaire de la joue unique J6 (sur le plan)'),
-    'E3': P('E', 'CP 12', 'Étagère', (0,435,pi(435,3),363,1110,1122), 'Coupée au nez (Π+3) et prolongée jusqu\'à Y 363 contre M5 (encoches CL2 15mm) ; ferme le haut de la penderie'),
-    'E4': P('E', 'CP 12', 'Étagère', (0,435,pi(435,3),363,1332,1344), 'Coupée au nez (Π+3) et prolongée jusqu\'à CM7 (Y 363), rétrécie à 360mm (X 45–405) sur Y 250–363'),
-    'E5': P('E', 'CP 12', 'Étagère', (0,435,pi(435,3),187.5,1554,1566), 'E3-E5 coupées au nez (Π+3)'),
-    'CM8': P('CM', 'CP 12', 'Contremarche / cloison', (0,435,175.5,187.5,1566,1779), ''),
+    'J10b': P('J', 'CP peuplier 15', 'Joue murale basse (sous FM2)', (0,15,6,250,900,975), 'Calée entre PT (Z 900) et FM2 (Z 975), contre CL2 (Y 250)'),
+    'J10': P('J', 'CP peuplier 15', 'Joue murale C7–C8 (au-dessus FM2)', (0,15,6,250,1045,1554), 'Fixée sur FM2/TR3 (côté ossature) et CL2 ; porte E3–E5 via Ta17/Ta18/Ta6 ; pièce unique avec J10h'),
+    'J10h': P('J', 'CP peuplier 15', 'Joue murale haute (sous M8)', (0,15,6,187.5,1554,1779), 'Prolongement en gradin de J10 jusqu\'à M8 (Z 1779) ; 15mm libres avant TQ1'),
+    'E3': P('E', 'CP 12', 'Étagère', (15,435,pi(435,3),363,1110,1122), 'Coupée au nez (Π+3), entre J10 et J6, prolongée à Y 363 (encoches CL2 30×15) ; ferme la penderie'),
+    'E4': P('E', 'CP 12', 'Étagère', (15,435,pi(435,3),363,1332,1344), 'Coupée au nez (Π+3), entre J10 et J6, prolongée à Y 363 (rétrécie 360mm X 45–405 sur Y 250–363)'),
+    'E5': P('E', 'CP 12', 'Étagère', (15,435,pi(435,3),187.5,1554,1566), 'E3–E5 coupées au nez (Π+3), entre J10 et J6'),
+    'CM8': P('CM', 'CP 12', 'Contremarche / cloison', (15,435,175.5,187.5,1566,1779), 'Entre J10h et J6'),
     'L1': P('L', 'Sapin 27×45', 'Lisse de sol', (450,1238,300,345,0,27), 'Vis 5×70 dans le plancher'),
     'L2': P('L', 'Sapin 27×45', 'Lisse de sol', (836,1238,805,850,0,27), 'Un seul tronçon sous CM3 à CM1, rien sous T1 (D03 option C) ; vis 5×70 dans le plancher'),
     'L3': P('L', 'Sapin 27×45', 'Lisse de sol', (72,450,805,850,0,27), 'Vis 5×70 dans le plancher'),
@@ -71,12 +75,12 @@ PIECES = {
     'Tv2': P('Tv', 'Sapin 27×30', 'Traverse de tiroir', (638,665,315,808,624,654), 'Option A (jeu 3 sur T3)'),
     'Tv3': P('Tv', 'Sapin 27×45', 'Traverse haute de penderie', (27,435,808,835,1059,1104), 'Entre FM3 et J5 (L 408mm) sous M5 ; collée D3'),
     'Tm6': P('Tm', 'Sapin 27×45', 'Tasseau mural', (0,27,375,550.5,1284,1329), 'Seul tasseau mural (vis F14-F15 dans V1)'),
-    'Ta1': P('Ta', 'Sapin 15×18', 'Taquet', (0,435,235,250,1092,1110), 'Porte E3, côté CL2'),
+    'Ta1': P('Ta', 'Sapin 15×18', 'Taquet', (15,435,235,250,1092,1110), 'Porte E3, côté CL2 (entre J10 et J6)'),
     'Ta2': P('Ta', 'Sapin 18×18', 'Taquet', (417,435,62,235,1092,1110), 'Porte E3, côté J8/J9'),
-    'Ta3': P('Ta', 'Sapin 15×18', 'Taquet', (0,435,235,250,1314,1332), 'Porte E4, côté CL2'),
+    'Ta3': P('Ta', 'Sapin 15×18', 'Taquet', (15,435,235,250,1314,1332), 'Porte E4, côté CL2 (entre J10 et J6)'),
     'Ta4': P('Ta', 'Sapin 18×18', 'Taquet', (417,435,62,235,1314,1332), 'Porte E4, côté J8/J9'),
     'Ta5': P('Ta', 'Sapin 18×18', 'Taquet', (417,435,62,187.5,1536,1554), 'Porte E5, côté J8'),
-    'Ta6': P('Ta', 'Sapin 18×18', 'Taquet', (0,18,6,187.5,1536,1554), 'Porte E5, côté mur'),
+    'Ta6': P('Ta', 'Sapin 18×18', 'Taquet', (15,33,8,187.5,1536,1554), 'Porte E5, côté J10'),
     'Ta7': P('Ta', 'Sapin 18×18', 'Taquet', (450,468,315,808,636,654), 'Porte E2'),
     'Ta8a': P('Ta', 'Sapin 18×18', 'Taquet', (450,468,318,569,861,879), 'Porte M4'),
     'Ta8b': P('Ta', 'Sapin 18×18', 'Taquet', (450,468,581,835,861,879), 'Porte M4'),
@@ -88,11 +92,13 @@ PIECES = {
     'Ta12': P('Ta', 'Sapin 18×18', 'Taquet', (417,435,363,562.5,1086,1104), 'Porte M5 prolongée, côté J6'),
     'Ta13': P('Ta', 'Sapin 18×18', 'Taquet', (27,45,400,562.5,1086,1104), 'Porte M5 prolongée, côté FM1'),
     'Ta14': P('Ta', 'Sapin 18×18', 'Taquet', (450,638,300,318,861,879), 'Cadrage de N4 ; Tv4 bute dessus (positionnement), l\'appui est AP2'),
-    'Ta15': P('Ta', 'Sapin 18×18', 'Taquet', (0,435,345,363,1092,1110), 'Appui arrière E3 (contre M5 à Y 363)'),
+    'Ta15': P('Ta', 'Sapin 18×18', 'Taquet', (15,435,345,363,1092,1110), 'Appui arrière E3 (contre M5 à Y 363)'),
     'Ta16': P('Ta', 'Sapin 18×18', 'Taquet', (45,405,345,363,1314,1332), 'Appui arrière E4 sur CM7 (entre montants CL2)'),
+    'Ta17': P('Ta', 'Sapin 18×18', 'Taquet', (15,33,8,235,1092,1110), 'Porte E3, côté J10'),
+    'Ta18': P('Ta', 'Sapin 18×18', 'Taquet', (15,33,8,235,1314,1332), 'Porte E4, côté J10'),
     'FM1': P('FM', 'Sapin 27', 'Tasseau de fixation murale', (0,27,400,800,1020,1104), "Vissé dans l'ossature (F1-F5)"),
     'FM2': P('FM', 'Sapin 27', 'Tasseau de fixation murale', (0,27,0,400,975,1045), "Vissé dans l'ossature (F6-F9)"),
-    'FM3': P('FM', 'Sapin 27', 'Tasseau de fixation murale', (0,27,805,850,0,1104), "4 équerres plates 40×40×2 sur plat de V3 (2:B) ; monte sous M5"),
+    'FM3': P('FM', 'Sapin 27', 'Tasseau de fixation murale', (0,27,805,850,0,1104), "4 équerres d'angle L 25×20×2 (chant sud FM3 / plat V3, Z 220/445/670/890) ; monte sous M5"),
     'TQ1': P('TQ', 'Acier cornière 40×40×3', 'Cornière sous M8 (soudée PL1/PL2)', (30,420,pi(30,3),pi(420,40),1739,1779), '5:A / 16:C : soudée à PL1/PL2 ; 4 vis 4×25 dans M8'),
     'FRIGO': P('ENV', '—', 'Frigo Beldeko 595×545×818', (55,600,-345,250,0,818), 'Environnement (notice reçue 16/12)'),
     'CT1': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463.5,824.5,335,835,40,215), 'Jeu 13,5mm/côté (coulisse 45kg ép. 12,7mm, 17:A)'),
@@ -115,7 +121,7 @@ PIECES = {
 
 # Paires en contact ou faux positifs admis au contrôle de collision
 ADMIS = {frozenset(p) for p in (("CL2", "FM2"), ("E3", "CL2"), ("E4", "CL2"), ("M5", "J6"), ("M5", "J7"), ("TQ1", "PL1"), ("TQ1", "PL2"))}
-# Pièces sans effet dans la zone du plan (convention de comptage : 89 avec, 87 sans après ajout de Ta15 et Ta16)
+# Pièces sans effet dans la zone du plan (convention de comptage : 95 avec, 93 sans après ajout de Ta15–Ta18, FN4, J10/J10b/J10h)
 PLATINES = ("PL1", "PL2")
 ENVIRONNEMENT = ("FRIGO", "CT1", "CT2", "CT3")        # frigo + enveloppes de caisses de tiroirs
 PLAN_DE_TRAVAIL = ("PT", "PTa", "L7", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4")
@@ -171,7 +177,7 @@ FIXATIONS = [
  ("F1", "5×80", 1, "FM1", "V1", "Y 417, Z 1037"),
  ("F2-F5", "5×80", 4, "FM1", "TR2", "Y 500, 600, 700, 790 ; Z 1037"),
  ("F6-F9", "5×80", 4, "FM2", "TR3", "Y 60, 160, 260, 360 ; Z 997"),
- ("F10-F13", "équerre 40×40×2", 4, "FM3", "V3 (plat)", "2:B : Z 200, 450, 700, 950 (vis 4×30 côté plat V3)"),
+ ("F10-F13", "équerre L 25×20×2", 4, "FM3", "V3 (plat)", "Z 220, 445, 670, 890 : aile 25 sur chant sud FM3 + aile 20 sur plat V3 (Y 850–870, 4 vis 4×30/équerre)"),
  ("F14-F15", "5×80", 2, "Tm6", "V1", "Y 417 ; Z 1295, 1318 ; + colle D3"),
  ("L7", "5×80", 4, "L7", "MC1, MC2", "2 par montant, positions à définir (V21)"),
  ("M5-FM1", "4×40", 3, "M5", "FM1", "Y 600, 700, 790 ; + colle D3"),
@@ -201,7 +207,7 @@ OBLIQUES = {
 # Points de vis de fixation murale : (réf, Y, Z, cible, élément)
 FPOINTS = [("F1", 417, 1037, "V1", "FM1")] + [(f"F{i+2}", y, 1037, "TR2", "FM1") for i, y in enumerate((500, 600, 700, 790))] + \
           [(f"F{i+6}", y, 997, "TR3", "FM2") for i, y in enumerate((60, 160, 260, 360))] + \
-          [(f"F{i+10}", 844, z, "V3", "FM3") for i, z in enumerate((200, 450, 700, 950))] + \
+          [(f"F{i+10}", 860, z, "V3", "FM3") for i, z in enumerate((220, 445, 670, 890))] + \
           [("F14", 417, 1295, "V1", "Tm6"), ("F15", 417, 1318, "V1", "Tm6")]
 # Vis de sol (vue de dessus) : (X, Y) ; 5×70 dans le plancher (+ mastic-colle MS, 4:C)
 SOLVIS = [(49.5, y) for y in (300, 420, 540, 660, 780)] + [(x, 322.5) for x in (500, 700, 900, 1100, 1200)] + \
