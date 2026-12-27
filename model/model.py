@@ -7,7 +7,8 @@ sont données par leur boîte englobante ; Π : Y = 0,1348·X.
 Une décision n'existe que si elle est dans ce fichier. Modifier ici, puis lancer tools/check.py.
 """
 from collections import namedtuple
-VERSION = 15                      # version du modèle = numéro du PDF « Escalier Tiny - <Doc> vN.pdf »
+VERSION = 15                      # version majeure du modèle (jalon)
+REVISION = 1                      # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
 K = 0.1348
 def pi(x, off=0): return K * x + off
 P = namedtuple("P", "grp mat desc box role")   # groupe, matériau, désignation, boîte, rôle
@@ -30,57 +31,57 @@ PIECES = {
     'M6': P('M', 'CP bouleau 21', 'Marche', (0,450,375,562.5,1329,1350), 'Marche du caisson de même numéro'),
     'M7': P('M', 'CP bouleau 21', 'Marche', (0,450,187.5,375,1554,1575), 'Marche du caisson de même numéro'),
     'M8': P('M', 'CP bouleau 21', 'Marche', (0,450,pi(450,3),187.5,1779,1800), 'Marche du caisson de même numéro'),
-    'J3': P('J', 'CP peuplier 15', 'Joue', (450,838,300,315,27,654), 'Joue sous E2 et M3, côté Y 300'),
-    'CM1': P('CM', 'CP 12', 'Contremarche / cloison', (1238,1250,300,850,0,204), ''),
-    'CM2': P('CM', 'CP 12', 'Contremarche / cloison', (1038,1050,300,850,27,429), ''),
-    'CM3': P('CM', 'CP 12', 'Contremarche / cloison', (838,850,300,850,27,654), ''),
-    'CM4': P('CM', 'CP 12', 'Contremarche / cloison', (638,650,300,850,666,879), ''),
-    'E1': P('E', 'CP 12', 'Étagère', (850,1038,300,850,228,240), 'Plancher de niche N3 (toit de N2)'),
-    'E2': P('E', 'CP 12', 'Étagère', (450,650,300,850,654,666), 'Plancher de niche N4'),
-    'E7': P('E', 'P9', 'Plancher de niche', (1050,1238,300,850,27,36), 'Plancher N1 / N2'),
-    'E8': P('E', 'P9', 'Plancher de niche', (850,1038,300,850,27,36), 'Plancher N1 / N2'),
-    'CI1': P('CI', 'CP 12', 'Cloison intermédiaire de niche', (1050,1238,569,581,36,204), 'Une par niche'),
-    'CI2': P('CI', 'CP 12', 'Cloison intermédiaire de niche', (850,1038,569,581,36,228), 'Une par niche'),
-    'CI3': P('CI', 'CP 12', 'Cloison intermédiaire de niche', (850,1038,569,581,240,429), 'Une par niche'),
-    'CI4': P('CI', 'CP 12', 'Cloison intermédiaire de niche', (450,638,569,581,666,879), 'Une par niche'),
-    'T1': P('T', 'CP peuplier 15', 'Façade de tiroir', (452,836,835,850,30,245), ''),
-    'T2': P('T', 'CP peuplier 15', 'Façade de tiroir', (452,836,835,850,248,463), ''),
-    'T3': P('T', 'CP peuplier 15', 'Façade de tiroir', (452,836,835,850,466,651), ''),
+    'J3': P('J', 'CP peuplier 15', 'Joue', (450,840,300,315,27,654), 'Joue sous E2 et M3, côté Y 300'),
+    'CM1': P('CM', 'CP marine 5', 'Contremarche / cloison', (1245,1250,300,850,0,204), 'CP marine 5mm (chutes en stock, 27/12)'),
+    'CM2': P('CM', 'CP 10', 'Contremarche / cloison', (1040,1050,300,850,27,429), 'Passée en CP 10mm (27/12)'),
+    'CM3': P('CM', 'CP 10', 'Contremarche / cloison', (840,850,300,850,27,654), 'CP 10mm (27/12) ; vis coulisses ≤ 10mm'),
+    'CM4': P('CM', 'CP marine 5', 'Contremarche / cloison', (645,650,300,850,664,879), 'CP marine 5mm (chutes en stock, 27/12)'),
+    'E1': P('E', 'CP 10', 'Étagère', (850,1040,300,850,230,240), 'Plancher de niche N3 (toit de N2), CP 10mm'),
+    'E2': P('E', 'CP 10', 'Étagère', (450,650,300,850,654,664), 'Plancher de niche N4, CP 10mm'),
+    'E7': P('E', 'CP 10', 'Plancher de niche', (1050,1238,300,850,27,37), 'Plancher N1, CP 10mm (renforcé 9→10)'),
+    'E8': P('E', 'CP 10', 'Plancher de niche', (850,1040,300,850,27,37), 'Plancher N2, CP 10mm (renforcé 9→10)'),
+    'CI1': P('CI', 'CP marine 5', 'Cloison intermédiaire de niche', (1050,1238,569,574,37,204), 'Une par niche — CP marine 5mm'),
+    'CI2': P('CI', 'CP marine 5', 'Cloison intermédiaire de niche', (850,1040,569,574,37,230), 'Une par niche — CP marine 5mm'),
+    'CI3': P('CI', 'CP marine 5', 'Cloison intermédiaire de niche', (850,1040,569,574,240,429), 'Une par niche — CP marine 5mm'),
+    'CI4': P('CI', 'CP marine 5', 'Cloison intermédiaire de niche', (450,638,569,574,664,879), 'Une par niche — CP marine 5mm'),
+    'T1': P('T', 'CP peuplier 15', 'Façade de tiroir', (452,838,835,850,30,245), ''),
+    'T2': P('T', 'CP peuplier 15', 'Façade de tiroir', (452,838,835,850,248,463), ''),
+    'T3': P('T', 'CP peuplier 15', 'Façade de tiroir', (452,838,835,850,466,651), ''),
     'J5': P('J', 'CP peuplier 15', 'Joue', (435,450,562.5,835,27,1104), 'Joue sous M5, côté nord'),
     'J6': P('J', 'CP peuplier 15', 'Joue unique en gradins C6-C8', (435,450,375,562.5,27,1329), 'Ex J6+J7+J9+J8 en une pièce (20/12) ; zone J6 : fenêtre Y 390–535,5 × Z 1140–1314'),
     'J7': P('J', 'CP peuplier 15', 'Zone de J6 (boîte de contrôle)', (435,450,250,375,27,1554), 'Zone basse de la joue unique J6 (jusqu\'au sol)'),
     'CL2': P('CL', 'CP peuplier 15', 'Cloison nord de C7', (0,435,250,265,27,1554), 'Au sol ; ajourée par 2 fenêtres 360mm (Z 1110–1314 et 1332–1524 ; pleine Z 27–1110) ; entaille FM2 ; étayée (D08)'),
-    'CM7': P('CM', 'CP 12', 'Contremarche / cloison', (0,435,363,375,1125,1554), 'Repose sur M5 prolongée (Z 1125)'),
-    'CM6': P('CM', 'CP 12', 'Contremarche / cloison', (0,435,550.5,562.5,1125,1329), 'Pièce unique (CM6b supprimée), repose sur M5 à Z 1125'),
-    'FN4': P('FN', 'P6', 'Fond de N4 (côté cuisine)', (450,638,300,306,666,861), 'Collé D3 sur 4 bords (E2, J7, CM4, Ta14), sans vis ; ferme N4 côté frigo'),
-    'FN5': P('FN', 'P6', 'Fond de N5', (21,27,375,550.5,1125,1284), 'Collé D3, sans vis ; repose sur M5 à Z 1125'),
+    'CM7': P('CM', 'CP 10', 'Contremarche / cloison', (0,435,365,375,1125,1554), 'CP 10mm ; repose sur M5 prolongée (Z 1125)'),
+    'CM6': P('CM', 'CP marine 5', 'Contremarche / cloison', (0,435,557.5,562.5,1125,1329), 'Pièce unique CP marine 5mm (CM6b supprimée), repose sur M5 à Z 1125'),
+    'FN4': P('FN', 'CP marine 5', 'Fond de N4 (côté cuisine)', (450,638,300,305,664,861), 'CP marine 5mm collé D3 sur 4 bords (E2, J7, CM4, Ta14) ; ferme N4 côté frigo'),
+    'FN5': P('FN', 'CP marine 5', 'Fond de N5', (22,27,375,550.5,1125,1284), 'CP marine 5mm collé D3, sans vis ; repose sur M5 à Z 1125'),
     'PP': P('PP', 'CP peuplier 15', 'Porte de penderie', (30,448,835,850,30,1101), 'Jeu 3mm côté FM3 pour paumelles de surface (18:A)'),
-    'PS': P('PS', 'P9', 'Plancher de penderie', (0,435,265,805,27,36), 'Échancrure pour FM3 (PS + PSb)'),
+    'PS': P('PS', 'CP 10', 'Plancher de penderie', (0,435,265,805,27,37), 'Échancrure pour FM3 (PS + PSb), CP 10mm'),
     'J8': P('J', 'CP peuplier 15', 'Zone de J6 (boîte de contrôle)', (435,450,63,187.5,900,1779), 'Zone haute de la joue unique J6 (sur le plan, sous M8)'),
     'J9': P('J', 'CP peuplier 15', 'Zone de J6 (boîte de contrôle)', (435,450,187.5,250,900,1554), 'Zone intermédiaire de la joue unique J6 (sur le plan)'),
-    'J10b': P('J', 'CP peuplier 15', 'Joue murale basse (sous FM2)', (0,15,6,250,900,975), 'Calée entre PT (Z 900) et FM2 (Z 975), contre CL2 (Y 250)'),
-    'J10': P('J', 'CP peuplier 15', 'Joue murale C7–C8 (au-dessus FM2)', (0,15,6,250,1045,1554), 'Fixée sur FM2/TR3 (côté ossature) et CL2 ; porte E3–E5 via Ta17/Ta18/Ta6 ; pièce unique avec J10h'),
-    'J10h': P('J', 'CP peuplier 15', 'Joue murale haute (sous M8)', (0,15,6,187.5,1554,1779), 'Prolongement en gradin de J10 jusqu\'à M8 (Z 1779) ; 15mm libres avant TQ1'),
-    'E3': P('E', 'CP 12', 'Étagère', (15,435,pi(435,3),363,1110,1122), 'Coupée au nez (Π+3), entre J10 et J6, prolongée à Y 363 (encoches CL2 30×15) ; ferme la penderie'),
-    'E4': P('E', 'CP 12', 'Étagère', (15,435,pi(435,3),363,1332,1344), 'Coupée au nez (Π+3), entre J10 et J6, prolongée à Y 363 (rétrécie 360mm X 45–405 sur Y 250–363)'),
-    'E5': P('E', 'CP 12', 'Étagère', (15,435,pi(435,3),187.5,1554,1566), 'E3–E5 coupées au nez (Π+3), entre J10 et J6'),
-    'CM8': P('CM', 'CP 12', 'Contremarche / cloison', (15,435,175.5,187.5,1566,1779), 'Entre J10h et J6'),
+    'J10b': P('J', 'CP marine 5', 'Joue murale basse (sous FM2)', (0,5,6,250,900,975), 'CP marine 5mm calée entre PT (Z 900) et FM2 (Z 975), contre CL2 (Y 250)'),
+    'J10': P('J', 'CP marine 5', 'Joue murale C7–C8 (au-dessus FM2)', (0,5,6,250,1045,1554), 'CP marine 5mm ; taquets Ta17/Ta18/Ta6 collés D3 + vissés par l\'arrière avant pose ; pièce unique avec J10h'),
+    'J10h': P('J', 'CP marine 5', 'Joue murale haute (sous M8)', (0,5,6,187.5,1554,1779), 'CP marine 5mm, prolongement en gradin de J10 jusqu\'à M8 (Z 1779) ; 25mm libres avant TQ1'),
+    'E3': P('E', 'CP 10', 'Étagère', (5,435,pi(435,3),363,1110,1120), 'CP 10mm, 430mm (Π+3), entre J10 et J6, encoches CL2 40×15 et 30×15'),
+    'E4': P('E', 'CP 10', 'Étagère', (5,435,pi(435,3),365,1332,1342), 'CP 10mm, 430mm (Π+3), entre J10 et J6, languette 360mm X 45–405 sur Y 250–365'),
+    'E5': P('E', 'CP 10', 'Étagère', (5,435,pi(435,3),187.5,1554,1564), 'CP 10mm, 430mm (Π+3), entre J10 et J6'),
+    'CM8': P('CM', 'CP marine 5', 'Contremarche / cloison', (5,435,182.5,187.5,1564,1779), 'CP marine 5mm, 430mm entre J10h et J6'),
     'L1': P('L', 'Sapin 27×45', 'Lisse de sol', (450,1238,300,345,0,27), 'Vis 5×70 dans le plancher'),
     'L2': P('L', 'Sapin 27×45', 'Lisse de sol', (836,1238,805,850,0,27), 'Un seul tronçon sous CM3 à CM1, rien sous T1 (D03 option C) ; vis 5×70 dans le plancher'),
     'L3': P('L', 'Sapin 27×45', 'Lisse de sol', (72,450,805,850,0,27), 'Vis 5×70 dans le plancher'),
     'L4': P('L', 'Sapin 27×45', 'Lisse de sol', (72,435,250,295,0,27), 'Vis 5×70 dans le plancher'),
     'L5': P('L', 'Sapin 27×45', 'Lisse de sol', (405,450,295,805,0,27), 'Vis 5×70 dans le plancher'),
     'LM': P('LM', 'Sapin 27×45', 'Lisse murale de sol', (27,72,250,850,0,27), "S'arrête à Y 250 (frigo)"),
-    'Tv1': P('Tv', 'Sapin 27×30', 'Traverse de tiroir', (450,838,808,835,624,654), 'Option A (jeu 3 sur T3)'),
+    'Tv1': P('Tv', 'Sapin 27×30', 'Traverse de tiroir', (450,840,808,835,624,654), 'Option A (jeu 3 sur T3)'),
     'Tv2': P('Tv', 'Sapin 27×30', 'Traverse de tiroir', (638,665,315,808,624,654), 'Option A (jeu 3 sur T3)'),
     'Tv3': P('Tv', 'Sapin 27×45', 'Traverse haute de penderie', (27,435,808,835,1059,1104), 'Entre FM3 et J5 (L 408mm) sous M5 ; collée D3'),
     'Tm6': P('Tm', 'Sapin 27×45', 'Tasseau mural', (0,27,375,550.5,1284,1329), 'Seul tasseau mural (vis F14-F15 dans V1)'),
-    'Ta1': P('Ta', 'Sapin 15×18', 'Taquet', (15,435,235,250,1092,1110), 'Porte E3, côté CL2 (entre J10 et J6)'),
+    'Ta1': P('Ta', 'Sapin 15×18', 'Taquet', (5,435,235,250,1092,1110), 'Porte E3, côté CL2 (entre J10 et J6)'),
     'Ta2': P('Ta', 'Sapin 18×18', 'Taquet', (417,435,62,235,1092,1110), 'Porte E3, côté J8/J9'),
-    'Ta3': P('Ta', 'Sapin 15×18', 'Taquet', (15,435,235,250,1314,1332), 'Porte E4, côté CL2 (entre J10 et J6)'),
+    'Ta3': P('Ta', 'Sapin 15×18', 'Taquet', (5,435,235,250,1314,1332), 'Porte E4, côté CL2 (entre J10 et J6)'),
     'Ta4': P('Ta', 'Sapin 18×18', 'Taquet', (417,435,62,235,1314,1332), 'Porte E4, côté J8/J9'),
     'Ta5': P('Ta', 'Sapin 18×18', 'Taquet', (417,435,62,187.5,1536,1554), 'Porte E5, côté J8'),
-    'Ta6': P('Ta', 'Sapin 18×18', 'Taquet', (15,33,8,187.5,1536,1554), 'Porte E5, côté J10'),
+    'Ta6': P('Ta', 'Sapin 18×18', 'Taquet', (5,23,8,187.5,1536,1554), 'Porte E5, côté J10 (collé D3 + vissé arrière)'),
     'Ta7': P('Ta', 'Sapin 18×18', 'Taquet', (450,468,315,808,636,654), 'Porte E2'),
     'Ta8a': P('Ta', 'Sapin 18×18', 'Taquet', (450,468,318,569,861,879), 'Porte M4'),
     'Ta8b': P('Ta', 'Sapin 18×18', 'Taquet', (450,468,581,835,861,879), 'Porte M4'),
@@ -92,10 +93,10 @@ PIECES = {
     'Ta12': P('Ta', 'Sapin 18×18', 'Taquet', (417,435,363,562.5,1086,1104), 'Porte M5 prolongée, côté J6'),
     'Ta13': P('Ta', 'Sapin 18×18', 'Taquet', (27,45,400,562.5,1086,1104), 'Porte M5 prolongée, côté FM1'),
     'Ta14': P('Ta', 'Sapin 18×18', 'Taquet', (450,638,300,318,861,879), 'Cadrage de N4 ; Tv4 bute dessus (positionnement), l\'appui est AP2'),
-    'Ta15': P('Ta', 'Sapin 18×18', 'Taquet', (15,435,345,363,1092,1110), 'Appui arrière E3 (contre M5 à Y 363)'),
-    'Ta16': P('Ta', 'Sapin 18×18', 'Taquet', (45,405,345,363,1314,1332), 'Appui arrière E4 sur CM7 (entre montants CL2)'),
-    'Ta17': P('Ta', 'Sapin 18×18', 'Taquet', (15,33,8,235,1092,1110), 'Porte E3, côté J10'),
-    'Ta18': P('Ta', 'Sapin 18×18', 'Taquet', (15,33,8,235,1314,1332), 'Porte E4, côté J10'),
+    'Ta15': P('Ta', 'Sapin 18×18', 'Taquet', (5,435,345,363,1092,1110), 'Appui arrière E3 (430mm, contre M5 à Y 363)'),
+    'Ta16': P('Ta', 'Sapin 18×18', 'Taquet', (45,405,347,365,1314,1332), 'Appui arrière E4 sur CM7 (entre montants CL2)'),
+    'Ta17': P('Ta', 'Sapin 18×18', 'Taquet', (5,23,8,235,1092,1110), 'Porte E3, côté J10 (collé D3 + vissé arrière)'),
+    'Ta18': P('Ta', 'Sapin 18×18', 'Taquet', (5,23,8,235,1314,1332), 'Porte E4, côté J10 (collé D3 + vissé arrière)'),
     'FM1': P('FM', 'Sapin 27', 'Tasseau de fixation murale', (0,27,400,800,1020,1104), "Vissé dans l'ossature (F1-F5)"),
     'FM2': P('FM', 'Sapin 27', 'Tasseau de fixation murale', (0,27,0,400,975,1045), "Vissé dans l'ossature (F6-F9)"),
     'FM3': P('FM', 'Sapin 27', 'Tasseau de fixation murale', (0,27,805,850,0,1104), "4 équerres d'angle L 25×20×2 (chant sud FM3 / plat V3, Z 220/445/670/890) ; monte sous M5"),
@@ -104,30 +105,37 @@ PIECES = {
     'CT1': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463.5,824.5,335,835,40,215), 'Jeu 13,5mm/côté (coulisse 45kg ép. 12,7mm, 17:A)'),
     'CT2': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463.5,824.5,335,835,258,433), 'Jeu 13,5mm/côté (coulisse 45kg ép. 12,7mm, 17:A)'),
     'CT3': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463.5,824.5,335,835,476,621), 'Jeu 13,5mm/côté (coulisse 45kg ép. 12,7mm, 17:A)'),
-    'PSb': P('PS', 'P9', 'Plancher de penderie', (27,435,805,835,27,36), 'Échancrure pour FM3 (PS + PSb)'),
+    'PSb': P('PS', 'CP 10', 'Plancher de penderie', (27,435,805,835,27,37), 'Échancrure pour FM3 (PS + PSb), CP 10mm'),
     'PL1': P('PL', 'Acier 40×3', 'Platine droite (soudée TQ1)', (35,75,pi(35),pi(75,3),1740,1990), 'Alignée dans TQ1 (0 débord X) ; soudée en bas (16:C)'),
     'PL2': P('PL', 'Acier 40×3', 'Platine droite (soudée TQ1)', (375,415,pi(375),pi(415,3),1740,1990), 'Alignée dans TQ1 (0 débord X) ; soudée en bas (16:C)'),
     'PT': P('PT', 'CP Twin Okoumé CTBX 18', 'Plan de travail', (0,600,-920,250,882,900), 'Une pièce en L avec PTa'),
     'PTa': P('PT', 'CP Twin Okoumé CTBX 18', 'Avancée du plan', (450,600,250,300,882,900), 'Contre le chant de M4 (W1/W2)'),
     'L7': P('LL', 'Sapin 45×27 plat', 'Lisse arrière du plan', (0,45,-950,223,855,882), 'Vis dans MC1 et MC2 ; encoche dans la cloison SDB'),
-    'Tv4': P('Tv', 'Sapin 27×45 sur chant', 'Rail avant du plan', (573,600,-920,300,837,882), 'Appui à Y 300 : pied AP2 ; bute sur Ta14 (positionnement)'),
+    'Tv4': P('Tv', 'Sapin 27×45 sur chant', 'Rail avant du plan', (558,585,-920,300,837,882), 'Reculé 15mm (façade affleurante X 600) ; appui AP2 ; bute sur Ta14'),
     'Tv5': P('Tv', 'Sapin 27×45 plat', 'Reprise sous J8/J9', (435,462,63,223,855,882), '3:A : sous J8/J9, en butée sur Tv6, jeu 37mm frigo'),
-    'AP1': P('Tv', 'Sapin 27×45', 'Pied avant côté évier/frigo', (555,600,-377,-350,0,837), '3:A : sous Tv4, niche frigo 600mm (Y −350)'),
-    'AP2': P('Tv', 'Sapin 27×45', 'Pied sous Tv4', (555,600,263,290,0,837), 'D07 + 3:A : équerre/vis haut sous Tv4, pion + colle MS bas'),
-    'AP3': P('Tv', 'Sapin 27×45', 'Pied avant côté cloison SDB', (555,600,-920,-893,0,837), '3:A : cadre cuisine autoportant (D16)'),
+    'AP1': P('Tv', 'Sapin 27×45', 'Pied avant côté évier/frigo', (540,585,-377,-350,0,837), 'Reculé 15mm (façade affleurante X 600) ; niche frigo 600mm'),
+    'AP2': P('Tv', 'Sapin 27×45', 'Pied sous Tv4', (540,585,263,290,0,837), 'Reculé 15mm sous Tv4 (masqué par FAP2)'),
+    'AP3': P('Tv', 'Sapin 27×45', 'Pied avant côté cloison SDB', (540,585,-920,-893,0,837), 'Reculé 15mm (façade affleurante X 600)'),
     'AP4': P('Tv', 'Sapin 27×45', 'Pied arrière sous L7', (0,27,-920,-875,0,855), '3:A : calé contre pare-vapeur sans le percer'),
     'Tv6': P('Tv', 'Sapin ≈ 27×27', 'Appui du plan sur CL2', (0,435,223,250,855,882), 'Collé et vissé sur CL2'),
+    'PEv': P('PP', 'CP peuplier 15', 'Porte meuble sous évier', (585,600,-918,-354,70,880), 'Affleurante X 600 ; charnières Ø35 côté frigo (Y −354, jeu 4mm)'),
+    'BTv': P('PP', 'CP peuplier 15', 'Bandeau avant (cache Tv4)', (585,600,-350,250,837,882), 'Affleurant X 600 ; masque Tv4 au-dessus du frigo (jeu 19mm intact)'),
+    'FAP2': P('PP', 'CP peuplier 15', 'Fileur vertical (cache AP2)', (585,600,250,300,0,882), 'Affleurant X 600 ; ferme l\'interstice 50mm escalier/frigo'),
+    'JEv': P('FN', 'CP marine 5', 'Joue séparation frigo/évier', (55,585,-382,-377,0,837), 'CP marine 5mm contre AP1 ; embases charnières traversant dans AP1'),
+    'FTk': P('FN', 'CP marine 5', 'Fond technique démontable (15 cm)', (145,150,-893,-382,0,650), 'CP marine 5mm à X 150 sous bac évier ; accès plomberie KC7'),
+    'PlEv': P('PS', 'CP 10', 'Plancher bas surélevé évier', (150,585,-893,-382,55,65), 'Surélevé Z 55–65 (435 × 511mm, CP 10mm) pour poubelle coulissante'),
+    'Plth': P('FN', 'CP marine 5', 'Plinthe basse sous évier', (585,590,-918,-354,0,70), 'CP marine 5mm en retrait 10mm sous PEv (ventilation frigo libre)'),
 }
 
 # Paires en contact ou faux positifs admis au contrôle de collision
 ADMIS = {frozenset(p) for p in (("CL2", "FM2"), ("E3", "CL2"), ("E4", "CL2"), ("M5", "J6"), ("M5", "J7"), ("TQ1", "PL1"), ("TQ1", "PL2"))}
-# Pièces sans effet dans la zone du plan (convention de comptage : 95 avec, 93 sans après ajout de Ta15–Ta18, FN4, J10/J10b/J10h)
+# Pièces sans effet dans la zone du plan (convention de comptage : 102 avec, 100 sans après ajout meuble évier affleurant)
 PLATINES = ("PL1", "PL2")
 ENVIRONNEMENT = ("FRIGO", "CT1", "CT2", "CT3")        # frigo + enveloppes de caisses de tiroirs
-PLAN_DE_TRAVAIL = ("PT", "PTa", "L7", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4")
+PLAN_DE_TRAVAIL = ("PT", "PTa", "L7", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4", "PEv", "BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth")
 # Tringle de penderie (accessoire hors boîtes de découpe bois) : abaissée à Z 1015 (58,5mm libres sous Ta12/Ta13 avec M5 prolongée)
 TRINGLE = dict(diam=25, x=(27, 435), y=620, z=1015, support="2 brides latérales / supports suspendus sous M5")
-# Non géométrisés (OUVERT) : façades/charnières du meuble cuisine (KC4, KC6)
+# Meuble cuisine affleurant (27/12) : porte PEv + poubelle coulissante modélisés ; ouverts : charnières Ø35, crédence KC6
 
 # Évier (D15 reliquat + D19, relevé de Henri 19-20/12, VALIDÉ 20/12) : hors PIECES (le plan PT reste une boîte ; découpe et rainure = données)
 # Évier 757 × 450 posé sur le plan ; bac 437 côté cloison SDB, égouttoir (paillasse) 320 côté frigo ; profondeur du bac 250, paillasse sans profondeur.
@@ -231,7 +239,7 @@ ANCRES = {"V5": "A:1.1", "V8": "A:1.1", "V14": "A:1.1", "V24": "A:2.1", "V10": "
           "V3": "C:2.1", "V6": "C:2.1", "V9": "C:2.1", "V11": "C:2.1", "V21": "C:2.1", "V25": "A:3.1",
           "V1": "A:3.2", "V2": "A:3.2", "V4": "A:3.2", "V7": "A:3.2", "V16": "A:4.1", "V17": "A:4.1", "V18": "A:4.1",
           "V19": "A:4.1", "V20": "A:4.1", "V23": "A:4.1", "V26": "D:1.1", "V22": "C:3.1", "V15": "C:3.4"}
-# Tiroirs (caisses) : enveloppes CT1-CT3 ; pièces indicatives (2 flancs, arrière, fond) — épaisseurs hypothèses
+# Tiroirs (caisses) : enveloppes CT1-CT3 ; pièces de caisse (2 flancs, arrière en CP 10, fond en CP marine 5)
 
 def collisions():
     """(nb de boîtes, collisions hors paires admises) ; recouvrement strictement positif sur les 3 axes"""
@@ -243,10 +251,10 @@ def collisions():
     return len(B), bad
 
 def tiroirs():
-    """12 pièces de caisses de tiroir (indicatif, déduites des enveloppes CT1-CT3 ; épaisseurs = hypothèses)"""
+    """12 pièces de caisses de tiroir (déduites des enveloppes CT1-CT3 : flancs/arrière CP 10, fonds CP marine 5)"""
     out = []
     for i, ct in enumerate(("CT1", "CT2", "CT3"), 1):
         x0, x1, y0, y1, z0, z1 = PIECES[ct].box; h = z1 - z0
-        out += [(f"T{i}-flanc a", "CP 12 (hyp.)", "Flanc de caisse", (y1 - y0, h, 12)), (f"T{i}-flanc b", "CP 12 (hyp.)", "Flanc de caisse", (y1 - y0, h, 12)),
-                (f"T{i}-arrière", "CP 12 (hyp.)", "Arrière de caisse", (x1 - x0 - 24, h, 12)), (f"T{i}-fond", "CP 6 (hyp.)", "Fond de caisse", (y1 - y0, x1 - x0, 6))]
+        out += [(f"T{i}-flanc a", "CP 10", "Flanc de caisse", (y1 - y0, h, 10)), (f"T{i}-flanc b", "CP 10", "Flanc de caisse", (y1 - y0, h, 10)),
+                (f"T{i}-arrière", "CP 10", "Arrière de caisse", (x1 - x0 - 20, h, 10)), (f"T{i}-fond", "CP marine 5", "Fond de caisse", (y1 - y0, x1 - x0, 5))]
     return out

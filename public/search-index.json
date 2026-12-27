@@ -1,9 +1,9 @@
 {
-  "edition": "15",
+  "edition": "15.1",
   "version": 15,
-  "totalPages": 73,
-  "boxesTotal": 95,
-  "boxesNoPlatines": 93,
+  "totalPages": 77,
+  "boxesTotal": 102,
+  "boxesNoPlatines": 100,
   "chapters": [
     {
       "ref": "0c",
@@ -204,6 +204,15 @@
       "pageCount": 1
     },
     {
+      "ref": "A:4.5",
+      "title": "Détail porte PEv, charnières et poubelle",
+      "docId": "A",
+      "docName": "Plans et légendes",
+      "page": 23,
+      "endPage": 23,
+      "pageCount": 1
+    },
+    {
       "ref": "0c",
       "title": "Couverture",
       "docId": "B",
@@ -245,39 +254,12 @@
       "docId": "B",
       "docName": "Débit et achats",
       "page": 10,
-      "endPage": 10,
-      "pageCount": 1
+      "endPage": 13,
+      "pageCount": 4
     },
     {
       "ref": "B:2.2",
       "title": "Débit : tasseaux et acier",
-      "docId": "B",
-      "docName": "Débit et achats",
-      "page": 11,
-      "endPage": 11,
-      "pageCount": 1
-    },
-    {
-      "ref": "B:2.3",
-      "title": "Fournitures et quincaillerie",
-      "docId": "B",
-      "docName": "Débit et achats",
-      "page": 12,
-      "endPage": 12,
-      "pageCount": 1
-    },
-    {
-      "ref": "B:2.4",
-      "title": "Outillage requis",
-      "docId": "B",
-      "docName": "Débit et achats",
-      "page": 13,
-      "endPage": 13,
-      "pageCount": 1
-    },
-    {
-      "ref": "B:2.5",
-      "title": "Découpes dans le plan de travail",
       "docId": "B",
       "docName": "Débit et achats",
       "page": 14,
@@ -285,21 +267,48 @@
       "pageCount": 1
     },
     {
+      "ref": "B:2.3",
+      "title": "Fournitures et quincaillerie",
+      "docId": "B",
+      "docName": "Débit et achats",
+      "page": 15,
+      "endPage": 15,
+      "pageCount": 1
+    },
+    {
+      "ref": "B:2.4",
+      "title": "Outillage requis",
+      "docId": "B",
+      "docName": "Débit et achats",
+      "page": 16,
+      "endPage": 16,
+      "pageCount": 1
+    },
+    {
+      "ref": "B:2.5",
+      "title": "Découpes dans le plan de travail",
+      "docId": "B",
+      "docName": "Débit et achats",
+      "page": 17,
+      "endPage": 17,
+      "pageCount": 1
+    },
+    {
       "ref": "B:3.1",
       "title": "Calepinage des panneaux",
       "docId": "B",
       "docName": "Débit et achats",
-      "page": 15,
-      "endPage": 19,
-      "pageCount": 5
+      "page": 18,
+      "endPage": 20,
+      "pageCount": 3
     },
     {
       "ref": "B:3.2",
       "title": "Calepinage des tasseaux",
       "docId": "B",
       "docName": "Débit et achats",
-      "page": 20,
-      "endPage": 21,
+      "page": 21,
+      "endPage": 22,
       "pageCount": 2
     },
     {
@@ -307,8 +316,8 @@
       "title": "Atelier : joue J6 et fenêtre N5",
       "docId": "B",
       "docName": "Débit et achats",
-      "page": 22,
-      "endPage": 22,
+      "page": 23,
+      "endPage": 23,
       "pageCount": 1
     },
     {
@@ -316,8 +325,8 @@
       "title": "Atelier : pièces obliques",
       "docId": "B",
       "docName": "Débit et achats",
-      "page": 23,
-      "endPage": 23,
+      "page": 24,
+      "endPage": 24,
       "pageCount": 1
     },
     {
@@ -325,8 +334,8 @@
       "title": "Atelier : pièces entaillées",
       "docId": "B",
       "docName": "Débit et achats",
-      "page": 24,
-      "endPage": 24,
+      "page": 25,
+      "endPage": 25,
       "pageCount": 1
     },
     {
@@ -334,8 +343,8 @@
       "title": "Atelier : détails d'assemblage",
       "docId": "B",
       "docName": "Débit et achats",
-      "page": 25,
-      "endPage": 25,
+      "page": 26,
+      "endPage": 26,
       "pageCount": 1
     },
     {
@@ -343,8 +352,17 @@
       "title": "Atelier : cornière TQ1, PL1/PL2 et E5",
       "docId": "B",
       "docName": "Débit et achats",
-      "page": 26,
-      "endPage": 26,
+      "page": 27,
+      "endPage": 27,
+      "pageCount": 1
+    },
+    {
+      "ref": "B:4.6",
+      "title": "Atelier : joue murale J10b et J10+J10h",
+      "docId": "B",
+      "docName": "Débit et achats",
+      "page": 28,
+      "endPage": 28,
       "pageCount": 1
     },
     {
@@ -488,16 +506,16 @@
       "docId": "C",
       "docName": "Fabrication et pose",
       "page": 16,
-      "endPage": 16,
-      "pageCount": 1
+      "endPage": 17,
+      "pageCount": 2
     },
     {
       "ref": "C:3.5",
       "title": "Conseils de chantier et contrôles finaux",
       "docId": "C",
       "docName": "Fabrication et pose",
-      "page": 17,
-      "endPage": 17,
+      "page": 18,
+      "endPage": 18,
       "pageCount": 1
     },
     {
@@ -665,7 +683,7 @@
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 18,
           "ref": "B:3.1"
         }
       ]
@@ -717,7 +735,7 @@
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 18,
           "ref": "B:3.1"
         },
         {
@@ -892,9 +910,9 @@
           "ref": "A:3.1"
         },
         {
-          "docId": "B",
-          "page": 15,
-          "ref": "B:3.1"
+          "docId": "A",
+          "page": 23,
+          "ref": "A:4.5"
         }
       ]
     },
@@ -945,7 +963,7 @@
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 18,
           "ref": "B:3.1"
         },
         {
@@ -1018,8 +1036,8 @@
       "mat": "CP peuplier 15",
       "desc": "Joue",
       "role": "Joue sous E2 et M3, côté Y 300",
-      "dims": "627 × 388 × 15 mm",
-      "x": "450–838",
+      "dims": "627 × 390 × 15 mm",
+      "x": "450–840",
       "y": "300–315",
       "z": "27–654",
       "tablePage": {
@@ -1039,7 +1057,7 @@
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 18,
           "ref": "B:3.1"
         },
         {
@@ -1052,11 +1070,11 @@
     {
       "id": "CM1",
       "grp": "CM",
-      "mat": "CP 12",
+      "mat": "CP marine 5",
       "desc": "Contremarche / cloison",
-      "role": "",
-      "dims": "550 × 204 × 12 mm",
-      "x": "1238–1250",
+      "role": "CP marine 5mm (chutes en stock, 27/12)",
+      "dims": "550 × 204 × 5 mm",
+      "x": "1245–1250",
       "y": "300–850",
       "z": "0–204",
       "tablePage": {
@@ -1081,13 +1099,18 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
           "docId": "C",
           "page": 8,
           "ref": "C:1.5"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
         },
         {
           "docId": "C",
@@ -1099,11 +1122,11 @@
     {
       "id": "CM2",
       "grp": "CM",
-      "mat": "CP 12",
+      "mat": "CP 10",
       "desc": "Contremarche / cloison",
-      "role": "",
-      "dims": "550 × 402 × 12 mm",
-      "x": "1038–1050",
+      "role": "Passée en CP 10mm (27/12)",
+      "dims": "550 × 402 × 10 mm",
+      "x": "1040–1050",
       "y": "300–850",
       "z": "27–429",
       "tablePage": {
@@ -1128,7 +1151,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
@@ -1141,11 +1164,11 @@
     {
       "id": "CM3",
       "grp": "CM",
-      "mat": "CP 12",
+      "mat": "CP 10",
       "desc": "Contremarche / cloison",
-      "role": "",
-      "dims": "627 × 550 × 12 mm",
-      "x": "838–850",
+      "role": "CP 10mm (27/12) ; vis coulisses ≤ 10mm",
+      "dims": "627 × 550 × 10 mm",
+      "x": "840–850",
       "y": "300–850",
       "z": "27–654",
       "tablePage": {
@@ -1165,17 +1188,22 @@
         },
         {
           "docId": "A",
+          "page": 15,
+          "ref": "A:3.1"
+        },
+        {
+          "docId": "A",
           "page": 16,
           "ref": "A:3.2"
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 25,
+          "page": 26,
           "ref": "B:4.4"
         },
         {
@@ -1193,13 +1221,13 @@
     {
       "id": "CM4",
       "grp": "CM",
-      "mat": "CP 12",
+      "mat": "CP marine 5",
       "desc": "Contremarche / cloison",
-      "role": "",
-      "dims": "550 × 213 × 12 mm",
-      "x": "638–650",
+      "role": "CP marine 5mm (chutes en stock, 27/12)",
+      "dims": "550 × 215 × 5 mm",
+      "x": "645–650",
       "y": "300–850",
-      "z": "666–879",
+      "z": "664–879",
       "tablePage": {
         "docId": "B",
         "page": 4
@@ -1222,13 +1250,18 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
           "docId": "C",
           "page": 8,
           "ref": "C:1.5"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
         },
         {
           "docId": "C",
@@ -1240,13 +1273,13 @@
     {
       "id": "E1",
       "grp": "E",
-      "mat": "CP 12",
+      "mat": "CP 10",
       "desc": "Étagère",
-      "role": "Plancher de niche N3 (toit de N2)",
-      "dims": "550 × 188 × 12 mm",
-      "x": "850–1038",
+      "role": "Plancher de niche N3 (toit de N2), CP 10mm",
+      "dims": "550 × 190 × 10 mm",
+      "x": "850–1040",
       "y": "300–850",
-      "z": "228–240",
+      "z": "230–240",
       "tablePage": {
         "docId": "B",
         "page": 5
@@ -1259,7 +1292,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
@@ -1277,13 +1310,13 @@
     {
       "id": "E2",
       "grp": "E",
-      "mat": "CP 12",
+      "mat": "CP 10",
       "desc": "Étagère",
-      "role": "Plancher de niche N4",
-      "dims": "550 × 200 × 12 mm",
+      "role": "Plancher de niche N4, CP 10mm",
+      "dims": "550 × 200 × 10 mm",
       "x": "450–650",
       "y": "300–850",
-      "z": "654–666",
+      "z": "654–664",
       "tablePage": {
         "docId": "B",
         "page": 5
@@ -1301,7 +1334,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
@@ -1319,13 +1352,13 @@
     {
       "id": "E7",
       "grp": "E",
-      "mat": "P9",
+      "mat": "CP 10",
       "desc": "Plancher de niche",
-      "role": "Plancher N1 / N2",
-      "dims": "550 × 188 × 9 mm",
+      "role": "Plancher N1, CP 10mm (renforcé 9→10)",
+      "dims": "550 × 188 × 10 mm",
       "x": "1050–1238",
       "y": "300–850",
-      "z": "27–36",
+      "z": "27–37",
       "tablePage": {
         "docId": "B",
         "page": 5
@@ -1338,7 +1371,7 @@
         },
         {
           "docId": "B",
-          "page": 17,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
@@ -1361,13 +1394,13 @@
     {
       "id": "E8",
       "grp": "E",
-      "mat": "P9",
+      "mat": "CP 10",
       "desc": "Plancher de niche",
-      "role": "Plancher N1 / N2",
-      "dims": "550 × 188 × 9 mm",
-      "x": "850–1038",
+      "role": "Plancher N2, CP 10mm (renforcé 9→10)",
+      "dims": "550 × 190 × 10 mm",
+      "x": "850–1040",
       "y": "300–850",
-      "z": "27–36",
+      "z": "27–37",
       "tablePage": {
         "docId": "B",
         "page": 5
@@ -1380,7 +1413,7 @@
         },
         {
           "docId": "B",
-          "page": 17,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
@@ -1403,13 +1436,13 @@
     {
       "id": "CI1",
       "grp": "CI",
-      "mat": "CP 12",
+      "mat": "CP marine 5",
       "desc": "Cloison intermédiaire de niche",
-      "role": "Une par niche",
-      "dims": "188 × 168 × 12 mm",
+      "role": "Une par niche — CP marine 5mm",
+      "dims": "188 × 167 × 5 mm",
       "x": "1050–1238",
-      "y": "569–581",
-      "z": "36–204",
+      "y": "569–574",
+      "z": "37–204",
       "tablePage": {
         "docId": "B",
         "page": 5
@@ -1422,8 +1455,13 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 19,
           "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
         },
         {
           "docId": "C",
@@ -1435,13 +1473,13 @@
     {
       "id": "CI2",
       "grp": "CI",
-      "mat": "CP 12",
+      "mat": "CP marine 5",
       "desc": "Cloison intermédiaire de niche",
-      "role": "Une par niche",
-      "dims": "192 × 188 × 12 mm",
-      "x": "850–1038",
-      "y": "569–581",
-      "z": "36–228",
+      "role": "Une par niche — CP marine 5mm",
+      "dims": "193 × 190 × 5 mm",
+      "x": "850–1040",
+      "y": "569–574",
+      "z": "37–230",
       "tablePage": {
         "docId": "B",
         "page": 5
@@ -1454,7 +1492,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 19,
           "ref": "B:3.1"
         }
       ]
@@ -1462,12 +1500,12 @@
     {
       "id": "CI3",
       "grp": "CI",
-      "mat": "CP 12",
+      "mat": "CP marine 5",
       "desc": "Cloison intermédiaire de niche",
-      "role": "Une par niche",
-      "dims": "189 × 188 × 12 mm",
-      "x": "850–1038",
-      "y": "569–581",
+      "role": "Une par niche — CP marine 5mm",
+      "dims": "190 × 189 × 5 mm",
+      "x": "850–1040",
+      "y": "569–574",
       "z": "240–429",
       "tablePage": {
         "docId": "B",
@@ -1481,7 +1519,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 19,
           "ref": "B:3.1"
         }
       ]
@@ -1489,13 +1527,13 @@
     {
       "id": "CI4",
       "grp": "CI",
-      "mat": "CP 12",
+      "mat": "CP marine 5",
       "desc": "Cloison intermédiaire de niche",
-      "role": "Une par niche",
-      "dims": "213 × 188 × 12 mm",
+      "role": "Une par niche — CP marine 5mm",
+      "dims": "215 × 188 × 5 mm",
       "x": "450–638",
-      "y": "569–581",
-      "z": "666–879",
+      "y": "569–574",
+      "z": "664–879",
       "tablePage": {
         "docId": "B",
         "page": 5
@@ -1513,8 +1551,13 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 19,
           "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
         },
         {
           "docId": "C",
@@ -1529,8 +1572,8 @@
       "mat": "CP peuplier 15",
       "desc": "Façade de tiroir",
       "role": "",
-      "dims": "384 × 215 × 15 mm",
-      "x": "452–836",
+      "dims": "386 × 215 × 15 mm",
+      "x": "452–838",
       "y": "835–850",
       "z": "30–245",
       "tablePage": {
@@ -1560,23 +1603,23 @@
         },
         {
           "docId": "B",
-          "page": 12,
-          "ref": "B:2.3"
-        },
-        {
-          "docId": "B",
           "page": 15,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 16,
-          "ref": "B:3.1"
+          "ref": "B:2.3"
         },
         {
           "docId": "B",
           "page": 19,
           "ref": "B:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 20,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
         }
       ]
     },
@@ -1586,8 +1629,8 @@
       "mat": "CP peuplier 15",
       "desc": "Façade de tiroir",
       "role": "",
-      "dims": "384 × 215 × 15 mm",
-      "x": "452–836",
+      "dims": "386 × 215 × 15 mm",
+      "x": "452–838",
       "y": "835–850",
       "z": "248–463",
       "tablePage": {
@@ -1612,17 +1655,12 @@
         },
         {
           "docId": "B",
-          "page": 15,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 16,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
           "page": 19,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 20,
           "ref": "B:3.1"
         }
       ]
@@ -1633,8 +1671,8 @@
       "mat": "CP peuplier 15",
       "desc": "Façade de tiroir",
       "role": "",
-      "dims": "384 × 185 × 15 mm",
-      "x": "452–836",
+      "dims": "386 × 185 × 15 mm",
+      "x": "452–838",
       "y": "835–850",
       "z": "466–651",
       "tablePage": {
@@ -1664,22 +1702,22 @@
         },
         {
           "docId": "B",
-          "page": 12,
-          "ref": "B:2.3"
+          "page": 11,
+          "ref": "B:2.1"
         },
         {
           "docId": "B",
           "page": 15,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 17,
-          "ref": "B:3.1"
+          "ref": "B:2.3"
         },
         {
           "docId": "B",
           "page": 19,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 20,
           "ref": "B:3.1"
         }
       ]
@@ -1721,12 +1759,12 @@
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 25,
+          "page": 26,
           "ref": "B:4.4"
         },
         {
@@ -1877,12 +1915,12 @@
     {
       "id": "CM7",
       "grp": "CM",
-      "mat": "CP 12",
+      "mat": "CP 10",
       "desc": "Contremarche / cloison",
-      "role": "Repose sur M5 prolongée (Z 1125)",
-      "dims": "435 × 429 × 12 mm",
+      "role": "CP 10mm ; repose sur M5 prolongée (Z 1125)",
+      "dims": "435 × 429 × 10 mm",
       "x": "0–435",
-      "y": "363–375",
+      "y": "365–375",
       "z": "1125–1554",
       "tablePage": {
         "docId": "B",
@@ -1906,7 +1944,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
@@ -1924,12 +1962,12 @@
     {
       "id": "CM6",
       "grp": "CM",
-      "mat": "CP 12",
+      "mat": "CP marine 5",
       "desc": "Contremarche / cloison",
-      "role": "Pièce unique (CM6b supprimée), repose sur M5 à Z 1125",
-      "dims": "435 × 204 × 12 mm",
+      "role": "Pièce unique CP marine 5mm (CM6b supprimée), repose sur M5 à Z 1125",
+      "dims": "435 × 204 × 5 mm",
       "x": "0–435",
-      "y": "550–562",
+      "y": "558–562",
       "z": "1125–1329",
       "tablePage": {
         "docId": "B",
@@ -1953,26 +1991,31 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
           "docId": "C",
           "page": 9,
           "ref": "C:1.6"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
         }
       ]
     },
     {
       "id": "FN4",
       "grp": "FN",
-      "mat": "P6",
+      "mat": "CP marine 5",
       "desc": "Fond de N4 (côté cuisine)",
-      "role": "Collé D3 sur 4 bords (E2, J7, CM4, Ta14), sans vis ; ferme N4 côté frigo",
-      "dims": "195 × 188 × 6 mm",
+      "role": "CP marine 5mm collé D3 sur 4 bords (E2, J7, CM4, Ta14) ; ferme N4 côté frigo",
+      "dims": "197 × 188 × 5 mm",
       "x": "450–638",
-      "y": "300–306",
-      "z": "666–861",
+      "y": "300–305",
+      "z": "664–861",
       "tablePage": {
         "docId": "B",
         "page": 5
@@ -1995,13 +2038,18 @@
         },
         {
           "docId": "B",
-          "page": 18,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 25,
+          "page": 26,
           "ref": "B:4.4"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
         },
         {
           "docId": "C",
@@ -2013,11 +2061,11 @@
     {
       "id": "FN5",
       "grp": "FN",
-      "mat": "P6",
+      "mat": "CP marine 5",
       "desc": "Fond de N5",
-      "role": "Collé D3, sans vis ; repose sur M5 à Z 1125",
-      "dims": "175.5 × 159 × 6 mm",
-      "x": "21–27",
+      "role": "CP marine 5mm collé D3, sans vis ; repose sur M5 à Z 1125",
+      "dims": "175.5 × 159 × 5 mm",
+      "x": "22–27",
       "y": "375–550",
       "z": "1125–1284",
       "tablePage": {
@@ -2027,8 +2075,13 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 18,
+          "page": 19,
           "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
         }
       ]
     },
@@ -2064,12 +2117,12 @@
         },
         {
           "docId": "B",
-          "page": 12,
+          "page": 15,
           "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
@@ -2092,13 +2145,13 @@
     {
       "id": "PS",
       "grp": "PS",
-      "mat": "P9",
+      "mat": "CP 10",
       "desc": "Plancher de penderie",
-      "role": "Échancrure pour FM3 (PS + PSb)",
-      "dims": "540 × 435 × 9 mm",
+      "role": "Échancrure pour FM3 (PS + PSb), CP 10mm",
+      "dims": "540 × 435 × 10 mm",
       "x": "0–435",
       "y": "265–805",
-      "z": "27–36",
+      "z": "27–37",
       "tablePage": {
         "docId": "B",
         "page": 4
@@ -2111,17 +2164,17 @@
         },
         {
           "docId": "B",
-          "page": 13,
+          "page": 16,
           "ref": "B:2.4"
         },
         {
           "docId": "B",
-          "page": 17,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 24,
+          "page": 25,
           "ref": "B:4.3"
         },
         {
@@ -2257,11 +2310,11 @@
     {
       "id": "J10b",
       "grp": "J",
-      "mat": "CP peuplier 15",
+      "mat": "CP marine 5",
       "desc": "Joue murale basse (sous FM2)",
-      "role": "Calée entre PT (Z 900) et FM2 (Z 975), contre CL2 (Y 250)",
-      "dims": "244 × 75 × 15 mm",
-      "x": "0–15",
+      "role": "CP marine 5mm calée entre PT (Z 900) et FM2 (Z 975), contre CL2 (Y 250)",
+      "dims": "244 × 75 × 5 mm",
+      "x": "0–5",
       "y": "6–250",
       "z": "900–975",
       "tablePage": {
@@ -2269,6 +2322,11 @@
         "page": 7
       },
       "planPages": [
+        {
+          "docId": "A",
+          "page": 6,
+          "ref": "A:1.3"
+        },
         {
           "docId": "A",
           "page": 9,
@@ -2281,8 +2339,13 @@
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 19,
           "ref": "B:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 28,
+          "ref": "B:4.6"
         },
         {
           "docId": "C",
@@ -2304,11 +2367,11 @@
     {
       "id": "J10",
       "grp": "J",
-      "mat": "CP peuplier 15",
+      "mat": "CP marine 5",
       "desc": "Joue murale C7–C8 (au-dessus FM2)",
-      "role": "Fixée sur FM2/TR3 (côté ossature) et CL2 ; porte E3–E5 via Ta17/Ta18/Ta6 ; pièce unique avec J10h",
-      "dims": "509 × 244 × 15 mm",
-      "x": "0–15",
+      "role": "CP marine 5mm ; taquets Ta17/Ta18/Ta6 collés D3 + vissés par l'arrière avant pose ; pièce unique avec J10h",
+      "dims": "509 × 244 × 5 mm",
+      "x": "0–5",
       "y": "6–250",
       "z": "1045–1554",
       "tablePage": {
@@ -2316,6 +2379,11 @@
         "page": 7
       },
       "planPages": [
+        {
+          "docId": "A",
+          "page": 6,
+          "ref": "A:1.3"
+        },
         {
           "docId": "A",
           "page": 9,
@@ -2332,40 +2400,35 @@
           "ref": "A:3.1"
         },
         {
-          "docId": "A",
-          "page": 16,
-          "ref": "A:3.2"
-        },
-        {
           "docId": "B",
-          "page": 15,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 23,
+          "page": 24,
           "ref": "B:4.2"
+        },
+        {
+          "docId": "B",
+          "page": 28,
+          "ref": "B:4.6"
         },
         {
           "docId": "C",
           "page": 8,
           "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 13,
-          "ref": "C:3.1"
         }
       ]
     },
     {
       "id": "J10h",
       "grp": "J",
-      "mat": "CP peuplier 15",
+      "mat": "CP marine 5",
       "desc": "Joue murale haute (sous M8)",
-      "role": "Prolongement en gradin de J10 jusqu'à M8 (Z 1779) ; 15mm libres avant TQ1",
-      "dims": "225 × 181.5 × 15 mm",
-      "x": "0–15",
+      "role": "CP marine 5mm, prolongement en gradin de J10 jusqu'à M8 (Z 1779) ; 25mm libres avant TQ1",
+      "dims": "225 × 181.5 × 5 mm",
+      "x": "0–5",
       "y": "6–188",
       "z": "1554–1779",
       "tablePage": {
@@ -2373,6 +2436,11 @@
         "page": 7
       },
       "planPages": [
+        {
+          "docId": "A",
+          "page": 6,
+          "ref": "A:1.3"
+        },
         {
           "docId": "A",
           "page": 9,
@@ -2385,8 +2453,18 @@
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 19,
           "ref": "B:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 27,
+          "ref": "B:4.5"
+        },
+        {
+          "docId": "B",
+          "page": 28,
+          "ref": "B:4.6"
         },
         {
           "docId": "C",
@@ -2403,13 +2481,13 @@
     {
       "id": "E3",
       "grp": "E",
-      "mat": "CP 12",
+      "mat": "CP 10",
       "desc": "Étagère",
-      "role": "Coupée au nez (Π+3), entre J10 et J6, prolongée à Y 363 (encoches CL2 30×15) ; ferme la penderie",
-      "dims": "420 × 301.362 × 12 mm",
-      "x": "15–435",
+      "role": "CP 10mm, 430mm (Π+3), entre J10 et J6, encoches CL2 40×15 et 30×15",
+      "dims": "430 × 301.362 × 10 mm",
+      "x": "5–435",
       "y": "62–363",
-      "z": "1110–1122",
+      "z": "1110–1120",
       "tablePage": {
         "docId": "B",
         "page": 7
@@ -2442,17 +2520,17 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 23,
+          "page": 24,
           "ref": "B:4.2"
         },
         {
           "docId": "B",
-          "page": 24,
+          "page": 25,
           "ref": "B:4.3"
         }
       ]
@@ -2460,13 +2538,13 @@
     {
       "id": "E4",
       "grp": "E",
-      "mat": "CP 12",
+      "mat": "CP 10",
       "desc": "Étagère",
-      "role": "Coupée au nez (Π+3), entre J10 et J6, prolongée à Y 363 (rétrécie 360mm X 45–405 sur Y 250–363)",
-      "dims": "420 × 301.362 × 12 mm",
-      "x": "15–435",
-      "y": "62–363",
-      "z": "1332–1344",
+      "role": "CP 10mm, 430mm (Π+3), entre J10 et J6, languette 360mm X 45–405 sur Y 250–365",
+      "dims": "430 × 303.362 × 10 mm",
+      "x": "5–435",
+      "y": "62–365",
+      "z": "1332–1342",
       "tablePage": {
         "docId": "B",
         "page": 7
@@ -2499,17 +2577,17 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 23,
+          "page": 24,
           "ref": "B:4.2"
         },
         {
           "docId": "B",
-          "page": 24,
+          "page": 25,
           "ref": "B:4.3"
         }
       ]
@@ -2517,13 +2595,13 @@
     {
       "id": "E5",
       "grp": "E",
-      "mat": "CP 12",
+      "mat": "CP 10",
       "desc": "Étagère",
-      "role": "E3–E5 coupées au nez (Π+3), entre J10 et J6",
-      "dims": "420 × 125.862 × 12 mm",
-      "x": "15–435",
+      "role": "CP 10mm, 430mm (Π+3), entre J10 et J6",
+      "dims": "430 × 125.862 × 10 mm",
+      "x": "5–435",
       "y": "62–188",
-      "z": "1554–1566",
+      "z": "1554–1564",
       "tablePage": {
         "docId": "B",
         "page": 7
@@ -2551,36 +2629,36 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 23,
+          "page": 24,
           "ref": "B:4.2"
         },
         {
           "docId": "B",
-          "page": 26,
+          "page": 27,
           "ref": "B:4.5"
         },
         {
-          "docId": "C",
-          "page": 9,
-          "ref": "C:1.6"
+          "docId": "B",
+          "page": 28,
+          "ref": "B:4.6"
         }
       ]
     },
     {
       "id": "CM8",
       "grp": "CM",
-      "mat": "CP 12",
+      "mat": "CP marine 5",
       "desc": "Contremarche / cloison",
-      "role": "Entre J10h et J6",
-      "dims": "420 × 213 × 12 mm",
-      "x": "15–435",
-      "y": "176–188",
-      "z": "1566–1779",
+      "role": "CP marine 5mm, 430mm entre J10h et J6",
+      "dims": "430 × 215 × 5 mm",
+      "x": "5–435",
+      "y": "182–188",
+      "z": "1564–1779",
       "tablePage": {
         "docId": "B",
         "page": 7
@@ -2608,18 +2686,23 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 26,
+          "page": 27,
           "ref": "B:4.5"
         },
         {
           "docId": "C",
           "page": 9,
           "ref": "C:1.6"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:3.1"
         }
       ]
     },
@@ -2655,12 +2738,12 @@
         },
         {
           "docId": "B",
-          "page": 12,
+          "page": 15,
           "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -2707,7 +2790,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -2732,7 +2815,7 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.5"
         }
       ]
@@ -2769,7 +2852,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -2821,7 +2904,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -2868,12 +2951,12 @@
         },
         {
           "docId": "B",
-          "page": 12,
+          "page": 15,
           "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -2925,33 +3008,33 @@
         },
         {
           "docId": "B",
+          "page": 11,
+          "ref": "B:2.1"
+        },
+        {
+          "docId": "B",
           "page": 12,
+          "ref": "B:2.1"
+        },
+        {
+          "docId": "B",
+          "page": 13,
+          "ref": "B:2.1"
+        },
+        {
+          "docId": "B",
+          "page": 15,
           "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
           "docId": "C",
           "page": 7,
           "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 8,
-          "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 10,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 11,
-          "ref": "C:2.2"
         }
       ]
     },
@@ -2961,8 +3044,8 @@
       "mat": "Sapin 27×30",
       "desc": "Traverse de tiroir",
       "role": "Option A (jeu 3 sur T3)",
-      "dims": "388 × 30 × 27 mm",
-      "x": "450–838",
+      "dims": "390 × 30 × 27 mm",
+      "x": "450–840",
       "y": "808–835",
       "z": "624–654",
       "tablePage": {
@@ -2982,7 +3065,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3019,7 +3102,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3071,7 +3154,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3113,7 +3196,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3149,8 +3232,8 @@
       "mat": "Sapin 15×18",
       "desc": "Taquet",
       "role": "Porte E3, côté CL2 (entre J10 et J6)",
-      "dims": "420 × 18 × 15 mm",
-      "x": "15–435",
+      "dims": "430 × 18 × 15 mm",
+      "x": "5–435",
       "y": "235–250",
       "z": "1092–1110",
       "tablePage": {
@@ -3165,7 +3248,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3192,7 +3275,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3208,8 +3291,8 @@
       "mat": "Sapin 15×18",
       "desc": "Taquet",
       "role": "Porte E4, côté CL2 (entre J10 et J6)",
-      "dims": "420 × 18 × 15 mm",
-      "x": "15–435",
+      "dims": "430 × 18 × 15 mm",
+      "x": "5–435",
       "y": "235–250",
       "z": "1314–1332",
       "tablePage": {
@@ -3224,7 +3307,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3256,7 +3339,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 21,
+          "page": 22,
           "ref": "B:3.2"
         },
         {
@@ -3288,7 +3371,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         }
       ]
@@ -3298,9 +3381,9 @@
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet",
-      "role": "Porte E5, côté J10",
+      "role": "Porte E5, côté J10 (collé D3 + vissé arrière)",
       "dims": "179.5 × 18 × 18 mm",
-      "x": "15–33",
+      "x": "5–23",
       "y": "8–188",
       "z": "1536–1554",
       "tablePage": {
@@ -3310,8 +3393,13 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 28,
+          "ref": "B:4.6"
         },
         {
           "docId": "C",
@@ -3342,7 +3430,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3369,7 +3457,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         }
       ]
@@ -3391,7 +3479,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3418,7 +3506,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         }
       ]
@@ -3440,7 +3528,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3467,7 +3555,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         }
       ]
@@ -3489,7 +3577,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3521,7 +3609,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3553,12 +3641,12 @@
         },
         {
           "docId": "B",
-          "page": 12,
+          "page": 15,
           "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3590,12 +3678,12 @@
         },
         {
           "docId": "B",
-          "page": 12,
+          "page": 15,
           "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 21,
+          "page": 22,
           "ref": "B:3.2"
         },
         {
@@ -3647,12 +3735,12 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
           "docId": "B",
-          "page": 25,
+          "page": 26,
           "ref": "B:4.4"
         },
         {
@@ -3667,9 +3755,9 @@
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet",
-      "role": "Appui arrière E3 (contre M5 à Y 363)",
-      "dims": "420 × 18 × 18 mm",
-      "x": "15–435",
+      "role": "Appui arrière E3 (430mm, contre M5 à Y 363)",
+      "dims": "430 × 18 × 18 mm",
+      "x": "5–435",
       "y": "345–363",
       "z": "1092–1110",
       "tablePage": {
@@ -3694,7 +3782,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3722,7 +3810,7 @@
       "role": "Appui arrière E4 sur CM7 (entre montants CL2)",
       "dims": "360 × 18 × 18 mm",
       "x": "45–405",
-      "y": "345–363",
+      "y": "347–365",
       "z": "1314–1332",
       "tablePage": {
         "docId": "B",
@@ -3746,7 +3834,7 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
@@ -3766,9 +3854,9 @@
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet",
-      "role": "Porte E3, côté J10",
+      "role": "Porte E3, côté J10 (collé D3 + vissé arrière)",
       "dims": "227 × 18 × 18 mm",
-      "x": "15–33",
+      "x": "5–23",
       "y": "8–235",
       "z": "1092–1110",
       "tablePage": {
@@ -3778,8 +3866,13 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 28,
+          "ref": "B:4.6"
         },
         {
           "docId": "C",
@@ -3803,9 +3896,9 @@
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet",
-      "role": "Porte E4, côté J10",
+      "role": "Porte E4, côté J10 (collé D3 + vissé arrière)",
       "dims": "227 × 18 × 18 mm",
-      "x": "15–33",
+      "x": "5–23",
       "y": "8–235",
       "z": "1314–1332",
       "tablePage": {
@@ -3815,8 +3908,13 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 28,
+          "ref": "B:4.6"
         },
         {
           "docId": "C",
@@ -3862,17 +3960,12 @@
         },
         {
           "docId": "B",
-          "page": 10,
-          "ref": "B:2.1"
-        },
-        {
-          "docId": "B",
-          "page": 12,
+          "page": 15,
           "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 21,
+          "page": 22,
           "ref": "B:3.2"
         },
         {
@@ -3889,6 +3982,11 @@
           "docId": "C",
           "page": 6,
           "ref": "C:1.3"
+        },
+        {
+          "docId": "C",
+          "page": 7,
+          "ref": "C:1.4"
         }
       ]
     },
@@ -3907,6 +4005,11 @@
         "page": 9
       },
       "planPages": [
+        {
+          "docId": "A",
+          "page": 6,
+          "ref": "A:1.3"
+        },
         {
           "docId": "A",
           "page": 9,
@@ -3934,17 +4037,12 @@
         },
         {
           "docId": "B",
-          "page": 10,
-          "ref": "B:2.1"
-        },
-        {
-          "docId": "B",
-          "page": 12,
+          "page": 15,
           "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 18,
           "ref": "B:3.1"
         }
       ]
@@ -3976,17 +4074,17 @@
         },
         {
           "docId": "B",
-          "page": 12,
+          "page": 15,
           "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
         },
         {
           "docId": "B",
-          "page": 24,
+          "page": 25,
           "ref": "B:4.3"
         },
         {
@@ -4142,7 +4240,7 @@
         },
         {
           "docId": "B",
-          "page": 25,
+          "page": 26,
           "ref": "B:4.4"
         },
         {
@@ -4162,7 +4260,7 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.5"
         }
       ]
@@ -4216,7 +4314,7 @@
         },
         {
           "docId": "B",
-          "page": 25,
+          "page": 26,
           "ref": "B:4.4"
         },
         {
@@ -4236,7 +4334,7 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.5"
         }
       ]
@@ -4244,13 +4342,13 @@
     {
       "id": "PSb",
       "grp": "PS",
-      "mat": "P9",
+      "mat": "CP 10",
       "desc": "Plancher de penderie",
-      "role": "Échancrure pour FM3 (PS + PSb)",
-      "dims": "408 × 30 × 9 mm",
+      "role": "Échancrure pour FM3 (PS + PSb), CP 10mm",
+      "dims": "408 × 30 × 10 mm",
       "x": "27–435",
       "y": "805–835",
-      "z": "27–36",
+      "z": "27–37",
       "tablePage": {
         "docId": "B",
         "page": 4
@@ -4263,7 +4361,7 @@
         },
         {
           "docId": "B",
-          "page": 17,
+          "page": 20,
           "ref": "B:3.1"
         },
         {
@@ -4439,8 +4537,8 @@
         },
         {
           "docId": "A",
-          "page": 20,
-          "ref": "A:4.2"
+          "page": 21,
+          "ref": "A:4.3"
         }
       ]
     },
@@ -4486,17 +4584,17 @@
         },
         {
           "docId": "B",
-          "page": 12,
+          "page": 15,
           "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 18,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 19,
           "ref": "B:3.1"
         }
       ]
@@ -4563,9 +4661,9 @@
       "grp": "Tv",
       "mat": "Sapin 27×45 sur chant",
       "desc": "Rail avant du plan",
-      "role": "Appui à Y 300 : pied AP2 ; bute sur Ta14 (positionnement)",
+      "role": "Reculé 15mm (façade affleurante X 600) ; appui AP2 ; bute sur Ta14",
       "dims": "1220 × 45 × 27 mm",
-      "x": "573–600",
+      "x": "558–585",
       "y": "-920–300",
       "z": "837–882",
       "tablePage": {
@@ -4573,6 +4671,11 @@
         "page": 9
       },
       "planPages": [
+        {
+          "docId": "A",
+          "page": 5,
+          "ref": "A:1.2"
+        },
         {
           "docId": "A",
           "page": 6,
@@ -4607,11 +4710,6 @@
           "docId": "A",
           "page": 19,
           "ref": "A:4.1"
-        },
-        {
-          "docId": "A",
-          "page": 20,
-          "ref": "A:4.2"
         }
       ]
     },
@@ -4657,7 +4755,7 @@
         },
         {
           "docId": "B",
-          "page": 21,
+          "page": 22,
           "ref": "B:3.2"
         },
         {
@@ -4677,9 +4775,9 @@
       "grp": "Tv",
       "mat": "Sapin 27×45",
       "desc": "Pied avant côté évier/frigo",
-      "role": "3:A : sous Tv4, niche frigo 600mm (Y −350)",
+      "role": "Reculé 15mm (façade affleurante X 600) ; niche frigo 600mm",
       "dims": "837 × 45 × 27 mm",
-      "x": "555–600",
+      "x": "540–585",
       "y": "-377–-350",
       "z": "0–837",
       "tablePage": {
@@ -4691,11 +4789,6 @@
           "docId": "A",
           "page": 4,
           "ref": "A:1.1"
-        },
-        {
-          "docId": "A",
-          "page": 6,
-          "ref": "A:1.3"
         },
         {
           "docId": "A",
@@ -4726,6 +4819,11 @@
           "docId": "A",
           "page": 22,
           "ref": "A:4.4"
+        },
+        {
+          "docId": "A",
+          "page": 23,
+          "ref": "A:4.5"
         }
       ]
     },
@@ -4734,9 +4832,9 @@
       "grp": "Tv",
       "mat": "Sapin 27×45",
       "desc": "Pied sous Tv4",
-      "role": "D07 + 3:A : équerre/vis haut sous Tv4, pion + colle MS bas",
+      "role": "Reculé 15mm sous Tv4 (masqué par FAP2)",
       "dims": "837 × 45 × 27 mm",
-      "x": "555–600",
+      "x": "540–585",
       "y": "263–290",
       "z": "0–837",
       "tablePage": {
@@ -4744,6 +4842,16 @@
         "page": 9
       },
       "planPages": [
+        {
+          "docId": "A",
+          "page": 5,
+          "ref": "A:1.2"
+        },
+        {
+          "docId": "A",
+          "page": 6,
+          "ref": "A:1.3"
+        },
         {
           "docId": "A",
           "page": 8,
@@ -4773,16 +4881,6 @@
           "docId": "A",
           "page": 20,
           "ref": "A:4.2"
-        },
-        {
-          "docId": "A",
-          "page": 22,
-          "ref": "A:4.4"
-        },
-        {
-          "docId": "B",
-          "page": 12,
-          "ref": "B:2.3"
         }
       ]
     },
@@ -4791,9 +4889,9 @@
       "grp": "Tv",
       "mat": "Sapin 27×45",
       "desc": "Pied avant côté cloison SDB",
-      "role": "3:A : cadre cuisine autoportant (D16)",
+      "role": "Reculé 15mm (façade affleurante X 600)",
       "dims": "837 × 45 × 27 mm",
-      "x": "555–600",
+      "x": "540–585",
       "y": "-920–-893",
       "z": "0–837",
       "tablePage": {
@@ -4805,11 +4903,6 @@
           "docId": "A",
           "page": 6,
           "ref": "A:1.3"
-        },
-        {
-          "docId": "A",
-          "page": 8,
-          "ref": "A:1.5"
         },
         {
           "docId": "A",
@@ -4840,6 +4933,11 @@
           "docId": "A",
           "page": 22,
           "ref": "A:4.4"
+        },
+        {
+          "docId": "A",
+          "page": 23,
+          "ref": "A:4.5"
         }
       ]
     },
@@ -4858,11 +4956,6 @@
         "page": 9
       },
       "planPages": [
-        {
-          "docId": "A",
-          "page": 4,
-          "ref": "A:1.1"
-        },
         {
           "docId": "A",
           "page": 6,
@@ -4895,8 +4988,13 @@
         },
         {
           "docId": "B",
-          "page": 20,
+          "page": 21,
           "ref": "B:3.2"
+        },
+        {
+          "docId": "C",
+          "page": 7,
+          "ref": "C:1.4"
         }
       ]
     },
@@ -4947,13 +5045,412 @@
         },
         {
           "docId": "B",
-          "page": 21,
+          "page": 22,
           "ref": "B:3.2"
         },
         {
           "docId": "C",
           "page": 9,
           "ref": "C:1.6"
+        }
+      ]
+    },
+    {
+      "id": "PEv",
+      "grp": "PP",
+      "mat": "CP peuplier 15",
+      "desc": "Porte meuble sous évier",
+      "role": "Affleurante X 600 ; charnières Ø35 côté frigo (Y −354, jeu 4mm)",
+      "dims": "810 × 564 × 15 mm",
+      "x": "585–600",
+      "y": "-918–-354",
+      "z": "70–880",
+      "tablePage": {
+        "docId": "B",
+        "page": 9
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 5,
+          "ref": "A:1.2"
+        },
+        {
+          "docId": "A",
+          "page": 6,
+          "ref": "A:1.3"
+        },
+        {
+          "docId": "A",
+          "page": 8,
+          "ref": "A:1.5"
+        },
+        {
+          "docId": "A",
+          "page": 9,
+          "ref": "A:1.6"
+        },
+        {
+          "docId": "A",
+          "page": 19,
+          "ref": "A:4.1"
+        },
+        {
+          "docId": "A",
+          "page": 20,
+          "ref": "A:4.2"
+        },
+        {
+          "docId": "A",
+          "page": 22,
+          "ref": "A:4.4"
+        },
+        {
+          "docId": "A",
+          "page": 23,
+          "ref": "A:4.5"
+        }
+      ]
+    },
+    {
+      "id": "BTv",
+      "grp": "PP",
+      "mat": "CP peuplier 15",
+      "desc": "Bandeau avant (cache Tv4)",
+      "role": "Affleurant X 600 ; masque Tv4 au-dessus du frigo (jeu 19mm intact)",
+      "dims": "600 × 45 × 15 mm",
+      "x": "585–600",
+      "y": "-350–250",
+      "z": "837–882",
+      "tablePage": {
+        "docId": "B",
+        "page": 9
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 5,
+          "ref": "A:1.2"
+        },
+        {
+          "docId": "A",
+          "page": 6,
+          "ref": "A:1.3"
+        },
+        {
+          "docId": "A",
+          "page": 8,
+          "ref": "A:1.5"
+        },
+        {
+          "docId": "A",
+          "page": 19,
+          "ref": "A:4.1"
+        },
+        {
+          "docId": "A",
+          "page": 20,
+          "ref": "A:4.2"
+        },
+        {
+          "docId": "A",
+          "page": 22,
+          "ref": "A:4.4"
+        },
+        {
+          "docId": "B",
+          "page": 18,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 8,
+          "ref": "C:1.5"
+        }
+      ]
+    },
+    {
+      "id": "FAP2",
+      "grp": "PP",
+      "mat": "CP peuplier 15",
+      "desc": "Fileur vertical (cache AP2)",
+      "role": "Affleurant X 600 ; ferme l'interstice 50mm escalier/frigo",
+      "dims": "882 × 50 × 15 mm",
+      "x": "585–600",
+      "y": "250–300",
+      "z": "0–882",
+      "tablePage": {
+        "docId": "B",
+        "page": 9
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 5,
+          "ref": "A:1.2"
+        },
+        {
+          "docId": "A",
+          "page": 6,
+          "ref": "A:1.3"
+        },
+        {
+          "docId": "A",
+          "page": 8,
+          "ref": "A:1.5"
+        },
+        {
+          "docId": "A",
+          "page": 19,
+          "ref": "A:4.1"
+        },
+        {
+          "docId": "A",
+          "page": 20,
+          "ref": "A:4.2"
+        },
+        {
+          "docId": "A",
+          "page": 22,
+          "ref": "A:4.4"
+        },
+        {
+          "docId": "B",
+          "page": 18,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 12,
+          "ref": "C:2.3"
+        }
+      ]
+    },
+    {
+      "id": "JEv",
+      "grp": "FN",
+      "mat": "CP marine 5",
+      "desc": "Joue séparation frigo/évier",
+      "role": "CP marine 5mm contre AP1 ; embases charnières traversant dans AP1",
+      "dims": "837 × 530 × 5 mm",
+      "x": "55–585",
+      "y": "-382–-377",
+      "z": "0–837",
+      "tablePage": {
+        "docId": "B",
+        "page": 9
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 9,
+          "ref": "A:1.6"
+        },
+        {
+          "docId": "A",
+          "page": 19,
+          "ref": "A:4.1"
+        },
+        {
+          "docId": "A",
+          "page": 20,
+          "ref": "A:4.2"
+        },
+        {
+          "docId": "A",
+          "page": 22,
+          "ref": "A:4.4"
+        },
+        {
+          "docId": "A",
+          "page": 23,
+          "ref": "A:4.5"
+        },
+        {
+          "docId": "B",
+          "page": 13,
+          "ref": "B:2.1"
+        },
+        {
+          "docId": "B",
+          "page": 19,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 9,
+          "ref": "C:1.6"
+        }
+      ]
+    },
+    {
+      "id": "FTk",
+      "grp": "FN",
+      "mat": "CP marine 5",
+      "desc": "Fond technique démontable (15 cm)",
+      "role": "CP marine 5mm à X 150 sous bac évier ; accès plomberie KC7",
+      "dims": "650 × 511 × 5 mm",
+      "x": "145–150",
+      "y": "-893–-382",
+      "z": "0–650",
+      "tablePage": {
+        "docId": "B",
+        "page": 9
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 9,
+          "ref": "A:1.6"
+        },
+        {
+          "docId": "A",
+          "page": 19,
+          "ref": "A:4.1"
+        },
+        {
+          "docId": "A",
+          "page": 20,
+          "ref": "A:4.2"
+        },
+        {
+          "docId": "A",
+          "page": 22,
+          "ref": "A:4.4"
+        },
+        {
+          "docId": "A",
+          "page": 23,
+          "ref": "A:4.5"
+        },
+        {
+          "docId": "B",
+          "page": 13,
+          "ref": "B:2.1"
+        },
+        {
+          "docId": "B",
+          "page": 19,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 9,
+          "ref": "C:1.6"
+        }
+      ]
+    },
+    {
+      "id": "PlEv",
+      "grp": "PS",
+      "mat": "CP 10",
+      "desc": "Plancher bas surélevé évier",
+      "role": "Surélevé Z 55–65 (435 × 511mm, CP 10mm) pour poubelle coulissante",
+      "dims": "511 × 435 × 10 mm",
+      "x": "150–585",
+      "y": "-893–-382",
+      "z": "55–65",
+      "tablePage": {
+        "docId": "B",
+        "page": 9
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 9,
+          "ref": "A:1.6"
+        },
+        {
+          "docId": "A",
+          "page": 19,
+          "ref": "A:4.1"
+        },
+        {
+          "docId": "A",
+          "page": 20,
+          "ref": "A:4.2"
+        },
+        {
+          "docId": "A",
+          "page": 22,
+          "ref": "A:4.4"
+        },
+        {
+          "docId": "A",
+          "page": 23,
+          "ref": "A:4.5"
+        },
+        {
+          "docId": "B",
+          "page": 11,
+          "ref": "B:2.1"
+        },
+        {
+          "docId": "B",
+          "page": 20,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 9,
+          "ref": "C:1.6"
+        }
+      ]
+    },
+    {
+      "id": "Plth",
+      "grp": "FN",
+      "mat": "CP marine 5",
+      "desc": "Plinthe basse sous évier",
+      "role": "CP marine 5mm en retrait 10mm sous PEv (ventilation frigo libre)",
+      "dims": "564 × 70 × 5 mm",
+      "x": "585–590",
+      "y": "-918–-354",
+      "z": "0–70",
+      "tablePage": {
+        "docId": "B",
+        "page": 9
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 5,
+          "ref": "A:1.2"
+        },
+        {
+          "docId": "A",
+          "page": 6,
+          "ref": "A:1.3"
+        },
+        {
+          "docId": "A",
+          "page": 8,
+          "ref": "A:1.5"
+        },
+        {
+          "docId": "A",
+          "page": 9,
+          "ref": "A:1.6"
+        },
+        {
+          "docId": "A",
+          "page": 19,
+          "ref": "A:4.1"
+        },
+        {
+          "docId": "A",
+          "page": 20,
+          "ref": "A:4.2"
+        },
+        {
+          "docId": "A",
+          "page": 22,
+          "ref": "A:4.4"
+        },
+        {
+          "docId": "A",
+          "page": 23,
+          "ref": "A:4.5"
         }
       ]
     },
@@ -5026,7 +5523,7 @@
       "code": "V1",
       "titre": "fond des niches N1 et N2 (planchers E7, E8)",
       "statut": "À VÉRIFIER",
-      "texte": "Problème : N1 et N2 sont au sol et n'avaient aucun fond (Z 27 = dessus des lisses L1/L2, qui ne couvrent que les bouts) ; CI1/CI2 n'avaient aucun appui. Solution provisoire : planchers E7 (N1) et E8 (N2), P9, Z 27–36, Y 300–850, collés contre les contremarches et posés sur L1/L2 ; hauteur intérieure 168 (N1) et 192 (N2). Reste à vérifier : tenue d'un P9 sur 460 de portée libre (Y 345–805) sous charge. Repli : lisse L6 (sapin, Z 0–27, Y 569–581) sous la CI, ou P12.",
+      "texte": "Problème : N1 et N2 sont au sol et n'avaient aucun fond (Z 27 = dessus des lisses L1/L2, qui ne couvrent que les bouts) ; CI1/CI2 n'avaient aucun appui. Solution provisoire : planchers E7 (N1) et E8 (N2), CP 10, Z 27–37, Y 300–850, collés contre les contremarches et posés sur L1/L2 ; hauteur intérieure 167 (N1) et 193 (N2). Reste à vérifier : tenue d'un CP 10 sur 460 de portée libre (Y 345–805) sous charge (renforcé vs 9 mm). Repli : lisse L6 (sapin, Z 0–27, Y 569–581) sous la CI, ou CP 12.",
       "astRef": {
         "docId": "A",
         "page": 16,
@@ -5041,7 +5538,7 @@
       "code": "V2",
       "titre": "avancée du plan de travail et ouverture nord de N4 (17 mm)",
       "statut": "RÉGLÉ",
-      "texte": "Réglé (23/12) : l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par FN4 en P6 (188 × 195 × 6 mm, Z 666–861 sous Ta14, collé D3 sur E2, J7, CM4 et Ta14).",
+      "texte": "Réglé (23/12, CP marine 5 le 27/12) : l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par FN4 en CP marine 5 (188 × 197 × 5 mm, Z 664–861 sous Ta14, collé D3 sur E2, J7, CM4 et Ta14).",
       "astRef": {
         "docId": "A",
         "page": 16,
@@ -5401,7 +5898,7 @@
       "code": "V26",
       "titre": "meuble cuisine : cadre modélisé, finitions ouvertes",
       "statut": "OUVERT",
-      "texte": "Décision 3:A appliquée (AP1, AP3, AP4 et Tv5 modélisés en sapin 27×45). Évier 757×450 et robinet ø35 validés. Reste ouvert : cotes de la languette d’évier, référence du robinet, 4 charnières des 2 portes (KC4) et crédence (KC6).",
+      "texte": "Meuble évier affleurant X 600 modélisé (27/12) : PEv (1 porte CP 15, charnières Ø35 côté frigo), BTv, FAP2, JEv, FTk à 15 cm, PlEv, Plth. Reste ouvert : languette d’évier, référence du robinet, 2 charnières Ø35 + poubelle coulissante (KC4) et crédence (KC6).",
       "astRef": {
         "docId": "D",
         "page": 4,

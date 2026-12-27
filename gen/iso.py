@@ -11,7 +11,7 @@ CAM = {  # r = vecteur écran-droite (x,y), d = vers l'observateur ; faces visib
  "SE": dict(r=(S2, -S2), d=(S2, S2), fy=+1, shade=(1.0, 0.92, 0.80)),
  "NE": dict(r=(-S2, -S2), d=(S2, -S2), fy=-1, shade=(1.0, 0.92, 0.80)),
 }
-WOOD = {"CP bouleau 21": "#e9d1a3", "CP peuplier 15": "#dfc596", "CP 12": "#dfc596", "P9": "#dfc596", "P6": "#dfc596",
+WOOD = {"CP bouleau 21": "#e9d1a3", "CP peuplier 15": "#dfc596", "CP 10": "#dfc596", "CP marine 5": "#dfc596",
         "Sapin": "#cfa968", "Acier": "#7d838a", "CP Twin": "#8d9096", "—": "#f4f4f4"}
 
 def proj(cam, x, y, z):

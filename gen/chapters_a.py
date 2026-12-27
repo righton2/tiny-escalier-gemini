@@ -225,7 +225,7 @@ def persp(ref, cam, titre, n, sub):
     if cam == "SE":
         vis_ids = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8",
                    "CM1", "CM2", "CM3", "CM4", "CM6", "CM7", "CM8",
-                   "T1", "T2", "T3", "PP", "J5", "J6", "PT", "FRIGO", "PL1", "PL2"]
+                   "T1", "T2", "T3", "PP", "J5", "J6", "PT", "BTv", "FAP2", "FRIGO", "PEv", "Plth", "PL1", "PL2"]
         targets = {
             "M1": (1150, 440, 225), "M2": (950, 440, 450), "M3": (750, 440, 675), "M4": (550, 440, 900),
             "M5": (225, 680, 1125), "M6": (225, 470, 1350), "M7": (225, 280, 1575), "M8": (225, 115, 1800),
@@ -234,7 +234,11 @@ def persp(ref, cam, titre, n, sub):
             "T1": (644, 850, 137), "T2": (644, 850, 355), "T3": (644, 850, 558),
             "PP": (239, 850, 565), "J5": (450, 700, 1000), "J6": (450, 310, 1210),
             "PT": (535, 35, 900),
+            "BTv": (600, -100, 860),
+            "FAP2": (600, 275, 810),
             "FRIGO": (545, -60, 480),
+            "PEv": (600, -636, 475),
+            "Plth": (590, -636, 35),
             "PL1": (55, M.pi(55, 1.5), 1875), "PL2": (395, M.pi(395, 1.5), 1875),
         }
         offs = {
@@ -257,7 +261,11 @@ def persp(ref, cam, titre, n, sub):
             "J5": [(1.5, 0.5), (2.0, 0.0), (1.0, 1.2)],
             "J6": [(1.7, -0.2), (2.2, 0.4), (1.2, 1.0)],
             "PT": [(1.6, 0.7), (2.0, -0.3), (1.1, 1.3)],
+            "BTv": [(1.5, -0.5), (1.9, 0.2), (1.1, -1.0)],
+            "FAP2": [(1.6, 0.4), (2.0, -0.3), (1.1, 0.9)],
             "FRIGO": [(1.5, -0.2), (1.6, 0.5), (1.0, -1.0)],
+            "PEv": [(1.5, -0.2), (1.8, 0.5), (1.2, -0.8)],
+            "Plth": [(1.3, -0.8), (1.7, -0.3), (0.8, -1.2)],
             "PL1": [(-1.6, 1.2), (-2.2, 0.6), (-1.0, 1.9)],
             "PL2": [(-1.2, 1.7), (0.8, 2.0), (-1.9, 1.1)],
         }
@@ -279,20 +287,32 @@ def persp(ref, cam, titre, n, sub):
         all_ids = ids + nics + fen
     else:
         vis_ids = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8",
-                   "E3", "E4", "E5", "CL2", "CM8", "J6", "PT", "L7", "Tv4", "AP1", "AP3", "AP4", "FRIGO", "PL1", "PL2"]
+                   "E3", "E4", "E5", "CL2", "CM8", "J6", "J10b", "J10", "J10h", "PT", "L7", "BTv", "FAP2", "PEv", "Plth", "AP3", "AP4", "FRIGO", "PL1", "PL2"]
         targets = {
             "PT": (535, 35, 900),
             "PL1": (55, M.pi(55, 1.5), 1875),
             "PL2": (395, M.pi(395, 1.5), 1875),
             "E3": (220, 160, 1116), "E4": (220, 160, 1338), "E5": (220, 130, 1560),
             "CM8": (200, 175.5, 1675), "CL2": (220, 250, 960),
-            "AP1": (580, -363, 420), "AP3": (580, -906, 420), "AP4": (14, -898, 420),
-            "Tv4": (586, -200, 860), "L7": (22, -935, 868),
+            "J10b": (2.5, 120, 938), "J10": (2.5, 130, 1225), "J10h": (2.5, 95, 1665),
+            "BTv": (600, -100, 860),
+            "FAP2": (600, 275, 440),
+            "PEv": (600, -636, 475),
+            "Plth": (590, -636, 35),
+            "AP3": (562, -906, 420), "AP4": (14, -898, 420),
+            "L7": (22, -935, 868),
         }
         offs = {
             "PL1": [(-1.4, 1.4), (-1.8, 0.8), (0.8, 1.8)],
             "PL2": [(-1.2, 1.6), (-1.8, 1.0), (0.9, 1.7)],
+            "J10h": [(1.5, 0.6), (1.8, 0.1), (1.2, 1.1)],
+            "J10": [(1.7, 0.2), (2.1, -0.3), (1.4, 0.8)],
+            "J10b": [(1.8, -0.3), (2.2, 0.2), (1.4, -0.9)],
             "PT": [(-1.3, 1.1), (-1.8, 0.4), (0.6, 1.6)],
+            "BTv": [(-1.0, -0.9), (-1.5, -0.4), (-0.4, -1.3)],
+            "FAP2": [(-1.3, -0.3), (-1.7, 0.4), (-1.0, -0.9)],
+            "PEv": [(0.0, -1.3), (-1.0, -1.1), (1.1, -0.9)],
+            "Plth": [(1.2, -0.7), (0.2, -1.2), (-1.1, -0.8)],
             "AP3": [(1.6, -0.4), (2.0, -0.9), (1.0, -1.3)],
             "AP4": [(-1.4, -0.3), (-1.0, -1.2), (1.3, -0.6)],
         }
@@ -418,15 +438,18 @@ def c15(n):
     nez = M.pi(450, 0); bout = max(y for _, y in M.MEZZANINE["S1_poly"])
     pg.note("INFO", f"Nez oblique (A:2.4) : la mezzanine vue de l'est dépasse jusqu'à Y {lib.mm(bout)} ; au droit de l'escalier elle s'arrête à Y {lib.mm(round(nez))} au plus. Ouverture N5 visible dans J6.")
     all_pts = [(k, (-(y0 + y1) / 2, (z0 + z1) / 2)) for k, (y0, y1, z0, z1) in M.FENETRES.items()]
-    for k in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "J5", "J6", "PTa", "Tv4", "AP1", "AP2", "AP3", "FRIGO", "PL2"):
+    for k in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "J5", "J6", "PTa", "Tv4", "BTv", "FAP2", "PEv", "Plth", "AP1", "AP2", "AP3", "FRIGO", "PL2"):
         p = lib.visible("EST", k)
         if p: all_pts.append((k, p))
     all_pts.append(("PT", (-40, 891)))
     all_pts.append(("N5", (-462.75, 1227)))
     E = M.EVIER; all_pts.append(("EVIER", (-(E["contour"][2] + E["contour"][3]) / 2, 906)))
-    inline_pos = {"FRIGO": (-100, 420), "J5": (-705, 1000), "N5": (-468, 1227), "J6": (-280, 1450),
+    inline_pos = {"FRIGO": (-100, 420), "PEv": (636, 475), "Plth": (636, 35), "BTv": (50, 859.5),
+                  "J5": (-705, 1000), "N5": (-468, 1227), "J6": (-280, 1450),
                   "Fen-S": (-1075, 1560), "Fen-C": (560, 1560)}
-    placed = {k for k, pos in inline_pos.items() if lib.inline_label(pg, a, k, *pos, fs=5.7, fc=None)}
+    placed = {k for k, pos in inline_pos.items() if lib.inline_label(pg, a, k, *pos, fs=5.2 if k == "BTv" else 5.7, fc="white" if k == "BTv" else None, pad=0.25)}
+    pg.texts.append(a.text(-275, 610, "FAP2", fontsize=5.1, ha="center", va="center", weight="bold", color="#111", rotation=90, zorder=9.2))
+    placed.add("FAP2")
     items = [(k, p) for k, p in all_pts if k not in placed]
     etiquetes(pg, a, items, xw, "A:1.5", n, xl=True, xr=True, mid=0, note="orange : ossature ; bleu : fenêtres ; bleu pâle : évier", fs=5.7, leg_ids=[k for k, _ in all_pts])
     return [pg]
@@ -434,20 +457,21 @@ def c15(n):
 def c16(n):
     pg, a, xw, yw = vue_page("A:1.6", "NORD", "Vue NORD — depuis la cuisine, mur à droite", n, "Vue depuis la cuisine, mur à droite", evier=True)
     all_pts = []
-    for k in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "J3", "FN4", "E5", "E4", "E3", "CM8", "TQ1", "CL2", "Tv4", "AP3", "PL1", "PL2"):
-        p = lib.visible("NORD", k)
+    for k in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "J3", "FN4", "J10b", "J10", "J10h", "E5", "E4", "E3", "CM8", "TQ1", "CL2", "Tv4", "AP3", "PEv", "Plth", "JEv", "FTk", "PlEv", "PL1", "PL2"):
+        p = (-2.5, 1225) if k == "J10" else lib.visible("NORD", k)
         if p: all_pts.append((k, p))
     all_pts.append(("PT", (-580, 891)))
     E = M.EVIER; all_pts.append(("EVIER", (-(E["decoupe"][0] + E["decoupe"][1]) / 2, 775)))
-    inline_pos = {"J3": (-502, 340), "FN4": (-599, 760), "CM8": (-225, 1665), "EVIER": (-335, 766)}
-    placed = {k for k, pos in inline_pos.items() if lib.inline_label(pg, a, k, *pos, fs=5.2 if k == "FN4" else 5.7, fc=lib.PALE if k in ("J3", "FN4") else None)}
+    inline_pos = {"J3": (-502, 340), "FN4": (-599, 760), "CM8": (-220, 1665), "EVIER": (-335, 766),
+                  "FTk": (-195, 325), "PlEv": (-367.5, 98)}
+    placed = {k for k, pos in inline_pos.items() if lib.inline_label(pg, a, k, *pos, fs=5.2 if k in ("FN4", "FTk", "PlEv") else 5.7, fc=lib.PALE if k in ("J3", "FN4") else ("white" if k in ("FTk", "PlEv") else None), pad=0.25)}
     pt_map = dict(all_pts)
     for k in ("M1", "M2", "M3", "M4"):
         if k in pt_map and auto_label(pg, a, k, pt_map[k], unit=105, fs=5.6, offs=[(0.0, 1.15), (-0.5, 1.15)]):
             placed.add(k)
     items = [(k, p) for k, p in all_pts if k not in placed]
-    etiquetes(pg, a, items, xw, "A:1.6", n, xl=False, xr=True, note="bleu pâle : évier et robinet (bac sous le plan)", fs=5.7, leg_ids=[k for k, _ in all_pts])
-    pg.note("INFO", "CL2 ajourée au-dessus d'E3 (2 fenêtres 360mm, E3–E4 prolongées Y 363mm ; B:4.3). Joue murale J10/J10b/J10h (CP 15, X 0–15, PT→M8, passage FM2) :\nE3–E5 recalées à 420mm (X 15–435). Cadre cuisine en A:4.2 ; décisions cuisine en D:1.1–D:1.2.")
+    etiquetes(pg, a, items, xw, "A:1.6", n, xl=False, xr=True, note="bleu pâle : évier et robinet (bac sous le plan)", fs=5.4, leg_ids=[k for k, _ in all_pts])
+    pg.note("INFO", "CL2 ajourée au-dessus d'E3 (2 fenêtres 360mm, E3 Y 363 / E4 Y 365mm ; B:4.3). Joue murale J10/J10b/J10h (CP marine 5, X 0–5, PT→M8, passage FM2 ; B:4.6) :\nE3–E5 recalées à 430mm (X 5–435, CP 10). Meuble évier affleurant X 600 (PEv, JEv, FTk à 15 cm, PlEv CP 10, Plth) en A:4.2 ; décisions cuisine en D:1.1–D:1.2.")
     return [pg]
 
 def dessus_page(ref, titre, n, sub="", xl=(-120, 2400), yl=(-1100, 1000), keys=None, alpha_panels=False, evier=False):

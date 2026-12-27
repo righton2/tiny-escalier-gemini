@@ -871,6 +871,17 @@ export default function App() {
           </aside>
         )}
       </div>
+
+      {/* Persistent Document & Version Footer */}
+      <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-[#d4d2c9] bg-[#f8f7f3] px-4 py-1 text-[11px] text-[#555]">
+        <span className="truncate font-medium text-[#222]">
+          Escalier Tiny — {activeDoc.id} {DOC_META[activeDoc.id]?.title ?? activeDoc.filename}
+          {versionLabel ? ` · ${versionLabel}` : ''}
+        </span>
+        <span className="shrink-0 tabular-nums text-[#666]">
+          {activeDoc.filename} · page {pageIndex + 1} / {activeDoc.pageCount}
+        </span>
+      </footer>
     </div>
   );
 }

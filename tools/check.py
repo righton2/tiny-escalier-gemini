@@ -17,8 +17,8 @@ def inter(a, b):
 B = {k: p.box for k, p in m.PIECES.items()}
 N = len(B)
 chk("VERSION définie (entier) et citée dans le titre du noyau", isinstance(m.VERSION, int) and f"état v{m.VERSION}" in open(os.path.join(os.path.dirname(__file__), "..", "noyau", "NOYAU.md"), encoding="utf-8").read().split("\n")[0], str(m.VERSION))
-chk("nombre de boîtes = 95 (ajout Ta15–Ta18, FN4, J10/J10b/J10h)", N == 95, str(N))
-chk("sans PL1/PL2 = 93", N - len([k for k in m.PLATINES if k in B]) == 93)
+chk("nombre de boîtes = 102 (CP 5mm + meuble évier affleurant)", N == 102, str(N))
+chk("sans PL1/PL2 = 100", N - len([k for k in m.PLATINES if k in B]) == 100)
 chk("boîtes bien formées (x0<x1…)", all(b[0] < b[1] and b[2] < b[3] and b[4] < b[5] for b in B.values()))
 
 # collisions
@@ -74,14 +74,23 @@ chk("PL1/PL2 contenues dans TQ1 en X (0 mm débord)", all(B[k][0] >= B["TQ1"][0]
     f"PL1 {B['PL1'][:2]} / PL2 {B['PL2'][:2]} vs TQ1 {B['TQ1'][:2]}")
 chk("porte PP : jeu 3 mm côté FM3 (paumelles surface)", B["PP"][0] - B["FM3"][1] == 3, f"{B['PP'][0] - B['FM3'][1]} mm")
 chk("E6 supprimée et M5 prolongée (Y 363–850)", "E6" not in B and B["M5"][2] == 363 and B["M5"][3] == 850)
-chk("E3/E4 prolongées à Y 363 avec appuis arrière Ta15/Ta16",
-    B["E3"][3] == 363 and B["E4"][3] == 363 and B["Ta15"] == (15, 435, 345, 363, 1092, 1110) and B["Ta16"] == (45, 405, 345, 363, 1314, 1332))
-chk("joue murale J10/J10b/J10h (X 0–15, PT→M8, passage FM2) et Ta17/Ta18",
-    B["J10b"] == (0, 15, 6, 250, 900, 975) and B["J10"] == (0, 15, 6, 250, 1045, 1554) and B["J10h"] == (0, 15, 6, 187.5, 1554, 1779)
-    and B["Ta17"][0] == 15 and B["Ta18"][0] == 15 and B["Ta6"][0] == 15 and B["E3"][0] == 15 and B["E4"][0] == 15 and B["E5"][0] == 15)
-chk("FN4 ferme N4 côté cuisine (Y 300–306, sous Ta14)",
-    "FN4" in B and B["FN4"] == (450, 638, 300, 306, 666, 861))
-chk("cuisine : AP1, AP3, AP4 et Tv5 modélisés", all(k in B for k in ("AP1", "AP3", "AP4", "Tv5")))
+chk("E3/E4 prolongées (Y 363/365) avec appuis arrière Ta15/Ta16",
+    B["E3"][3] == 363 and B["E4"][3] == 365 and B["Ta15"] == (5, 435, 345, 363, 1092, 1110) and B["Ta16"] == (45, 405, 347, 365, 1314, 1332))
+chk("joue murale J10/J10b/J10h (CP marine 5, X 0–5, PT→M8, passage FM2) et Ta17/Ta18",
+    B["J10b"] == (0, 5, 6, 250, 900, 975) and B["J10"] == (0, 5, 6, 250, 1045, 1554) and B["J10h"] == (0, 5, 6, 187.5, 1554, 1779)
+    and m.PIECES["J10"].mat == "CP marine 5" and m.PIECES["J10b"].mat == "CP marine 5" and m.PIECES["J10h"].mat == "CP marine 5"
+    and B["Ta17"][0] == 5 and B["Ta18"][0] == 5 and B["Ta6"][0] == 5 and B["E3"][0] == 5 and B["E4"][0] == 5 and B["E5"][0] == 5)
+chk("allègement CP marine 5mm (CI1–4, FN4/5, CM1/4/6/8) — PP conservée CP 15",
+    all(m.PIECES[k].mat == "CP marine 5" for k in ("CI1", "CI2", "CI3", "CI4", "FN4", "FN5", "CM1", "CM4", "CM6", "CM8"))
+    and m.PIECES["PP"].mat == "CP peuplier 15")
+chk("unification CP 10mm (ex CP 12 + CP 9 : 13 pièces modèle)",
+    all(m.PIECES[k].mat == "CP 10" for k in ("CM2", "CM3", "CM7", "E1", "E2", "E3", "E4", "E5", "E7", "E8", "PS", "PSb", "PlEv")))
+chk("FN4 ferme N4 côté cuisine (Y 300–305, CP marine 5 sous Ta14)",
+    "FN4" in B and B["FN4"] == (450, 638, 300, 305, 664, 861))
+chk("cuisine : cadre reculé 15mm, façade affleurante X 600, FTk à X 150",
+    all(k in B for k in ("AP1", "AP3", "AP4", "Tv5", "PEv", "BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth"))
+    and B["Tv4"][0] == 558 and B["Tv4"][1] == 585 and B["PEv"][1] == 600 and B["BTv"][1] == 600 and B["FAP2"][1] == 600
+    and B["FTk"][1] == 150 and B["FTk"][5] == 650 and B["PlEv"][0] == 150 and B["PlEv"][5] == 65)
 l_marges = [min(x - B[lk][0], B[lk][1] - x) for x, y in m.SOLVIS for lk in ("L1", "L2") if B[lk][0] <= x <= B[lk][1] and B[lk][2] <= y <= B[lk][3]]
 chk("vis sol L1/L2 : marge bout ≥ 35 mm", bool(l_marges) and min(l_marges) >= 35, f"min {min(l_marges):.0f} mm")
 # alertes résiduelles hors équerres F10–F13 (posées sur le plat de V3)
@@ -103,7 +112,7 @@ chk("évier : découpe entre L7 et Tv4", cx0 >= L7[1] and cx1 <= TV4[0], f"{cx0 
 chk("évier : découpe ≥ 50 du chant avant du plan", PT[1] - cx1 >= 50, str(PT[1] - cx1))
 chk("évier : bac entièrement hors de l'emprise du frigo (dessous Z 650 < 818)", cy1 < FR[2], f"jeu {FR[2] - cy1}")
 chk("évier : dessous du bac = Z 900 − 250", E["bac_z"][0] == 900 - E["bac_profondeur"])
-chk("évier : pieds AP (X ≥ 555) hors du bac", cx1 < 555, f"jeu {555 - cx1}")
+chk("évier : pieds AP1/AP3 hors du bac (en Y)", B["AP1"][2] > cy1 and B["AP3"][3] < cy0, f"AP3≤{B['AP3'][3]} < {cy0} ; {cy1} < {B['AP1'][2]}≤AP1")
 chk("évier : fin à plus de 100 de J8/J9 (Y 63)", B["J8"][2] - ky1 > 100, str(B["J8"][2] - ky1))
 rb = E["rainure"]; chk("évier : rainure sur la paillasse, de la découpe à la ligne −12 du bout", (rb["y"][0], rb["y"][1]) == (cy1, ky1 - a) and rb["x"] == (cx0, cx1))
 chk("robinet : perçage ø35 hors L7, socle ≤ ø60 hors évier (jeu ≥ 5), fixation ≤ ø56 hors L7",

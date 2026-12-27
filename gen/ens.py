@@ -29,7 +29,7 @@ ENSEMBLES = [
     ("C7-C8", "caissons autoporteurs", ["CL2", "J10b", "J10", "J10h", "CM7", "CM8", "E3", "E4", "E5"]),
     ("Renforts et fixations", "lisses, tasseaux, taquets et platines",
      ["L1", "L2", "L3", "L4", "L5", "LM", "Tm6"] + [k for k, p in M.PIECES.items() if p.grp == "Ta" and k != "Ta14"] + ["FM1", "FM2", "FM3", "TQ1", "PL1", "PL2"]),
-    ("Plan de travail", "plan, appuis, pieds AP1–AP4, taquet et frigo", ["PT", "PTa", "L7", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4", "Ta14", "FRIGO"]),
+    ("Plan de travail", "plan, appuis, façade/meuble évier et frigo", ["PT", "PTa", "L7", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4", "PEv", "BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth", "Ta14", "FRIGO"]),
 ]
 ENS_DE = {}
 for _nom, _desc, _ids in ENSEMBLES:
@@ -41,7 +41,7 @@ assert not _manque, f"pièces sans ensemble : {_manque}"
 
 # ---- poids estimé (densités supposées) ---------------------------------------------------------------------
 DENSITES = [("CP bouleau", 680, "CP bouleau"), ("CP Twin", 510, "CP Twin Okoumé"), ("CP", 450, "autres CP et panneaux"),
-            ("P9", 450, "autres CP et panneaux"), ("P6", 450, "autres CP et panneaux"), ("Sapin", 450, "sapin"), ("Acier", 7850, "acier")]
+            ("Sapin", 450, "sapin"), ("Acier", 7850, "acier")]
 
 def densite(mat):
     for pre, d, _ in DENSITES:

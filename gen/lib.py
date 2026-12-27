@@ -12,7 +12,10 @@ import model as M
 W, H = 11.69, 8.27
 GOLD, ORANGE, BLEU, PALE, ALT = "#b8964a", "#f28c28", "#9ed9ea", "#fbf8ec", "#efefec"
 def _edition():
-    """« 15 » quand VERSION est incrémentée localement ou sans historique Git ; « 15.N » après commits depuis le tag."""
+    """« 15.N » depuis M.REVISION (source unique), sinon fallback Git ou « 15 »."""
+    rev = getattr(M, "REVISION", 0)
+    if isinstance(rev, int) and rev > 0:
+        return f"{M.VERSION}.{rev}"
     import subprocess
     git = lambda *a: subprocess.check_output(["git", "-C", os.path.dirname(os.path.abspath(__file__)), *a], text=True, stderr=subprocess.DEVNULL).strip()
     try:

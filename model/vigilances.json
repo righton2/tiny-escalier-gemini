@@ -3,16 +3,16 @@
   "code": "V1",
   "titre": "fond des niches N1 et N2 (planchers E7, E8)",
   "probleme": "N1 et N2 sont au sol et n'avaient aucun fond (Z 27 = dessus des lisses L1/L2, qui ne couvrent que les bouts) ; CI1/CI2 n'avaient aucun appui.",
-  "solution": "planchers E7 (N1) et E8 (N2), P9, Z 27–36, Y 300–850, collés contre les contremarches et posés sur L1/L2 ; hauteur intérieure 168 (N1) et 192 (N2). **Reste à vérifier :** tenue d'un P9 sur 460 de portée libre (Y 345–805) sous charge. Repli : lisse L6 (sapin, Z 0–27, Y 569–581) sous la CI, ou P12.",
-  "texte": "**Problème :** N1 et N2 sont au sol et n'avaient aucun fond (Z 27 = dessus des lisses L1/L2, qui ne couvrent que les bouts) ; CI1/CI2 n'avaient aucun appui. **Solution provisoire :** planchers E7 (N1) et E8 (N2), P9, Z 27–36, Y 300–850, collés contre les contremarches et posés sur L1/L2 ; hauteur intérieure 168 (N1) et 192 (N2). **Reste à vérifier :** tenue d'un P9 sur 460 de portée libre (Y 345–805) sous charge. Repli : lisse L6 (sapin, Z 0–27, Y 569–581) sous la CI, ou P12.",
+  "solution": "planchers E7 (N1) et E8 (N2), CP 10, Z 27–37, Y 300–850, collés contre les contremarches et posés sur L1/L2 ; hauteur intérieure 167 (N1) et 193 (N2). **Reste à vérifier :** tenue d'un CP 10 sur 460 de portée libre (Y 345–805) sous charge (renforcé vs 9 mm). Repli : lisse L6 (sapin, Z 0–27, Y 569–581) sous la CI, ou CP 12.",
+  "texte": "**Problème :** N1 et N2 sont au sol et n'avaient aucun fond (Z 27 = dessus des lisses L1/L2, qui ne couvrent que les bouts) ; CI1/CI2 n'avaient aucun appui. **Solution provisoire :** planchers E7 (N1) et E8 (N2), CP 10, Z 27–37, Y 300–850, collés contre les contremarches et posés sur L1/L2 ; hauteur intérieure 167 (N1) et 193 (N2). **Reste à vérifier :** tenue d'un CP 10 sur 460 de portée libre (Y 345–805) sous charge (renforcé vs 9 mm). Repli : lisse L6 (sapin, Z 0–27, Y 569–581) sous la CI, ou CP 12.",
   "statut": "À VÉRIFIER"
  },
  {
   "code": "V2",
   "titre": "avancée du plan de travail et ouverture nord de N4 (17 mm)",
   "probleme": "L'ouverture nord de N4 (côté cuisine, Y = 300) était masquée par le frigo (Y −345→250) et l'avancée du plan de travail.",
-  "solution": "Fermée par le panneau FN4 en P6 (188 × 195 × 6 mm, X 450–638, Y 300–306, Z 666–861 sous Ta14), collé D3 sur 4 bords sans vis.",
-  "texte": "**Réglé (23/12) :** l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par **FN4** en P6 (188 × 195 × 6 mm, Z 666–861 sous Ta14, collé D3 sur E2, J7, CM4 et Ta14).",
+  "solution": "Fermée par le panneau FN4 en CP marine 5 (188 × 197 × 5 mm, X 450–638, Y 300–305, Z 664–861 sous Ta14), collé D3 sur 4 bords sans vis.",
+  "texte": "**Réglé (23/12, CP marine 5 le 27/12) :** l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par **FN4** en CP marine 5 (188 × 197 × 5 mm, Z 664–861 sous Ta14, collé D3 sur E2, J7, CM4 et Ta14).",
   "statut": "RÉGLÉ"
  },
  {
@@ -202,9 +202,9 @@
  {
   "code": "V26",
   "titre": "meuble cuisine : cadre modélisé, finitions ouvertes",
-  "probleme": "Cadre sapin autoportant modélisé (AP1, AP3, AP4, Tv5 — décision 3:A) et positions d’évier validées. Restent : languette de l’évier, référence du robinet, charnières des 2 portes et crédence (KC6).",
-  "solution": "Relever la languette d’évier (hauteur, épaisseur), choisir le robinet (h ≤ 302 + 0,84·x), acheter 4 charnières pour les 2 portes et définir la crédence (KC6).",
-  "texte": "**Décision 3:A appliquée (AP1, AP3, AP4 et Tv5 modélisés en sapin 27×45).** Évier 757×450 et robinet ø35 validés. **Reste ouvert :** cotes de la languette d’évier, référence du robinet, 4 charnières des 2 portes (KC4) et crédence (KC6).",
+  "probleme": "Meuble évier affleurant X 600 modélisé (PEv 1 porte, BTv, FAP2, JEv, FTk à 15 cm, PlEv, Plth — 27/12) et positions d’évier validées. Restent : languette de l’évier, référence du robinet, 2 charnières Ø35 côté frigo, modèle de poubelle coulissante (KC4) et crédence (KC6).",
+  "solution": "Relever la languette d’évier (hauteur, épaisseur), choisir le robinet (h ≤ 302 + 0,84·x), acheter 2 charnières invisibles Ø35 (ouverture côté frigo) + poubelle coulissante (≤ 450×425×470 mm) et définir la crédence (KC6).",
+  "texte": "**Meuble évier affleurant X 600 modélisé (27/12) :** PEv (1 porte CP 15, charnières Ø35 côté frigo), BTv, FAP2, JEv, FTk à 15 cm, PlEv, Plth. **Reste ouvert :** languette d’évier, référence du robinet, 2 charnières Ø35 + poubelle coulissante (KC4) et crédence (KC6).",
   "statut": "OUVERT"
  }
 ]
