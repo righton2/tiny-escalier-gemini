@@ -11,16 +11,16 @@
   "code": "V2",
   "titre": "avancée du plan de travail et ouverture nord de N4 (17 mm)",
   "probleme": "L'ouverture nord de N4 (côté cuisine, Y = 300) était masquée par le frigo (Y −345→250) et l'avancée du plan de travail.",
-  "solution": "Fermée par le panneau FN4 en CP marine 5 (188 × 197 × 5 mm, X 450–638, Y 300–305, Z 664–861 sous Ta14), collé D3 sur 4 bords sans vis.",
-  "texte": "**Réglé (23/12, CP marine 5 le 27/12) :** l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par **FN4** en CP marine 5 (188 × 197 × 5 mm, Z 664–861 sous Ta14, collé D3 sur E2, J7, CM4 et Ta14).",
+  "solution": "Fermée par le panneau FN4 en CP marine 5 (190 × 197 × 5 mm, X 450–640, Y 300–305, Z 664–861 sous Ta14), collé D3 sur 4 bords contre CM4 (2×5 mm contrecollés = 10 mm, P0.1) ; ferme N4 côté frigo.",
+  "texte": "**Réglé (23/12, P0.1 v15.3) :** l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par **FN4** en CP marine 5 (190 × 197 × 5 mm, X 450–640, Z 664–861 sous Ta14, collé D3 sur E2, J7, CM4 10 mm et Ta14).",
   "statut": "RÉGLÉ"
  },
  {
   "code": "V3",
   "titre": "liaison M4 / plan de travail (W1, W2)",
   "probleme": "avec le plan de 18 (PTa à Z 882–900), la colle PU ne touche le chant de M4 que sur 18 des 21 (M4 Z 879–900) ; Ta14 (Z 861–879) n'est plus touché par l'avancée.",
-  "solution": "**Décision D04 (Henri, 20/12 : option A) :** W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis le dessus de PTa (Y ≈ 280), tête noyée et bouchée, + colle PU ; avant-trou Ø 2,5 dans M4, trou de passage dans PTa, gabarit d'angle 17°. Marge de la pointe sous M4 : 6,4 mm (≈ 4,7 mm à ±2°). **Reste à faire :** essai de perçage à 17° sur une chute de CP bouleau 21 avant de percer PT.",
-  "texte": "**Décision D04 (20/12) :** W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis le dessus de PTa (Y ≈ 280), tête noyée et bouchée, + colle PU. Marge de la pointe sous M4 : 6,4 mm (≈ 4,7 mm à ±2°). Avant-trou Ø 2,5 dans M4, gabarit d'angle 17°. **À faire :** essai sur chute de CP bouleau 21 avant perçage définitif de PT.",
+  "solution": "**Décision D04 (Henri, 20/12 : option A) :** W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis le dessus de PTa (Y ≈ 280), tête noyée et bouchée, + colle PU ; avant-trou Ø 2,5 dans M4, gabarit 17°. Marge de la pointe sous M4 : 6,4 mm (≈ 4,7 mm à ±2°). **Reste à faire :** essai de perçage à 17° sur chute CP bouleau 21. **Repli §7e :** tourillons Ø8 ou dominos + colle PU (sans perçage biais, PTa ne porte que 50 mm).",
+  "texte": "**Décision D04 (20/12) :** W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis PTa (Y ≈ 280), tête noyée, + PU. Marge sous M4 : 6,4 mm. **À faire :** essai 17° sur chute CP 21. **Repli §7e :** tourillons Ø8 / dominos + PU (sans gabarit).",
   "statut": "À VÉRIFIER"
  },
  {
@@ -33,26 +33,26 @@
  },
  {
   "code": "V5",
-  "titre": "platines dépassant au-dessus de M8",
-  "probleme": "**Problème :** PL1/PL2 dépassent d'environ 190 au-dessus de M8 (Z 1800 → 1990) : encombrement au passage du pied ; ≈ 135 restent ouverts sous S1 (coffrage annulé, il pourra revenir). **Décision d'Henri :** signaler, ne pas bloquer.",
-  "solution": "",
-  "texte": "**Problème :** PL1/PL2 dépassent d'environ 190 au-dessus de M8 (Z 1800 → 1990) : encombrement au passage du pied ; ≈ 135 restent ouverts sous S1 (coffrage annulé, il pourra revenir). **Décision d'Henri :** signaler, ne pas bloquer.",
+  "titre": "platines dépassant au-dessus de M8 — capotage obligatoire (P1.3b)",
+  "probleme": "PL1/PL2 dépassent de 190 mm au-dessus de M8 (Z 1800 → 1990) sur la marche de passage vers la mezzanine ; ≈ 134 mm restent ouverts sous S1 (Z 1934).",
+  "solution": "**P1.3b (v15.9) : capotage OBLIGATOIRE** avant usage (2 capots en U amovibles CP 10 mm / chêne ou gaine silicone dense ép. ≥ 5 mm, arêtes R 4 mm, teinte contrastée, vis S1 Z 1955/1980 accessibles ; coffrage complet possible plus tard).",
+  "texte": "**P1.3b (v15.9) — Capotage OBLIGATOIRE :** PL1/PL2 dépassent de 190 mm au-dessus de M8 (Z 1800 → 1990, 134 mm ouverts sous S1). Poser 2 capots en U amovibles (CP 10 / chêne ou silicone dense ≥ 5 mm, arêtes R 4 mm, teinte contrastée) en laissant l'accès aux vis S1 (Z 1955/1980). **À valider :** choix de finition/coffrage final.",
   "statut": "À VÉRIFIER"
  },
  {
   "code": "V6",
   "titre": "fixation basse des platines PL1/PL2 (soudée sur TQ1)",
   "probleme": "Choix 16:C appliqué : les platines acier PL1/PL2 (40×3, alignées dans TQ1 à X 35–75 et 375–415, 0 mm débord) sont soudées sur la cornière acier TQ1 40×40×3.",
-  "solution": "Cordons de soudure bas sur cornière TQ1 (meulés proprement) ; en haut, 2 vis 4×30 par platine dans S1 (Z 1955, 1980).",
-  "texte": "**Décision 16:C appliquée.** PL1/PL2 alignées à l’intérieur de TQ1 (X 35–75 et 375–415, 0 mm débord) et soudées sur la cornière acier 40×40×3 ; fixation haute inchangée (4×30 dans S1 à Z 1955 et 1980).",
+  "solution": "Cordons de soudure bas sur cornière TQ1 (meulés proprement) ; en haut, 2 vis 4×30 par platine dans S1 (Z 1955, 1980). **Repli §7d (sans poste à souder) :** platines boulonnées avec validation de charge M8 obligatoire.",
+  "texte": "**Décision 16:C appliquée.** PL1/PL2 alignées à l’intérieur de TQ1 (X 35–75 et 375–415, 0 mm débord) et soudées sur la cornière acier 40×40×3 ; fixation haute inchangée (4×30 dans S1 à Z 1955 et 1980). **Repli §7d :** assemblage boulonné à étudier et tester en charge si soudure impossible.",
   "statut": "RÉGLÉ"
  },
  {
   "code": "V7",
   "titre": "linteau de J6 de 15",
-  "probleme": "**Problème :** fenêtre N5 dans J6 : Y 390–535,5 × Z 1140–1314 (M5 prolongée à Z 1125 + 15 mm de bois bas), linteau Z 1314–1329 de 15 × 15 sur 145,5 de portée. Colle D3 sous M6 obligatoire. Repli : linteau de 25 (fenêtre jusqu’à Z 1304).",
+  "probleme": "**Problème :** fenêtre N5 dans J6 (source unique `FENETRE_N5`, P0.2) : Y 390–535,5 × Z 1140–1314 (145,5 × 174 mm ; marges : 15 mm avant CM7 Y 375, 17 mm avant CM6/FN5 Y 552,5, 15 mm bas/haut), linteau Z 1314–1329 de 15 × 15 sur 145,5 de portée. Colle D3 sous M6 obligatoire. Repli : linteau de 25 (fenêtre jusqu’à Z 1304).",
   "solution": "linteau de 25 (fenêtre jusqu'à Z 1304).",
-  "texte": "**Problème :** fenêtre N5 dans J6 : Y 390–535,5 × Z 1140–1314 (145,5 × 174 mm après prolongation de M5 à Z 1125), linteau Z 1314–1329 de 15 × 15 sur 145,5 de portée. Il n’appuie que la rive est de M6, portée par CM7 et CM6 ; colle D3 sous M6 obligatoire. **Repli :** linteau de 25 (fenêtre jusqu’à Z 1304).",
+  "texte": "**Problème :** fenêtre N5 dans J6 (source unique `FENETRE_N5`, P0.2) : Y 390–535,5 × Z 1140–1314 (145,5 × 174 mm ; marges 15 mm CM7 / 17 mm CM6-FN5 / 15 mm M5-M6), linteau Z 1314–1329 de 15 × 15 sur 145,5 de portée. Il n’appuie que la rive est de M6, portée par CM7 et CM6 (10 mm) ; colle D3 sous M6 obligatoire. **Repli :** linteau de 25 (fenêtre jusqu’à Z 1304).",
   "statut": "À VÉRIFIER"
  },
  {
@@ -67,16 +67,16 @@
   "code": "V9",
   "titre": "jeu entre FM3 et la porte PP (réglé 18:A)",
   "probleme": "Porte PP réduite de 3 mm côté FM3 (X 30–448, largeur 418 mm) pour laisser un jeu de 3 mm dédié aux 3 paumelles de surface (Z 180, 565, 950).",
-  "solution": "PP X 30–448 (418 × 1071 × 15 mm), fixée par 3 paumelles de surface sur FM3 ; F10–F13 réalisées par 4 équerres d'angle en L 25×20×2 (chant sud FM3 / plat V3, Z 220, 445, 670, 890).",
-  "texte": "**Décisions 18:A et équerres d'angle appliquées.** Porte PP réduite à X 30–448 (418 mm, jeu 3 mm côté FM3) avec 3 paumelles de surface (Z 180, 565, 950). FM3 (décroché 27 mm devant V3) fixée par 4 équerres d'angle en L 25×20×2 (aile 25 sur chant sud FM3 Y 850, aile 20 sur plat V3 Y 850–870, 4 vis 4×30/équerre) à Z 220, 445, 670 et 890, décalées des paumelles.",
+  "solution": "PP X 30–448 (418 × 1071 × 15 mm), fixée par 3 paumelles de surface sur FM3 ; F10–F13 réalisées par 4 équerres d'angle en L 25×20×2 (chant sud FM3 / plat V3, Z 220, 445, 670, 890). Variante §7b écartée : FM3 68 mm recouvrirait V3 (+23 mm côté salon).",
+  "texte": "**Décisions 18:A et équerres d'angle appliquées.** Porte PP réduite à X 30–448 (418 mm, jeu 3 mm côté FM3) avec 3 paumelles de surface (Z 180, 565, 950). FM3 (décroché 27 mm devant V3) fixée par 4 équerres d'angle L 25×20×2 (4 vis 4×30/équerre) à Z 220, 445, 670 et 890. *(Variante §7b : FM3 élargie à 68 mm = 4 vis 5×80 directes sur V3, mais +23 mm côté salon.)*",
   "statut": "RÉGLÉ"
  },
  {
   "code": "V10",
   "titre": "fixation de Tm6",
-  "probleme": "**Problème :** seul V1 (Y 400–435, relevé 20/12) se trouve derrière Tm6 (Y 375–550,5 en v12, Z 1284–1329). **Proposition (à vérifier) :** F14 et F15, 5×80, Y 417, Z 1295 et 1318, + colle D3 ; deux vis pour éviter le pivotement.",
+  "probleme": "**Problème :** seul V1 (Y 400–435, relevé 20/12) se trouve derrière Tm6 (Y 375–552,5 en v15.3 P0.1, Z 1284–1329). **Proposition (à vérifier) :** F14 et F15, 5×80, Y 417, Z 1295 et 1318, + colle D3 ; deux vis pour éviter le pivotement.",
   "solution": "",
-  "texte": "**Problème :** seul V1 (Y 400–435, relevé 20/12) se trouve derrière Tm6 (Y 375–550,5 en v12, Z 1284–1329). **Proposition (à vérifier) :** F14 et F15, 5×80, Y 417, Z 1295 et 1318, + colle D3 ; deux vis pour éviter le pivotement.",
+  "texte": "**Problème :** seul V1 (Y 400–435, relevé 20/12) se trouve derrière Tm6 (Y 375–552,5 en v15.3 P0.1, Z 1284–1329). **Proposition (à vérifier) :** F14 et F15, 5×80, Y 417, Z 1295 et 1318, + colle D3 ; deux vis pour éviter le pivotement.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -90,17 +90,17 @@
  {
   "code": "V12",
   "titre": "cornière acier TQ1 soudée sous M8 (réglé 5:A + 16:C)",
-  "probleme": "TQ1 bois remplacé par une cornière acier 40×40×3 (X 30–420, Z 1739–1779, L 393 mm) soudée aux platines PL1/PL2 (0 mm débord en X).",
+  "probleme": "TQ1 bois remplacé par une cornière acier 40×40×3 (X 30–420, Z 1739–1779, 390 mm en X / 393,5 mm réel en pente 7,68°) soudée aux platines PL1/PL2 (0 mm débord en X).",
   "solution": "Fixation sous M8 (bouleau 21 mm) par 4 vis 4×25 tête plate/fraisée par dessous (X 100, 190, 280, 350), sans gêner l’étagère du haut (E5).",
-  "texte": "**Décisions 5:A et 16:C appliquées.** TQ1 en cornière acier 40×40×3 soudée aux platines PL1/PL2 (alignées X 35–75 et 375–415, 0 mm débord). Fixation sous M8 par 4 vis 4×25 par dessous (bouleau 21 mm), étagère haute dégagée.",
+  "texte": "**Décisions 5:A et 16:C appliquées.** TQ1 en cornière acier 40×40×3 (390 mm en X / 393,5 mm réel en pente) soudée aux platines PL1/PL2 (alignées X 35–75 et 375–415, 0 mm débord). Fixation sous M8 par 4 vis 4×25 par dessous (bouleau 21 mm), étagère haute dégagée.",
   "statut": "RÉGLÉ"
  },
  {
   "code": "V13",
   "titre": "fixation au sol des lisses (réglé 4:C)",
   "probleme": "Plancher peuplier 24 mm sur solives non localisées, isolant laine de bois dessous. Vis d’extrémité de L1/L2 trop près du bout à X 1225 (13 mm).",
-  "solution": "Mastic-colle MS-polymère en continu + 23 vis 5×70 (LM, L1–L5) ; vis d’extrémité de L1/L2 reculées à X 1200 (marge de 38 mm du bout).",
-  "texte": "**Décision 4:C appliquée.** Lisses LM et L1–L5 collées au mastic-colle MS-polymère + vissées 5×70 dans le plancher peuplier 24 mm (le dépassement dans la laine de bois sous plancher est accepté). Vis d’extrémité L1/L2 reculées à X 1200 (38 mm du bout).",
+  "solution": "Mastic-colle MS-polymère en continu + 23 vis 5×70 (LM, L1–L5) ; vis d’extrémité de L1/L2 reculées à X 1200 (marge de 40 mm du bout à X 1240, P0.1).",
+  "texte": "**Décision 4:C appliquée.** Lisses LM et L1–L5 collées au mastic-colle MS-polymère + vissées 5×70 dans le plancher peuplier 24 mm (le dépassement dans la laine de bois sous plancher est accepté). Vis d’extrémité L1/L2 reculées à X 1200 (40 mm du bout à X 1240, P0.1).",
   "statut": "RÉGLÉ"
  },
  {
@@ -113,26 +113,26 @@
  },
  {
   "code": "V15",
-  "titre": "garde-corps / main courante",
-  "probleme": "le bord sud de M5 (Z 1125) est ouvert côté salon (Y 850) ; rien n'est prévu.",
-  "solution": "un garde-corps sera nécessaire, **à voir plus tard**.",
-  "texte": "**Problème :** le bord sud de M5 (Z 1125) est ouvert côté salon (Y 850) ; rien n'est prévu. **Statut :** un garde-corps sera nécessaire, **à voir plus tard**.",
-  "statut": "À VOIR PLUS TARD"
+  "titre": "garde-corps sud M5 / main courante (P1.3a)",
+  "probleme": "le bord sud de M5 (Z 1125) est ouvert côté salon (Y 850, chute 1,125 m) et les 2 m de montée n'avaient aucun appui ; les ancrages doivent être placés avant fermeture du mur et de la penderie.",
+  "solution": "Pré-conçu (source unique `GARDE_CORPS`, plan **C:1.7**) : garde-corps `GC-SUD` H 900 mm (Z 2025, potelet `GC-P` acier 30×30×2 boulonné `A-GC2` sur `J5+Tv3` dès phase 2.1, + 5 tirefonds `A-GC1` dans `V3` + patchs Tescon en phase 3.2, 4 cordes tendues Ø10–12 mm hors Fen-S) et main courante volée 2 (`A-GC3` dans `V1`, `A-GC4` dans `R1` dès phase 3.2). **À valider par Henri :** cordes horizontales (D26) vs barreaudage vertical ≤ 110 mm si enfant, finition, et essai poussée horizontale en phase 13.1.",
+  "texte": "**Pré-conçu (P1.3a, v15.7, plan C:1.7) :** garde-corps sud `M5` H 900 mm (`Z 2025`) sur potelet `GC-P` (`A-GC2`, `J5+Tv3`, pré-percé phase 2.1) et `V3` (`A-GC1`, Y 855, phase 3.2, hors Fen-S), + main courante volée 2 (`A-GC3` sur `V1`, `A-GC4` sur `R1`, phase 3.2) avec patchs Tescon. **À valider :** cordes horizontales (D26) vs remplissage vertical ≤ 110 mm (enfant), et essai poussée horizontale en 13.1.",
+  "statut": "À VÉRIFIER"
  },
  {
   "code": "V16",
-  "titre": "descente de charges de J8/J9 et appuis cuisine (3:A)",
-  "probleme": "J8/J9 et E3–E5 reposent sur le plan au-dessus du frigo. Tv5, AP1, AP3 et AP4 sont désormais modélisés en sapin 27×45 (3:A).",
-  "solution": "Tv5 (reprise sous J8/J9, en butée sur Tv6, jeu 37 mm frigo), AP1 (Y −377→−350), AP2 (2 vis 4×40 sous Tv4 + pion/colle MS au sol), AP3 (Y −920→−893) et AP4 (sous L7 contre pare-vapeur sans le percer).",
-  "texte": "**Décision 3:A appliquée.** Tv5, AP1, AP3 et AP4 ajoutés au modèle en sapin 27×45 ; AP2 liaison haute = 2 vis 4×40 (ou équerre) sous Tv4, basse = pion + colle MS. **Reste à contrôler en chantier :** la rigidité effective et la flèche sous charge.",
+  "titre": "descente de charges de J8/J9 et appuis cuisine (3:A, P1.4)",
+  "probleme": "J8/J9 et E3–E5 reposent sur le plan au-dessus du frigo ; L7 présentait un porte-à-faux de 365 mm depuis MC1 (§7c, ex 383 mm) ; Tv5 n'a aucun appui au sol et ne doit PAS être compté comme appui porteur.",
+  "solution": "Tv5 = **raidisseur seul** (P1.4). Reprise du bout de L7 sur CL2 via Tv6 (27×45 plat §7c) + **Ta26 + équerre EQ-L7** (Z 837–855, +19 mm sur frigo). Fixations sol/haut définies pour **AP1, AP2, AP3 et AP4** (pion Ø8 + MS au sol, 2× 4×40 en haut ; AP4 : 0 vis pare-vapeur, P1.1). **Essai de charge du plan avec C7–C8 posés + mesure de flèche avant collage.**",
+  "texte": "**P1.1/P1.4 (v15.8) / §7c :** **Tv5** = raidisseur seul (pas d'appui au sol). Bout de **L7** (365 mm depuis MC1) repris sur CL2 via **Ta26 + équerre EQ-L7** (Z 837–855). Fixations **AP1–AP4** définies (pion + MS au sol, 2× 4×40 en haut ; AP4 hors pare-vapeur). **À faire :** essai de charge du plan avec C7–C8 posés et mesure de flèche avant collage.",
   "statut": "À VÉRIFIER"
  },
  {
   "code": "V17",
   "titre": "appui avant de Tv4 au-dessus du frigo : portée et flèche",
   "probleme": "Portée libre ≈ 613 mm entre AP1 (Y −350) et AP2 (Y 263–290) sous Tv4 sur chant 27×45.",
-  "solution": "AP1, AP2 et AP3 modélisés (3:A) ; liaisons haute/basse de AP2 définies (2 vis 4×40 en haut, pion + colle MS au sol).",
-  "texte": "**Décision 3:A appliquée.** Tv4 sur chant 27×45 repose sur AP1 (Y −377→−350), AP2 (Y 263–290, 2 vis 4×40 en haut + pion/colle MS au sol) et AP3 (Y −920→−893). Contrôler la flèche sous charge avant collage définitif.",
+  "solution": "AP1, AP2 et AP3 fixés au sol (pion Ø8 + MS-polymère) et sous Tv4 (2 vis 4×40/pied, P1.1). Mesurer la flèche du plan avec C7–C8 posés avant collage définitif (P1.4).",
+  "texte": "**P1.1/P1.4 (v15.8) :** AP1, AP2, AP3 fixés (pion + MS au sol, 2× 4×40 sous Tv4). Mesurer la flèche du plan avec C7–C8 posés à blanc avant collage définitif.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -162,9 +162,9 @@
  {
   "code": "V21",
   "titre": "fixation de L7 dans l'ossature",
-  "probleme": "le plan va à **Y −920** (validé) : L7 (Y −950→223) ne rencontre que **MC1** (Y −195 → −160, relevé 20/12, derrière le frigo) et **MC2**, montant de rive (Y −950→−915, 35 de large dont 5 hors de la cloison SDB, au bout). V1 (Y 400–435) est derrière CL2 et la penderie, hors plage. **Le schéma confirme la cavité vide entre MC1 et MC2 (≈ 720)** : L7 n'y a aucun appui mural ; ossature montée et isolée (pas de traverse ajoutée) ; chaque vis perce le pare-vapeur ; jeu de 64 sous le plan et de 37 sous L7 au-dessus du frigo : pas d'accès au tournevis une fois le frigo en place.",
-  "solution": "L7 vissée **avant** le frigo et le plan ; vis 5×80 + patchs Tescon ou butyle, 2 vis par montant décalées (L7 fait 27 de haut), vis dans MC2 (35 de large, relevé 17/12) : découper la cloison SDB, qui en couvre 30, et prolonger L7 jusqu'à Y −950 (encoche 30 × 45 × 27) ; entre MC1 et MC2, L7 est **portée par le meuble et collée au plan** (D:1.1, D:2.1 V26) ; appui complémentaire par Tv6 côté escalier ; entraxes à définir.",
-  "texte": "**Problème :** le plan va à **Y −920** (validé) : L7 (Y −950→223) ne rencontre que **MC1** (Y −195 → −160, relevé 20/12, derrière le frigo) et **MC2**, montant de rive (Y −950→−915, 35 de large dont 5 hors de la cloison SDB, au bout). V1 (Y 400–435) est derrière CL2 et la penderie, hors plage. **Le schéma confirme la cavité vide entre MC1 et MC2 (≈ 720)** : L7 n'y a aucun appui mural ; ossature montée et isolée (pas de traverse ajoutée) ; chaque vis perce le pare-vapeur ; jeu de 64 sous le plan et de 37 sous L7 au-dessus du frigo : pas d'accès au tournevis une fois le frigo en place. **Solution provisoire :** L7 vissée **avant** le frigo et le plan ; vis 5×80 + patchs Tescon ou butyle, 2 vis par montant décalées (L7 fait 27 de haut), vis dans MC2 (35 de large, relevé 17/12) : découper la cloison SDB, qui en couvre 30, et prolonger L7 jusqu'à Y −950 (encoche 30 × 45 × 27) ; entre MC1 et MC2, L7 est **portée par le meuble et collée au plan** (D:1.1, D:2.1 V26) ; appui complémentaire par Tv6 côté escalier ; entraxes à définir.",
+  "probleme": "le plan va à **Y −920** (validé) : L7 (Y −950→205, §7c) ne rencontre que **MC1** (Y −195 → −160, relevé 20/12, derrière le frigo) et **MC2**, montant de rive (Y −950→−915, 35 de large dont 5 hors de la cloison SDB, au bout). V1 (Y 400–435) est derrière CL2 et la penderie, hors plage. **Le schéma confirme la cavité vide entre MC1 et MC2 (≈ 720)** : L7 n'y a aucun appui mural ; ossature montée et isolée (pas de traverse ajoutée) ; chaque vis perce le pare-vapeur ; jeu de 64 sous le plan et de 37 sous L7 au-dessus du frigo : pas d'accès au tournevis une fois le frigo en place.",
+  "solution": "L7 vissée **avant** le frigo et le plan ; vis 5×80 + patchs Tescon ou butyle, 2 vis par montant décalées (L7 fait 27 de haut), vis dans MC2 (35 de large, relevé 17/12) : découper la cloison SDB, qui en couvre 30, et prolonger L7 jusqu'à Y −950 (encoche 30 × 45 × 27) ; entre MC1 et MC2, L7 est **portée par le meuble et collée au plan** (D:1.1, D:2.1 V26) ; appui complémentaire par Tv6 (27×45 plat §7c) côté escalier ; entraxes à définir.",
+  "texte": "**Problème :** le plan va à **Y −920** (validé) : L7 (Y −950→205, §7c) ne rencontre que **MC1** (Y −195 → −160, relevé 20/12, derrière le frigo) et **MC2**, montant de rive (Y −950→−915, 35 de large dont 5 hors de la cloison SDB, au bout). V1 (Y 400–435) est derrière CL2 et la penderie, hors plage. **Le schéma confirme la cavité vide entre MC1 et MC2 (≈ 720)** : L7 n'y a aucun appui mural ; ossature montée et isolée (pas de traverse ajoutée) ; chaque vis perce le pare-vapeur ; jeu de 64 sous le plan et de 37 sous L7 au-dessus du frigo : pas d'accès au tournevis une fois le frigo en place. **Solution provisoire :** L7 vissée **avant** le frigo et le plan ; vis 5×80 + patchs Tescon ou butyle, 2 vis par montant décalées (L7 fait 27 de haut), vis dans MC2 (35 de large, relevé 17/12) : découper la cloison SDB, qui en couvre 30, et prolonger L7 jusqu'à Y −950 (encoche 30 × 45 × 27) ; entre MC1 et MC2, L7 est **portée par le meuble et collée au plan** (D:1.1, D:2.1 V26) ; appui complémentaire par Tv6 (27×45 plat §7c) côté escalier ; entraxes à définir.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -187,7 +187,7 @@
   "code": "V24",
   "titre": "relevé d'ossature (consolidé 21/12)",
   "probleme": "ossature recalée sur le relevé final (17–20/12) et conflit V3/Fen-S résolu (21/12) : MC2 Y −950→−915, MC1 Y −195→−160, V1 Y 400→435, V3 Y 838→873 ; Fen-C Y −915→−195 (Z 1222→1736, ouvrant ép. 40 mm validé IRL), Fen-S Y 873→1428 (Z 1222→1695, calée au nu de V3) ; TR3 Z 977→1015, TR2 Z 1015→1051 ; mur d'aplomb, sol de niveau, plancher peuplier 24 sur solives (non localisées). Crédence PVC 5 côté cuisine (vis horizontale 5×80 dans L7 : 80 − 45 mm de largeur en X − 5 mm de crédence = 30 mm de prise dans le montant).",
-  "solution": "trous tests Ø2 avant toute fixation (phase 0, C:3.2). **Reste ouvert :** position et sens des solives (V13 réglée par 4:C).",
+  "solution": "trous tests Ø2 avant toute fixation (phase 3.1, C:3.2). **Reste ouvert :** position et sens des solives (V13 réglée par 4:C).",
   "texte": "Ossature consolidée (relevé final 17–20/12, correction Fen-S du 21/12) : MC2 Y −950→−915, MC1 Y −195→−160, V1 Y 400→435, V3 Y 838→873 ; Fen-C Y −915→−195 (Z 1222→1736, ouvrant 40 mm validé IRL) ; Fen-S Y 873→1428 (Z 1222→1695, calée au nu de V3) ; TR3 Z 977→1015, TR2 Z 1015→1051. Plancher peuplier 24 sur solives non localisées. Crédence PVC 5 côté cuisine : vis horizontale 5×80 à travers L7 (45 mm en X) + 5 mm = 30 mm de prise dans l'ossature. **À faire :** trous tests Ø2 (C:3.2).",
   "statut": "OUVERT"
  },
@@ -195,16 +195,16 @@
   "code": "V25",
   "titre": "tiroir T1 (bas), lisse L2 et coulisses 45 kg (réglé D03 + 17:A)",
   "probleme": "L2 raccourcie sous CM3–CM1 (X 836–1238) ; ancien jeu latéral CT1–CT3 de 13 mm/côté pour coulisses 12,7 mm (marge 0,3 mm trop faible).",
-  "solution": "Coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm). Caisses CT1–CT3 réduites de 1 mm → 361 mm (X 463,5–824,5), jeu 13,5 mm/côté. Vis L2 d’extrémité reculée à X 1200 (4:C).",
-  "texte": "**Décisions D03, 4:C et 17:A appliquées.** L2 raccourcie (X 836–1238, vis sol X 900/1100/1200 + MS). Caisses CT1–CT3 largeur 361 mm (jeu 13,5 mm/côté) pour coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm, tolérance cale 0,8 mm).",
-  "statut": "RÉGLÉ"
+  "solution": "Coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm). Caisses CT1–CT3 portées à 364 mm (X 463–827, arrière 344 mm, fond 500×364 mm) pour un jeu symétrique de 13,0 mm/côté dans l’ouverture de 390 mm (P0.3). À confirmer sur la fiche des coulisses achetées avant débit. Vis L2 d’extrémité reculée à X 1200 (40 mm du bout à X 1240, 4:C + P0.1).",
+  "texte": "**Décisions D03, 4:C, 17:A et P0.3 (v15.4) appliquées.** L2 raccourcie (X 836–1240, vis sol X 900/1100/1200 + MS). Caisses CT1–CT3 largeur 364 mm (X 463–827, jeu symétrique 13,0 mm/côté) pour coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm, tolérance 12,7–13,5 mm). **À vérifier** sur la fiche réelle des coulisses avant débit.",
+  "statut": "À VÉRIFIER"
  },
  {
   "code": "V26",
   "titre": "meuble cuisine : cadre modélisé, finitions ouvertes",
   "probleme": "Meuble évier affleurant X 600 modélisé (PEv 1 porte, BTv, FAP2, JEv, FTk à 15 cm, PlEv, Plth — 27/12) et positions d’évier validées. Restent : languette de l’évier, référence du robinet, 2 charnières Ø35 côté frigo, modèle de poubelle coulissante (KC4) et crédence (KC6).",
   "solution": "Relever la languette d’évier (hauteur, épaisseur), choisir le robinet (h ≤ 302 + 0,84·x), acheter 2 charnières invisibles Ø35 (ouverture côté frigo) + poubelle coulissante (≤ 450×425×470 mm) et définir la crédence (KC6).",
-  "texte": "**Meuble évier affleurant X 600 modélisé (27/12) :** PEv (1 porte CP 15, charnières Ø35 côté frigo), BTv, FAP2, JEv, FTk à 15 cm, PlEv, Plth. **Reste ouvert :** languette d’évier, référence du robinet, 2 charnières Ø35 + poubelle coulissante (KC4) et crédence (KC6).",
+  "texte": "**Meuble évier affleurant X 600 modélisé (27/12) :** PEv + lot finitions §7f (BTv, FAP2, JEv, FTk, PlEv, Plth) posé après l'escalier (phase 12). **Reste ouvert :** languette d’évier, référence robinet, 2 charnières Ø35 + poubelle (KC4) et crédence (KC6).",
   "statut": "OUVERT"
  }
 ]

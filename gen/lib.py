@@ -41,7 +41,7 @@ def ref_tag(g):
     v, p = lieu(g)
     return f"{v} p.{p}" if v else f"p.{p}"
 def folio(g, depuis):
-    """renvoi explicite Fichier:Chapitre (ex. 'B:1.1', 'A:4.4')"""
+    """renvoi explicite Fichier:Chapitre (ex. 'B:1.1', 'A:4.3')"""
     return ref_tag(g)
 DRAW = (0.04, 0.13, 0.92, 0.77)          # x, y, w, h (fraction) ; bas 0.13 : en dessous = encadrés
 
@@ -223,8 +223,8 @@ def joue_patch(vue, **kwargs):
     ext = joue_poly(vue)
     if vue != "EST":
         return Polygon(ext, **kwargs)
-    wy0, wy1 = M.PIECES["CM7"].box[3] + 15, M.PIECES["CM6"].box[2] - 15   # 390 -> 535.5
-    wz0, wz1 = M.PIECES["M5"].box[5] + 15, M.PIECES["M6"].box[4] - 15     # 1140 -> 1314
+    wy0, wy1 = M.FENETRE_N5["y"]
+    wz0, wz1 = M.FENETRE_N5["z"]
     hole = [(-wy1, wz0), (-wy1, wz1), (-wy0, wz1), (-wy0, wz0)]           # orientation inverse pour percer le trou
     # Assurer un sens opposé au contour extérieur
     area = lambda pts: sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
@@ -639,15 +639,42 @@ def renvois(gs, depuis):
 def legend(pg, rect, entries, ref, page, note="", xn=0.20):
     """légende encadrée sans troncature : ID en gras, description complète (retour à la ligne si besoin), tableau et renvois"""
     for e in entries: CTX["vu"].setdefault(e[0], set()).add(page)
+    compact = entries
+    if len(entries) > 22:
+        groups = [
+            ("M1–M8", "Marches (CP bouleau 21 ; M5 prolongée)", lambda k: k in {f"M{i}" for i in range(1, 9)}, 4),
+            ("CM1–CM8", "Contremarches / cloisons", lambda k: k in {f"CM{i}" for i in range(1, 9)}, 4),
+            ("CT1–CT3", "Enveloppes de caisses (364mm)", lambda k: k in ("CT1", "CT2", "CT3"), 2),
+            ("T1–T3", "Façades de tiroir (CP 15)", lambda k: k in ("T1", "T2", "T3"), 2),
+            ("N1–N4", "Niches sous marches (A:3.2)", lambda k: k in ("N1", "N2", "N3", "N4"), 3),
+            ("Ta*", "Taquets de maintien (détail C:2.1)", lambda k: k in M.PIECES and M.PIECES[k].grp == "Ta", 2),
+        ]
+        used_idx, rep = set(), {}
+        for g_id, g_desc, pred, min_c in groups:
+            idxs = [i for i, e in enumerate(entries) if i not in used_idx and pred(e[0])]
+            if len(idxs) >= min_c:
+                used_idx.update(idxs)
+                first_k = entries[idxs[0]][0]
+                g_tab = entries[idxs[0]][2] if len(entries[idxs[0]]) > 2 else CTX["elem"].get(first_k)
+                if g_id == "Ta*": g_tab = CTX["pages"].get("C:2.1") or g_tab
+                rep[idxs[0]] = (g_id, g_desc, g_tab, [entries[i][0] for i in idxs])
+        compact = []
+        for i, e in enumerate(entries):
+            if i in rep: compact.append(rep[i])
+            elif i not in used_idx: compact.append(e)
     a = pg.fig.add_axes(rect); a.set_xlim(0, 1); a.set_ylim(0, 1); a.axis("off")
     win, hin = rect[2] * W, rect[3] * H
     hh = 0.22 / hin
     xv = 0.975
     raw = []
-    for e in entries:
-        k, name = e[0], u(e[1])
-        tab = e[2] if len(e) > 2 else CTX["elem"].get({"J7": "J6", "J9": "J6", "J8": "J6"}.get(k, k))
-        autres = sorted(CTX["vu"].get(k, set()) - {page})
+    for e in compact:
+        if len(e) == 4:
+            k, name, tab, members = e[0], u(e[1]), e[2], e[3]
+            autres = sorted({p_ for m in members for p_ in CTX["vu"].get(m, set())} - {page})
+        else:
+            k, name = e[0], u(e[1])
+            tab = e[2] if len(e) > 2 else CTX["elem"].get({"J7": "J6", "J9": "J6", "J8": "J6"}.get(k, k))
+            autres = sorted(CTX["vu"].get(k, set()) - {page})
         raw.append((k, name, folio(tab, page) if tab else "—", renvois(autres[:2], page)))
     layout = None
     rend = pg.fig.canvas.get_renderer()

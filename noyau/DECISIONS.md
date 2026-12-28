@@ -1,4 +1,4 @@
-# Décisions et suivi — Escalier Tiny (v15, 21/12/2026)
+# Décisions et suivi — Escalier Tiny (v15.16)
 *Une ligne = une décision ou action. Chaque résultat validé est écrit dans `model/model.py` et `noyau/NOYAU.md`, contrôlé par `check.py`. Les renvois suivent la nouvelle numérotation unique **`Fichier:Chapitre`** (ex. `A:3.2`, `B:4.1`, `C:1.4`, `D:2.1`). Cotes : `model/model.py` prévaut. Importance : ●●● bloque la structure ou la sécurité · ●● bloque une découpe ou un achat · ● confort, forme.*
 
 ## Suivi
@@ -14,29 +14,29 @@
 | D06 | Finition du plan (V22, V19) | — | ●● | B:2.3, C:3.1, D:2.1 | À FAIRE (choix produit époxy+PU / stratifié / vernis) |
 | D07 | Appui avant de Tv4 : pied visible AP2 (V17) | D05 | ●●● | A:4.2, C:3.3 | FAIT (16/12 + 3:A) : 2 vis 4×40 haut + pion/MS bas, Tv4 sur chant |
 | D08 | Tenue de CL2 posée seule | — | ●●● | A:1.5, C:3.3–C:3.4 | FAIT (17/12) : étai de montage jusqu'en phase 4d |
-| D09 | Convention de comptage « 95 boîtes (93 sans PL1/PL2) » | — | ● | A:1.1, B:1.1 | FAIT (v15) : 95 boîtes (93 sans PL1/PL2 ; E6→M5, AP1/AP3/AP4/Tv5, Ta15–Ta18, FN4, J10/J10b/J10h ajoutés) |
+| D09 | Convention de comptage « 115 boîtes (113 sans PL1/PL2) » | — | ● | A:1.1, B:1.1 | FAIT (v15.16) : 115 boîtes (113 sans PL1/PL2 ; P1.4 +Ta26–Ta28, finitions cuisine, taquets nez) |
 | D10 | Platines et cornière acier TQ1 (V6, V5, V12) | D01 | ●● | B:4.4–B:4.5, C:1.4, C:3.4 | FAIT (5:A + 16:C) : TQ1 40×40×3 soudée à PL1/PL2 (0 débord X), 4×25 dans M8, 4×30 dans S1 |
 | D11 | Vis de Tm6 (V10) | D02 | ●● | C:1.2, C:2.1, D:2.1 | À VÉRIFIER (F14–F15 en 5×80 + D3 proposées dans V1) |
 | D12 | Planchers des niches N1/N2 (V1) | — | ●● | A:3.2, D:2.1 | À VÉRIFIER (renforcés CP 10 sur 460 mm, 27/12) |
 | D13 | Linteau de J6 et fenêtre N5 (V7) | — | ●● | B:4.1, D:2.1 | À VÉRIFIER (fenêtre N5 ouverte ; linteau 15 mm + colle D3 sous M6) |
-| D14 | Porte PP et fixation FM3 (V9) | — | ●● | C:1.3, C:2.3, C:3.4 | FAIT (18:A + équerres d'angle) : PP 418 mm (jeu 3 mm, 3 paumelles), 4 équerres d'angle L 25×20×2 (chant sud FM3 / plat V3, Z 220/445/670/890) |
+| D14 | Porte PP et fixation FM3 (V9) | — | ●● | C:1.3, C:2.1, C:3.4 | FAIT (18:A + équerres d'angle) : PP 418 mm (jeu 3 mm, 3 paumelles), 4 équerres d'angle L 25×20×2 (chant sud FM3 / plat V3, Z 220/445/670/890) |
 | D29 | Erreurs et incohérences corrigées (dont CM6b, J6, E6) | — | ●●● | tout | FAIT (v14–v15) : 14/14 + CM6b supprimée + E6→M5 (19:A) + J6 fusionnée avec fenêtre N5 |
-| D30 | CL2 ajourée, E3/E4 prolongées à Y 363, Ta15/Ta16 | D08 | ●●● | A:1.6, A:3.1–3.2, B:4.2–4.3, C:3.4 | FAIT (21/12) : 2 fenêtres 360mm (Z 1110–1314, 1332–1524) ; E3 encoches 15mm ; E4 360mm Y 250–363 |
+| D30 | CL2 ajourée, E3/E4 prolongées à Y 363, Ta15/Ta16 | D08 | ●●● | A:1.6, A:3.1–A:3.2, B:4.2–B:4.3, C:3.4 | FAIT (21/12) : 2 fenêtres 360mm (Z 1110–1314, 1332–1524) ; E3 encoches 15mm ; E4 360mm Y 250–363 |
 | | **C. Meuble cuisine, AP1, Tv5** | | | | |
-| D15 | Évier, Fen-C, réseaux (KC1, KC2, KC7) | D02 | ●●● | A:4.3, B:2.5, D:1.2 | FAIT (17–20/12) ; restent languette d'évier et référence du robinet |
-| D16 | Structure et façade du meuble (KC3, KC4) | D15 | ●● | A:4.2, D:1.2 | FAIT (18/12 + 3:A) : cadre sapin modélisé ; restent 4 charnières des 2 portes |
-| D17 | Crédence (KC6) | D15, D06 | ● | D:1.2 | À FAIRE |
+| D15 | Évier, Fen-C, réseaux (KC1, KC2, KC7) | D02 | ●●● | A:4.3, B:2.5, D:1.1 | FAIT (17–20/12) ; restent languette d'évier et référence du robinet |
+| D16 | Structure et façade du meuble (KC3, KC4) | D15 | ●● | A:4.2, D:1.1 | FAIT (18/12 + 3:A) : cadre sapin modélisé ; restent 2 charnières Ø35 PEv et poubelle |
+| D17 | Crédence (KC6) | D15, D06 | ● | D:1.1 | À FAIRE |
 | D18 | Position d'AP1 (KC5) | D05, D16 | ●●● | A:4.2, C:3.3 | FAIT (3:A) : AP1 à Y −377→−350 (niche frigo 600 mm) |
 | D19 | Géométriser meuble, AP1, AP3, AP4, Tv5 (V16) | D07, D15–D18 | ●●● | A:4.1–A:4.2, C:3.3 | FAIT (3:A) ; contrôle flèche sous charge au montage |
 | D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.3, D:2.1 | À VÉRIFIER (entraxes MC1/MC2 ; pose impérative avant frigo et plan) |
 | | **D. Finalisation** | | | | |
-| D21 | Mise en page, chapitrage unique `Doc:Chapitre`, tri évier | D01–D20 | ●● | tout | FAIT (v15) : chapitres sans doublon, évier trié en profondeur, N5 ouverte en 2D/3D |
-| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.5 | FAIT (v15) : rotation 90°, fournitures/outillage complets, ateliers B:4.1–B:4.5 |
+| D21 | Mise en page, chapitrage unique `Doc:Chapitre`, tri évier | D01–D20 | ●● | tout | FAIT (v15.16) : 65 p., chapitres sans doublon, évier trié en profondeur, N5 ouverte en 2D/3D |
+| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (v15.16) : rotation 90°, fournitures/outillage complets, ateliers B:4.1–B:4.7 |
 | D23 | Relecture croisée chantier | D22 | ●● | tout | À FAIRE |
 | D24 | Jalon v15 | D21–D22 | ● | tout | FAIT (v15, 21/12/2026) |
-| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (rendu v15 dans le preview) |
+| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.16, 65 p., dans le preview) |
 | D27 | Découpage en 4 documents (`gen/reg.py`) | — | ● | tout | FAIT (17/12, numérotation v15) |
-| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.5 | FAIT (v15) : 4 fiches détaillées A1–A9 / phases 0–6 + check-list qualité |
+| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (v15.16) : 26 étapes détaillées (phases 0–13) |
 | | **E. Reporté** | | | | |
 | D26 | Garde-corps en cordes (V15) | à voir plus tard | ●●● | C:3.4, D:2.1 | REPORTÉ |
 
@@ -60,7 +60,7 @@ Bloc B : sans dépendance sauf D07, D10, D11 ; à prendre si un relevé n'est pa
 
 **D08 — CL2 (FAIT 17/12 : étai de montage ; ajourée 21/12 : D30 ; J10 26/12 ; CP 5mm 27/12).** Contexte : au sol, posée en premier (phase 4), porte Tv6. Décision d'Henri : étai de montage jusqu'en phase 4d ; puis (21/12) CL2 pleine Z 27–1110 (penderie fermée) et ajourée au-dessus par 2 fenêtres `360 mm` (`X 45–405`, `Z 1110–1314` et `1332–1524` ; montants `45`/`30`, linteaux `18`/`30`) pour prolonger **E3** (encoches `40×15` / `30×15` avec J10 en **CP 5**, sur `Ta15` 430 mm) et **E4** (rétrécie `360 mm` sur `Y 250–363` sur `Ta16`) jusqu'à `Y 363`.
 
-**D09 — Convention de comptage.** « 102 boîtes (100 sans PL1/PL2) » validée le 27/12 avec l'ajout du meuble évier affleurant (`PEv`, `BTv`, `FAP2`, `JEv`, `FTk`, `PlEv`, `Plth`) et le passage CP 5mm (`tools/check.py`).
+**D09 — Convention de comptage.** « 115 boîtes (113 sans PL1/PL2) » (`tools/check.py`, `model/model.py`) incluant les pièces de finitions cuisine, les taquets de nez (`Ta19a–Ta25`), `Ta26–Ta28`, `FN4` et `J10/J10b/J10h`.
 
 **D10 — Platines.** Contexte : PL1/PL2 droites dans le canal, vis basses dans TQ1. Problème : V6 demande encore confirmation de la vis basse (4×25, déjà dans le modèle) ; dépassement au-dessus de M8 signalé, non bloquant. Enjeu : attache haute de l'escalier. Conséquence : clore V6, garder ou rouvrir le coffrage (V5).
 

@@ -17,8 +17,8 @@ def inter(a, b):
 B = {k: p.box for k, p in m.PIECES.items()}
 N = len(B)
 chk("VERSION définie (entier) et citée dans le titre du noyau", isinstance(m.VERSION, int) and f"état v{m.VERSION}" in open(os.path.join(os.path.dirname(__file__), "..", "noyau", "NOYAU.md"), encoding="utf-8").read().split("\n")[0], str(m.VERSION))
-chk("nombre de boîtes = 102 (CP 5mm + meuble évier affleurant)", N == 102, str(N))
-chk("sans PL1/PL2 = 100", N - len([k for k in m.PLATINES if k in B]) == 100)
+chk("nombre de boîtes = 115 (P1.4 : +Ta26, Ta27, Ta28)", N == 115, str(N))
+chk("sans PL1/PL2 = 113", N - len([k for k in m.PLATINES if k in B]) == 113)
 chk("boîtes bien formées (x0<x1…)", all(b[0] < b[1] and b[2] < b[3] and b[4] < b[5] for b in B.values()))
 
 # collisions
@@ -45,7 +45,7 @@ else:
 
 # emprise de l'escalier
 esc = [k for k in B if k not in m.ENVIRONNEMENT and k not in m.PLAN_DE_TRAVAIL]
-chk("escalier = 81 boîtes", len(esc) == 81, str(len(esc)))
+chk("escalier = 91 boîtes", len(esc) == 91, str(len(esc)))
 ymax = max(B[k][3] for k in esc); xmin = min(B[k][0] for k in B)
 chk("Ymax escalier ≤ 850 (avant Fen-S)", ymax <= 850, str(ymax))
 chk("Xmin = 0 (rien dans le mur)", xmin >= 0, str(xmin))
@@ -59,14 +59,19 @@ for fk, (fy0, fy1, fz0, fz1) in m.FENETRES.items():
             oss_fen.append((fk, ok, round(min(fy1, oy1) - max(fy0, oy0), 1)))
 chk("0 chevauchement ossature ↔ fenêtres", not oss_fen, str(oss_fen))
 
-# tringle penderie : dégagement pour le crochet d'un cintre (>= 35 mm sous Ta12/Ta13)
+# tringle penderie (§10.4 / P2.1) : dégagement cintre ≥ 35 mm sous Ta12/Ta13, ≥ 230 mm devant PP et CL2 (centrée Y 550)
 tr = m.TRINGLE; deg_tr = min(B["Ta12"][4], B["Ta13"][4]) - (tr["z"] + tr["diam"] / 2)
+deg_pp, deg_cl2 = B["PP"][2] - tr["y"], tr["y"] - B["CL2"][3]
+h_tr = (tr["z"] - tr["diam"] / 2) - B["PS"][5]
 chk("tringle penderie : dégagement cintre ≥ 35 mm sous Ta12/Ta13", deg_tr >= 35, f"{deg_tr:.1f} mm")
+chk("§10.4 (P2.1) : tringle centrée Y 550 (≥ 230 mm de PP et CL2, symétrique)",
+    deg_pp >= 230 and deg_cl2 >= 230 and abs(deg_pp - deg_cl2) < 0.5,
+    f"PP {deg_pp:g} / CL2 {deg_cl2:g} mm · h utile {h_tr:g} mm")
 
-# tiroirs : jeu latéral pour coulisses standards (12,7 mm) et jeu haut sous Tv1
+# tiroirs (§10.3 / P0.3) : jeu latéral min ET max pour coulisses standards (12,7 à 13,5 mm/côté) et jeu haut sous Tv1
 for i, ct in enumerate(("CT1", "CT2", "CT3"), 1):
     cb = B[ct]; gl, gr = cb[0] - B["J5"][1], B["CM3"][0] - cb[1]
-    chk(f"tiroir {ct} : jeu coulisses ≥ 12,7 mm/côté", gl >= 12.7 and gr >= 12.7, f"{gl:.1f} / {gr:.1f} mm")
+    chk(f"tiroir {ct} : jeu coulisses 12,7–13,5 mm/côté", 12.7 <= gl <= 13.5 and 12.7 <= gr <= 13.5, f"{gl:.1f} / {gr:.1f} mm")
 chk("tiroir CT3 : jeu sous Tv1 > 0", B["Tv1"][4] - B["CT3"][5] > 0, f"{B['Tv1'][4] - B['CT3'][5]:.1f} mm")
 
 # vérifications des 8 décisions (2:B, 3:A, 4:C, 5:A, 16:C, 17:A, 18:A, 19:A)
@@ -80,13 +85,67 @@ chk("joue murale J10/J10b/J10h (CP marine 5, X 0–5, PT→M8, passage FM2) et T
     B["J10b"] == (0, 5, 6, 250, 900, 975) and B["J10"] == (0, 5, 6, 250, 1045, 1554) and B["J10h"] == (0, 5, 6, 187.5, 1554, 1779)
     and m.PIECES["J10"].mat == "CP marine 5" and m.PIECES["J10b"].mat == "CP marine 5" and m.PIECES["J10h"].mat == "CP marine 5"
     and B["Ta17"][0] == 5 and B["Ta18"][0] == 5 and B["Ta6"][0] == 5 and B["E3"][0] == 5 and B["E4"][0] == 5 and B["E5"][0] == 5)
-chk("allègement CP marine 5mm (CI1–4, FN4/5, CM1/4/6/8) — PP conservée CP 15",
+chk("P0.1 : CM1/CM4/CM6/CM8 en 10mm (2×CP marine 5) et contacts continus (0 vide 7mm)",
     all(m.PIECES[k].mat == "CP marine 5" for k in ("CI1", "CI2", "CI3", "CI4", "FN4", "FN5", "CM1", "CM4", "CM6", "CM8"))
-    and m.PIECES["PP"].mat == "CP peuplier 15")
+    and m.PIECES["PP"].mat == "CP peuplier 15"
+    and B["CM1"][1] - B["CM1"][0] == 10 and B["CM4"][1] - B["CM4"][0] == 10
+    and B["CM6"][3] - B["CM6"][2] == 10 and B["CM8"][3] - B["CM8"][2] == 10
+    and all(B[k][1] == B["CM1"][0] for k in ("E7", "CI1", "L1", "L2"))
+    and all(B[k][1] == B["CM4"][0] for k in ("CI4", "FN4", "Ta14"))
+    and all(B[k][3] == B["CM6"][2] for k in ("Tm6", "FN5")))
 chk("unification CP 10mm (ex CP 12 + CP 9 : 13 pièces modèle)",
     all(m.PIECES[k].mat == "CP 10" for k in ("CM2", "CM3", "CM7", "E1", "E2", "E3", "E4", "E5", "E7", "E8", "PS", "PSb", "PlEv")))
-chk("FN4 ferme N4 côté cuisine (Y 300–305, CP marine 5 sous Ta14)",
-    "FN4" in B and B["FN4"] == (450, 638, 300, 305, 664, 861))
+chk("FN4 ferme N4 côté cuisine (Y 300–305, X 450–640, CP marine 5 sous Ta14)",
+    "FN4" in B and B["FN4"] == (450, 640, 300, 305, 664, 861))
+# P0.2 (§10.6) : source unique FENETRE_N5 avec marges ≥ 15 mm de chaque côté
+wy0, wy1 = m.FENETRE_N5["y"]; wz0, wz1 = m.FENETRE_N5["z"]
+chk("P0.2 : FENETRE_N5 source unique (marges ≥ 15mm CM7/CM6/FN5/M5/M6)",
+    wy0 - B["CM7"][3] >= 15 and B["CM6"][2] - wy1 >= 15 and B["FN5"][3] - wy1 >= 15
+    and wz0 - B["M5"][5] >= 15 and B["M6"][4] - wz1 >= 15,
+    f"Y {wy0}–{wy1} (marges {wy0 - B['CM7'][3]:g} / {B['CM6'][2] - wy1:g} / FN5 {B['FN5'][3] - wy1:g}) · Z {wz0}–{wz1}")
+# §10.1 : détection exhaustive des vides structurels de 1 à 8 mm sur TOUTES les paires de boîtes (hors jeux admis)
+VIDES_ADMIS = {
+    frozenset(p) for p in (
+        # Jeux de portes / tiroirs (2–4 mm)
+        ("BTv", "PEv"), ("PEv", "PT"), ("FM3", "PP"), ("E2", "PP"), ("M4", "PP"),
+        ("L3", "PP"), ("LM", "PP"), ("M5", "PP"), ("CM3", "T1"), ("CM3", "T2"),
+        ("CM3", "T3"), ("E2", "T3"), ("M3", "T3"), ("PP", "T1"), ("PP", "T2"),
+        ("PP", "T3"), ("T1", "T2"), ("T2", "T3"),
+        # Épaisseur JEv (5 mm) entre AP1 et PlEv/Ta28 ; jeu FM1–FM3 (5 mm)
+        ("AP1", "PlEv"), ("AP1", "Ta28"), ("FM1", "FM3"),
+        # Jeux CI / taquets (7 mm) et écarts entre demi-taquets de nez (5 mm)
+        ("CI1", "Ta9b"), ("CI3", "Ta10b"), ("CI4", "Ta8b"),
+        ("Ta19a", "Ta19b"), ("Ta20a", "Ta20b"), ("Ta22a", "Ta22b"),
+    )
+}
+vides = []
+skip_v = set(m.ENVIRONNEMENT) | {"PL1", "PL2", "TQ1"}
+vkeys = sorted(k for k in B if k not in skip_v)
+def _ov1(a, b): return min(a[1], b[1]) - max(a[0], b[0])
+for i, k1 in enumerate(vkeys):
+    b1 = B[k1]
+    for k2 in vkeys[i + 1:]:
+        if frozenset((k1, k2)) in VIDES_ADMIS: continue
+        b2 = B[k2]
+        for ax in range(3):
+            oa = [x for x in range(3) if x != ax]
+            if _ov1(b1[2 * oa[0]:2 * oa[0] + 2], b2[2 * oa[0]:2 * oa[0] + 2]) >= 10 and _ov1(b1[2 * oa[1]:2 * oa[1] + 2], b2[2 * oa[1]:2 * oa[1] + 2]) >= 10:
+                gap = max(b2[2 * ax] - b1[2 * ax + 1], b1[2 * ax] - b2[2 * ax + 1])
+                if 1.0 <= gap <= 8.0:
+                    vides.append((k1, k2, "XYZ"[ax], round(gap, 1)))
+chk("§10.1 : 0 vide structurel inattendu de 1 à 8 mm (scan intégral)", not vides, str(vides))
+
+# §10.6 : textes et dessins N5 pilotés par M.FENETRE_N5 (zéro cote en dur résiduelle 535,5 / 145,5)
+n5_hard = []
+for fn in ("gen/chapters_a.py", "gen/chapters_b.py"):
+    if os.path.exists(fn):
+        txt = open(fn, encoding="utf-8").read()
+        if "M.FENETRE_N5" not in txt:
+            n5_hard.append(f"{fn}: FENETRE_N5 absent")
+        for tok in ("535.5", "535,5", "145.5", "145,5"):
+            if tok in txt:
+                n5_hard.append(f"{fn}: '{tok}' en dur")
+chk("§10.6 : textes et dessins N5 issus de M.FENETRE_N5", not n5_hard, str(n5_hard))
 chk("cuisine : cadre reculé 15mm, façade affleurante X 600, FTk à X 150",
     all(k in B for k in ("AP1", "AP3", "AP4", "Tv5", "PEv", "BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth"))
     and B["Tv4"][0] == 558 and B["Tv4"][1] == 585 and B["PEv"][1] == 600 and B["BTv"][1] == 600 and B["FAP2"][1] == 600
@@ -152,6 +211,163 @@ if os.path.exists(npath):
     cites = set(re.findall(r"\bV(\d{1,2})\b", t))
     chk("NOYAU ne cite que V1–V26", all(1 <= int(c) <= 26 for c in cites))
     chk("NOYAU ≤ ~8 000 tokens (≈ 4 car./token FR → 32 000 car.)", len(t) <= 32000, f"{len(t)} car.")
+
+# §10.5 (P0.4) : chaque ID de pièce doit être cité au moins une fois dans le pas à pas C:3.1–C:3.4
+cb_path = os.path.join(os.path.dirname(__file__), "..", "gen", "chapters_b.py")
+if os.path.exists(cb_path):
+    cb_src = open(cb_path, encoding="utf-8").read()
+    i0 = cb_src.find('@chap("C:3.1"')
+    i1 = cb_src.find('def _short')
+    pas = cb_src[i0:i1] if i0 != -1 and i1 != -1 else ""
+    manquantes = [k for k in m.PIECES if not re.search(rf"\b{re.escape(k)}\b", pas)]
+    chk("§10.5 (P0.4) : 100 % des pièces citées dans le pas à pas C:3.1–C:3.4", not manquantes, str(manquantes))
+    # §6 : vérifie l'ordre 0 → 13, les jalons clés et l'absence de références de phases périmées
+    phase_nums = [tuple(map(int, x.split("."))) for x in re.findall(r'\("(\d+\.\d+)"', pas)]
+    expected_phases = [(0,1),(1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,3),(3,1),(3,2),(3,3),(4,1),(4,2),(5,1),(6,1),(7,1),(7,2),(8,1),(9,1),(9,2),(10,1),(11,1),(12,1),(12,2),(12,3),(13,1)]
+    chk("§6 (P0.4) : pas à pas complet en 26 étapes ordonnées (0.1 → 13.1)", phase_nums == expected_phases, str(phase_nums))
+    p_coul, p_j6, p_v1, p_frigo, p_gc = pas.find('("2.2"'), pas.find('("6.1"'), pas.find('("7.1"'), pas.find('("12.1"'), pas.find('("13.1"')
+    chk("§6 (P0.4) : coulisses atelier (2.2) < J6 (6.1) < volée 1 (7.1) < FRIGO (12.1) < GC (13.1)",
+        0 <= p_coul < p_j6 < p_v1 < p_frigo < p_gc)
+    stale_refs = []
+    for fn in ("gen/chapters_a.py", "gen/chapters_b.py", "model/vigilances.json"):
+        if os.path.exists(fn):
+            t_ = open(fn, encoding="utf-8").read()
+            for pat in (r"\b4[a-d]\.\d\b", r"\(phase 0\b", r"\(phase 2\)"):
+                if re.search(pat, t_):
+                    stale_refs.append(f"{fn}: {pat}")
+    chk("§6 : zéro référence de phase périmée (4a–4d, phase 0/2)", not stale_refs, str(stale_refs))
+
+# P1.2 : taquets de nez sous chaque marche portée par une contremarche mince (CM1–CM4, CM6–CM8) + ASSEMBLAGES complets
+p12_paires = [
+    ("M1", "CM1", ("Ta19a", "Ta19b"), 0),
+    ("M2", "CM2", ("Ta20a", "Ta20b"), 0),
+    ("M3", "CM3", ("Ta21",), 0),
+    ("M4", "CM4", ("Ta22a", "Ta22b"), 0),
+    ("M6", "CM6", ("Ta23",), 1),
+    ("M7", "CM7", ("Ta24",), 1),
+    ("M8", "CM8", ("Ta25",), 1),
+]
+p12_ok = all(
+    all(t in B and B[t][5] == B[mk][4] and B[t][2 * ax + 1] == B[cm][2 * ax] for t in ts)
+    for mk, cm, ts, ax in p12_paires
+)
+chk("P1.2 : taquets de nez Ta19a–Ta25 sous M1–M4 et M6–M8 contre CM1–CM8", p12_ok)
+chk("P1.2 : jeux Ta23/FENETRE_N5 (≥2mm), Ta21/CT3 (≥15mm), Ta25/TQ1 (≥60mm)",
+    B["Ta23"][2] - wy1 >= 2 and B["Ta21"][4] - B["CT3"][5] >= 15 and B["Ta25"][2] - B["TQ1"][3] >= 60,
+    f"{B['Ta23'][2]-wy1:.1f} / {B['Ta21'][4]-B['CT3'][5]:.1f} / {B['Ta25'][2]-B['TQ1'][3]:.1f} mm")
+chk("P1.2 : table ASSEMBLAGES définie (≥ 20 liaisons, 16 vis EQ1–EQ4 sorties)",
+    len(m.ASSEMBLAGES) >= 20 and any(r == "EQ1-EQ4-vis" and q == 16 for r, v, q, *_ in m.ASSEMBLAGES),
+    f"{len(m.ASSEMBLAGES)} liaisons")
+
+# P1.3a (V15) : garde-corps sud M5 + main courante + ancrages A-GC1..A-GC4 dans l'ossature et hors fenêtres
+gc = m.GARDE_CORPS; pot = gc["potelet"]; anc = gc["ancrages"]
+fs_y0 = m.FENETRES["Fen-S"][0]; fc_y1 = m.FENETRES["Fen-C"][1]
+v3, v1, r1 = m.OSSATURE["V3"], m.OSSATURE["V1"], m.OSSATURE["R1"]
+gc_h = gc["main_courante_z"] - B["M5"][5]
+chk("P1.3a (V15) : garde-corps H ≥ 900 mm, potelet > M4, hors Fen-S/Fen-C",
+    gc_h >= 900 and pot["z"][0] > B["M4"][5] and pot["y"][1] <= fs_y0 and anc["A-GC1"]["y"] < fs_y0 and anc["A-GC4"]["y"] > fc_y1,
+    f"H={gc_h} mm, GC-P z0={pot['z'][0]} / y1={pot['y'][1]}")
+chk("P1.3a (V15) : ancrages A-GC1 (V3), A-GC3 (V1), A-GC4 (R1) dans l'ossature",
+    v3[1] <= anc["A-GC1"]["y"] <= v3[2] and v1[1] <= anc["A-GC3"]["y"] <= v1[2]
+    and r1[1] <= anc["A-GC4"]["y"] <= r1[2] and all(r1[3] <= z <= r1[4] for z in anc["A-GC4"]["z"]))
+
+# §10.2 (P1.4) : toute marche, étagère et plancher repose sur au moins une pièce dessous
+sans_appui = []
+for tk in ("M1","M2","M3","M4","M5","M6","M7","M8","E1","E2","E3","E4","E5","E7","E8","PS","PSb","PlEv"):
+    tb = B[tk]
+    sups = [ok for ok, ob in B.items() if ok != tk and abs(ob[5] - tb[4]) < 0.5 and inter(tb, ob)[0] > 0 and inter(tb, ob)[1] > 0]
+    if not sups: sans_appui.append(tk)
+chk("§10.2 (P1.4) : toutes marches, étagères et planchers reposent sur un appui", not sans_appui, str(sans_appui))
+chk("P1.4 : Ta26 sous Tv6/L7 contre CL2 (+19mm sur FRIGO) et Ta27/Ta28 sous PlEv",
+    B["Ta26"][5] == B["Tv6"][4] and B["Ta26"][3] == B["CL2"][2] and B["Ta26"][4] - B["FRIGO"][5] >= 19
+    and B["Ta27"][5] == B["PlEv"][4] and B["Ta28"][5] == B["PlEv"][4])
+chk("P1.1 : MODE_ROUTE défini (5 loquets, 4 pieds AP1–AP4, butée frigo)",
+    len(m.MODE_ROUTE["loquets"]) == 5 and set(m.MODE_ROUTE["pieds"]) == {"AP1", "AP2", "AP3", "AP4"})
+
+# P1.3b/c/d : capotage obligatoire PL1/PL2 (V5), antidérapant M1–M8, arête/butée M4–PTa
+sec = m.SECURITE_ESCALIER
+cap, ad, bm = sec["capotage_platines"], sec["antiderapant_finition"], sec["butee_m4_pt"]
+v5 = next(v for v in V if v["code"] == "V5")
+chk("P1.3b (V5) : capotage obligatoire PL1/PL2 (Z 1800–1990) et V5 mis à jour",
+    cap["obligatoire"] is True and set(cap["pieces"]) == {"PL1", "PL2"}
+    and cap["z"] == (B["M8"][5], B["PL1"][5]) and "OBLIGATOIRE" in v5["texte"].upper() and "ne pas bloquer" not in v5["texte"].lower(),
+    f"Z={cap['z']} (+{cap['z'][1]-cap['z'][0]} mm)")
+chk("P1.3c : antidérapant et finition définis pour M1–M8",
+    set(ad["marches"]) == {f"M{i}" for i in range(1, 9)})
+chk("P1.3d : arête/butée M4–PTa à X 450–600, Y 300, Z 900 (≤ 15 mm, hors W1/W2)",
+    bm["x"] == (B["PTa"][0], B["PTa"][1]) and bm["y"] == B["PTa"][3] and bm["z"] == B["M4"][5] == B["PTa"][5] and bm["hauteur_max"] <= 15)
+
+# P2.3 : outillage Forstner distinct, libellés propres B:2.3, fournitures complètes, TQ1 390 X / 393,5 réel
+import math
+dx_tq = B["TQ1"][1] - B["TQ1"][0]
+lr_tq = math.hypot(dx_tq, dx_tq * m.K)
+chk("P2.3 : TQ1 longueur 390 mm X / 393,5 mm réel (barre 400 mm)",
+    abs(dx_tq - 390) < 0.1 and abs(lr_tq - 393.53) < 0.2, f"{dx_tq:g} X / {lr_tq:.2f} mm réel")
+if os.path.exists("gen/chapters_b.py"):
+    cb_txt = open("gen/chapters_b.py", encoding="utf-8").read()
+    chk("P2.3 : fraise Forstner Ø35, colle D4/PU, étai CL2, pions Ø8, siphon, libellés propres",
+        "Forstner Ø35mm" in cb_txt and "Colle bois D4 ou PU" in cb_txt and "Tasseau d'étai" in cb_txt
+        and "Pions bois/acier Ø8mm" in cb_txt and "Siphon déporté" in cb_txt
+        and "Équerre d'angle L 25×20×2" in cb_txt and "Cordons de soudure" in cb_txt)
+
+# §7 (a–f) : 3 sections sapin achetées, jeu CT3 ≥ 6 mm, appui Ta15–M5 renforcé, lot finitions cuisine en phase 12
+sap_sects = set()
+for k_, p_ in m.PIECES.items():
+    if not p_.mat.startswith("Sapin"): continue
+    dx_, dy_, dz_ = sorted((round(p_.box[1]-p_.box[0]), round(p_.box[3]-p_.box[2]), round(p_.box[5]-p_.box[4])))
+    sap_sects.add("18×18" if (dx_, dy_) == (15, 18) else f"{dx_}×{dy_}")
+chk("§7c : 3 sections sapin achetées (27×45, 18×18, 27×70 ; ex 7 sections)",
+    sap_sects == {"27×45", "18×18", "27×70"}, str(sorted(sap_sects)))
+jeu_ct3_tv = min(B["Tv1"][4], B["Tv2"][4]) - B["CT3"][5]
+chk("§7c : Tv1/Tv2/Tv6 en 27×45 plat, Ta1/Ta3 en 18×18, jeu CT3 ≥ 6 mm, FM1=FM2=27×70",
+    (B["Tv1"][5] - B["Tv1"][4] == 27 and B["Tv1"][3] - B["Tv1"][2] == 45)
+    and (B["Tv2"][5] - B["Tv2"][4] == 27 and B["Tv2"][1] - B["Tv2"][0] == 45)
+    and (B["Tv6"][5] - B["Tv6"][4] == 27 and B["Tv6"][3] - B["Tv6"][2] == 45)
+    and (B["Ta1"][3] - B["Ta1"][2] == 18 and B["Ta3"][3] - B["Ta3"][2] == 18)
+    and (B["FM1"][5] - B["FM1"][4] == 70 and B["FM2"][5] - B["FM2"][4] == 70)
+    and jeu_ct3_tv >= 6
+    and all(z >= B["FM1"][4] + 8 and z <= m.OSSATURE["TR2"][4] - 8 for r, _, z, _, e in m.FPOINTS if e == "FM1"),
+    f"jeu CT3={jeu_ct3_tv:g} mm · F1-F5 Z={m.FPOINTS[0][2]}")
+chk("§7a : appui Ta15 (contact 6 mm M5) renforcé mécaniquement dans ASSEMBLAGES",
+    any(r == "Ta15-M5" and q >= 4 for r, v, q, *_ in m.ASSEMBLAGES))
+chk("§7f : LOT_FINITIONS_CUISINE (6 pièces habillage) défini et posé en phase 12",
+    tuple(m.LOT_FINITIONS_CUISINE) == ("BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth")
+    and os.path.exists("gen/chapters_b.py")
+    and all(k in pas[pas.find('("12.1"'):pas.find('("13.1"')] for k in m.LOT_FINITIONS_CUISINE))
+
+# §8 : fiches caissons C1–C8 (B:4.7), fiche débit/panneau (B:3.1), traçage mur+sol (C:1.8), descentes/mode route (C:1.9), axo J6/M5 (B:4.1), coupe tiroir (B:4.4), légendes compactes
+if os.path.exists("gen/reg.py") and os.path.exists("gen/fiches.py"):
+    sys.path.insert(0, os.path.abspath("gen"))
+    import reg as _reg
+    fi_txt = open("gen/fiches.py", encoding="utf-8").read()
+    chk("§8 : B:4.7 (caissons C1–C8), C:1.8 (traçage mur+sol) et C:1.9 (charges + mode route) enregistrés",
+        all(f'@chap("{r}"' in fi_txt for r in ("B:4.7", "C:1.8", "C:1.9"))
+        and "B:4.7" in _reg.VOLS["B"][1] and "C:1.8" in _reg.VOLS["C"][1] and "C:1.9" in _reg.VOLS["C"][1]
+        and all(f'("{c}",' in fi_txt for c in [f"C{i}" for i in range(1, 9)]))
+    if os.path.exists("gen/chapters_b.py") and os.path.exists("gen/lib.py"):
+        cb_txt = open("gen/chapters_b.py", encoding="utf-8").read()
+        lib_txt = open("gen/lib.py", encoding="utf-8").read()
+        chk("§8 : B:3.1 (pos X/Y + traits de scie + sens du fil + ☐), B:4.1 (axo J6/M5), B:4.4 (coupe tiroir), légendes compactes",
+            "Sens du fil" in cb_txt and "Pos (X, Y mm)" in cb_txt and "Axonométrie J6 / M5" in cb_txt
+            and "Coupe Y–Z tiroir" in cb_txt and "len(entries) > 22" in lib_txt)
+
+    # §9 : suppression/condensation, zéro code atelier résiduel dans gen/*.py, nettoyage dépôt
+    suppr = ("0s", "0l", "A:4.4", "C:2.3", "C:3.5", "D:1.2")
+    chk("§9 : chapitres 0s, 0l, A:4.4, C:2.3, C:3.5, D:1.2 supprimés du registre",
+        _reg.LIMINAIRES == ("0c",)
+        and all(r not in _reg.CH for r in suppr)
+        and all(r not in refs for _, refs in _reg.VOLS.values() for r in suppr))
+    st_codes = []
+    pat_codes = re.compile(r'(?:5:A|16:C|17:A|18:A|19:A|4:C|3:A|\bD0[23478]\b|\bD1[1359]\b|\bD26\b|16/12|17/12|20/12|21/12|27/12|E6 supprimée)')
+    for fn in ("gen/reg.py", "gen/chapters_a.py", "gen/chapters_b.py", "gen/fiches.py"):
+        if os.path.exists(fn):
+            for hit in pat_codes.findall(open(fn, encoding="utf-8").read()):
+                st_codes.append(f"{fn}:{hit}")
+    chk("§9 : zéro code atelier ou date obsolète dans gen/*.py", not st_codes, str(st_codes[:10]))
+    chk("§9 : Procedure-demarrage supprimée et MAQUETTE.md pointant sur tiny-escalier-gemini",
+        not os.path.exists("noyau/Procedure-demarrage-Escalier-Tiny.txt")
+        and os.path.exists("noyau/MAQUETTE.md")
+        and "righton2/tiny-escalier-gemini" in open("noyau/MAQUETTE.md", encoding="utf-8").read())
 
 print(f"\n{len(fails)} échec(s)" if fails else "\nTous les contrôles passent.")
 sys.exit(1 if fails else 0)

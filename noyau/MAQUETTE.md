@@ -1,5 +1,5 @@
 # Maquette PDF — demandes graphiques d'Henri (14/12/2026)
-*Un chat par lot : « Applique le noyau (righton2/tiny-escalier) : D21 lot A ». En cas d'écart avec les règles de dessin du noyau (§1), ce fichier prime. Tester seulement les chapitres témoins (`gen/build.py --only …`), document entier après le dernier lot.*
+*Un chat par lot : « Applique le noyau (righton2/tiny-escalier-gemini) : D21 lot A ». En cas d'écart avec les règles de dessin du noyau (§1), ce fichier prime. Tester seulement les chapitres témoins (`gen/build.py --only …`), document entier après le dernier lot.*
 
 ## Lot A — Charte (tout le document) · FAIT SUR TOUT LE DOCUMENT (sans rendu ; rendu de contrôle à valider par Henri)
 - Tableaux : filet horizontal sous chaque ligne ; remplir la page (saut seulement au changement de groupe).

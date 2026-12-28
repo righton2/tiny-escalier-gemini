@@ -6,7 +6,7 @@ import model as M
 
 # ---- pièces particulières ------------------------------------------------------------------------------
 ZONES = ("J7", "J8", "J9")                    # boîtes de contrôle : zones basse, haute et intermédiaire de J6
-JOUE = ("J6",) + ZONES                        # une seule pièce, J6 (20/12) : J7/J8/J9 ne sont que ses zones
+JOUE = ("J6",) + ZONES                        # une seule pièce, J6 : J7/J8/J9 ne sont que ses zones
 REELLES = {"TQ1": (393, 40, 40), "PL1": (250, 40, 3), "PL2": (250, 40, 3)}      # dimensions réelles (TQ1 = cornière 40×40×3)
 
 def joue_emprise():

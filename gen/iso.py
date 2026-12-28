@@ -125,8 +125,8 @@ def _joue_virtual_boxes(keys, merge_j=True):
     """Découpe visuellement J6 (fenêtre N5 ouverte), J7, M5 (entaille J6), CL2 (2 fenêtres 360mm) et E3/E4 pour supprimer tout cycle ou chevauchement 3D."""
     out = {}
     z_m5_0, z_m5_1 = M.PIECES["M5"].box[4], M.PIECES["M5"].box[5]
-    wy0, wy1 = M.PIECES["CM7"].box[3] + 15, M.PIECES["CM6"].box[2] - 15   # 390 -> 535.5
-    wz0, wz1 = M.PIECES["M5"].box[5] + 15, M.PIECES["M6"].box[4] - 15     # 1140 -> 1314
+    wy0, wy1 = M.FENETRE_N5["y"]
+    wz0, wz1 = M.FENETRE_N5["z"]
     j6x0, j6y1 = M.PIECES["J6"].box[0], M.PIECES["J6"].box[3]             # 435, 562.5
     for k in keys:
         b = M.PIECES[k].box

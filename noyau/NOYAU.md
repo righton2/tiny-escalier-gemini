@@ -1,4 +1,4 @@
-# NOYAU — Escalier Tiny (plan A850) — état v15 (21/12/2026)
+# NOYAU — Escalier Tiny (plan A850) — état v15 (v15.16)
 *Lu au début de chaque chat (dépôt GitHub righton2/tiny-escalier-gemini). ≈ 8 000 jetons. Les COTES ne sont PAS ici : elles sont dans `model/model.py` (seule référence ; une décision n'existe que si elle est dans ce fichier). Archives (historique, anciens dossiers) : seulement si Henri les joint.*
 
 **Vocabulaire et versions :** PDF = « Escalier Tiny - <Doc> vN.R.pdf », `N` = `VERSION` et `R` = `REVISION` dans `model/model.py` (ex. `v15.1`, `v15.2`…). **À chaque modification demandée par Henri, incrémenter `REVISION` dans `model/model.py`** (et remettre `REVISION = 0` lors d'un jalon majeur `VERSION + 1`). Calculé par `gen/lib.py:_edition()`, affiché dans le nom des PDF, sur la couverture et en pied de **chaque page** avec le nom du document ouvert. L'historique est dans Git (commits) ; **un jalon validé = une étiquette Git `vN`**. Fichiers : lettres, chiffres, espaces, `. _ -`.
@@ -59,20 +59,20 @@
 8. Statuts : **VALIDÉ** (dit/accepté par Henri) · **PROPOSÉ** (non contesté) · **OUVERT** (décision ou donnée manquante). Signaler « à vérifier » plutôt que bloquer, sauf collision réelle.
 9. **Un chiffre, une source** : jamais de cote recopiée dans un texte ; renvoyer à l'ID de pièce. Changements au dossier = **remplacements** (old → new), jamais réécriture complète.
 10. Pas de prix ni de liens commerciaux non vérifiés ; avant de recommander un produit/outil, vérifier ce qu'Henri possède. Schémas ASCII bienvenus pour le spatial.
-11. Avant toute génération : `python3 tools/check.py` (102 boîtes / 100 sans PL1/PL2, 0 collision, vis, vigilances) doit passer.
+11. Avant toute génération : `python3 tools/check.py` (115 boîtes / 113 sans PL1/PL2, 0 collision, vis, vigilances) doit passer.
 
 ## 1. Repère et conventions (partout)
 - **X** profondeur depuis le mur gauche (ouest) vers l'est. **Y** le long du mur, **Y = 0 au nez de mezzanine AU MUR**, croît vers le salon (sud) ; mezzanine/évier Y < 0 ; paroi SDB Y = −920. **Z** au-dessus du plancher fini (Z = 0). Boîte = (x0,x1,y0,y1,z0,z1) en mm.
 - Nez oblique Π : **Y = 0,1348·X** (7,68°) ; platines/TQ1/M8/E3-E5 coupés à Π+3 (canal des platines).
 - Vues : **SUD** (depuis le salon) horiz = X ; **EST** (depuis l'entrée) horiz = −Y (salon à gauche, mezzanine à droite) ; **NORD** (depuis la cuisine) horiz = −X (mur à droite) ; **DESSUS** horiz = X, vert = −Y (mezzanine en haut). SUD/NORD/DESSUS voient le mur par la tranche : **fenêtres visibles seulement en EST, perspectives, coupe D-D, coupe horizontale E-E (Z 1500)**.
 - Règles de dessin (PDF) : (1) **aucun chevauchement de texte** (contrôle auto) ; (2) point de vue dans chaque titre de vue ; (3) axes X/Y/Z avec flèches et graduations partout ; (4) **mezzanine sur chaque vue** ; (5) gris distincts + hachures, **couleur seulement** ossature (orange `#f28c28` transparent), fenêtres (bleu `#9ed9ea`), encadrés ; (6) découpes/débits **uniquement chapitre 5** ; (7) noms : marche M1…M8 = caisson C1…C8, joues J, niches N, tiroirs T1–T3, penderie P, étagères E, cloisons CL/CM ; **S1 = solive du nez** ; **KC1–KC7** = questions meuble cuisine ; D3 = colle ; **J6 = joue unique en gradins C6-C8** (ex J6+J7+J8+J9, 20/12 ; « J7 », « J8 », « J9 » = ses zones basse, haute et intermédiaire, boîtes de contrôle) ; J5 = joue simple ; PTa = avancée du plan (pièce en L avec PT) ; (8) **vigilances : une seule astérisque *Vn dans tout le PDF**, tableau au chap. 7 avec page de l'astérisque (génération en deux passes) ; (9) étiquettes : identifiants jamais encadrés ; texte au bout d'une flèche fine sur fond `#fbf8ec` ; perspectives : flèches courtes + ID ; (10) encadrés (astuce, à ne pas oublier, attention, danger, à voir plus tard, à valider) réservés aux éléments à valoriser ; (11) tableaux : en-tête sombre, lignes alternées `#efefec` ; (12) bas de page 0,10 réservé aux encadrés : dessins s'arrêtent à 0,13 ; (13) ossature en orange transparent sur plans de fixation/renforts/coupes.
-- Gabarit A4 paysage 11,69×8,27 : bandeau noir 6,5 % + filet doré ; pied « Escalier Tiny - étude complète - plan A850 - cotes en mm » ; 60 pages. Couverture = style **blueprint noir et blanc** pour imprimante laser (fond blanc, quadrillage gris, cadre à repères de zones, perspective SE avec cotes 1250/850/2030, cartouche) ; aucune page en couleur hors ossature/fenêtres des perspectives et encadrés.
+- Gabarit A4 paysage 11,69×8,27 : bandeau noir 6,5 % + filet doré ; pied « Escalier Tiny - <Doc> vN.R - plan A850 - cotes en mm » ; 65 pages. Page `0c` = 1 page unique d'accueil par document (couverture blueprint + sommaire paginé + repères/lecture + cartouche ; `0s`/`0l` supprimés) ; aucune page en couleur hors ossature/fenêtres et encadrés.
 - **Demandes graphiques d'Henri :** `noyau/MAQUETTE.md` (lots A à D, D21) ; prime sur les règles de dessin ci-dessus en cas d'écart.
-- **4 documents v15 (D27)**, un PDF chacun, chapitrage unique **`Doc:Chapitre`** sans doublon (pagination propre à chaque doc, renvois explicites ex. `A:3.2`, `B:4.1`, `C:1.4`, `D:2.1` ; une astérisque `*Vn` par vigilance sur l'ensemble) :
-  - **A** Plans et légendes (`A:1.1` fiche, `A:1.2–A:1.3` perspectives SE/NE, `A:1.4–A:1.7` vues SUD/EST/NORD/DESSUS, `A:2.1` élév. ossature, `A:2.2` tableau ossature, `A:2.3` coupe E, `A:2.4` nez oblique, `A:3.1–A:3.4` penderie/tiroirs, niches, renforts, `A:4.1` plan de travail, `A:4.2` cadre cuisine, `A:4.3` évier/robinet, `A:4.4` tableau plan, `A:4.5` détail PEv/charnières/poubelle).
-  - **B** Débit et achats (`B:1.1` tableau des éléments par ensemble, `B:2.1` débit panneaux, `B:2.2` tasseaux/acier, `B:2.3` fournitures/quincaillerie, `B:2.4` outillage, `B:2.5` découpes plan, `B:3.1–B:3.2` calepinage, `B:4.1` joue J6+fenêtre N5, `B:4.2` obliques, `B:4.3` entaillées, `B:4.4` détails assemblage, `B:4.5` cornière TQ1+PL1/PL2+E5).
-  - **C** Fabrication et pose (`C:1.1` EST fixation, `C:1.2` zoom FM1/FM2/Tm6, `C:1.3` zoom FM3/EQ1–EQ4, `C:1.4` sol & M8, `C:1.5–C:1.6` coupes A–D, `C:2.1` tableau fixations, `C:2.2` avant-trous/contrôles, `C:2.3` éléments de fixation, `C:3.1–C:3.4` fiches pas à pas détaillées A1–A9 et phases 0–6, `C:3.5` conseils/check-list).
-  - **D** Suivi (`D:1.1` zones sous plan, `D:1.2` décisions KC1–KC7, `D:2.1` vigilances V1–V26). Répartition : `gen/reg.py`.
+- **4 documents v15 (65 pages au total)**, un PDF chacun, chapitrage unique **`Doc:Chapitre`** sans doublon (pagination propre à chaque doc, renvois explicites ex. `A:3.2`, `B:4.1`, `C:1.4`, `D:2.1` ; une astérisque `*Vn` par vigilance sur l'ensemble) :
+  - **A** Plans et légendes (20 p. : `0c`, `A:1.1` fiche, `A:1.2–A:1.3` perspectives SE/NE, `A:1.4–A:1.7` vues SUD/EST/NORD/DESSUS, `A:2.1` élév. ossature, `A:2.2` tableau ossature, `A:2.3` coupe E, `A:2.4` nez oblique, `A:3.1–A:3.4` penderie/tiroirs, niches, renforts, `A:4.1` plan de travail, `A:4.2` cadre cuisine, `A:4.3` évier/robinet + légende complète, `A:4.5` détail PEv/charnières/poubelle ; `A:4.4` supprimée).
+  - **B** Débit et achats (25 p. : `0c`, `B:1.1` nomenclature condensée 2 p., `B:2.1` débit + liste retenue Orléans 1 p., `B:2.2` tasseaux/acier, `B:2.3` fournitures/quincaillerie, `B:2.4` outillage, `B:2.5` découpes plan, `B:3.1–B:3.2` calepinage, `B:4.1–B:4.6` plans d'atelier J6/N5/obliques/entaillées/assemblages/TQ1/J10, `B:4.7` fiches caissons C1–C8).
+  - **C** Fabrication et pose (17 p. : `0c`, `C:1.1` EST fixation, `C:1.2` zoom FM1/FM2/Tm6, `C:1.3` zoom FM3/EQ1–EQ4, `C:1.4` sol & M8, `C:1.5–C:1.6` coupes A–D, `C:1.7` garde-corps, `C:1.8` traçage mur/sol, `C:1.9` descentes de charges/mode route, `C:2.1` tableau fixations, `C:2.2` avant-trous/contrôles, `C:3.1–C:3.4` pas à pas 26 étapes ; `C:2.3` et `C:3.5` supprimées).
+  - **D** Suivi (3 p. : `0c`, `D:1.1` zones sous plan & points ouverts 1 p., `D:2.1` 21 vigilances ouvertes ; `D:1.2` supprimée). Répartition : `gen/reg.py`.
 
 ## 2. Décisions de conception (VALIDÉES sauf mention) — cotes → model.py
 - **Escalier 850** : 8 marches/caissons, montée 225, dernière contremarche 230 ; volée 1 M1–M4 (Y 300–850), plate-forme M5, volée 2 M6–M8 ; toutes faces sud coplanaires (Y 850) ; marches CP bouleau 21, caissons CP peuplier ; C7-C8 **autoporteurs** (pas de Tm7/Tm8 ; pas de joue nord sur C8). Contrôle de rigidité avant de coller C7-C8 au mur ; renforts options 2/3 en réserve (R1 = ancrage haut possible).
@@ -88,13 +88,13 @@
 - **Évier (D15, VALIDÉ 17/12 + positions 20/12, cotes → `EVIER`)** : posé sur le plan, bac côté cloison SDB (jeu 40) et jeu avant 40, paillasse côté frigo ; Fen-C ouvrante 50° ; robinet h ≤ 302 + 0,84·x ; plomberie/élec hors dossier. 757×450, bac 437 (prof. 250), égouttoir 320, appui 12 ; contour X 110→560, Y −880→−123 ; découpe bac X 122→548, Y −868→−455 ; rainure U sous paillasse (X 122/548, Y −455→−135) ; robinet ø35 à X 75, Y −661,5 (H 300). **Évier trié en profondeur 3D/2D** (ne passe plus devant l'escalier).
 - **Meuble cuisine affleurant (D16 + 3:A + VALIDÉ 27/12)** : option A façade affleurante `X 600` : **PEv** (CP peuplier 15, `564 × 810`, X 585–600, Y −918→−354, Z 70→880, **2 charnières invisibles Ø35 côté frigo** `Y −354`, jeu 4 mm), **BTv** (bandeau cache `Tv4`, X 585–600, Y −350→250, Z 837–882), **FAP2** (fileur cache `AP2`, X 585–600, Y 250→300, Z 0–882), **JEv** (CP marine 5, X 55–585, Y −382→−377, Z 0–837), **FTk** (CP marine 5 démontable à **15 cm** du mur `X 145–150`, Y −893→−382, Z 0–650 sous bac évier), **PlEv** (CP 10, X 150–585, Y −893→−382, Z 55–65), **Plth** (CP marine 5 en retrait 10 mm, X 585–590, Y −918→−354, Z 0–70). Poubelle coulissante utile `511 × 435 × 583 mm` (modèle ≤ `450 × 425 × 470 mm`).
 - **W1/W2 (D04, VALIDÉ 20/12 : A)** : 1 vis 4×50 chacune en biais **≈ 17°** (marge pointe 6,4 sous M4) depuis PTa (X 500/560, Y ≈ 280) + colle PU ; essai sur chute bouleau 21 (V3).
-- **VALIDÉ v15** : **convention 102 boîtes (100 sans PL1/PL2)** ; **unification CP 10** (ex CP 12 + CP 9 : 22 pièces sur **1 seul panneau `2500×1220`**, LM `69123992`) et **CP marine 5** (chutes Castorama en stock ; `PP` conservée CP 15) ; guide pas à pas (`C:3.1–C:3.5`) ; renvois `Fichier:Chapitre`.
+- **VALIDÉ v15** : **115 boîtes (113 sans PL1/PL2)** ; **unification CP 10** (ex CP 12 + CP 9 : 22 pièces sur **1 seul panneau `2500×1220`**, LM `69123992`) et **CP marine 5** (chutes Castorama en stock ; `PP` conservée CP 15) ; guide pas à pas (`C:3.1–C:3.4`) ; renvois `Fichier:Chapitre`.
 
-## 3. État (v15)
-1. **v15** : modèle (`VERSION = 15`), noyau, contrôles, générateur (`gen/`) et guide pas à pas `C:3.1–C:3.5` mis à jour : CL2 ajourée / E3–E4 prolongées (21/12), FN4 (23/12), J10/J10b/J10h (26/12), **CP marine 5** en stock, **unification CP 10** (ex CP 12 + CP 9 sur 1 panneau `2500×1220`) et meuble évier affleurant `X 600` (27/12).
-2. **Modèle** : 102 boîtes / 100 sans PL1/PL2 (81 escalier, 17 plan de travail, 4 env.), 0 collision, vis 5×80 = 15, 5×70 = 23, 4×50 = 3, 4×40 = 5, 4×25 = 4, 4×30 = 4, équerres L 25×20×2 = 4, soudures = 2, 3 paumelles. `tools/check.py` OK.
+## 3. État (v15.16)
+1. **v15.16** : modèle (`VERSION = 15`, `REVISION = 16`), noyau, contrôles, générateur (`gen/`) et guide pas à pas `C:3.1–C:3.4` mis à jour : 65 pages au total (`0c` unique par doc, `B:1.1` 2 p., `B:2.1` 1 p., `D:1.1` 1 p., `D:2.1` vigilances ouvertes uniquement, `0s`/`0l`/`A:4.4`/`C:2.3`/`C:3.5`/`D:1.2` supprimés, zéro code atelier/date résiduel dans les PDF).
+2. **Modèle** : 115 boîtes / 113 sans PL1/PL2 (91 escalier, 20 plan de travail/cuisine, 4 env.), 0 collision, vis 5×80 = 15, 5×70 = 23, 4×50 = 3, 4×40 = 5, 4×25 = 4, 4×30 = 4, équerres L 25×20×2 = 4, soudures = 2, 3 paumelles. `tools/check.py` OK.
 3. **Ouverts restants** : languette de l'évier (hauteur, épaisseur), référence du robinet, 2 charnières Ø35 + modèle poubelle coulissante (KC4), crédence (KC6), garde-corps cordes (V15, plus tard) et finition du plan (V22).
-4. **Générateur PDF v15** (`gen/`) : 4 PDF autonomes (A, B, C, D), 2 passes, 0 chevauchement, `*V1`–`*V26` uniques, évier trié en profondeur, fenêtre N5 ouverte dans J6 en 2D/3D, `C:3.1–C:3.5` détaillés.
+4. **Générateur PDF v15.16** (`gen/`) : 4 PDF autonomes (A 20 p., B 25 p., C 17 p., D 3 p.), 2 passes, 0 chevauchement, `*V1`–`*V26` uniques, évier trié en profondeur, fenêtre N5 ouverte dans J6 en 2D/3D, `C:3.1–C:3.4` détaillés.
 5. **Prochaine action** : valider la finition du plan (D06/V22), les points ouverts cuisine (D17/KC6, languette évier, robinet, charnières Ø35/poubelle) et la relecture chantier avant découpe.
 
 **Décisions en attente d'Henri :** liste ordonnée D01–D29 dans `noyau/DECISIONS.md` (ne lire que la fiche traitée et le tableau de suivi).
@@ -130,10 +130,10 @@
 | Réf. | Sujet | Statut |
 |---|---|---|
 | V1 | fond des niches N1 et N2 (planchers E7, E8) | À VÉRIFIER |
-| V2 | avancée du plan de travail et ouverture nord de N4 (fermée par FN4) | RÉGLÉ |
+| V2 | avancée du plan de travail et ouverture nord de N4 (17 mm) | RÉGLÉ |
 | V3 | liaison M4 / plan de travail (W1, W2) | À VÉRIFIER |
 | V4 | rigidité de la volée 1 sans les joues J1, J2, J4 | À VÉRIFIER |
-| V5 | platines dépassant au-dessus de M8 | À VÉRIFIER |
+| V5 | platines dépassant au-dessus de M8 — capotage obligatoire (P1.3b) | À VÉRIFIER |
 | V6 | fixation basse des platines PL1/PL2 (soudée sur TQ1) | RÉGLÉ |
 | V7 | linteau de J6 de 15 | À VÉRIFIER |
 | V8 | cotes de la mezzanine (relevées au mètre le 16/12) | À VÉRIFIER |
@@ -143,8 +143,8 @@
 | V12 | cornière acier TQ1 soudée sous M8 (réglé 5:A + 16:C) | RÉGLÉ |
 | V13 | fixation au sol des lisses (réglé 4:C) | RÉGLÉ |
 | V14 | plan de travail porteur | À VÉRIFIER |
-| V15 | garde-corps / main courante | À VOIR PLUS TARD |
-| V16 | descente de charges de J8/J9 et appuis cuisine (3:A) | À VÉRIFIER |
+| V15 | garde-corps sud M5 / main courante (P1.3a) | À VÉRIFIER |
+| V16 | descente de charges de J8/J9 et appuis cuisine (3:A, P1.4) | À VÉRIFIER |
 | V17 | appui avant de Tv4 au-dessus du frigo : portée et flèche | À VÉRIFIER |
 | V18 | jeu et ventilation du frigo | À VÉRIFIER |
 | V19 | étanchéité de la découpe d'évier et des chants | À VÉRIFIER |
@@ -153,7 +153,7 @@
 | V22 | finition du plan non choisie | OUVERT |
 | V23 | données du CP okoumé du plan | À VÉRIFIER |
 | V24 | relevé d'ossature (consolidé 21/12) | OUVERT |
-| V25 | tiroir T1 (bas), lisse L2 et coulisses 45 kg (réglé D03 + 17:A) | RÉGLÉ |
+| V25 | tiroir T1 (bas), lisse L2 et coulisses 45 kg (réglé D03 + 17:A) | À VÉRIFIER |
 | V26 | meuble cuisine : cadre modélisé, finitions ouvertes | OUVERT |
 <!-- VIG:END -->
 

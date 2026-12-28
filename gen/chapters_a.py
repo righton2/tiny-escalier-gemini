@@ -12,7 +12,7 @@ def nom_oss(k):
     if k in M.FENETRES: return "Fenêtre (ouverture)"
     if k in M.OSSATURE: return M.OSSATURE[k][0]
     if k in ("J7", "J8", "J9"): return "Joue J6 (pièce unique)"
-    if k == "N5": return "Niche N5 (fenêtre dans J6, Z 1140–1314)"
+    if k == "N5": return f"Niche N5 (fenêtre dans J6, Z {M.FENETRE_N5['z'][0]:g}–{M.FENETRE_N5['z'][1]:g})"
     if k in ("N1", "N2", "N3", "N4"): return f"Niche {k} (tableau des niches)"
     if k == "EVIER": return "Évier 757 × 450mm (bac + robinet)"
     return "Mezzanine (plancher et S1)" if k == "Mezz." else M.PIECES[k].desc
@@ -29,20 +29,21 @@ class Plain(Page):
 CONTENU = {"A": "vues, support, éléments, plan de travail", "B": "liste des éléments, débit, calepinage",
            "C": "fixations, ordre de pose", "D": "meuble cuisine, vigilances"}
 
-@chap("0c", "Couverture")
+@chap("0c", "Couverture, sommaire et repères", late=True)
 def cover(n):
-    """couverture « blueprint » noir et blanc (imprimante laser) : fond blanc, quadrillage de calque gris, traits noirs, cadre à repères de zones, cartouche"""
+    """page d'en-tête unique par document (§9) : blueprint N&B + sommaire p.X + repères X/Y/Z compacts + perspective + cartouche"""
+    from reg import CH, VOLS, CHAP_TITRES
     pg = Plain(); f = pg.fig; BG, LN, AC = "#ffffff", "#000000", "#444444"; f.patch.set_facecolor(BG)
     GR = "#888888"
     Wi, Hi = lib.W, lib.H
     g = f.add_axes((0, 0, 1, 1)); g.set_xlim(0, Wi); g.set_ylim(0, Hi); g.axis("off"); g.set_zorder(0)
-    for i in range(int(Wi / 0.25) + 1):                                   # quadrillage : maille 0,25in, trait fort tous les 1in
+    for i in range(int(Wi / 0.25) + 1):
         mj = i % 4 == 0; g.plot([i * 0.25] * 2, [0, Hi], color=GR, lw=0.55 if mj else 0.25, alpha=0.35 if mj else 0.18, zorder=0)
     for i in range(int(Hi / 0.25) + 1):
         mj = i % 4 == 0; g.plot([0, Wi], [i * 0.25] * 2, color=GR, lw=0.55 if mj else 0.25, alpha=0.35 if mj else 0.18, zorder=0)
-    for m, lw in ((0.25, 1.4), (0.40, 0.5)):                              # double cadre
+    for m, lw in ((0.25, 1.4), (0.40, 0.5)):
         g.add_patch(Rectangle((m, m), Wi - 2 * m, Hi - 2 * m, fc="none", ec=LN, lw=lw, zorder=1))
-    nx, ny = 8, 6                                                         # repères de zones : 1-8 en haut et en bas, A-F à gauche et à droite
+    nx, ny = 8, 6
     for i in range(nx + 1):
         x = 0.40 + (Wi - 0.80) * i / nx
         g.plot([x, x], [0.25, 0.40], color=LN, lw=0.5, zorder=1); g.plot([x, x], [Hi - 0.40, Hi - 0.25], color=LN, lw=0.5, zorder=1)
@@ -55,11 +56,56 @@ def cover(n):
         if j < ny:
             ym = y + (Hi - 0.80) / ny / 2
             for x in (0.325, Wi - 0.325): g.text(x, ym, "FEDCBA"[j], color=LN, fontsize=6.5, ha="center", va="center")
-    # titre
-    g.text(0.75, 7.0, "E S C A L I E R", fontsize=30, weight="bold", color=LN, va="center")
-    g.text(0.75, 6.35, "T I N Y", fontsize=30, weight="bold", color=LN, va="center")
-    g.plot([0.75, 3.0], [5.95, 5.95], color=AC, lw=1.6)
-    g.text(0.75, 5.6, f"{CTX['vol']} — {CTX['noms'][CTX['vol']]}" if CTX["vol"] else "Étude complète — plan A850", fontsize=13, color=AC, va="center")
+    # titre (haut gauche)
+    g.text(0.65, 7.36, "E S C A L I E R   T I N Y", fontsize=21, weight="bold", color=LN, va="center")
+    g.plot([0.65, 4.45], [7.06, 7.06], color=lib.GOLD, lw=1.4)
+    g.text(0.65, 6.82, f"Doc {CTX['vol']} — {CTX['noms'][CTX['vol']]}" if CTX["vol"] else "Étude complète — plan A850", fontsize=11.5, weight="bold", color=AC, va="center")
+
+    # sommaire compact du document (colonne gauche, y 6.45 -> 2.15)
+    vol = CTX["vol"]
+    refs = VOLS[vol][1].split(",") if vol else list(CH)
+    items = [(r, CH[r][0]) for r in refs if CH[r][1] and r != "0c"]
+    CHAP = CHAP_TITRES.get(vol, {})
+    som_lines, last = [], None
+    for r, t in items:
+        gp = CTX["pages"].get(r); p = lib.lieu(gp)[1] if gp else ""
+        code = r.split(":", 1)[1] if ":" in r else r
+        top = code.split(".")[0]
+        if top != last:
+            som_lines.append((True, f"{vol}:{top}" if vol else top, CHAP.get(top, ""), p))
+            last = top
+        som_lines.append((False, r, t, p))
+    g.text(0.65, 6.44, "SOMMAIRE", fontsize=7.5, weight="bold", color=LN, va="center")
+    g.plot([0.65, 4.45], [6.31, 6.31], color=AC, lw=0.7)
+    ys, ye = 6.14, 2.22
+    step = min(0.20, (ys - ye) / max(1, len(som_lines)))
+    fs_s = 6.0 if len(som_lines) <= 18 else 5.45
+    yc = ys
+    for is_h, ref_s, tit_s, p_s in som_lines:
+        if is_h:
+            g.text(0.65, yc, ref_s, fontsize=fs_s + 0.5, weight="bold", color=lib.GOLD, va="center")
+            g.text(1.06, yc, tit_s.upper(), fontsize=fs_s + 0.3, weight="bold", color=LN, va="center")
+            g.text(4.45, yc, f"p.{p_s}" if p_s else "", fontsize=fs_s + 0.3, weight="bold", color=LN, ha="right", va="center")
+        else:
+            g.text(0.78, yc, ref_s, fontsize=fs_s, weight="bold", color="#555", va="center")
+            g.text(1.22, yc, tit_s, fontsize=fs_s, color=LN, va="center")
+            g.text(4.45, yc, f"p.{p_s}" if p_s else "", fontsize=fs_s, color=LN, ha="right", va="center")
+        g.plot([0.65, 4.45], [yc - step * 0.48, yc - step * 0.48], color="#e0e0dc", lw=0.35)
+        yc -= step
+
+    # repères compacts (bas gauche, aligné sur le cartouche)
+    g.add_patch(Rectangle((0.65, 0.40), 4.95, 1.50, fc=BG, ec=LN, lw=0.8, zorder=2))
+    g.text(0.77, 1.74, "REPÈRES & LECTURE (v" + lib.EDITION + " · cotes mm)", fontsize=6.8, weight="bold", color=AC, va="center", zorder=3)
+    g.plot([0.77, 5.48], [1.62, 1.62], color=lib.GOLD, lw=0.8, zorder=3)
+    reps = [
+        "X : mur gauche (0) → est  ·  Y : nez mezz. mur (0), salon > 0, évier < 0  ·  Z : sol (0)",
+        "Vues : SUD (X), EST (−Y), NORD (−X), DESSUS (−Y haut)  ·  Nez oblique : 7,68° (0,1348·X)",
+        "Vigilances : *Vn détaillés en D:2.1  ·  Renvois : Fichier:Chapitre (docs A, B, C, D)",
+        "Couleurs : gris = pièces bois/acier · hachures = mezzanine · orange = ossature · bleu = fenêtres",
+    ]
+    for i, ln in enumerate(reps):
+        g.text(0.77, 1.43 - i * 0.25, ln, fontsize=5.8, color=LN, va="center", zorder=3)
+
     # cartouche (bas à droite)
     x0, x1, y0, y1, ym = 5.85, Wi - 0.40, 0.40, 1.90, 1.30
     g.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc=BG, ec=LN, lw=1.2, zorder=2)); g.plot([x0, x1], [ym, ym], color=LN, lw=0.8, zorder=3)
@@ -73,14 +119,11 @@ def cover(n):
         if i: g.plot([cx, cx], [y0, ym], color=LN, lw=0.8, zorder=3)
         g.text(cx + 0.1, ym - 0.13, t, fontsize=5.8, weight="bold", color=AC, va="center", zorder=3)
         g.text(cx + 0.1, ym - 0.3, "\n".join(lib.textwrap.wrap(v, 19)) if "\n" not in v else v, fontsize=6.4, color=LN, va="top", zorder=3, linespacing=1.35)
-    # perspective sud-est
-    g.text(0.75, 1.30, "NOTES", fontsize=7, weight="bold", color=AC, va="center")
-    g.plot([0.75, 2.0], [1.16, 1.16], color=AC, lw=0.8)
-    for i, t in enumerate(("Cotes en millimètres.", "Mezzanine en transparence (hachures).", "Ossature du mur et fenêtres en gris clair.")):
-        g.text(0.75, 0.98 - i * 0.2, t, fontsize=6.8, color=LN, va="center")
-    a = f.add_axes((0.30, 0.245, 0.665, 0.685)); a.set_aspect("equal"); a.axis("off"); a.set_zorder(2)
+
+    # perspective sud-est (droite, sans toucher le sommaire ni les repères)
+    a = f.add_axes((0.39, 0.245, 0.585, 0.685)); a.set_aspect("equal"); a.axis("off"); a.set_zorder(2)
     iso.draw_iso(pg, a, "SE", keys=KEYS_ESC, color_mode="blueprint", ossature=True, fenetres=True, evier=True)
-    def cote3(p0, p1, off, txt):                                          # cote d'architecte dans la perspective
+    def cote3(p0, p1, off, txt):
         q0 = tuple(u + v for u, v in zip(p0, off)); q1 = tuple(u + v for u, v in zip(p1, off))
         for p, q in ((p0, q0), (p1, q1)):
             s, t = iso.proj("SE", *p), iso.proj("SE", *q); a.plot([s[0], t[0]], [s[1], t[1]], color=AC, lw=0.5, zorder=9)
@@ -93,84 +136,17 @@ def cover(n):
     cote3((1250, 0, 0), (1250, 850, 0), (260, 0, 0), "850")
     cote3((1400, -920, 0), (1400, -920, M.MEZZANINE["plancher_z"][1]), (180, 0, 0), str(M.MEZZANINE["plancher_z"][1]))
     xl, yl = a.get_xlim(), a.get_ylim(); a.set_xlim(xl[0] - 80, xl[1] + 240); a.set_ylim(yl[0] - 80, yl[1] + 20)
-    # repère X Y Z décalé à gauche dans la zone blanche du calque, sans toucher le dessin ni la cote 1250
-    ox_in, oy_in = 3.05, 2.35
+    ox_in, oy_in = 4.95, 2.35
     dx0, dy0 = iso.proj("SE", 0, 0, 0)
     vecs = [(iso.proj("SE", *d)[0] - dx0, iso.proj("SE", *d)[1] - dy0, nom) for d, nom in (((1, 0, 0), "X"), ((0, 1, 0), "Y"), ((0, 0, 1), "Z"))]
     vm = max(math.hypot(vx, vy) for vx, vy, _ in vecs)
     for vx, vy, nom in vecs:
-        ux, uy = vx / vm * 0.42, vy / vm * 0.42
-        g.annotate("", xy=(ox_in + ux, oy_in + uy), xytext=(ox_in, oy_in), arrowprops=dict(arrowstyle="->", lw=1.1, color=LN, shrinkA=0, shrinkB=0), zorder=9)
-        g.text(ox_in + ux * 1.24, oy_in + uy * 1.24, nom, color=LN, fontsize=8, weight="bold", ha="center", va="center", zorder=9)
+        ux, uy = vx / vm * 0.36, vy / vm * 0.36
+        g.annotate("", xy=(ox_in + ux, oy_in + uy), xytext=(ox_in, oy_in), arrowprops=dict(arrowstyle="->", lw=1.0, color=LN, shrinkA=0, shrinkB=0), zorder=9)
+        g.text(ox_in + ux * 1.25, oy_in + uy * 1.25, nom, color=LN, fontsize=7.5, weight="bold", ha="center", va="center", zorder=9)
     g.text(Wi - 0.55, Hi - 0.62, "perspective sud-est", fontsize=7.5, color=AC, ha="right", va="center", style="italic")
     return [pg]
 
-@chap("0s", "Sommaire", late=True)
-def sommaire(n):
-    from reg import CH, VOLS, CHAP_TITRES
-    pg = Page("Sommaire", "", n, sub="Chapitres et pages (référence unique Fichier:Chapitre)"); a = pg.ax(equal=False); a.set_xlim(0, 1); a.set_ylim(0, 1)
-    vol = CTX["vol"]
-    refs = VOLS[vol][1].split(",") if vol else list(CH)
-    items = [(r, CH[r][0]) for r in refs if CH[r][1] and r != "0c"]
-    CHAP = CHAP_TITRES.get(vol, {})
-    hs, ls, gap = 0.030, 0.0225, 0.006          # pas : titre de chapitre, section, espace entre chapitres
-    y, last = 0.985, None
-    def chapitre(ref, titre, p):                 # niveau 1 : numéro doré, titre en capitales grasses, filet doré
-        nonlocal y
-        y -= gap
-        pg.text(a, 0.0, y, f"{vol}:{ref}" if vol else ref, fontsize=9.8, weight="bold", va="center", color=lib.GOLD)
-        pg.text(a, 0.06, y, titre.upper(), fontsize=9.2, weight="bold", va="center")
-        pg.text(a, 1.0, y, f"p.{p}", fontsize=9.0, weight="bold", va="center", ha="right")
-        a.plot([0, 1], [y - 0.0125, y - 0.0125], color=lib.GOLD, lw=0.8); y -= hs
-    for r, t in items:
-        g = CTX["pages"].get(r); p = lib.lieu(g)[1] if g else ""
-        if r.startswith("0"):                    # pages liminaires : sans numéro
-            pg.text(a, 0.0, y, t, fontsize=7.8, weight="bold", va="center"); pg.text(a, 1.0, y, f"p.{p}", fontsize=7.8, va="center", ha="right")
-            a.plot([0, 1], [y - 0.0105, y - 0.0105], color="#d4d4d0", lw=0.4); y -= ls; continue
-        code = r.split(":", 1)[1] if ":" in r else r
-        top = code.split(".")[0]
-        if top != last: chapitre(top, CHAP.get(top, ""), p); last = top
-        pg.text(a, 0.045, y, r, fontsize=7.2, weight="bold", va="center", color="#555")
-        pg.text(a, 0.115, y, t, fontsize=7.6, va="center"); pg.text(a, 1.0, y, f"p.{p}", fontsize=7.6, va="center", ha="right")
-        a.plot([0.045, 1], [y - 0.0105, y - 0.0105], color="#d4d4d0", lw=0.4); y -= ls
-    return [pg]
-
-@chap("0l", "Lecture du dossier")
-def lecture(n):
-    pg = Page("Lecture du dossier : repères et légende", "", n, sub="Repères X, Y, Z, vues et couleurs"); a = pg.ax(equal=False); a.set_xlim(0, 1); a.set_ylim(0, 1)
-    pg.sec(a, 0, 0.975, "Repères et vues")
-    R = [("X", "profondeur depuis le mur gauche, vers l'est."),
-         ("Y", "le long du mur, Y = 0 au nez de mezzanine AU MUR, croît vers le salon (sud) ; mezzanine et évier à Y < 0, paroi de la salle de bain à Y = −920mm."),
-         ("Z", "hauteur au-dessus du plancher fini (Z = 0). Cotes en mm."),
-         ("Vue SUD", "depuis le salon (horizontal X)."),
-         ("Vue EST", "depuis l'entrée (horizontal −Y : salon à gauche, mezzanine à droite)."),
-         ("Vue NORD", "depuis la cuisine (horizontal −X : le mur est à droite)."),
-         ("Vue de DESSUS", "depuis le plafond (vertical −Y : mezzanine en haut)."),
-         ("Nez oblique", "Y = 0,1348·X (7,68°)."),
-         ("Vigilance", "Un repère *Vn signale un point à vérifier, détaillé en D:2.1 (doc. D, Suivi)."),
-         ("Renvois", "Format unique Fichier:Chapitre (ex. A:3.2, B:4.1, C:1.4, D:2.1). Chaque vue, tableau ou fiche a son code propre.")]
-    y = 0.925
-    for k, t in R:
-        ls = lib.textwrap.wrap(t, 125)
-        pg.text(a, 0.0, y, k, fontsize=7.8, weight="bold", va="center")
-        for j, l in enumerate(ls): pg.text(a, 0.13, y - 0.025 * j, l, fontsize=7.8, va="center")
-        y -= 0.032 + 0.025 * (len(ls) - 1)
-    y -= 0.025
-    pg.sec(a, 0, y, "Légende des gris (groupes de pièces)"); y -= 0.055
-    names = {"M": "Marches", "J": "Joues", "CL": "Cloisons CL", "CM": "Contremarches / cloisons", "E": "Étagères", "CI": "Cloisons de niche",
-             "FN": "Fonds", "T": "Façades de tiroir", "PP": "Porte", "PS": "Planchers", "L": "Lisses de sol", "LM": "Lisse murale",
-             "Tv": "Traverses", "Tm": "Tasseau mural", "Ta": "Taquets", "FM": "Tasseaux de fixation murale", "TQ": "Cornière acier sous M8",
-             "PL": "Platines acier", "PT": "Plan de travail", "LL": "Lisse du plan", "ENV": "Environnement (frigo)"}
-    shown = [g for g in M.GROUPES if g in names]
-    for i, g in enumerate(shown):
-        col, ix = i % 3, i // 3; x = col * 0.33; yy = y - ix * 0.039
-        fc, h = M.GROUPES[g]
-        a.add_patch(Rectangle((x, yy - 0.011), 0.04, 0.024, fc=fc, ec="#222", lw=0.4, hatch=h or None))
-        pg.text(a, x + 0.05, yy, f"{g} — {names[g]}", fontsize=6.9, va="center")
-    a.add_patch(Rectangle((0.0, 0.065), 0.04, 0.024, fc="#f28c28", ec="#a55a00", alpha=0.6)); pg.text(a, 0.05, 0.077, "Ossature du mur (orange)", fontsize=6.9, va="center")
-    a.add_patch(Rectangle((0.33, 0.065), 0.04, 0.024, fc="#9ed9ea", ec="#3b8aa3", alpha=0.7)); pg.text(a, 0.38, 0.077, "Fenêtres Fen-C et Fen-S (bleu)", fontsize=6.9, va="center")
-    pg.note("CONSEIL", "Quatre documents v15 : A Plans et légendes, B Débit et achats, C Fabrication et pose (guide pas à pas C:3.1–C:3.5), D Suivi (D:1.1–D:2.1).")
-    return [pg]
 
 # ------------------------------------------------------------------ chapitre 1
 @chap("A:1.1", "Fiche de l'ouvrage")
@@ -214,7 +190,7 @@ def c11(n):
     for k, v in cles: pg.kv(b, 0, y, k, v, xv=0.5, fs=7.2, fil=0.02); y -= 0.04
     y -= 0.04; pg.sec(b, 0, y, "Environnement"); y -= 0.055
     for k, v in env: pg.kv(b, 0, y, k, v, xv=0.5, fs=7.2, fil=0.02); y -= 0.04
-    pg.ast("A:1.1"); pg.note("ATTENTION", "Cotes de la mezzanine relevées au mètre le 16/12 (V8) ; platines saillantes (V5) ; plan de travail porteur (V14). Voir A:2.4 et D:2.1.")
+    pg.ast("A:1.1"); pg.note("ATTENTION", "Cotes de la mezzanine relevées au mètre (V8) ; platines saillantes à capoter obligatoirement (V5, P1.3b) ; plan de travail porteur (V14). Voir A:2.4 et D:2.1.")
     return [pg]
 
 def persp(ref, cam, titre, n, sub):
@@ -471,7 +447,7 @@ def c16(n):
             placed.add(k)
     items = [(k, p) for k, p in all_pts if k not in placed]
     etiquetes(pg, a, items, xw, "A:1.6", n, xl=False, xr=True, note="bleu pâle : évier et robinet (bac sous le plan)", fs=5.4, leg_ids=[k for k, _ in all_pts])
-    pg.note("INFO", "CL2 ajourée au-dessus d'E3 (2 fenêtres 360mm, E3 Y 363 / E4 Y 365mm ; B:4.3). Joue murale J10/J10b/J10h (CP marine 5, X 0–5, PT→M8, passage FM2 ; B:4.6) :\nE3–E5 recalées à 430mm (X 5–435, CP 10). Meuble évier affleurant X 600 (PEv, JEv, FTk à 15 cm, PlEv CP 10, Plth) en A:4.2 ; décisions cuisine en D:1.1–D:1.2.")
+    pg.note("INFO", "CL2 ajourée au-dessus d'E3 (2 fenêtres 360mm, E3 Y 363 / E4 Y 365mm ; B:4.3). Joue murale J10/J10b/J10h (CP marine 5, X 0–5, PT→M8, passage FM2 ; B:4.6) :\nE3–E5 recalées à 430mm (X 5–435, CP 10). Meuble évier affleurant X 600 (PEv, JEv, FTk à 15 cm, PlEv CP 10, Plth) en A:4.2 ; points ouverts cuisine en D:1.1.")
     return [pg]
 
 def dessus_page(ref, titre, n, sub="", xl=(-120, 2400), yl=(-1100, 1000), keys=None, alpha_panels=False, evier=False):
@@ -543,7 +519,7 @@ def c21(n):
     lib.side_labels(pg, a, [i for i in all_pts if i[0] not in placed], xl=-1540, xr=1030, mid=0)
     lib.legend(pg, (0.74, 0.23, 0.245, 0.65), [(k, nom_oss(k)) for k, _ in all_pts], "A:2.1", n)
     pg.triad(a, None, [(-1, 0, "Y"), (0, 1, "Z")], 0) ; pg.ast("A:2.1")
-    pg.text(a, 0.5, 1.02, "vue EST : salon à gauche, mezzanine à droite ; relevé D02 consolidé (17–21/12/2026)", transform=a.transAxes, ha="center", fontsize=7)
+    pg.text(a, 0.5, 1.02, "vue EST : salon à gauche, mezzanine à droite ; relevé ossature consolidé", transform=a.transAxes, ha="center", fontsize=7)
     return [pg]
 
 @chap("A:2.2", "Tableau de l'ossature")
@@ -626,7 +602,7 @@ def c24(n):
     pg.text(t, 0, 0.45, f"Giron(X) = 187,5mm − ({str(M.K).replace('.', ',')}·X + 3mm)", fontsize=6.7, va="center")
     ent = [("nez oblique", f"Y = {str(M.K).replace('.', ',')}·X"), ("nez + 3mm", "canal des platines")] + [(k, nom_oss(k)) for k, _ in items[2:]]
     lib.legend(pg, (0.635, 0.13, 0.325, 0.27), ent, "A:2.4", n, xn=0.38)
-    pg.ast("A:2.4"); pg.note("NE PAS OUBLIER", "Tracer le nez oblique sur le plancher de la mezzanine (phase 0, C:3.2) : Y = 6mm, 30mm, 55mm, 61mm aux X = 45mm, 225mm, 405mm, 450mm. Atelier : B:4.2 et B:4.5.")
+    pg.ast("A:2.4"); pg.note("NE PAS OUBLIER", "Tracer le nez oblique sur le plancher de la mezzanine (phase 3.1, C:3.2) : Y = 6mm, 30mm, 55mm, 61mm aux X = 45mm, 225mm, 405mm, 450mm. Atelier : B:4.2 et B:4.5.")
     return [pg]
 
 # ------------------------------------------------------------------ Document C, chap. 1 : Fixation
@@ -682,7 +658,7 @@ def _c1_page(z, n):
         lib.cotes(pg, a, [(P_["Tm6"][4], P_["Tm6"][5], -P_["Tm6"][3])], -590, -40, horiz=False)
         lib.chaine(pg, a, [(-y, zz) for _, y, zz, _, el in f_ if el != "Tm6"], 945, cote=-1)
         lib.chaine(pg, a, [(zz, -y) for _, y, zz, _, el in f_ if el == "Tm6" or y in (60, 500)], 80, horiz=False)
-        lib.positions(a, [-800, -550.5, -400, 0], [P_[k][i] for k in ("FM1", "FM2", "Tm6") for i in (4, 5)], fx=lambda v: f"{-v:g}", tol=18, tolx=24)
+        lib.positions(a, [-800, -552.5, -400, 0], [P_[k][i] for k in ("FM1", "FM2", "Tm6") for i in (4, 5)], fx=lambda v: f"{-v:g}", tol=18, tolx=24)
     else:
         f3 = [p for p in M.FPOINTS if p[4] == "FM3"]
         lib.cotes(pg, a, [(0, P_["FM3"][5], -P_["FM3"][3])], -925, -35, horiz=False)
@@ -759,7 +735,7 @@ def _c1_page(z, n):
     elif z == 1:
         pg.note("INFO", "Positions exactes des 11 vis 5×80 (F1–F9, F14–F15) dans le tableau C:2.1.")
     elif z == 2:
-        pg.note("INFO", "EQ1–EQ4 (F10–F13) : 4 équerres d'angle en L 25×20×2 (décroché FM3/V3 = 27mm) ; aile 25 sur chant sud FM3 (Y 850), aile 20 sur plat V3 (Y 850–870, patch étanche). Z 220/445/670/890 décalées des paumelles PP (180/565/950).")
+        pg.note("INFO", "EQ1–EQ4 (F10–F13) : 4 équerres L 25×20×2 (chant sud FM3 Y 850 / plat V3 Y 850–870, patch étanche), décalées paumelles PP (Z 220/445/670/890).\nVariante §7b écartée : FM3 68mm (4× 5×80 dans V3, +23mm salon).")
     return [pg]
 
 @chap("C:1.1", "Fixation murale : vue EST d'ensemble", late=True)
@@ -796,7 +772,7 @@ def c_14(n):
     lib.cotes(pg, a, [(B["TQ1"][0], B["TQ1"][1], -60)], -115, 40)
     lib.cotes(pg, a, [(-B["L5"][3], -B["L5"][2], B["L5"][0])], 340, -80, horiz=False)
     lib.cotes(pg, a, [(-B[k][3], -B[k][2], B[k][1]) for k in ("L1", "L2")], 1270, 45, horiz=False)
-    lib.positions(a, [0, 27, 45, 72, 405, 450, 600, 1238], [-v for v in (-950, -195, 223, 250, 300, 400, 850)], fy=FMT_Y, tol=38, tolx=34)
+    lib.positions(a, [0, 27, 45, 72, 405, 450, 600, 1240], [-v for v in (-950, -195, B["L7"][3], 250, 300, 400, 850)], fy=FMT_Y, tol=38, tolx=34)
     pg.triad(a, (1300, 820), [(1, 0, "X"), (0, 1, "−Y")], 120)
     items, ent = [], []
     for k in [k for k, p in M.PIECES.items() if p.grp in ("L", "LM", "TQ", "PL")] + ["PTa", "L7", "AP1", "AP2", "AP3", "AP4", "Tv5"]:
@@ -816,5 +792,5 @@ def c_14(n):
                                                       ("4×25", f"{len(tq)} vis : cornière TQ1 → M8 — C:2.1"),
                                                       ("4×40", f"{len(M.M5_VIS)} vis : M5 → FM1 (+2 AP2-haut) — C:2.1"),
                                                       ("4×50", f"{len(M.W_VIS)} vis : PTa → M4, en biais — C:2.1")])
-    pg.ast("C:1.4"); pg.note("INFO", "Sol (4:C) : voir fiche pas à pas C:3.2 (phase 2) pour le mastic-colle MS et le retrait des vis de bout L1/L2 à X 1200mm. TQ1 soudée à PL1/PL2 (B:4.5, 5:A, 16:C). Détails des vis : tableau C:2.1.")
+    pg.ast("C:1.4"); pg.note("INFO", "Sol : voir fiche pas à pas C:3.2 (phase 3.3) pour le mastic-colle MS et le retrait des vis de bout L1/L2 à X 1200mm. TQ1 soudée à PL1/PL2 (B:4.5). Détails des vis : tableau C:2.1.")
     return [pg]
