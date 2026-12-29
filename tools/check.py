@@ -17,8 +17,8 @@ def inter(a, b):
 B = {k: p.box for k, p in m.PIECES.items()}
 N = len(B)
 chk("VERSION définie (entier) et citée dans le titre du noyau", isinstance(m.VERSION, int) and f"état v{m.VERSION}" in open(os.path.join(os.path.dirname(__file__), "..", "noyau", "NOYAU.md"), encoding="utf-8").read().split("\n")[0], str(m.VERSION))
-chk("nombre de boîtes = 115 (P1.4 : +Ta26, Ta27, Ta28)", N == 115, str(N))
-chk("sans PL1/PL2 = 113", N - len([k for k in m.PLATINES if k in B]) == 113)
+chk("nombre de boîtes = 119 (P7 : +Ecl1–Ecl3 ; P10 : +L6)", N == 119, str(N))
+chk("sans PL1/PL2 = 117", N - len([k for k in m.PLATINES if k in B]) == 117)
 chk("boîtes bien formées (x0<x1…)", all(b[0] < b[1] and b[2] < b[3] and b[4] < b[5] for b in B.values()))
 
 # collisions
@@ -45,7 +45,7 @@ else:
 
 # emprise de l'escalier
 esc = [k for k in B if k not in m.ENVIRONNEMENT and k not in m.PLAN_DE_TRAVAIL]
-chk("escalier = 91 boîtes", len(esc) == 91, str(len(esc)))
+chk("escalier = 95 boîtes", len(esc) == 95, str(len(esc)))
 ymax = max(B[k][3] for k in esc); xmin = min(B[k][0] for k in B)
 chk("Ymax escalier ≤ 850 (avant Fen-S)", ymax <= 850, str(ymax))
 chk("Xmin = 0 (rien dans le mur)", xmin >= 0, str(xmin))
@@ -79,30 +79,30 @@ chk("PL1/PL2 contenues dans TQ1 en X (0 mm débord)", all(B[k][0] >= B["TQ1"][0]
     f"PL1 {B['PL1'][:2]} / PL2 {B['PL2'][:2]} vs TQ1 {B['TQ1'][:2]}")
 chk("porte PP : jeu 3 mm côté FM3 (paumelles surface)", B["PP"][0] - B["FM3"][1] == 3, f"{B['PP'][0] - B['FM3'][1]} mm")
 chk("E6 supprimée et M5 prolongée (Y 363–850)", "E6" not in B and B["M5"][2] == 363 and B["M5"][3] == 850)
-chk("E3/E4 prolongées (Y 363/365) avec appuis arrière Ta15/Ta16",
-    B["E3"][3] == 363 and B["E4"][3] == 365 and B["Ta15"] == (5, 435, 345, 363, 1092, 1110) and B["Ta16"] == (45, 405, 347, 365, 1314, 1332))
+chk("E3/E4 prolongées (Y 363/363,7) avec appuis arrière Ta15/Ta16",
+    B["E3"][3] == 363 and B["E4"][3] == 363.7 and B["Ta15"] == (5, 435, 345, 363, 1092, 1110) and B["Ta16"] == (45, 405, 345.7, 363.7, 1314, 1332))
 chk("joue murale J10/J10b/J10h (CP marine 5, X 0–5, PT→M8, passage FM2) et Ta17/Ta18",
     B["J10b"] == (0, 5, 6, 250, 900, 975) and B["J10"] == (0, 5, 6, 250, 1045, 1554) and B["J10h"] == (0, 5, 6, 187.5, 1554, 1779)
     and m.PIECES["J10"].mat == "CP marine 5" and m.PIECES["J10b"].mat == "CP marine 5" and m.PIECES["J10h"].mat == "CP marine 5"
     and B["Ta17"][0] == 5 and B["Ta18"][0] == 5 and B["Ta6"][0] == 5 and B["E3"][0] == 5 and B["E4"][0] == 5 and B["E5"][0] == 5)
-chk("P0.1 : CM1/CM4/CM6/CM8 en 10mm (2×CP marine 5) et contacts continus (0 vide 7mm)",
-    all(m.PIECES[k].mat == "CP marine 5" for k in ("CI1", "CI2", "CI3", "CI4", "FN4", "FN5", "CM1", "CM4", "CM6", "CM8"))
+chk("P0.1 : CM1/CM4/CM6/CM8 en CP 12 (11,3 mm stock) et contacts continus (0 vide 7mm)",
+    all(m.PIECES[k].mat == "CP marine 5" for k in ("CI1", "CI2", "CI3", "CI4", "FN4", "FN5"))
     and m.PIECES["PP"].mat == "CP peuplier 15"
-    and B["CM1"][1] - B["CM1"][0] == 10 and B["CM4"][1] - B["CM4"][0] == 10
-    and B["CM6"][3] - B["CM6"][2] == 10 and B["CM8"][3] - B["CM8"][2] == 10
+    and abs((B["CM1"][1] - B["CM1"][0]) - 11.3) < 0.01 and abs((B["CM4"][1] - B["CM4"][0]) - 11.3) < 0.01
+    and abs((B["CM6"][3] - B["CM6"][2]) - 11.3) < 0.01 and abs((B["CM8"][3] - B["CM8"][2]) - 11.3) < 0.01
     and all(B[k][1] == B["CM1"][0] for k in ("E7", "CI1", "L1", "L2"))
     and all(B[k][1] == B["CM4"][0] for k in ("CI4", "FN4", "Ta14"))
     and all(B[k][3] == B["CM6"][2] for k in ("Tm6", "FN5")))
-chk("unification CP 10mm (ex CP 12 + CP 9 : 13 pièces modèle)",
-    all(m.PIECES[k].mat == "CP 10" for k in ("CM2", "CM3", "CM7", "E1", "E2", "E3", "E4", "E5", "E7", "E8", "PS", "PSb", "PlEv")))
-chk("FN4 ferme N4 côté cuisine (Y 300–305, X 450–640, CP marine 5 sous Ta14)",
-    "FN4" in B and B["FN4"] == (450, 640, 300, 305, 664, 861))
+chk("bascule stock CP 12 (11,3 mm) : 17 pièces modèle + 9 caisses tiroirs",
+    all(m.PIECES[k].mat == "CP 12 (11,3)" for k in ("CM1", "CM2", "CM3", "CM4", "CM6", "CM7", "CM8", "E1", "E2", "E3", "E4", "E5", "E7", "E8", "PS", "PSb", "PlEv")))
+chk("FN4 ferme N4 côté cuisine (Y 300–305, X 450–638,7, CP marine 5 sous Ta14)",
+    "FN4" in B and B["FN4"] == (450, 638.7, 300, 305, 665.3, 861))
 # P0.2 (§10.6) : source unique FENETRE_N5 avec marges ≥ 15 mm de chaque côté
 wy0, wy1 = m.FENETRE_N5["y"]; wz0, wz1 = m.FENETRE_N5["z"]
-chk("P0.2 : FENETRE_N5 source unique (marges ≥ 15mm CM7/CM6/FN5/M5/M6)",
+chk("P0.2 / P10 : FENETRE_N5 source unique (Z 1140–1304, linteau 25 mm sous M6, marges ≥ 15mm)",
     wy0 - B["CM7"][3] >= 15 and B["CM6"][2] - wy1 >= 15 and B["FN5"][3] - wy1 >= 15
-    and wz0 - B["M5"][5] >= 15 and B["M6"][4] - wz1 >= 15,
-    f"Y {wy0}–{wy1} (marges {wy0 - B['CM7'][3]:g} / {B['CM6'][2] - wy1:g} / FN5 {B['FN5'][3] - wy1:g}) · Z {wz0}–{wz1}")
+    and wz0 - B["M5"][5] >= 15 and B["M6"][4] - wz1 == 25,
+    f"Y {wy0}–{wy1} (marges {wy0 - B['CM7'][3]:g} / {B['CM6'][2] - wy1:g} / FN5 {B['FN5'][3] - wy1:g}) · Z {wz0}–{wz1} · linteau {B['M6'][4] - wz1:g} mm")
 # §10.1 : détection exhaustive des vides structurels de 1 à 8 mm sur TOUTES les paires de boîtes (hors jeux admis)
 VIDES_ADMIS = {
     frozenset(p) for p in (
@@ -149,16 +149,30 @@ chk("§10.6 : textes et dessins N5 issus de M.FENETRE_N5", not n5_hard, str(n5_h
 chk("cuisine : cadre reculé 15mm, façade affleurante X 600, FTk à X 150",
     all(k in B for k in ("AP1", "AP3", "AP4", "Tv5", "PEv", "BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth"))
     and B["Tv4"][0] == 558 and B["Tv4"][1] == 585 and B["PEv"][1] == 600 and B["BTv"][1] == 600 and B["FAP2"][1] == 600
-    and B["FTk"][1] == 150 and B["FTk"][5] == 650 and B["PlEv"][0] == 150 and B["PlEv"][5] == 65)
+    and B["FTk"][1] == 150 and B["FTk"][5] == 650 and B["PlEv"][0] == 150 and B["PlEv"][5] == 66.3)
 l_marges = [min(x - B[lk][0], B[lk][1] - x) for x, y in m.SOLVIS for lk in ("L1", "L2") if B[lk][0] <= x <= B[lk][1] and B[lk][2] <= y <= B[lk][3]]
 chk("vis sol L1/L2 : marge bout ≥ 35 mm", bool(l_marges) and min(l_marges) >= 35, f"min {min(l_marges):.0f} mm")
-# alertes résiduelles hors équerres F10–F13 (posées sur le plat de V3)
-alerts = []
+# P12 (Option A) : critères essais chiffrés + marge vis–bord ≥ 15 mm pour Ø5 (hors exceptions documentées F5 et F14–F15)
+ce = m.CRITERES_ESSAIS
+chk("P12 (Option A) : critères essais chiffrés (120 kg, flèche ≤ 2,0, résid. ≤ 0,5, marge Ø5 ≥ 15 mm)",
+    ce["charge_kg"] == 120 and ce["fleche_max_mm"] == 2.0 and ce["residuelle_max_mm"] == 0.5
+    and ce["craquement"] is False and ce["marge_bord_d5_mm"] == 15)
+m5_bad, alerts = [], []
+for x, y in m.SOLVIS:
+    for lk in ("LM", "L1", "L2", "L3", "L4", "L5", "L6"):
+        lb = B[lk]
+        if lb[0] <= x <= lb[1] and lb[2] <= y <= lb[3]:
+            md = min(x - lb[0], lb[1] - x, y - lb[2], lb[3] - y)
+            if md < ce["marge_bord_d5_mm"]: m5_bad.append(f"{lk}({x:g},{y:g}):{md:.1f}mm")
 for ref, y, z, cible, el in m.FPOINTS:
     if ref in ("F10", "F11", "F12", "F13"): continue
     eb = B[el]; _, oy0, oy1, oz0, oz1, _, _ = m.OSSATURE[cible]
     my = min(y - eb[2], eb[3] - y, y - oy0, oy1 - y)
-    if my < 10: alerts.append(f"{ref}: marge Y={my:.1f} mm")
+    mz = min(z - eb[4], eb[5] - z, z - oz0, oz1 - z)
+    if min(my, mz) < ce["marge_bord_d5_mm"]:
+        if ref in ("F5", "F14", "F15"): alerts.append(f"{ref}: min={min(my, mz):.1f} mm (exception documentée)")
+        else: m5_bad.append(f"{ref}: Y={my:.1f}/Z={mz:.1f}mm")
+chk("P12 : marge vis–bord ≥ 15 mm pour toutes les Ø5 (hors F5 bout FM1 et F14–F15 Tm6)", not m5_bad, str(m5_bad))
 print("INFO  alertes marges vis — " + ("; ".join(alerts) if alerts else "aucune"))
 
 # évier (D15/D19) : positions validées le 20/12
@@ -190,8 +204,8 @@ chk("ossature : sections cohérentes (y0<y1, z0<z1)", all(v[1] < v[2] and v[3] <
 # vis
 tot = collections.Counter()
 for f in m.FIXATIONS: tot[f[1]] += f[2]
-att = {"5×80": 15, "5×70": 23, "4×50": 3, "4×40": 5, "4×20": 4, "4×30": 4, "équerre L 25×20×2": 4, "soudure": 2, "paumelle de surface": 3}
-chk("vis et fixations conformes aux comptes validés (v15)", dict(tot) == att, f"{dict(tot)}")
+att = {"5×80": 15, "5×70": 26, "4×50": 3, "4×40": 5, "4×20": 4, "4×30": 4, "équerre L 25×20×2": 4, "soudure": 2, "paumelle de surface": 3}
+chk("vis et fixations conformes aux comptes validés (v15.16 + L6)", dict(tot) == att, f"{dict(tot)}")
 
 # vigilances
 vp = os.path.join(os.path.dirname(__file__), "..", "model", "vigilances.json")
@@ -200,6 +214,7 @@ if os.path.exists(vp):
     codes = [v["code"] for v in V]
     chk("vigilances V1…V26 uniques et complètes", codes == [f"V{i}" for i in range(1, 27)], str(codes))
     chk("chaque vigilance a un texte (problème, solution ou décision)", all(v.get("probleme") and v.get("texte") for v in V))
+    chk("P10 : V7 (linteau J6 25 mm) marqué RÉGLÉ", next(v for v in V if v["code"] == "V7")["statut"] == "RÉGLÉ")
 
 # ancrage des astérisques : chaque V a exactement un chapitre d'ancrage
 chk("ANCRES : V1…V26 chacune une fois", sorted(m.ANCRES, key=lambda v: int(v[1:])) == [f"V{i}" for i in range(1, 27)], str(sorted(set(f"V{i}" for i in range(1, 27)) - set(m.ANCRES))))
@@ -226,7 +241,7 @@ if os.path.exists(cb_path):
     expected_phases = [(0,1),(1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,3),(3,1),(3,2),(3,3),(4,1),(4,2),(5,1),(6,1),(7,1),(7,2),(8,1),(9,1),(9,2),(10,1),(11,1),(12,1),(12,2),(12,3),(13,1)]
     chk("§6 (P0.4) : pas à pas complet en 26 étapes ordonnées (0.1 → 13.1)", phase_nums == expected_phases, str(phase_nums))
     p_coul, p_j6, p_v1, p_frigo, p_gc = pas.find('("2.2"'), pas.find('("6.1"'), pas.find('("7.1"'), pas.find('("12.1"'), pas.find('("13.1"')
-    chk("§6 (P0.4) : coulisses atelier (2.2) < J6 (6.1) < volée 1 (7.1) < FRIGO (12.1) < GC (13.1)",
+    chk("§6 (P0.4 + P7) : caisses atelier (2.2) < J6+éclisses+coulisses (6.1) < volée 1 (7.1) < FRIGO (12.1) < GC (13.1)",
         0 <= p_coul < p_j6 < p_v1 < p_frigo < p_gc)
     stale_refs = []
     for fn in ("gen/chapters_a.py", "gen/chapters_b.py", "model/vigilances.json"):
@@ -259,17 +274,32 @@ chk("P1.2 : table ASSEMBLAGES définie (≥ 20 liaisons, 16 vis EQ1–EQ4 sortie
     len(m.ASSEMBLAGES) >= 20 and any(r == "EQ1-EQ4-vis" and q == 16 for r, v, q, *_ in m.ASSEMBLAGES),
     f"{len(m.ASSEMBLAGES)} liaisons")
 
-# P1.3a (V15) : garde-corps sud M5 + main courante + ancrages A-GC1..A-GC4 dans l'ossature et hors fenêtres
-gc = m.GARDE_CORPS; pot = gc["potelet"]; anc = gc["ancrages"]
+# P1.3a (V15) : garde-corps sud par corde continue tissée en V — Option B M4 + M5 validée (GC-P supprimé) + main courante volée 2
+gc = m.GARDE_CORPS; anc = gc["ancrages"]; cy = gc["cordes_y"]
+bx5, bx4 = gc["marches_m5_x"], gc["marches_m4_option_x"]
+tx_all = gc["toit_m5_x"] + gc["toit_m4_option_x"]
+bx_all = bx5 + bx4
 fs_y0 = m.FENETRES["Fen-S"][0]; fc_y1 = m.FENETRES["Fen-C"][1]
-v3, v1, r1 = m.OSSATURE["V3"], m.OSSATURE["V1"], m.OSSATURE["R1"]
-gc_h = gc["main_courante_z"] - B["M5"][5]
-chk("P1.3a (V15) : garde-corps H ≥ 900 mm, potelet > M4, hors Fen-S/Fen-C",
-    gc_h >= 900 and pot["z"][0] > B["M4"][5] and pot["y"][1] <= fs_y0 and anc["A-GC1"]["y"] < fs_y0 and anc["A-GC4"]["y"] > fc_y1,
-    f"H={gc_h} mm, GC-P z0={pot['z'][0]} / y1={pot['y'][1]}")
-chk("P1.3a (V15) : ancrages A-GC1 (V3), A-GC3 (V1), A-GC4 (R1) dans l'ossature",
-    v3[1] <= anc["A-GC1"]["y"] <= v3[2] and v1[1] <= anc["A-GC3"]["y"] <= v1[2]
-    and r1[1] <= anc["A-GC4"]["y"] <= r1[2] and all(r1[3] <= z <= r1[4] for z in anc["A-GC4"]["z"]))
+v1, tr1 = m.OSSATURE["V1"], m.OSSATURE["TR1"]
+mc = gc["main_courante_volee2"]
+mc_slope = (mc["z"][1] - mc["z"][0]) / (mc["y"][0] - mc["y"][1])
+gaps_b = [bx_all[0]] + [b - a for a, b in zip(bx_all, bx_all[1:])]
+gaps_t = [tx_all[0]] + [b - a for a, b in zip(tx_all, tx_all[1:])]
+min_h = min(m.toit_z(x) - B["M5"][5] for x in gc["toit_m5_x"])
+pts_gc = m.garde_corps_path(True)
+chk("P1.3a (V15) : corde tissée M4+M5 → décroché toit (14 brins, H ≥ 900 mm, entraxe ≤ 110 mm, hors Fen-S/J5)",
+    gc["type"] == "corde_tissee_continue" and gc["potelet"] is None and gc.get("option_retenue") == "M4+M5"
+    and len(pts_gc) == 15 and min_h >= 900 and max(gaps_b) <= 110 and max(gaps_t) <= 110
+    and all(B["M5"][0] <= x <= B["M5"][1] for x in bx5)
+    and all(B["M4"][0] <= x <= B["M4"][1] for x in bx4)
+    and B["J5"][3] < cy <= B["M5"][3] and B["M4"][2] < cy <= B["M4"][3]
+    and m.DECROCHE_TOIT["y"] < fs_y0 and anc["A-GC4"]["y"] > fc_y1,
+    f"14 brins, 15 pitons, Hmin={min_h:.0f} mm, max gap={max(gaps_b + gaps_t)} mm, Y={cy}")
+chk("P1.3a (V15) : main courante montante parallèle à la volée 2 (A-GC3 TR1, A-GC4 V1)",
+    tr1[1] <= anc["A-GC3"]["y"] <= tr1[2] and all(tr1[3] <= z <= tr1[4] for z in anc["A-GC3"]["z"])
+    and v1[1] <= anc["A-GC4"]["y"] <= v1[2] and all(v1[3] <= z <= v1[4] for z in anc["A-GC4"]["z"])
+    and mc["z"][1] > mc["z"][0] and abs(mc_slope - 1.2) < 0.05 and max(mc["z"]) <= 2775,
+    f"pente={mc_slope:.2f}, Z={mc['z'][0]}→{mc['z'][1]} mm")
 
 # §10.2 (P1.4) : toute marche, étagère et plancher repose sur au moins une pièce dessous
 sans_appui = []
@@ -288,9 +318,9 @@ chk("P1.1 : MODE_ROUTE défini (5 loquets, 4 pieds AP1–AP4, butée frigo)",
 sec = m.SECURITE_ESCALIER
 cap, ad, bm = sec["capotage_platines"], sec["antiderapant_finition"], sec["butee_m4_pt"]
 v5 = next(v for v in V if v["code"] == "V5")
-chk("P1.3b (V5) : capotage obligatoire PL1/PL2 (Z 1800–1990) et V5 mis à jour",
+chk("P1.3b / P4 (V5) : platines PL1/PL2 (Z 1800–1990) et V5 marqué différé après chantier",
     cap["obligatoire"] is True and set(cap["pieces"]) == {"PL1", "PL2"}
-    and cap["z"] == (B["M8"][5], B["PL1"][5]) and "OBLIGATOIRE" in v5["texte"].upper() and "ne pas bloquer" not in v5["texte"].lower(),
+    and cap["z"] == (B["M8"][5], B["PL1"][5]) and "CHANTIER TERMIN" in v5["texte"].upper(),
     f"Z={cap['z']} (+{cap['z'][1]-cap['z'][0]} mm)")
 chk("P1.3c : antidérapant et finition définis pour M1–M8",
     set(ad["marches"]) == {f"M{i}" for i in range(1, 9)})
@@ -316,18 +346,22 @@ for k_, p_ in m.PIECES.items():
     if not p_.mat.startswith("Sapin"): continue
     dx_, dy_, dz_ = sorted((round(p_.box[1]-p_.box[0]), round(p_.box[3]-p_.box[2]), round(p_.box[5]-p_.box[4])))
     sap_sects.add("18×18" if (dx_, dy_) == (15, 18) else f"{dx_}×{dy_}")
-chk("§7c : 3 sections sapin achetées (27×45, 18×18, 27×70 ; ex 7 sections)",
-    sap_sects == {"27×45", "18×18", "27×70"}, str(sorted(sap_sects)))
+chk("§7c + P8 : sections sapin achetées (27×45, 18×18, 27×70, 27×95 recoupé H 89)",
+    sap_sects == {"27×45", "18×18", "27×70", "27×89"}, str(sorted(sap_sects)))
 jeu_ct3_tv = min(B["Tv1"][4], B["Tv2"][4]) - B["CT3"][5]
-chk("§7c : Tv1/Tv2/Tv6 en 27×45 plat, Ta1/Ta3 en 18×18, jeu CT3 ≥ 6 mm, FM1=FM2=27×70",
+chk("§7c + P8 : Tv1/Tv2/Tv6 27×45 plat, Ta1/Ta3 18×18, jeu CT3 ≥ 6 mm, FM1 H 89 (F1–F5 Z 1033), FM2 27×70",
     (B["Tv1"][5] - B["Tv1"][4] == 27 and B["Tv1"][3] - B["Tv1"][2] == 45)
     and (B["Tv2"][5] - B["Tv2"][4] == 27 and B["Tv2"][1] - B["Tv2"][0] == 45)
     and (B["Tv6"][5] - B["Tv6"][4] == 27 and B["Tv6"][3] - B["Tv6"][2] == 45)
     and (B["Ta1"][3] - B["Ta1"][2] == 18 and B["Ta3"][3] - B["Ta3"][2] == 18)
-    and (B["FM1"][5] - B["FM1"][4] == 70 and B["FM2"][5] - B["FM2"][4] == 70)
+    and (B["FM1"][4] == 1015 and B["FM1"][5] == 1104 and B["FM2"][5] - B["FM2"][4] == 70)
     and jeu_ct3_tv >= 6
-    and all(z >= B["FM1"][4] + 8 and z <= m.OSSATURE["TR2"][4] - 8 for r, _, z, _, e in m.FPOINTS if e == "FM1"),
-    f"jeu CT3={jeu_ct3_tv:g} mm · F1-F5 Z={m.FPOINTS[0][2]}")
+    and all(z == 1033 and z >= B["FM1"][4] + 18 and z <= m.OSSATURE["TR2"][4] - 18 for r, _, z, _, e in m.FPOINTS if e == "FM1"),
+    f"jeu CT3={jeu_ct3_tv:g} mm · FM1 H={B['FM1'][5]-B['FM1'][4]} · F1-F5 Z={m.FPOINTS[0][2]}")
+chk("P6/P7/P10 : 15 pièces tiroirs (+avants CP 12), Ecl1–Ecl3 (500×60), L6 sous CI1/CI2",
+    len(m.tiroirs()) == 15
+    and all(k in B and B[k][3]-B[k][2] == 500 and B[k][5]-B[k][4] == 60 for k in ("Ecl1", "Ecl2", "Ecl3"))
+    and "L6" in B and B["L6"] == (850, 1238.7, 549, 594, 0, 27))
 chk("§7a : appui Ta15 (contact 6 mm M5) renforcé mécaniquement dans ASSEMBLAGES",
     any(r == "Ta15-M5" and q >= 4 for r, v, q, *_ in m.ASSEMBLAGES))
 chk("§7f : LOT_FINITIONS_CUISINE (6 pièces habillage) défini et posé en phase 12",

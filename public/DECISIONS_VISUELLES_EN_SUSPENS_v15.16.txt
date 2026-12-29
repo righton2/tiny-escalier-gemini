@@ -1,0 +1,377 @@
+================================================================================
+ESCALIER TINY (PLAN A850) — v15.16
+INVENTAIRE EXHAUSTIF DES DÉCISIONS VALIDÉES, EN ATTENTE ET DIFFÉRÉES
+================================================================================
+Date : 29/12/2026
+Objectif : consigner dans un document unique et à jour :
+  (1) les décisions définitivement VALIDÉES et répercutées dans model.py et les 4 PDF,
+  (2) les points explicitement DIFFÉRÉS (« à décider une fois le chantier terminé »),
+  (3) les points encore ouverts ayant une influence sur la construction/découpe,
+  (4) les points de vérification / questions (dont joue de penderie pare-vapeur).
+
+Légende :
+  [RÉGLÉ]    = tranché par Henri, intégré à model.py, check.py et aux 4 PDF
+  [PRÉCO]    = recommandation intégrée telle quelle dans le modèle (modifiable)
+  [DIFFÉRÉ]  = reporté volontairement après la fin du chantier (sans impact escalier)
+  [VISUEL]   = élément encore schématique ou absent sur les dessins PDF
+  [DÉCISION] = choix / validation / mesure de Henri restant à prendre
+
+--------------------------------------------------------------------------------
+SYNTHÈSE RAPIDE DES STATUTS (29/12/2026)
+--------------------------------------------------------------------------------
+1. Points RÉGLÉS et intégrés dans les 4 PDF régénérés (v15.16) :
+   - P1  : [RÉGLÉ] Option B M4+M5 — 1 corde continue Ø10–12 mm tissée en V
+           (14 brins, 15 pitons, ~17,4 m nets, prévoir 19–20 m)
+   - P2  : [RÉGLÉ] Potelet acier GC-P (A-GC1/A-GC2) SUPPRIMÉ
+   - P3* : [RÉGLÉ en partie] Main courante montante volée 2 (TR1→V1→M8, +50°).
+           Reste (a/b + mezzanine) → section « À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ »
+   - P5  : [RÉGLÉ] Baguette chêne 12×15 mm arrondie à Y 300 (X 450–600, Z 900)
+           + vitrificateur escalier mat antidérapant R10 (2–3 couches, ~0,5 L)
+           + chanfrein R 2 mm sur chaque nez
+   - P6  : [RÉGLÉ] Option B — 3 avants pleins de caisse CP 12 (11,3 mm) stock
+           (2× 340,1×170 + 1× 340,1×140, façades T1–T3 vissées 3,5×20 int.)
+           + fiche tiroir complète éclatée ajoutée en B:4.4 p.2
+   - P7  : [RÉGLÉ] Option A — 3 éclisses CP 12 (11,3 mm) 500×60 mm (Ecl1–Ecl3)
+           côté penderie sur J5/J6/J7 ; coulisses posées sur place après 6.1
+   - P8  : [RÉGLÉ] Option A — FM1 en sapin 27×95 recoupé H 89 mm (Z 1015–1104),
+           F1–F5 à Z 1033 (18 mm bas FM1 / centré TR2), cotes vis–bord tracées
+           sur C:1.2 et C:1.3
+   - P9  : [RÉGLÉ] Vis de sol 5×70 CONSERVÉES (+ cordon continu MS-polymère,
+           26 vis avec L6). Laine de bois seule sous le plancher : dépassement
+           19 mm sans risque, meilleure tenue route que 5×50.
+   - P10 : [RÉGLÉ] Lisse centrale L6 ajoutée sous CI1/CI2 (V1 RÉGLÉ)
+           + fenêtre N5 réduite de 10 mm en haut (Z 1140–1304) → linteau J6
+           de **25×15 mm** sous M6 (Z 1304–1329, V7 RÉGLÉ). (Tm6 : F14–F15 à contrôler.)
+   - P11 : [RÉGLÉ / PRÉCO INTÉGRÉE]
+           * 5a : E3/E4 gardées TRAVERSANTES dans CL2 (+10 cm prof.) — RÉGLÉ
+           * 5b : W1/W2 vis 4×50 en biais 17° + colle PU RETENU (meilleure tenue
+                  arrachement/vibrations route que tourillons Ø8 dans 18 mm ;
+                  pas de dominos) — RÉGLÉ
+           * 5c : FM3 45 mm + 4 équerres EQ1–EQ4 (PRÉCO conservée : zéro
+                  dépassement côté salon, aucun achat bois supplémentaire)
+           * 5d : Soudure définitive TQ1 + PL1/PL2 (soudeur pro) — RÉGLÉ
+   - P12 : [RÉGLÉ] Option A — seuils d'essai de charge fixés dans C:3.4/C:1.9 :
+           **120 kg, flèche max ≤ 2,0 mm, résiduelle ≤ 0,5 mm, 0 craquement**,
+           et **marge vis–bord ≥ 15 mm pour Ø5** (contrôle auto dans check.py).
+   - P24 : [RÉGLÉ pour les PDF] Format A4 paysage strict, recadrage serré,
+           A:1.2 et A:1.3 enrichis (A-GC5, MC, Butée, TQ1, S1 + N5 recalé Z 1222),
+           4 PDF + PNG + manifestes régénérés.
+
+2. POINT NOUVEAU / QUESTION D'HENRI :
+   - [NON INTÉGRÉE — DÉCISION] Joue de fond de penderie contre le pare-vapeur (X = 0).
+     Voir l'encadré dédié ci-dessous (zone libre 540×977 mm ; stock CP 12 OK).
+
+3. Section « À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ » (aucun impact sur la structure escalier) :
+   - P3 a) : Filet / cordes côté droit / cuisine (au-dessus de J6/CL2, M6–M8)
+   - P3 b) : Éventuelles prises / cordes basses sur volée 1 (M1–M3)
+   - Mezz. : Garde-corps de mezzanine S1 hors trémie
+   - P4    : Capots de protection sur platines PL1/PL2 (Z 1800–1990, V5)
+   - P14   : Crédence cuisine KC6 (sous condition Option A : posée au-dessus de PT)
+   - P18*  : Volet rebords anti-glisse route sur E3–E5 (12–15 mm)
+   - P21*  : Volet détecteur de fumée côté mezzanine
+   - P22*  : Volet 5 push-locks + butée frigo (hors perçage charnières Ø35)
+
+4. Points RESTANT ACTIFS (influence directe sur achats, découpe ou montage escalier/cuisine) :
+   - P13   : Finition étanche du plan de travail PT (V22 — étape atelier 1.4 !)
+   - P15   : Relevé languette réelle de l'évier (rainure U dans PT avant 1.4)
+   - P16   : Référence robinet réel (perçage Ø35 dans PT + Fen-C 50°)
+   - P17   : Poubelle coulissante + siphon déporté (phase 12, coupe A:4.5)
+   - P18*  : Volet fond technique FTk (−0,75 kg ? — phase 12, protection plomberie)
+   - P19   : Jeu latéral frigo contre CL2 (notice Beldeko, avant 4.1)
+   - P20   : Passages de câbles / prise frigo (réservations avant 4.1)
+   - P21*  : Volet ventilation caissons J3 / J10h (avant 2.1)
+   - P22*  : Volet coulisses 45 kg + charnières Ø35 (entraxes avant 0.1 / 2.1)
+   - P23   : Fournisseur plan de travail (LM vs Articonnex) & format CP bouleau 21
+   - P24*  : Calepinage final CP peuplier 15 (après clôture P23 + joue penderie)
+
+
+================================================================================
+QUESTION DIRECTE — JOUE DE FOND DE PENDERIE CONTRE LE PARE-VAPEUR (X = 0)
+================================================================================
+Références : model.py (J10b, J10, J10h, FM1, FM3, LM, PS, CL2), B:2.1, B:3.1
+Statut     : [NON INTÉGRÉE — EN ATTENTE DE TON CHOIX ÉPAISSEUR / PLAN]
+
+Réponse vérifiée sur le modèle v15.16 : **NON, elle n'est pas intégrée.**
+- Les joues murales modélisées (J10b, J10, J10h) couvrent UNIQUEMENT la zone
+  au-dessus du plan de travail : Y 6–250, Z 900–1779.
+- Le fond de la penderie (Y 265–850, Z 27–1104) donne actuellement directement
+  sur la membrane pare-vapeur (X = 0), avec trois tasseaux plaqués au mur :
+  * FM1 : Y 400–800, Z 1015–1104 (X 0–27)
+  * FM3 : Y 805–850, Z 0–1104    (X 0–27)
+  * LM  : Y 250–850, Z 0–27      (X 0–72, au sol)
+- Zone murale libre entre CL2 (Y 265) et FM3 (Y 805), de PS (Z 38,3) à FM1 (Z 1015) :
+  **540 mm (Y) × 976,7 mm (Z)** (largeur brute 540 × hauteur sous M5 1065,7 mm).
+
+Stock disponible vérifié :
+- CP marine 5 restant (2504×458 B et 590×550) : trop étroit pour une seule pièce
+  de 540×977 mm (458 < 540 ; 590×550 trop court en hauteur) → il faudrait 2 morceaux
+  raboutés ou un rachat.
+- CP 12 (11,3 mm) en stock : 3 plaques intactes 2200×1220 mm → faisable SANS achat.
+
+2 options propres avant de modifier model.py et le débit :
+- Option A (recommandée) : fond en **CP 12 (11,3 mm) stock** plaqué à **X 0–11,3**
+  entre CL2 et FM3 (encoché autour de FM1/LM, vissé dans FM1/FM3/LM ou collé MS sans
+  percer le pare-vapeur). Préserve quasi tout le volume de penderie (−11,3 mm en X),
+  zéro achat, mais pose à prévoir AVANT Ta13 / M5 (ou en 3.3 après LM/FM1/FM3).
+- Option B : fond posé devant les tasseaux à **X 27–38,3** (sans encoche FM1/FM3),
+  mais décale l'appui/la largeur utile de penderie (−27 mm en X) et impose de
+  recouper/ajuster PS, Tv3 et Ta13.
+
+
+================================================================================
+SECTION SPÉCIALE — À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ
+================================================================================
+Ces éléments n'ont aucun impact sur le débit, la structure ou l'ordre de pose
+de l'escalier. Ils peuvent être tranchés après la fin du chantier.
+
+P3 a) & b) — SÉCURITÉ VOLÉE 2 CÔTÉ DROIT (J6/CL2) & VOLÉE 1 (M1–M3)
+--------------------------------------------------------------------------------
+Références : V15, C:1.7, C:3.4 (phase 13.1)
+Statut     : [DIFFÉRÉ — À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ]
+- P3 a) Filet / cordes côté droit/cuisine au-dessus de J6/CL2 (Z 1554 → S1 1934).
+- P3 b) Éventuelles prises / cordes basses sur volée 1 (M1–M3 côté salon).
+- Rappel : la main courante murale volée 2 (TR1→V1→M8, +50°) est modélisée et
+  obligatoire dès usage.
+
+GARDE-CORPS DE MEZZANINE S1 (HORS TRÉMIE)
+--------------------------------------------------------------------------------
+Références : D26, V15, C:1.7
+Statut     : [DIFFÉRÉ — À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ]
+- Solution (cordes, filet ou lisses bois) définie une fois l'aménagement fini.
+
+P4 — CAPOTS DE SÉCURITÉ SUR PLATINES SAILLANTES PL1 / PL2 (Z 1800–1990)
+--------------------------------------------------------------------------------
+Références : V5, P1.3b, B:4.5, C:3.4
+Statut     : [DIFFÉRÉ — À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ]
+- Préconisation conservée : 2 capots en U amovibles (CP 12 / chêne, arêtes R 4 mm,
+  accès vis S1 Z 1955/1980 préservé).
+
+P14 — CRÉDENCE CUISINE KC6 (SOUS CONDITION OPTION A)
+--------------------------------------------------------------------------------
+Références : D17, V26, 6a (A:1.5, A:1.6, A:4.3, C:1.6, D:1.1)
+Statut     : [DIFFÉRÉ — À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ]
+- Déplacé ici suite à ta demande : **sans influence sur la construction de
+  l'escalier**, à condition de retenir l'**Option A** (Dibond ou PVC 3–5 mm collé
+  de Z 900 à 1222 sous Fen-C, posé **AU-DESSUS** du plan de travail PT après L7).
+  Ainsi L7 garde 35 mm de prise murale intacte et la cote Y −920 ne bouge pas.
+
+P18 (VOLET REBORDS ROUTE E3–E5) — BAGUETTES 12×15 MM
+--------------------------------------------------------------------------------
+Références : P1.1, C:1.9, C:3.4
+Statut     : [DIFFÉRÉ — À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ]
+- Baguettes anti-glisse 12×15 mm collées/pointées sur le bord des étagères E3–E5
+  avant premier roulage ; aucun impact sur le débit ni la pose de l'escalier.
+
+P21 (VOLET DÉTECTEUR DE FUMÉE)
+--------------------------------------------------------------------------------
+Références : 6b, C:3.4
+Statut     : [DIFFÉRÉ — À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ]
+- Repère d'emplacement du détecteur de fumée côté mezzanine (pose finale).
+
+P22 (VOLET QUINCAILLERIE DE ROUTE : 5 PUSH-LOCKS + BUTÉE FRIGO)
+--------------------------------------------------------------------------------
+Références : P1.1, C:1.9, C:3.4
+Statut     : [DIFFÉRÉ — À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ]
+- 5 loquets à pêne / push-locks (T1–T3, PP, PEv) et butée avant frigo posés
+  en phase finale 13.1 avant roulage ; aucun blocage pour le montage escalier.
+  (Les charnières Ø35 et coulisses 45 kg restent actives ci-dessous car leurs
+  entraxes servent avant les étapes 0.1 / 2.1.)
+
+
+================================================================================
+BLOC 1 — SÉCURITÉ CHUTES, GARDE-CORPS & ANTIDÉRAPANT (POINTS TRANCHÉS)
+================================================================================
+
+P1 — GARDE-CORPS SUD PAR CORDE CONTINUE TISSÉE EN V : OPTION B M4 + M5
+--------------------------------------------------------------------------------
+Références : V15, D26 (plan C:1.7, modèle DECROCHE_TOIT & GARDE_CORPS)
+Statut     : [RÉGLÉ 29/12 — OPTION B M4 + M5 VALIDÉE & TRACÉE]
+- Décroché du toit à 2 pentes à Y = 850 (avant Fen-S à Y 873) :
+  Z 2130 (X 0) -> Z 2540 (X 759) -> plat jusqu'à X 1541 -> Z 2130 (X 2300).
+- 1 corde continue Ø10–12 mm tissée de haut en bas en V entre 15 pitons :
+  * 5 pitons sur M5 (Y 842, Z 1125) : X = 58, 143, 228, 313, 398
+  * 2 pitons sur M4 (Y 842, Z 900)  : X = 490, 590
+  * 8 pitons au décroché du toit (Y 850, Z 2138–2476) :
+    X = 15, 100, 185, 270, 355, 440, 540, 640
+- 14 brins continus (entraxe ≤ 100 mm), ~17,38 m nets → ACHETER 19–20 m.
+
+P2 — POTELET ACIER GC-P (A-GC1 / A-GC2) : SUPPRIMÉ
+--------------------------------------------------------------------------------
+Statut     : [RÉGLÉ 29/12 — SUPPRIMÉ]
+
+P3 (VOLET VOLÉE 2) — MAIN COURANTE MONTANTE TR1 → V1 → M8 (+50°)
+--------------------------------------------------------------------------------
+Statut     : [RÉGLÉ 29/12 — CORRIGÉE & TRACÉE]
+- A-GC3 sur TR1 (Y 568, Z 2128) → A-GC4 sur V1 (Y 417, Z 2310) → M8 (Y 187, Z 2585).
+
+P5 — BAGUETTE CHÊNE 12×15 MM (Y 300) & VITRIFICATEUR R10 M1–M8
+--------------------------------------------------------------------------------
+Statut     : [RÉGLÉ 29/12 — PRÉCONISATION VALIDÉE & TRACÉE]
+- Baguette chêne 12×15 mm arrondie (R 2–3 mm) à Y 300 (X 450–600, Z 900).
+- Vitrificateur escalier mat antidérapant R10 (2–3 couches, ~0,5 L) + chanfrein R 2 mm.
+
+
+================================================================================
+BLOC 2 — STRUCTURE ESCALIER, TIROIRS, OSSATURE & FIXATIONS (TOUS TRANCHÉS)
+================================================================================
+
+P6 — AVANTS PLEINS DES TIROIRS CT1–CT3 & FICHE ÉCLATÉE (OPTION B)
+--------------------------------------------------------------------------------
+Statut     : [RÉGLÉ 29/12 — OPTION B VALIDÉE & FICHE ÉCLATÉE B:4.4 p.2]
+- 3 faces avant pleines CP 12 (11,3 mm) stock : 2× 340,1×170 + 1× 340,1×140.
+- Façades T1–T3 vissées 3,5×20 depuis l'intérieur (prise 8,7 mm, 0 débouchage).
+
+P7 — ÉCLISSES COULISSES SUR J5 / J6 / J7 (OPTION A)
+--------------------------------------------------------------------------------
+Statut     : [RÉGLÉ 29/12 — OPTION A VALIDÉE & INTÉGRÉE]
+- 3 éclisses Ecl1–Ecl3 CP 12 (11,3 mm) 500×60 mm côté penderie ; coulisses posées
+  sur place après 6.1.
+
+P8 — FM1 (27×95 RECOUPÉ H 89 MM) & COTES VIS–BORD C:1.2 / C:1.3 (OPTION A)
+--------------------------------------------------------------------------------
+Statut     : [RÉGLÉ 29/12 — OPTION A VALIDÉE & COTES TRACÉES]
+- F1–F5 à Z 1033 (18 mm bas FM1, centrées 18/18 mm dans TR2 Z 1015–1051).
+
+P9 — VIS DE SOL 5×70 + CORDON MS-POLYMÈRE
+--------------------------------------------------------------------------------
+Statut     : [RÉGLÉ 29/12 — 5×70 CONSERVÉES (26 vis avec L6)]
+- Laine de bois seule sous le plancher : dépassement 19 mm sans incidence,
+  meilleure tenue cisaillement / arrachement en mode route que du 5×50.
+
+P10 — RENFORT L6 SOUS CI1/CI2 & LINTEAU J6 25 MM (FENÊTRE N5)
+--------------------------------------------------------------------------------
+Références : V1, V7, V10 (A:3.2, B:4.1, C:1.2, C:1.4, C:1.8, C:3.2, C:3.3)
+Statut     : [RÉGLÉ 29/12]
+- **L6 AJOUTÉE** : sapin 27×45 (X 850–1238,7, Y 549–594, Z 0–27, 3× 5×70 + MS)
+  → V1 passée en RÉGLÉ.
+- **N5 RÉDUITE DE 10 MM EN HAUT** : `FENETRE_N5["z"]` = **1140–1304** (au lieu de
+  1140–1314) → **linteau J6 de 25×15 mm** sous M6 (Z 1304–1329, recommandé route)
+  → V7 passée en RÉGLÉ. (Les cotes 1314 de CL2/Ta3/Ta4/Ta16/Ta18 restent intactes,
+  elles s'alignent sur E4.)
+- Note chantier : **Tm6 (V10)** — 2 vis 5×80 (F14/F15) dans V1 + D3 (contrôle aplomb 3.2).
+
+P11 — SIMPLIFICATIONS D'ATELIER (5a, 5b, 5c, 5d)
+--------------------------------------------------------------------------------
+Références : V3, V6, V9 (B:4.3, B:4.4, B:4.5, C:1.3, C:3.1, C:3.2)
+Statut     : [RÉGLÉ / PRÉCO INTÉGRÉE 29/12]
+- **5a (E3/E4 dans CL2)** : **RÉGLÉ — garder traversantes** (+10 cm prof., déjà
+  dans le modèle et les 2 fenêtres CL2).
+- **5b (liaison PTa / M4)** : **RÉGLÉ — garder W1/W2 vis 4×50 en biais ≈ 17°
+  + colle PU** (sans dominos ; tu as proposé tourillons Ø8 possibles, mais dans
+  18 mm d'épaisseur un tourillon Ø8 ne laisse que 5 mm par face, offre un
+  collage bois-de-bout faible sur 50 mm et ne sert pas de serrage face aux
+  vibrations route. Les 2 vis biais 17° + PU déjà modélisées sont supérieures).
+  Essai rapide à faire sur chute CP bouleau 21 avant perçage réel.
+- **5c (fixation FM3 sur V3)** : **PRÉCO INTÉGRÉE — garder FM3 45 mm +
+  4 équerres EQ1–EQ4 (L 25×20×2, 16 vis 4×30)**. Pourquoi : zéro dépassement
+  côté salon devant PP, aucun nouveau tasseau à acheter (tu as déjà le 27×45),
+  tenue solide et démontable. Élargir à 68 mm ferait dépasser +23 mm côté salon
+  et obligerait à acheter un tasseau spécial.
+- **5d (TQ1 + PL1/PL2)** : **RÉGLÉ — soudure définitive** (soudeur pro).
+
+P12 — CRITÈRES D'ESSAI DE CHARGE & MARGE VIS–BORD Ø5 (OPTION A)
+--------------------------------------------------------------------------------
+Références : 1.1, 8.6 (model.py CRITERES_ESSAIS, tools/check.py, C:1.9, C:3.4)
+Statut     : [RÉGLÉ 29/12 — OPTION A VALIDÉE & INTÉGRÉE]
+- Seuils chiffrés gravés dans `C:3.4` (grille d'essai) et `C:1.9` :
+  **120 kg, flèche max ≤ 2,0 mm, résiduelle ≤ 0,5 mm, 0 craquement.**
+- Marge vis–bord **≥ 15 mm pour Ø5** ajoutée en contrôle automatique dans
+  `tools/check.py` (toutes les 26 vis sol 5×70 + F1–F4 + F6–F9 vérifiées OK ;
+  seules exceptions déjà documentées sur plan : F5 10 mm bout FM1, F14–F15 11 mm Tm6).
+
+
+================================================================================
+BLOC 3 — POINTS ACTIFS CUISINE, RÉSEAUX & ACHATS (INFLUENCE CONSTRUCTION)
+================================================================================
+
+P13 — FINITION ÉTANCHE DU PLAN DE TRAVAIL (CP TWIN OKOUMÉ 18) — [RESTE ACTIF !]
+--------------------------------------------------------------------------------
+Références : V22, 6a (D:1.1, C:3.1 étape 1.4)
+Statut     : [DÉCISION — INFLUENCE LA CONSTRUCTION]
+- Pourquoi actif : doit être appliquée en atelier **étape 1.4** sur les chants,
+  la découpe du bac, la rainure en U et le perçage robinet, AVANT la pose de
+  l'évier et des éléments reposant sur PT.
+- Préconisation : **Option A** — primaire époxy imprégnant (2 couches chants et
+  découpes) + polyuréthane bi-composant (2–3 couches) + silicone sanitaire.
+  (Alternatives : stratifié compact HPL +2 à 6 mm / vernis marine mono-comp.)
+
+P15 — LANGUETTE RÉELLE DE L'ÉVIER (RAINURE EN U)
+--------------------------------------------------------------------------------
+Références : V26, 6a (A:4.3, B:2.5)
+Statut     : [VISUEL] + [DÉCISION — AVANT DÉCOUPE PT 1.4]
+- Relever au pied à coulisse l'épaisseur et la hauteur réelles de la languette
+  sous l'égouttoir avant réglage défonceuse (L = ép. + 1,5 mm ; P = h + 1 mm).
+
+P16 — ROBINET RÉEL : MODÈLE, BEC & ENCOMBREMENT SOUS FEN-C
+--------------------------------------------------------------------------------
+Références : V26, 6a (A:1.2, A:1.3, A:4.3)
+Statut     : [VISUEL] + [DÉCISION — AVANT PERÇAGE Ø35 PT]
+- Préconisation : mitigeur compact (H ≤ 260–300 mm) ou rabattable sous-fenêtre,
+  socle ≤ Ø55 mm ; vérifier débattement avec Fen-C à 50°.
+
+P17 — POUBELLE COULISSANTE + SIPHON DÉPORTÉ (COUPE A:4.5)
+--------------------------------------------------------------------------------
+Références : 7.6, V26, 6a (A:4.5, C:1.6)
+Statut     : [VISUEL] + [DÉCISION — PHASE 12 CUISINE, SANS IMPACT ESCALIER]
+- 113,7 mm libres sous le bac (Z 650) avec poubelle H 470 mm sur PlEv.
+- Préconisation : siphon extra-plat déporté derrière FTk (ou poubelle H ≤ 380–400 mm).
+
+P18 (VOLET FTK) — FOND TECHNIQUE FTK (−0,75 KG ?)
+--------------------------------------------------------------------------------
+Références : 5-Allèg. (A:3.1, A:4.5)
+Statut     : [DÉCISION — PHASE 12 CUISINE, SANS IMPACT ESCALIER]
+- Préconisation : conserver FTk (0,75 kg, protection plomberie et accès 15 cm).
+  (Rebords route E3–E5 : déplacés dans la section « après chantier ».)
+
+P19 — JEU LATÉRAL FRIGO CONTRE CL2 (Y 250) & MAINTENANCE
+--------------------------------------------------------------------------------
+Références : 1.4, V18, 6b (A:1.6, A:3.1, A:4.2, C:1.6)
+Statut     : [DÉCISION — AVANT PHASE 4.1]
+- Vérifier sur la notice Beldeko 595×545×818 si un jeu latéral est exigé
+  (sinon 0 mm côté CL2 avec ventilation frontale socle > 200 cm²).
+
+P20 — PASSAGES DE CÂBLES, ÉCLAIRAGE MARCHES/CUISINE & PRISE FRIGO
+--------------------------------------------------------------------------------
+Références : 4.6, 7.7, 6b (C:1.8, C:3.2)
+Statut     : [VISUEL] + [DÉCISION — RÉSERVATIONS AVANT PHASE 4.1]
+- Choisir avant fermeture 4.1 : prise frigo (hors arrière frigo, zone FTk),
+  gaines LED nez M1–M8 et interrupteurs bas/haut.
+
+P21 (VOLET VENTILATION) — AÉRATION CAISSONS J3 / J10h
+--------------------------------------------------------------------------------
+Références : 6b (C:3.1)
+Statut     : [VISUEL] + [DÉCISION — AVANT MONTAGE 2.1]
+- Petits orifices haut/bas dans J3 (avant montage) + léger jeu haut J10h.
+  (Détecteur de fumée : déplacé dans la section « après chantier ».)
+
+P22 (VOLET COULISSES / CHARNIÈRES Ø35) — ENTRAXES RÉELS À L'ACHAT
+--------------------------------------------------------------------------------
+Références : V25, V26, 6a (A:4.5, B:4.4 p.2)
+Statut     : [DÉCISION — AVANT PERÇAGE 0.1 / 2.1]
+- Vérifier à l'achat les entraxes exacts des coulisses 500 mm 45 kg (ép. 12,7 mm)
+  et des 2 charnières Ø35 grand recouvrement 28 mm avant perçage des cuvettes.
+  (Push-locks et butée frigo : déplacés dans la section « après chantier ».)
+
+P23 — PLAN DE TRAVAIL CP OKOUMÉ 18 & FORMAT CP BOULEAU 21
+--------------------------------------------------------------------------------
+Références : 2.1, 2.3 (B:2.1, B:3.1)
+Statut     : [DÉCISION — AVANT ACHAT / DÉBIT]
+- Préconisation : LM réf. 65508716 (CP Twin Okoumé CTBX 18, 2500×1220) et format
+  1800×800 en bouleau 21 si dispo (sinon 1600×800 mesuré sur place : marge 5 mm).
+
+P24 — ÉTAT DES 4 PDF & CALEPINAGE FINAL CP PEUPLIER 15
+--------------------------------------------------------------------------------
+Références : 0.1, 7.1
+Statut     : [PDF RÉGÉNÉRÉS 29/12] — Reste calepinage final CP 15 après P23 / joue penderie
+- Modèle `model.py` : 119 boîtes (117 sans PL1/PL2), N5 `Z 1140–1304` (linteau
+  25 mm, V7 RÉGLÉ), `W1/W2` biais 17° + PU retenu, `FM3` 45 mm + `EQ1–EQ4` (préco
+  5c), critères essais `P12` Option A gravés en `C:3.4` / `C:1.9` + contrôle auto
+  marge `Ø5 ≥ 15 mm` dans `check.py`.
+- Plans **`A:1.2` (SE)** et **`A:1.3` (NE)** enrichis sans surcharge : ajout des
+  repères **`A-GC5`** (corde tissée), **`MC`** (main courante `+50°`),
+  **`Butée`** (baguette chêne P5), **`TQ1`** (cornière acier), **`S1`** (solive
+  nez mezzanine) et **`N5`** recalé à `Z 1222`.
+
+================================================================================
+FIN DU DOCUMENT — v15.16 (29/12/2026)
+================================================================================

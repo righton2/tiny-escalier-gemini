@@ -6,39 +6,39 @@
 |---|---|---|---|---|---|
 | | **A. Relevés sur place (tu mesures, le chat corrige le modèle)** | | | | |
 | D01 | Cotes mezzanine et S1 (V8) | — | ●●● | A:1.1, C:1.6, D:2.1 | FAIT (16/12) ; contrôle vis hautes 4×30 dans S1 de 35 au montage |
-| D02 | Relevé ossature, fenêtres, plancher (V24, V13) | — | ●●● | A:2.1–A:2.3, C:1.4, D:2.1 | FAIT (21/12) : Fen-S recalée Y 873→1428, Fen-C ouvrant 40 mm validé IRL, sol 4:C (MS + L1/L2 X 1200) |
+| D02 | Relevé ossature, fenêtres, plancher (V24, V13) | — | ●●● | A:2.1–A:2.3, C:1.4, D:2.1 | FAIT (29/12) : Fen-S Y 873→1428, Fen-C 40 mm IRL, sol 5×70 confirmées (laine de bois, 26 vis avec L6) + MS |
 | | **B. Trancher les décisions** | | | | |
-| D03 | Tiroir T1, lisse L2 et coulisses 45 kg (V25) | — | ●● | A:3.1, B:4.4, C:1.4 | FAIT (20–21/12) : L2 X 836–1238, coulisses 500 mm 45 kg (17:A), CT1–CT3 = 361 mm (jeu 13,5/côté) |
+| D03 | Tiroir T1, lisse L2, P6 avants pleins, P7 éclisses (V25) | — | ●● | A:3.1, B:4.4 p.2, C:1.4 | FAIT (29/12) : L2 X 836–1238,7, P6 Option B (3 avants CP 12, éclaté B:4.4 p.2), P7 Option A (`Ecl1–Ecl3` 500×60, coulisses après 6.1) |
 | D04 | Liaison M4/plan : W1, W2 à 17° (V3) | — | ●● | A:4.1, B:4.4, C:3.3 | FAIT (20/12) : option A, vis en biais 17° + colle PU (essai chute avant perçage PT) |
 | D05 | Panneau LM et frigo Beldeko : données (V23, V18) | — | ●● | A:4.1, B:2.1, D:2.1 | FAIT (16/12) |
 | D06 | Finition du plan (V22, V19) | — | ●● | B:2.3, C:3.1, D:2.1 | À FAIRE (choix produit époxy+PU / stratifié / vernis) |
 | D07 | Appui avant de Tv4 : pied visible AP2 (V17) | D05 | ●●● | A:4.2, C:3.3 | FAIT (16/12 + 3:A) : 2 vis 4×40 haut + pion/MS bas, Tv4 sur chant |
 | D08 | Tenue de CL2 posée seule | — | ●●● | A:1.5, C:3.3–C:3.4 | FAIT (17/12) : étai de montage jusqu'en phase 4d |
-| D09 | Convention de comptage « 115 boîtes (113 sans PL1/PL2) » | — | ● | A:1.1, B:1.1 | FAIT (v15.16) : 115 boîtes (113 sans PL1/PL2 ; P1.4 +Ta26–Ta28, finitions cuisine, taquets nez) |
-| D10 | Platines et cornière acier TQ1 (V6, V5, V12) | D01 | ●● | B:4.4–B:4.5, C:1.4, C:3.4 | FAIT (5:A + 16:C) : TQ1 40×40×3 soudée à PL1/PL2 (0 débord X), 4×25 dans M8, 4×30 dans S1 |
+| D09 | Convention de comptage « 119 boîtes (117 sans PL1/PL2) » | — | ● | A:1.1, B:1.1 | FAIT (29/12) : 119 boîtes (117 sans PL1/PL2 ; +Ecl1–Ecl3, +L6) |
+| D10 | Platines et cornière acier TQ1 (V6, V5, V12) | D01 | ●● | B:4.4–B:4.5, C:1.4, C:3.4 | FAIT (29/12) : soudure définitive soudeur pro (0 boulonnage) ; capots P4 (V5) différés après chantier |
 | D11 | Vis de Tm6 (V10) | D02 | ●● | C:1.2, C:2.1, D:2.1 | À VÉRIFIER (F14–F15 en 5×80 + D3 proposées dans V1) |
-| D12 | Planchers des niches N1/N2 (V1) | — | ●● | A:3.2, D:2.1 | À VÉRIFIER (renforcés CP 10 sur 460 mm, 27/12) |
-| D13 | Linteau de J6 et fenêtre N5 (V7) | — | ●● | B:4.1, D:2.1 | À VÉRIFIER (fenêtre N5 ouverte ; linteau 15 mm + colle D3 sous M6) |
-| D14 | Porte PP et fixation FM3 (V9) | — | ●● | C:1.3, C:2.1, C:3.4 | FAIT (18:A + équerres d'angle) : PP 418 mm (jeu 3 mm, 3 paumelles), 4 équerres d'angle L 25×20×2 (chant sud FM3 / plat V3, Z 220/445/670/890) |
+| D12 | Planchers des niches N1/N2 (V1) | — | ●● | A:3.2, C:1.4, D:2.1 | FAIT (29/12) : L6 ajoutée sous CI1/CI2 (Sapin 27×45, 3× 5×70 + MS) |
+| D13 | Linteau de J6 et fenêtre N5 (V7) | — | ●● | B:4.1, D:2.1 | FAIT (29/12, P10) : N5 Z 1140–1304, linteau 25×15 mm + colle D3 sous M6 |
+| D14 | Porte PP et fixation FM3 (V9) | — | ●● | C:1.3, C:2.1, C:3.4 | FAIT (préco 5c) : PP 418 mm (jeu 3 mm, 3 paumelles), FM3 45 mm + 4 équerres L 25×20×2 (zéro débord salon) |
 | D29 | Erreurs et incohérences corrigées (dont CM6b, J6, E6) | — | ●●● | tout | FAIT (v14–v15) : 14/14 + CM6b supprimée + E6→M5 (19:A) + J6 fusionnée avec fenêtre N5 |
 | D30 | CL2 ajourée, E3/E4 prolongées à Y 363, Ta15/Ta16 | D08 | ●●● | A:1.6, A:3.1–A:3.2, B:4.2–B:4.3, C:3.4 | FAIT (21/12) : 2 fenêtres 360mm (Z 1110–1314, 1332–1524) ; E3 encoches 15mm ; E4 360mm Y 250–363 |
 | | **C. Meuble cuisine, AP1, Tv5** | | | | |
 | D15 | Évier, Fen-C, réseaux (KC1, KC2, KC7) | D02 | ●●● | A:4.3, B:2.5, D:1.1 | FAIT (17–20/12) ; restent languette d'évier et référence du robinet |
 | D16 | Structure et façade du meuble (KC3, KC4) | D15 | ●● | A:4.2, D:1.1 | FAIT (18/12 + 3:A) : cadre sapin modélisé ; restent 2 charnières Ø35 PEv et poubelle |
-| D17 | Crédence (KC6) | D15, D06 | ● | D:1.1 | À FAIRE |
+| D17 | Crédence (KC6) | D15, D06 | ● | D:1.1 | DIFFÉRÉ après chantier (Option A : Dibond/PVC 3–5 mm au-dessus de PT) |
 | D18 | Position d'AP1 (KC5) | D05, D16 | ●●● | A:4.2, C:3.3 | FAIT (3:A) : AP1 à Y −377→−350 (niche frigo 600 mm) |
 | D19 | Géométriser meuble, AP1, AP3, AP4, Tv5 (V16) | D07, D15–D18 | ●●● | A:4.1–A:4.2, C:3.3 | FAIT (3:A) ; contrôle flèche sous charge au montage |
 | D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.3, D:2.1 | À VÉRIFIER (entraxes MC1/MC2 ; pose impérative avant frigo et plan) |
 | | **D. Finalisation** | | | | |
-| D21 | Mise en page, chapitrage unique `Doc:Chapitre`, tri évier | D01–D20 | ●● | tout | FAIT (v15.16) : 65 p., chapitres sans doublon, évier trié en profondeur, N5 ouverte en 2D/3D |
-| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (v15.16) : rotation 90°, fournitures/outillage complets, ateliers B:4.1–B:4.7 |
+| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (29/12) : 71 p. (+B:4.4 p.2 éclaté tiroir), recadrage serré, cotes vis–bord C:1.2/C:1.3 |
+| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (29/12) : FM1 27×95→89, Ecl1–Ecl3, L6, baguette chêne P5 + R10 |
 | D23 | Relecture croisée chantier | D22 | ●● | tout | À FAIRE |
 | D24 | Jalon v15 | D21–D22 | ● | tout | FAIT (v15, 21/12/2026) |
-| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.16, 65 p., dans le preview) |
+| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.16 régénérés, 71 p.) |
 | D27 | Découpage en 4 documents (`gen/reg.py`) | — | ● | tout | FAIT (17/12, numérotation v15) |
-| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (v15.16) : 26 étapes détaillées (phases 0–13) |
-| | **E. Reporté** | | | | |
-| D26 | Garde-corps en cordes (V15) | à voir plus tard | ●●● | C:3.4, D:2.1 | REPORTÉ |
+| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (29/12) : 26 étapes mises à jour (L6, Ecl1–Ecl3, FM1 89, P5, P6, P7, P9) |
+| | **E. Reporté (après fin du chantier)** | | | | |
+| D26 | Garde-corps corde continue tissée en V M4+M5 → toit (V15) | — | ●●● | 0c, A:1.2–1.6, C:1.7, D:2.1 | VALIDÉ M4+M5 (29/12) · DIFFÉRÉS après chantier : P3 a/b, garde-corps mezzanine, P4 capots PL1/PL2 |
 
 Bloc B : sans dépendance sauf D07, D10, D11 ; à prendre si un relevé n'est pas possible tout de suite.
 
@@ -66,9 +66,9 @@ Bloc B : sans dépendance sauf D07, D10, D11 ; à prendre si un relevé n'est pa
 
 **D11 — Tm6.** Contexte : seul V1 est derrière Tm6. Problème : 2 vis 5×80 (F14, F15) proposées, non validées. Enjeu : pivotement de Tm6. Conséquence : positions à tracer avant de fermer le mur.
 
-**D12 — Niches N1/N2.** Contexte : planchers E7/E8 passés en **CP 10** (27/12, unification CP 12 + CP 9) posés sur L1/L2. Problème : tenue sur la portée libre non vérifiée. Options : garder CP 10 · passer en CP 12 · ajouter une lisse L6 sous la CI. Enjeu : flèche sous charge. Conséquence : calepinage (1 seul panneau `2500×1220`).
+**D12 — Niches N1/N2.** Contexte : planchers E7/E8 passés en **CP 12 (11,3 mm)** (stock perso) posés sur L1/L2. Problème : tenue sur la portée libre 460 mm à vérifier en charge. Options : garder CP 12 (11,3) · ajouter une lisse L6 sous la CI. Enjeu : flèche sous charge. Conséquence : calepinage déjà résolu sur stock perso (3/8 plaques).
 
-**D13 — Linteau J6.** Contexte : fenêtre de N5, linteau validé « si c'est assez solide ». Problème : marge faible sans le collage sous M6. Options : garder 15 · passer à 25 (fenêtre réduite). Enjeu : rive est de M6. Conséquence : découpe de J6, non rattrapable.
+**D13 — Linteau J6 (FAIT 29/12, P10).** Fenêtre N5 réduite de 10 mm en haut (**Z 1140–1304**) → linteau **25×15 mm** sous M6 (recommandé transport routier), colle D3 conservée. V7 passée en RÉGLÉ.
 
 **D14 — Porte PP.** Contexte : 3 paumelles de surface sur FM3, porte au ras. Problème : le jeu dépend du modèle de paumelle. À fournir : référence ou cotes de tes paumelles. Conséquence : largeur de découpe de PP.
 
@@ -80,7 +80,7 @@ Bloc B : sans dépendance sauf D07, D10, D11 ; à prendre si un relevé n'est pa
 **Relevé de l'évier (Henri, 19/12) :** 757 × 450 hors tout ; pose sur le plan, découpe à 12 mm à l'intérieur du contour (733 × 426) ; égouttoir 320 à gauche (côté frigo), bac 437 à droite (côté cloison SDB) ; le frigo ne dépasse pas côté évier. **Déduit (à valider) :** évier Y −920 → −163 (bac −920 → −483, égouttoir −483 → −163) ; découpe Y −908 → −175 ; bac hors de l'emprise du frigo (Y −345 → 250, marge 138) ; égouttoir au-dessus du frigo sur 170 (Y −345 → −175), profondeur sous le plan ≤ 64 moins jeu (V18) ; frigo inchangé, AP1 à Y −350 ; fin d'évier à 226 de J8/J9. **(Déduction remplacée le 20/12 : voir ci-dessous.) Restait à relever :** profondeur du bac et de l'égouttoir sous le plan, position en X de la découpe (426 de large dans X 45–573 au plus), référence du robinet.
 **Positions de l'évier (Henri, 20/12, VALIDÉES).** Profondeur du bac 250 ; paillasse sans profondeur, elle repose sur le plan ; robinet de 300 de haut, sur le plan entre l'évier et le mur. Découpe = contour − 12 par côté, **sous le bac seulement** (traversante) ; sous la paillasse, **rainure en U** pour la languette (fermée sur 3 côtés, bord extérieur sur la ligne de découpe), pour que la paillasse porte à plat et que le plan reste continu au-dessus du frigo (V14, V16) ; coût : +1,3 kg par rapport à une découpe pleine (1,6 kg retirés au lieu de 2,9). **Jeu de 40 entre l'évier et la cloison SDB** (même jeu que le chant avant du plan, X 560 → 600) : contour X 110→560, Y −880→−123 ; découpe du bac X 122→548, Y −868→−455 (426 × 413) ; rainure X 122 et 548, Y −455→−135 ; dessous du bac ≈ Z 650 (232 sous le plan) ; perçage du robinet ø35 à X 75, Y −661,5 (axe du bac, dans Fen-C). Contrôles : jeux de 77 avec L7 et 25 avec Tv4, 52 de la découpe au chant avant, 7 avec les pieds AP1/AP3 (X ≥ 555), 110 entre le bac et le frigo, 186 entre l'évier et J8/J9 ; paillasse au-dessus du frigo sans profondeur (jeu de 64 inchangé, V18) ; robinet 300 ≤ 302 + 0,84 × 75 = 365. Cotes dans `EVIER` (model.py), page 4.6 (plans) et chapitre 5 (découpes). **Restent à relever :** hauteur et épaisseur de la languette (et sa continuité côté paillasse), rayon d'angle de la découpe, robinet (ø de perçage, ø du socle, encombrement sous le plan, déport), épaisseur du rebord. D17 : plus de contrainte de position (le jeu de 40 laisse la place d'une crédence de 5 et d'un joint). Normes : cotes usuelles (plan 900 × 600, découpe ≥ 50 du chant avant) ; aucun texte normatif consulté.
 
-**D16 — Structure et façade (FAIT 18/12 : KC3 = A ; MIS À JOUR 27/12 : option A affleurante X 600, CP marine 5 en stock + unification CP 10).** **Décisions d'Henri 27/12 (VALIDÉES) :** cadre reculé de 15 mm (`Tv4` X 558–585, `AP1–AP3` X 540–585) pour façade affleurante à `X 600` : **PEv** (CP peuplier 15, 564×810, Y −918→−354, Z 70→880, **2 charnières invisibles Ø35 côté frigo** `Y −354`, jeu 4 mm), **BTv** (bandeau cache `Tv4`), **FAP2** (fileur vertical cache `AP2`), **JEv** (CP marine 5), **FTk** (CP marine 5 démontable à **15 cm**, X 145–150, Z 0–650), **PlEv** (CP 10, Z 55–65, 435×511), **Plth** (CP marine 5 en retrait 10 mm). **Allègement & rationalisation panneaux (27/12) :** **`CP marine 5`** (chutes Castorama en stock) pour `J10/J10b/J10h`, `CI1–CI4`, `FN4/FN5`, `CM1/CM4/CM6/CM8`, `JEv`, `FTk`, `Plth`, fonds `T1–T3` ; **unification `CP 10`** (ex CP 12 + CP 9 : 22 pièces sur **1 seul panneau `2500×1220`**, LM `69123992`) ; **`PP` conservée en CP peuplier 15**.
+**D16 — Structure et façade (FAIT 18/12 : KC3 = A ; MIS À JOUR 27/12 + stock réel : option A affleurante X 600, CP marine 5 & CP 12 [11,3 mm] en stock).** **Décisions d'Henri 27/12 (VALIDÉES) :** cadre reculé de 15 mm (`Tv4` X 558–585, `AP1–AP3` X 540–585) pour façade affleurante à `X 600` : **PEv** (CP peuplier 15, 564×810, Y −918→−354, Z 70→880, **2 charnières invisibles Ø35 côté frigo** `Y −354`, jeu 4 mm), **BTv** (bandeau cache `Tv4`), **FAP2** (fileur vertical cache `AP2`), **JEv** (CP marine 5), **FTk** (CP marine 5 démontable à **15 cm**, X 145–150, Z 0–650), **PlEv** (CP 12 [11,3] basique NON marine — à vernir/hydrofuger toutes faces et chants, Z 55–66,3, 435×511), **Plth** (CP marine 5 en retrait 10 mm). **Allègement & réemploi stock :** **`CP marine 5`** (stock 2/4 plaques = `1823×580` + `2504×458 A`) pour `15 pcs` (`J10/J10b/J10h`, `CI1–CI4`, `FN4/FN5`, `JEv`, `FTk`, `Plth`, fonds `T1–T3`) ; **`CP 12 (11,3 mm)`** (stock perso basique Casto/LM, **3/8 plaques** = `1800×656`, `2200×562`, `1470×1100`, `−79,99 €`) pour `26 pcs` (ex-`CP 10` + `CM1/CM4/CM6/CM8`, **zéro contrecollage**) ; **`PP` conservée en CP peuplier 15**.
 
 **D17 — Crédence.** Matériau, hauteur, étanchéité au mur et sous Fen-C. Conséquence : débit, silicone.
 
@@ -100,7 +100,7 @@ Bloc B : sans dépendance sauf D07, D10, D11 ; à prendre si un relevé n'est pa
 
 **D25 — PDF final.** Seulement sur « feu vert », quand les étapes précédentes sont closes : « Escalier Tiny - étude complète v15.pdf », généré et envoyé.
 
-**D26 — Garde-corps.** Bord sud de M5 ouvert côté salon. Risque de chute ; reporté, à dessiner avant usage de l'escalier.
+**D26 — Garde-corps (VALIDÉ OPTION B M4 + M5 — 29/12/2026).** Potelet acier `GC-P` (`A-GC1`/`A-GC2`) supprimé. **1 corde unique continue Ø10–12 mm tissée de haut en bas en V d'un seul tenant** (`M5` : `5` pitons `X 58..398` `Z 1125` + `M4` : `2` pitons `X 490/590` `Z 900`, à `Y 842` ↔ `8` pitons au **décroché du toit à 2 pentes** `X 15..640` à `Y 850`, `Z 2138–2476` ; **14 brins, 15 pitons**, entraxe `≤ 100 mm`, `~17,4 m nets`, prévoir `19–20 m`), plus main courante volée 2 montante parallèle à l'escalier (`+50°`, `A-GC3` sur `TR1` `Y 568/Z 2128`, `A-GC4` sur `V1` `Y 417/Z 2310`, prolongée vers `M8` `Y 187/Z 2585`) ; tracé dans `0c`, `A:1.2–A:1.6` et `C:1.7`. Contrôle tension/traction en phase `13.1`.
 
 **D28 — Fiches pas à pas.** Contexte : le chap. 6 (7 phases) commence au repérage ; découpe et assemblage des caissons en atelier absents, phase 4 surchargée. Travail : une fiche par étape (pièces par ID, vis type et nombre, zoom coté tiré du modèle, contrôle avant de continuer, rappel des vigilances). Question à trancher : une astérisque *Vn par document au lieu d'une seule pour l'ensemble. Enjeu : montage sans jongler entre documents.
 

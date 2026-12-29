@@ -10,13 +10,18 @@ const PORT = Number(process.env.PORT) || 3000;
 
 const app = express();
 
-function sendCsvAttachment(res: Response, fileName: string, filePath: string): void {
+function sendFileAttachment(
+  res: Response,
+  fileName: string,
+  filePath: string,
+  contentType: string
+): void {
   if (!fs.existsSync(filePath)) {
     res.status(404).type('text/plain; charset=utf-8').send('Fichier introuvable.');
     return;
   }
   const encoded = encodeURIComponent(fileName);
-  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Type', contentType);
   res.setHeader(
     'Content-Disposition',
     `attachment; filename="${fileName}"; filename*=UTF-8''${encoded}`
@@ -26,14 +31,28 @@ function sendCsvAttachment(res: Response, fileName: string, filePath: string): v
   res.sendFile(filePath);
 }
 
-// Serve audit CSV as a forced download (attachment) so mobile browsers prompt to save it
-app.get(['/AUDIT_SUIVI_v15.16.csv', '/download/AUDIT_SUIVI_v15.16.csv'], (_req, res) => {
-  const fileName = 'AUDIT_SUIVI_v15.16.csv';
+function resolvePublicFile(fileName: string): string {
   const distPath = path.resolve(__dirname, 'dist', fileName);
   const publicPath = path.resolve(__dirname, 'public', fileName);
-  const filePath = isProduction && fs.existsSync(distPath) ? distPath : publicPath;
-  sendCsvAttachment(res, fileName, filePath);
+  return isProduction && fs.existsSync(distPath) ? distPath : publicPath;
+}
+
+// Serve audit CSV and pending-decisions TXT as forced downloads so mobile browsers prompt to save them
+app.get(['/AUDIT_SUIVI_v15.16.csv', '/download/AUDIT_SUIVI_v15.16.csv'], (_req, res) => {
+  const fileName = 'AUDIT_SUIVI_v15.16.csv';
+  sendFileAttachment(res, fileName, resolvePublicFile(fileName), 'text/csv; charset=utf-8');
 });
+
+app.get(
+  [
+    '/DECISIONS_VISUELLES_EN_SUSPENS_v15.16.txt',
+    '/download/DECISIONS_VISUELLES_EN_SUSPENS_v15.16.txt',
+  ],
+  (_req, res) => {
+    const fileName = 'DECISIONS_VISUELLES_EN_SUSPENS_v15.16.txt';
+    sendFileAttachment(res, fileName, resolvePublicFile(fileName), 'text/plain; charset=utf-8');
+  }
+);
 
 async function startServer(): Promise<void> {
   if (isProduction) {

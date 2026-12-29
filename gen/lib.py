@@ -319,6 +319,27 @@ def draw_evier(a, vue, zorder=5.2, show_robinet=True, alpha=0.9, dashed=False):
         a.add_patch(Rectangle((cx0, bz0), cx1 - cx0, bz1 - bz0, fc=fc_b, ec=ec_b, lw=0.6, ls="--", alpha=alpha * 0.55, zorder=zorder))
         a.add_patch(Rectangle((kx0, 900), kx1 - kx0, 12, fc="#eef6f9", ec=ec_b, lw=0.6, alpha=alpha, zorder=zorder + 0.05))
 
+def draw_garde_corps_vue(a, vue):
+    """Trace la corde continue tissée en V (Option B M4+M5 → décroché toit) et la main courante volée 2 sur les vues SUD/EST/NORD."""
+    if not hasattr(M, "GARDE_CORPS") or not hasattr(M, "DECROCHE_TOIT"):
+        return
+    GC = M.GARDE_CORPS; DT = M.DECROCHE_TOIT
+    mc = GC["main_courante_volee2"]
+    pts_c = M.garde_corps_path(True)
+    if vue == "SUD":
+        xs_t = [0, 759, 1541, 2300]
+        a.plot(xs_t, [M.toit_z(x) for x in xs_t], color="#666", lw=0.8, ls=(0, (5, 2)), zorder=4.5)
+        a.plot([p[0] for p in pts_c], [p[2] for p in pts_c], color="#2a6f97", lw=1.0, zorder=4.6, solid_joinstyle="round")
+        a.plot([p[0] for p in pts_c], [p[2] for p in pts_c], marker="o", ms=1.8, ls="none", mfc="#2a6f97", mec="white", mew=0.25, zorder=4.65)
+    elif vue == "NORD":
+        xs_t = [0, 759, 1541, 2300]
+        a.plot([-x for x in xs_t], [M.toit_z(x) for x in xs_t], color="#666", lw=0.8, ls=(0, (5, 2)), zorder=1.2)
+        a.plot([-p[0] for p in pts_c], [p[2] for p in pts_c], color="#2a6f97", lw=0.85, zorder=1.2, solid_joinstyle="round")
+    else:  # EST
+        a.plot([-DT["y"], -DT["y"]], [DT["z_mur"], DT["z_plat"]], color="#666", lw=0.8, ls=(0, (5, 2)), zorder=4.5)
+        a.plot([-p[1] for p in pts_c], [p[2] for p in pts_c], color="#2a6f97", lw=1.05, zorder=4.6, solid_joinstyle="round")
+        a.plot([-mc["y"][0], -mc["y"][1]], [mc["z"][0], mc["z"][1]], color="#1d2d44", lw=1.8, zorder=4.7)
+
 def draw_vue(pg, a, vue, pieces=None, ossature=False, evier=False):
     """trace la vue ; l'évier est trié à sa vraie profondeur (jamais devant l'escalier en vue SUD)."""
     pcs = {k: p for k, p in M.PIECES.items() if pieces is None or k in pieces}
@@ -345,6 +366,8 @@ def draw_vue(pg, a, vue, pieces=None, ossature=False, evier=False):
             continue
         h0, h1, z0, z1 = box_rect(vue, bx)
         a.add_patch(Rectangle((h0, z0), h1 - h0, z1 - z0, fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
+    if pieces is None:
+        draw_garde_corps_vue(a, vue)
     if ossature and vue == "EST":
         for k, (d, y0, y1, z0, z1, sec, role) in M.OSSATURE.items():
             a.add_patch(Rectangle((-y1, z0), y1 - y0, z1 - z0, fc=ORANGE, ec="#a55a00", lw=0.3, alpha=0.5, zorder=1.5))
@@ -521,14 +544,21 @@ def mezz_cut(x):
     return [(-n, -min(y for _, y in P["plancher_poly"]), *P["plancher_z"]), (-n, -(n - P["S1_ep"]), *P["S1_z"])]
 
 import textwrap, math
+DROPPED_LABELS = []
+_DEF_OFFS = [(-1, 1), (1, 1), (-1, -1), (1, -1), (0, 1.5), (0, -1.5), (-2, 0), (2, 0), (-2, 1), (2, 1), (-2, -1), (2, -1),
+             (0, 2.2), (0, -2.2), (-2.6, 0.5), (2.6, 0.5), (-2.6, -0.5), (2.6, -0.5)]
 def auto_label(pg, a, text, target, unit=None, fs=6.5, offs=None, bg=True, dot=True):
     """texte au bout d'une flèche fine (sans cadre, fond très clair), placé sans recouvrir un autre texte ni sortir de l'axe"""
     a.apply_aspect(); r = pg.fig.canvas.get_renderer(); xl, yl = a.get_xlim(), a.get_ylim()
     unit = unit or (xl[1] - xl[0]) / 24
-    offs = offs or [(-1, 1), (1, 1), (-1, -1), (1, -1), (0, 1.5), (0, -1.5), (-2, 0), (2, 0), (-2, 1), (2, 1), (-2, -1), (2, -1)]
+    if offs:
+        seen = set(offs)
+        cand_offs = list(offs) + [o for o in _DEF_OFFS if o not in seen]
+    else:
+        cand_offs = _DEF_OFFS
     axbb = a.get_window_extent(r)
-    for sc in (1.0, 1.5, 2.2, 3.0, 4.2, 5.5):
-        for dx, dy in offs:
+    for sc in (1.0, 1.4, 1.9, 2.6, 3.4, 4.4, 5.6):
+        for dx, dy in cand_offs:
             t = a.text(target[0] + dx * unit * sc, target[1] + dy * unit * sc, text, fontsize=fs, ha="center", va="center", zorder=9,
                        bbox=dict(fc=PALE, ec="none", pad=0.45) if bg else None)
             bb = t.get_window_extent(r)
@@ -538,6 +568,7 @@ def auto_label(pg, a, text, target, unit=None, fs=6.5, offs=None, bg=True, dot=T
                 if dot: a.plot([target[0]], [target[1]], marker="o", ms=1.4, color="#111", zorder=8.8)
                 pg.texts.append(t); return t
             t.remove()
+    DROPPED_LABELS.append((getattr(pg, "ref", "?"), text))
     return None
 
 def inline_label(pg, a, text, x, y, fs=5.8, fc=PALE, pad=0.4, color="#111"):
@@ -644,7 +675,7 @@ def legend(pg, rect, entries, ref, page, note="", xn=0.20):
         groups = [
             ("M1–M8", "Marches (CP bouleau 21 ; M5 prolongée)", lambda k: k in {f"M{i}" for i in range(1, 9)}, 4),
             ("CM1–CM8", "Contremarches / cloisons", lambda k: k in {f"CM{i}" for i in range(1, 9)}, 4),
-            ("CT1–CT3", "Enveloppes de caisses (364mm)", lambda k: k in ("CT1", "CT2", "CT3"), 2),
+            ("CT1–CT3", "Enveloppes de caisses (362,7mm)", lambda k: k in ("CT1", "CT2", "CT3"), 2),
             ("T1–T3", "Façades de tiroir (CP 15)", lambda k: k in ("T1", "T2", "T3"), 2),
             ("N1–N4", "Niches sous marches (A:3.2)", lambda k: k in ("N1", "N2", "N3", "N4"), 3),
             ("Ta*", "Taquets de maintien (détail C:2.1)", lambda k: k in M.PIECES and M.PIECES[k].grp == "Ta", 2),

@@ -11,7 +11,7 @@ CAM = {  # r = vecteur écran-droite (x,y), d = vers l'observateur ; faces visib
  "SE": dict(r=(S2, -S2), d=(S2, S2), fy=+1, shade=(1.0, 0.92, 0.80)),
  "NE": dict(r=(-S2, -S2), d=(S2, -S2), fy=-1, shade=(1.0, 0.92, 0.80)),
 }
-WOOD = {"CP bouleau 21": "#e9d1a3", "CP peuplier 15": "#dfc596", "CP 10": "#dfc596", "CP marine 5": "#dfc596",
+WOOD = {"CP bouleau 21": "#e9d1a3", "CP peuplier 15": "#dfc596", "CP 12": "#dfc596", "CP 10": "#dfc596", "CP marine 5": "#dfc596",
         "Sapin": "#cfa968", "Acier": "#7d838a", "CP Twin": "#8d9096", "—": "#f4f4f4"}
 
 def proj(cam, x, y, z):
@@ -327,10 +327,43 @@ def _draw_evier_part(a, cam, vid, color_mode, zi):
         solid(a, cam, [(rx - r_, ry - r_), (rx + r_, ry - r_), (rx + r_, ry + r_), (rx - r_, ry + r_)],
               912, 900 + R["hauteur"], rim_fc, ec=rim_ec, lw=0.4, z=zi, alpha=0.96)
 
+def draw_garde_corps_iso(a, cam, color_mode="gris"):
+    """Trace en perspective le décroché du toit (Y 850), la corde continue tissée en V (M5 → toit) et la main courante volée 2."""
+    if not hasattr(M, "GARDE_CORPS") or not hasattr(M, "DECROCHE_TOIT"):
+        return
+    GC = M.GARDE_CORPS; DT = M.DECROCHE_TOIT; dy = DT["y"]
+    bp = color_mode == "blueprint"
+    c_toit = "#444444" if bp else "#8a6d3b"
+    c_corde = "#1a1a1a" if bp else "#2c5e7a"
+    c_mc = "#111111" if bp else "#1d2d44"
+    # Ligne du décroché du toit à Y = 850 (X 0 -> 759 -> 1400)
+    pts_t = [(0, dy, M.toit_z(0)), (759, dy, M.toit_z(759)), (1400, dy, M.toit_z(1400))]
+    p_t = [proj(cam, *p) for p in pts_t]
+    a.plot([p[0] for p in p_t], [p[1] for p in p_t], color=c_toit, lw=0.85, ls=(0, (5, 2.5)), zorder=4.3)
+    # Corde continue tissée de haut en bas en V — Option B M4 + M5 (décroché toit Y 850 <-> marches M5/M4 Y 842)
+    pts_c = [proj(cam, *p) for p in M.garde_corps_path(True)]
+    a.plot([p[0] for p in pts_c], [p[1] for p in pts_c], color=c_corde, lw=0.95, zorder=4.4,
+           solid_capstyle="round", solid_joinstyle="round")
+    a.plot([p[0] for p in pts_c], [p[1] for p in pts_c], marker="o", ms=1.8, ls="none",
+           mfc=c_corde, mec="white", mew=0.25, zorder=4.45)
+    # Main courante murale volée 2 (V1 -> R1)
+    mc = GC["main_courante_volee2"]
+    q0, q1 = proj(cam, mc["x"], mc["y"][0], mc["z"][0]), proj(cam, mc["x"], mc["y"][1], mc["z"][1])
+    a.plot([q0[0], q1[0]], [q0[1], q1[1]], color=c_mc, lw=2.2, zorder=4.5, solid_capstyle="round")
+
+def draw_butee_iso(a, cam, color_mode="gris"):
+    """Dessine la baguette chêne 12×15 mm arrondie (P5) à l'arête M4–PTa (X 450–600, Y 288–300, Z 900–915)."""
+    bm = M.SECURITE_ESCALIER["butee_m4_pt"]
+    x0, x1 = bm["x"]; y1 = bm["y"]; z0 = bm["z"]; h = bm["hauteur_max"]
+    col = "#b8864b" if color_mode != "blueprint" else "#666666"
+    solid(a, cam, [(x0, y1 - 12), (x1, y1 - 12), (x1, y1), (x0, y1)], z0, z0 + h, col, ec="#3d270c" if color_mode != "blueprint" else "#000", lw=0.45, z=4.35)
+
 def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=False, mezzanine=True,
-             ylim=(-950, 1000), zmax=2200, ids=None, evier=False, alpha_keys=None):
+             ylim=(-950, 1000), zmax=2200, ids=None, evier=False, alpha_keys=None, garde_corps=None):
     """color_mode : 'gris' (gris du groupe), 'bois' (couverture bois), 'blueprint' (couverture : traits noirs sur fond blanc, gris clairs, impression laser noir et blanc)"""
     keys = list(keys or M.PIECES.keys())
+    if garde_corps is None:
+        garde_corps = mezzanine and "M5" in keys
     alpha_keys = alpha_keys or {}
     pal = PAL.get(color_mode); bp = pal is not None
     EC, LW = (pal["ec"], pal["lw"]) if bp else ("#333", 0.25)
@@ -398,10 +431,15 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
         P = M.MEZZANINE; xm = 1400; yn = max(ylim[0], min(y for _, y in P["plancher_poly"])); g = color_mode == "gris"
         solid(a, cam, [(0, M.pi(0, 0) - P["S1_ep"]), (xm, M.pi(xm) - P["S1_ep"]), (xm, M.pi(xm)), (0, 0)], P["S1_z"][0], P["S1_z"][1], pal["s1"] if bp else "#b8b8b8" if g else "#cfa968", ec=EC, lw=LW, z=4.0, alpha=0.55)
         solid(a, cam, [(0, 0), (xm, M.pi(xm)), (xm, yn), (0, yn)], P["plancher_z"][0], P["plancher_z"][1], pal["mz"] if bp else "#c9c9c9" if g else "#d9c9a8", ec=pal["mz_ec"] if bp else "#777", z=4.1, alpha=pal["mz_a"] if bp else 0.45, hatch="////" if g or bp else None)
+    if garde_corps:
+        draw_garde_corps_iso(a, cam, color_mode=color_mode)
+    if "M4" in keys and "PTa" in keys:
+        draw_butee_iso(a, cam, color_mode=color_mode)
     a.iso_keys = keys
+    # Recadrage A4 serré : ne pas dézoomer l'escalier pour inclure le haut des cordes (coupé proprement en bord de cadre)
     pts = [proj(cam, x, y, z) for x in (0, 1400) for y in ylim for z in (0, zmax)]
     xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
-    a.set_xlim(min(xs) - 60, max(xs) + 60); a.set_ylim(min(ys) - 60, max(ys) + 60)
+    a.set_xlim(min(xs) - 40, max(xs) + 40); a.set_ylim(min(ys) - 40, max(ys) + 40)
     return a
 
 M_OR = "#f28c28"

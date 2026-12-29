@@ -3,24 +3,24 @@
   "code": "V1",
   "titre": "fond des niches N1 et N2 (planchers E7, E8)",
   "probleme": "N1 et N2 sont au sol et n'avaient aucun fond (Z 27 = dessus des lisses L1/L2, qui ne couvrent que les bouts) ; CI1/CI2 n'avaient aucun appui.",
-  "solution": "planchers E7 (N1) et E8 (N2), CP 10, Z 27–37, Y 300–850, collés contre les contremarches et posés sur L1/L2 ; hauteur intérieure 167 (N1) et 193 (N2). **Reste à vérifier :** tenue d'un CP 10 sur 460 de portée libre (Y 345–805) sous charge (renforcé vs 9 mm). Repli : lisse L6 (sapin, Z 0–27, Y 569–581) sous la CI, ou CP 12.",
-  "texte": "**Problème :** N1 et N2 sont au sol et n'avaient aucun fond (Z 27 = dessus des lisses L1/L2, qui ne couvrent que les bouts) ; CI1/CI2 n'avaient aucun appui. **Solution provisoire :** planchers E7 (N1) et E8 (N2), CP 10, Z 27–37, Y 300–850, collés contre les contremarches et posés sur L1/L2 ; hauteur intérieure 167 (N1) et 193 (N2). **Reste à vérifier :** tenue d'un CP 10 sur 460 de portée libre (Y 345–805) sous charge (renforcé vs 9 mm). Repli : lisse L6 (sapin, Z 0–27, Y 569–581) sous la CI, ou CP 12.",
-  "statut": "À VÉRIFIER"
+  "solution": "Planchers E7 (N1) et E8 (N2) en CP 12 (11,3 mm stock) + **lisse centrale L6** (sapin 27×45, X 850–1238,7, Y 549–594, Z 0–27) ajoutée sous CI1/CI2 (P10, 3 vis 5×70 + MS) : portée libre réduite de 460 mm à 2× 204/211 mm.",
+  "texte": "**Réglé (P10) :** planchers E7 (N1) et E8 (N2) en CP 12 (11,3 mm stock, Z 27–38,3) soutenus au centre par la **lisse L6** (sapin 27×45, X 850–1238,7, Y 549–594, Z 0–27, sous CI1/CI2, 3 vis 5×70 + MS). Portée libre divisée par 2 (204/211 mm).",
+  "statut": "RÉGLÉ"
  },
  {
   "code": "V2",
   "titre": "avancée du plan de travail et ouverture nord de N4 (17 mm)",
   "probleme": "L'ouverture nord de N4 (côté cuisine, Y = 300) était masquée par le frigo (Y −345→250) et l'avancée du plan de travail.",
-  "solution": "Fermée par le panneau FN4 en CP marine 5 (190 × 197 × 5 mm, X 450–640, Y 300–305, Z 664–861 sous Ta14), collé D3 sur 4 bords contre CM4 (2×5 mm contrecollés = 10 mm, P0.1) ; ferme N4 côté frigo.",
-  "texte": "**Réglé (23/12, P0.1 v15.3) :** l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par **FN4** en CP marine 5 (190 × 197 × 5 mm, X 450–640, Z 664–861 sous Ta14, collé D3 sur E2, J7, CM4 10 mm et Ta14).",
+  "solution": "Fermée par le panneau FN4 en CP marine 5 (188,7 × 195,7 × 5 mm, X 450–638,7, Y 300–305, Z 665,3–861 sous Ta14), collé D3 sur 4 bords contre CM4 (CP 12 [11,3 mm] en stock) ; ferme N4 côté frigo.",
+  "texte": "**Réglé :** l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par **FN4** en CP marine 5 (188,7 × 195,7 × 5 mm, X 450–638,7, Z 665,3–861 sous Ta14, collé D3 sur E2, J7, CM4 11,3 mm et Ta14).",
   "statut": "RÉGLÉ"
  },
  {
   "code": "V3",
   "titre": "liaison M4 / plan de travail (W1, W2)",
   "probleme": "avec le plan de 18 (PTa à Z 882–900), la colle PU ne touche le chant de M4 que sur 18 des 21 (M4 Z 879–900) ; Ta14 (Z 861–879) n'est plus touché par l'avancée.",
-  "solution": "**Décision D04 (Henri, 20/12 : option A) :** W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis le dessus de PTa (Y ≈ 280), tête noyée et bouchée, + colle PU ; avant-trou Ø 2,5 dans M4, gabarit 17°. Marge de la pointe sous M4 : 6,4 mm (≈ 4,7 mm à ±2°). **Reste à faire :** essai de perçage à 17° sur chute CP bouleau 21. **Repli §7e :** tourillons Ø8 ou dominos + colle PU (sans perçage biais, PTa ne porte que 50 mm).",
-  "texte": "**Décision D04 (20/12) :** W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis PTa (Y ≈ 280), tête noyée, + PU. Marge sous M4 : 6,4 mm. **À faire :** essai 17° sur chute CP 21. **Repli §7e :** tourillons Ø8 / dominos + PU (sans gabarit).",
+  "solution": "**Décision P11-5b / D04 (retenue) :** W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis le dessus de PTa (Y ≈ 280), tête noyée et bouchée, + colle PU ; avant-trou Ø 2,5 dans M4, gabarit 17°. Marge de la pointe sous M4 : 6,4 mm (≈ 4,7 mm à ±2°). Meilleure tenue arrachement/vibrations route que tourillons Ø8 dans 18 mm (5 mm/face restant). **Reste à faire :** essai de perçage à 17° sur chute CP bouleau 21.",
+  "texte": "**Retenu (P11-5b / D04) :** W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis PTa (Y ≈ 280), tête noyée, + PU (meilleure tenue route que tourillons Ø8 dans 18 mm ; pas de dominos). Marge sous M4 : 6,4 mm. **À faire :** essai 17° sur chute CP 21.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -35,25 +35,25 @@
   "code": "V5",
   "titre": "platines dépassant au-dessus de M8 — capotage obligatoire (P1.3b)",
   "probleme": "PL1/PL2 dépassent de 190 mm au-dessus de M8 (Z 1800 → 1990) sur la marche de passage vers la mezzanine ; ≈ 134 mm restent ouverts sous S1 (Z 1934).",
-  "solution": "**P1.3b (v15.9) : capotage OBLIGATOIRE** avant usage (2 capots en U amovibles CP 10 mm / chêne ou gaine silicone dense ép. ≥ 5 mm, arêtes R 4 mm, teinte contrastée, vis S1 Z 1955/1980 accessibles ; coffrage complet possible plus tard).",
-  "texte": "**P1.3b (v15.9) — Capotage OBLIGATOIRE :** PL1/PL2 dépassent de 190 mm au-dessus de M8 (Z 1800 → 1990, 134 mm ouverts sous S1). Poser 2 capots en U amovibles (CP 10 / chêne ou silicone dense ≥ 5 mm, arêtes R 4 mm, teinte contrastée) en laissant l'accès aux vis S1 (Z 1955/1980). **À valider :** choix de finition/coffrage final.",
-  "statut": "À VÉRIFIER"
+  "solution": "**P1.3b / P4 différé :** **à décider une fois le chantier terminé** (Henri). Les platines dépassent de 190 mm au-dessus de M8 (Z 1800 → 1990) ; capotage U amovible ou gaine silicone dense ≥ 5 mm à choisir au moment opportun, en gardant l'accès aux vis S1 (Z 1955/1980).",
+  "texte": "**P1.3b / P4 — À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ :** PL1/PL2 dépassent de 190 mm au-dessus de M8 (Z 1800 → 1990, 134 mm ouverts sous S1). Choix de capotage/coffrage amovible reporté à la fin du chantier (accès vis S1 Z 1955/1980 à préserver).",
+  "statut": "OUVERT"
  },
  {
   "code": "V6",
   "titre": "fixation basse des platines PL1/PL2 (soudée sur TQ1)",
   "probleme": "Choix 16:C appliqué : les platines acier PL1/PL2 (40×3, alignées dans TQ1 à X 35–75 et 375–415, 0 mm débord) sont soudées sur la cornière acier TQ1 40×40×3.",
-  "solution": "Cordons de soudure bas sur cornière TQ1 (meulés proprement) ; en haut, 2 vis 4×30 par platine dans S1 (Z 1955, 1980). **Repli §7d (sans poste à souder) :** platines boulonnées avec validation de charge M8 obligatoire.",
-  "texte": "**Décision 16:C appliquée.** PL1/PL2 alignées à l’intérieur de TQ1 (X 35–75 et 375–415, 0 mm débord) et soudées sur la cornière acier 40×40×3 ; fixation haute inchangée (4×30 dans S1 à Z 1955 et 1980). **Repli §7d :** assemblage boulonné à étudier et tester en charge si soudure impossible.",
+  "solution": "Cordons de soudure définitifs sur cornière TQ1 (meulés proprement ; Henri est soudeur pro, aucun boulonnage nécessaire) ; en haut, 2 vis 4×30 par platine dans S1 (Z 1955, 1980).",
+  "texte": "**Décision définitive (soudeur pro) :** PL1/PL2 alignées à l’intérieur de TQ1 (X 35–75 et 375–415, 0 mm débord) et **soudées** sur la cornière acier 40×40×3 ; fixation haute inchangée (4×30 dans S1 à Z 1955 et 1980).",
   "statut": "RÉGLÉ"
  },
  {
   "code": "V7",
-  "titre": "linteau de J6 de 15",
-  "probleme": "**Problème :** fenêtre N5 dans J6 (source unique `FENETRE_N5`, P0.2) : Y 390–535,5 × Z 1140–1314 (145,5 × 174 mm ; marges : 15 mm avant CM7 Y 375, 17 mm avant CM6/FN5 Y 552,5, 15 mm bas/haut), linteau Z 1314–1329 de 15 × 15 sur 145,5 de portée. Colle D3 sous M6 obligatoire. Repli : linteau de 25 (fenêtre jusqu’à Z 1304).",
-  "solution": "linteau de 25 (fenêtre jusqu'à Z 1304).",
-  "texte": "**Problème :** fenêtre N5 dans J6 (source unique `FENETRE_N5`, P0.2) : Y 390–535,5 × Z 1140–1314 (145,5 × 174 mm ; marges 15 mm CM7 / 17 mm CM6-FN5 / 15 mm M5-M6), linteau Z 1314–1329 de 15 × 15 sur 145,5 de portée. Il n’appuie que la rive est de M6, portée par CM7 et CM6 (10 mm) ; colle D3 sous M6 obligatoire. **Repli :** linteau de 25 (fenêtre jusqu’à Z 1304).",
-  "statut": "À VÉRIFIER"
+  "titre": "linteau de J6 de 25 mm (réglé P10)",
+  "probleme": "Fenêtre N5 réduite de 10 mm en haut (Z 1140–1304, P10) pour renforcer le linteau de J6 sous M6 en transport routier.",
+  "solution": "Fenêtre N5 dans J6 (source unique `FENETRE_N5`, P10) : Y 390–534,2 × Z 1140–1304 (144,2 × 164 mm ; marges 15 mm CM7 / 17 mm CM6-FN5 / 15 mm M5 / 25 mm M6), linteau Z 1304–1329 de **25 × 15 mm** sur 144,2 mm de portée. Colle D3 sous M6 conservée.",
+  "texte": "**Réglé (P10) :** fenêtre N5 dans J6 réduite à **Z 1140–1304** (144,2 × 164 mm) → linteau **25 × 15 mm** (Z 1304–1329) sous M6, recommandé pour le transport routier. Marges : 15 mm CM7 / 17 mm CM6-FN5 / 15 mm M5 / 25 mm M6. Colle D3 sous M6.",
+  "statut": "RÉGLÉ"
  },
  {
   "code": "V8",
@@ -67,16 +67,16 @@
   "code": "V9",
   "titre": "jeu entre FM3 et la porte PP (réglé 18:A)",
   "probleme": "Porte PP réduite de 3 mm côté FM3 (X 30–448, largeur 418 mm) pour laisser un jeu de 3 mm dédié aux 3 paumelles de surface (Z 180, 565, 950).",
-  "solution": "PP X 30–448 (418 × 1071 × 15 mm), fixée par 3 paumelles de surface sur FM3 ; F10–F13 réalisées par 4 équerres d'angle en L 25×20×2 (chant sud FM3 / plat V3, Z 220, 445, 670, 890). Variante §7b écartée : FM3 68 mm recouvrirait V3 (+23 mm côté salon).",
-  "texte": "**Décisions 18:A et équerres d'angle appliquées.** Porte PP réduite à X 30–448 (418 mm, jeu 3 mm côté FM3) avec 3 paumelles de surface (Z 180, 565, 950). FM3 (décroché 27 mm devant V3) fixée par 4 équerres d'angle L 25×20×2 (4 vis 4×30/équerre) à Z 220, 445, 670 et 890. *(Variante §7b : FM3 élargie à 68 mm = 4 vis 5×80 directes sur V3, mais +23 mm côté salon.)*",
+  "solution": "PP X 30–448 (418 × 1071 × 15 mm), fixée par 3 paumelles de surface sur FM3 ; F10–F13 réalisées par 4 équerres d'angle en L 25×20×2 (chant sud FM3 / plat V3, Z 220, 445, 670, 890). **Préco 5c :** garder 45 mm + EQ1–EQ4 (zéro débord salon, aucun achat bois supplémentaire).",
+  "texte": "**Décisions 18:A et équerres d'angle appliquées (préco P11-5c).** Porte PP réduite à X 30–448 (418 mm, jeu 3 mm côté FM3) avec 3 paumelles de surface (Z 180, 565, 950). FM3 45 mm (27 mm devant V3) fixée par 4 équerres L 25×20×2 (4 vis 4×30/équerre) à Z 220, 445, 670 et 890 — zéro débord côté salon.",
   "statut": "RÉGLÉ"
  },
  {
   "code": "V10",
   "titre": "fixation de Tm6",
-  "probleme": "**Problème :** seul V1 (Y 400–435, relevé 20/12) se trouve derrière Tm6 (Y 375–552,5 en v15.3 P0.1, Z 1284–1329). **Proposition (à vérifier) :** F14 et F15, 5×80, Y 417, Z 1295 et 1318, + colle D3 ; deux vis pour éviter le pivotement.",
+  "probleme": "**Problème :** seul V1 (Y 400–435, relevé 20/12) se trouve derrière Tm6 (Y 375–551,2, Z 1284–1329). **Proposition (à vérifier) :** F14 et F15, 5×80, Y 417, Z 1295 et 1318, + colle D3 ; deux vis pour éviter le pivotement.",
   "solution": "",
-  "texte": "**Problème :** seul V1 (Y 400–435, relevé 20/12) se trouve derrière Tm6 (Y 375–552,5 en v15.3 P0.1, Z 1284–1329). **Proposition (à vérifier) :** F14 et F15, 5×80, Y 417, Z 1295 et 1318, + colle D3 ; deux vis pour éviter le pivotement.",
+  "texte": "**Problème :** seul V1 (Y 400–435, relevé 20/12) se trouve derrière Tm6 (Y 375–551,2, Z 1284–1329). **Proposition (à vérifier) :** F14 et F15, 5×80, Y 417, Z 1295 et 1318, + colle D3 ; deux vis pour éviter le pivotement.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -99,8 +99,8 @@
   "code": "V13",
   "titre": "fixation au sol des lisses (réglé 4:C)",
   "probleme": "Plancher peuplier 24 mm sur solives non localisées, isolant laine de bois dessous. Vis d’extrémité de L1/L2 trop près du bout à X 1225 (13 mm).",
-  "solution": "Mastic-colle MS-polymère en continu + 23 vis 5×70 (LM, L1–L5) ; vis d’extrémité de L1/L2 reculées à X 1200 (marge de 40 mm du bout à X 1240, P0.1).",
-  "texte": "**Décision 4:C appliquée.** Lisses LM et L1–L5 collées au mastic-colle MS-polymère + vissées 5×70 dans le plancher peuplier 24 mm (le dépassement dans la laine de bois sous plancher est accepté). Vis d’extrémité L1/L2 reculées à X 1200 (40 mm du bout à X 1240, P0.1).",
+  "solution": "Mastic-colle MS-polymère en continu + 26 vis 5×70 (LM, L1–L6) confirmées (P9 : seule la laine de bois se trouve sous le plancher, dépassement 19 mm sans incidence ; meilleure tenue cisaillement/arrachement en mode route que 5×50). Vis d’extrémité de L1/L2 reculées à X 1200 (marge 40 mm).",
+  "texte": "**Réglé (P9) :** lisses LM et L1–L6 collées MS-polymère + vissées **5×70** dans le plancher peuplier 24 mm (laine de bois confirmée dessous : dépassement 19 mm sans risque, meilleure tenue route). Vis d’extrémité L1/L2 reculées à X 1200 (40 mm du bout).",
   "statut": "RÉGLÉ"
  },
  {
@@ -113,10 +113,10 @@
  },
  {
   "code": "V15",
-  "titre": "garde-corps sud M5 / main courante (P1.3a)",
-  "probleme": "le bord sud de M5 (Z 1125) est ouvert côté salon (Y 850, chute 1,125 m) et les 2 m de montée n'avaient aucun appui ; les ancrages doivent être placés avant fermeture du mur et de la penderie.",
-  "solution": "Pré-conçu (source unique `GARDE_CORPS`, plan **C:1.7**) : garde-corps `GC-SUD` H 900 mm (Z 2025, potelet `GC-P` acier 30×30×2 boulonné `A-GC2` sur `J5+Tv3` dès phase 2.1, + 5 tirefonds `A-GC1` dans `V3` + patchs Tescon en phase 3.2, 4 cordes tendues Ø10–12 mm hors Fen-S) et main courante volée 2 (`A-GC3` dans `V1`, `A-GC4` dans `R1` dès phase 3.2). **À valider par Henri :** cordes horizontales (D26) vs barreaudage vertical ≤ 110 mm si enfant, finition, et essai poussée horizontale en phase 13.1.",
-  "texte": "**Pré-conçu (P1.3a, v15.7, plan C:1.7) :** garde-corps sud `M5` H 900 mm (`Z 2025`) sur potelet `GC-P` (`A-GC2`, `J5+Tv3`, pré-percé phase 2.1) et `V3` (`A-GC1`, Y 855, phase 3.2, hors Fen-S), + main courante volée 2 (`A-GC3` sur `V1`, `A-GC4` sur `R1`, phase 3.2) avec patchs Tescon. **À valider :** cordes horizontales (D26) vs remplissage vertical ≤ 110 mm (enfant), et essai poussée horizontale en 13.1.",
+  "titre": "garde-corps sud corde tissée / main courante (P1.3a)",
+  "probleme": "le bord sud de M5 (Z 1125, chute 1,125 m) et éventuellement M4 (Z 900) sont ouverts côté salon (Y 850) et la volée 2 manquait d'appui mural.",
+  "solution": "**Option B M4 + M5 VALIDÉE (Henri, 29/12, plan C:1.7) :** potelet acier `GC-P` supprimé ; **1 corde unique Ø10–12 mm (~17,4 m nets, prévoir 19–20 m) tissée d'un seul tenant en V** (14 brins serrés, entraxe ≤ 100 mm) vissée par **15 pitons** : 5 dans `M5` (`X 58..398`), 2 dans `M4` (`X 490/590`, `Y 842`) et 8 au décroché du toit (`Y 850`, `X 15..640`, `Z 2138–2476`), + main courante volée 2 (`A-GC3`/`A-GC4`). **À faire :** essai tension/traction en 13.1.",
+  "texte": "**Option B M4 + M5 VALIDÉE (29/12, plan C:1.7) :** **1 corde unique Ø10–12 mm tissée en V de haut en bas** (14 brins, 15 pitons, entraxe ≤ 100 mm, ~17,4 m nets) vissée dans `M5 + M4` (`Y 842`) et le décroché du toit (`Y 850`, `Z 2138–2476`), `GC-P` supprimé, + main courante montante `TR1/V1` (+50°). **À faire :** essai tension en 13.1.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -195,16 +195,16 @@
   "code": "V25",
   "titre": "tiroir T1 (bas), lisse L2 et coulisses 45 kg (réglé D03 + 17:A)",
   "probleme": "L2 raccourcie sous CM3–CM1 (X 836–1238) ; ancien jeu latéral CT1–CT3 de 13 mm/côté pour coulisses 12,7 mm (marge 0,3 mm trop faible).",
-  "solution": "Coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm). Caisses CT1–CT3 portées à 364 mm (X 463–827, arrière 344 mm, fond 500×364 mm) pour un jeu symétrique de 13,0 mm/côté dans l’ouverture de 390 mm (P0.3). À confirmer sur la fiche des coulisses achetées avant débit. Vis L2 d’extrémité reculée à X 1200 (40 mm du bout à X 1240, 4:C + P0.1).",
-  "texte": "**Décisions D03, 4:C, 17:A et P0.3 (v15.4) appliquées.** L2 raccourcie (X 836–1240, vis sol X 900/1100/1200 + MS). Caisses CT1–CT3 largeur 364 mm (X 463–827, jeu symétrique 13,0 mm/côté) pour coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm, tolérance 12,7–13,5 mm). **À vérifier** sur la fiche réelle des coulisses avant débit.",
+  "solution": "Coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm). Caisses CT1–CT3 à **5 faces** (P6 Option B : 3 avants pleins CP 12 stock `340,1×170/140`, façades T1–T3 vissées 3,5×20 depuis l'intérieur). **P7 Option A :** 3 éclisses `Ecl1–Ecl3` CP 12 stock `500×60` côté penderie sur J5/J6/J7 (ponts joints Y 375/562,5) ; pose finale des coulisses **sur place après 6.1**. À confirmer sur la fiche réelle avant débit.",
+  "texte": "**P6 Option B + P7 Option A validés :** caisses CT1–CT3 (L 362,7 mm, jeu 13,0/13,0) à **5 faces** (+3 avants pleins CP 12 `340,1×170/140`, vis façade `3,5×20`) ; 3 éclisses `Ecl1–Ecl3` (`500×60`) sur J5/J6/J7 côté penderie ; coulisses posées sur place **après 6.1** (fiche éclatée B:4.4 p.2). **À vérifier** sur fiche coulisses avant débit.",
   "statut": "À VÉRIFIER"
  },
  {
   "code": "V26",
   "titre": "meuble cuisine : cadre modélisé, finitions ouvertes",
-  "probleme": "Meuble évier affleurant X 600 modélisé (PEv 1 porte, BTv, FAP2, JEv, FTk à 15 cm, PlEv, Plth — 27/12) et positions d’évier validées. Restent : languette de l’évier, référence du robinet, 2 charnières Ø35 côté frigo, modèle de poubelle coulissante (KC4) et crédence (KC6).",
-  "solution": "Relever la languette d’évier (hauteur, épaisseur), choisir le robinet (h ≤ 302 + 0,84·x), acheter 2 charnières invisibles Ø35 (ouverture côté frigo) + poubelle coulissante (≤ 450×425×470 mm) et définir la crédence (KC6).",
-  "texte": "**Meuble évier affleurant X 600 modélisé (27/12) :** PEv + lot finitions §7f (BTv, FAP2, JEv, FTk, PlEv, Plth) posé après l'escalier (phase 12). **Reste ouvert :** languette d’évier, référence robinet, 2 charnières Ø35 + poubelle (KC4) et crédence (KC6).",
+  "probleme": "Meuble évier affleurant X 600 modélisé (PEv 1 porte, BTv, FAP2, JEv, FTk à 15 cm, PlEv, Plth) et positions d’évier validées. Restent : languette de l’évier, référence du robinet, 2 charnières Ø35 côté frigo, modèle de poubelle coulissante (KC4) ; crédence (KC6, Option A au-dessus de PT) différée après chantier.",
+  "solution": "Relever la languette d’évier (hauteur, épaisseur), choisir le robinet (h ≤ 302 + 0,84·x), acheter 2 charnières invisibles Ø35 (ouverture côté frigo) + poubelle coulissante (≤ 450×425×470 mm). Crédence KC6 (Option A : Dibond/PVC 3–5 mm posé au-dessus de PT) : à décider après chantier.",
+  "texte": "**Meuble évier affleurant X 600 modélisé :** PEv + lot finitions §7f (BTv, FAP2, JEv, FTk, PlEv, Plth) posé après l'escalier (phase 12). **Reste ouvert :** languette d’évier, référence robinet, 2 charnières Ø35 + poubelle (KC4). **Après chantier :** crédence KC6 (Option A au-dessus de PT).",
   "statut": "OUVERT"
  }
 ]

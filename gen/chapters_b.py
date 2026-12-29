@@ -93,19 +93,23 @@ def c16(n):
 
 @chap("C:1.7", "Garde-corps et ancrages (V15)")
 def c17(n):
-    GC = M.GARDE_CORPS; pot = GC["potelet"]; mc_z = GC["main_courante_z"]; czs = GC["cordes_z"]; anc = GC["ancrages"]
-    pg = Page("Garde-corps sud M5 et main courante volée 2 — ancrages (V15)", "C:1.7", n,
-              sub="Position des ancrages A-GC1 à A-GC4 à prévoir AVANT fermeture mur/penderie (phases 2.1 et 3.2)")
-    # Vue 1 : face sud côté salon (X–Z, bord de M5 à Y = 850)
-    a1 = pg.fig.add_axes([0.07, 0.28, 0.39, 0.56]); a1.set_xlim(-80, 760); a1.set_ylim(-40, 2280)
-    a1.set_title("Vue sud côté salon (bord M5, Y = 850)", fontsize=7.6, weight="bold", pad=6)
+    GC = M.GARDE_CORPS; DT = M.DECROCHE_TOIT; anc = GC["ancrages"]
+    zm5 = M.PIECES["M5"].box[5]
+    pts_all = M.garde_corps_path(True)
+    h_min = int(round(M.toit_z(GC["toit_m5_x"][0]) - zm5))
+    h_max = int(round(M.toit_z(GC["toit_m4_option_x"][-1]) - zm5))
+    pg = Page("Garde-corps sud par corde continue tissée en V (M4+M5) et main courante volée 2 (V15)", "C:1.7", n,
+              sub="Option B M4+M5 validée (GC-P supprimé) : 1 corde continue Ø10–12 tissée de haut en bas (14 brins, 15 pitons, pas ≤ 100) + main courante montante TR1/V1 (+50°)")
+    # Vue 1 : face sud côté salon (X–Z, bord de M5/M4 à Y = 850)
+    a1 = pg.fig.add_axes([0.07, 0.28, 0.39, 0.56]); a1.set_xlim(-80, 820); a1.set_ylim(-40, 2680)
+    a1.set_title("Vue sud côté salon : corde continue tissée en V M5+M4 → toit (Y 850)", fontsize=7.4, weight="bold", pad=6)
     a1.set_xlabel("X (mm) : mur à gauche (0)", fontsize=6.4); a1.set_ylabel("Z (mm)", fontsize=6.4)
     a1.tick_params(labelsize=5.8); a1.grid(True, lw=0.25, color="#ddd")
-    a1.plot([-80, 760], [0, 0], color="#222", lw=1.0)
+    a1.plot([-80, 820], [0, 0], color="#222", lw=1.0)
     # Mur V3 (X = -35..0)
     a1.add_patch(Rectangle((-35, 15), 35, 2130, fc=lib.ORANGE, ec="#a55a00", lw=0.5, alpha=0.55, zorder=1.5))
     pg.text(a1, -18, 600, "V3\n(Y 838–873)", fontsize=4.9, ha="center", va="center", rotation=90, color="#6d3a00", zorder=4)
-    # Escalier M1–M4 (contexte), M5, J5, Tv3
+    # Escalier M4, M5, J5, Tv3
     for mk, col in (("M4", "#b4b4b4"), ("M5", "#9c9c9c")):
         b = M.PIECES[mk].box
         a1.add_patch(Rectangle((b[0], b[4]), b[1] - b[0], b[5] - b[4], fc=col, ec="#222", lw=0.7, zorder=2))
@@ -116,44 +120,39 @@ def c17(n):
     b_tv3 = M.PIECES["Tv3"].box
     a1.add_patch(Rectangle((b_tv3[0], b_tv3[4]), b_tv3[1] - b_tv3[0], b_tv3[5] - b_tv3[4], fc="#a6a6a6", ec="#222", lw=0.5, hatch="xxxx", zorder=1.8))
     pg.text(a1, 230, 1020, "Tv3", fontsize=4.8, ha="center", va="top", color="#222", zorder=4)
-    # Potelet GC-P + main courante haute + 4 cordes tendues
-    a1.add_patch(Rectangle((pot["x"][0], pot["z"][0]), pot["x"][1] - pot["x"][0], pot["z"][1] - pot["z"][0],
-                           fc="#3a4a5e", ec="#111", lw=0.8, zorder=3))
-    pg.text(a1, 472, 1600, "GC-P\n30×30×2", fontsize=5.2, ha="left", va="center", color="#1d2d44", weight="bold", zorder=5)
-    a1.plot([0, pot["x"][0]], [mc_z, mc_z], color="#1d2d44", lw=3.0, solid_capstyle="butt", zorder=3.5)
-    pg.text(a1, 210, mc_z + 55, "Main courante Z 2025 (H 900)", fontsize=5.3, ha="center", va="bottom", color="#1d2d44", weight="bold")
-    for cz in czs:
-        a1.plot([0, pot["x"][0]], [cz, cz], color="#2a6f97", lw=1.1, ls="--", zorder=3.2)
-    pg.text(a1, 210, czs[1] + 38, "4 cordes Ø10–12*", fontsize=4.8, ha="center", va="bottom", color="#2a6f97")
-    # Ancrages A-GC1 (sur V3) et A-GC2 (sur J5+Tv3)
-    for zz in anc["A-GC1"]["z"]:
-        a1.plot([0], [zz], marker="o", ms=5.0, mfc="#d62728", mec="white", mew=0.6, zorder=6)
-    pg.text(a1, 18, 1750, "A-GC1\n(V3, ph. 3.2)", fontsize=4.9, ha="left", va="center", color="#b01818", weight="bold",
-            bbox=dict(fc="white", ec="#d62728", lw=0.4, pad=1.2), zorder=7)
-    for zz in anc["A-GC2"]["z"]:
-        a1.plot([435], [zz], marker="s", ms=4.5, mfc="#1f4fd8", mec="white", mew=0.5, zorder=6)
-    pg.text(a1, 510, 1020, "A-GC2 (J5+Tv3)\n4× M6, ph. 2.1", fontsize=4.9, ha="left", va="center", color="#1f4fd8", weight="bold",
-            bbox=dict(fc="white", ec="#1f4fd8", lw=0.4, pad=1.2), zorder=7)
-    # Cote H = 900 mm (M5 -> main courante)
-    a1.annotate("", xy=(690, mc_z), xytext=(690, 1125), arrowprops=dict(arrowstyle="<->", lw=0.7, color="#333"))
-    pg.text(a1, 706, 1575, "900", fontsize=5.6, ha="left", va="center", rotation=90, weight="bold")
-    a1.plot([450, 710], [1125, 1125], lw=0.4, ls=":", color="#666")
-    a1.plot([450, 710], [mc_z, mc_z], lw=0.4, ls=":", color="#666")
-    # Repère Fen-S dégagée
-    pg.text(a1, 210, 2185, "M5 → Z 1125 · Fen-S débute à Y 873 (0 gêne)", fontsize=5.0, ha="center", va="center", color="#555")
+    # Décroché du toit à 2 pentes à Y = 850 (X 0 -> 759 -> 820)
+    xs_t = [0, DT["x_plat"][0], 820]
+    ys_t = [M.toit_z(x) for x in xs_t]
+    a1.plot(xs_t, ys_t, color="#8a6d3b", lw=2.0, ls="-", zorder=3.5)
+    pg.text(a1, 390, 2560, "Décroché toit Y 850 (Z 2130 → 2540 à X 759)", fontsize=5.0, ha="center", va="bottom", color="#6d4c1d", weight="bold")
+    # Corde continue tissée en V — Option B M4 + M5 (A-GC5 : 14 brins, 7 pitons M5/M4 + 8 pitons toit)
+    a1.plot([p[0] for p in pts_all], [p[2] for p in pts_all], color="#2a6f97", lw=1.55, zorder=3.6, solid_joinstyle="round")
+    a1.plot([p[0] for p in pts_all], [p[2] for p in pts_all], marker="o", ms=3.2, ls="none", mfc="#2a6f97", mec="white", mew=0.4, zorder=6)
+    pg.text(a1, 325, 1660, "1 corde continue en V (A-GC5)\nØ10–12 · M5+M4 : 14 brins · pas ≤ 100", fontsize=4.8, ha="center", va="center", color="#1b4f62", weight="bold",
+            bbox=dict(fc="white", ec="#2a6f97", lw=0.4, pad=1.2), zorder=7)
+    # Cote H libre
+    z_top_r = M.toit_z(GC["toit_m4_option_x"][-1])
+    a1.annotate("", xy=(755, z_top_r), xytext=(755, zm5), arrowprops=dict(arrowstyle="<->", lw=0.7, color="#333"))
+    pg.text(a1, 770, (zm5 + z_top_r) / 2, f"{h_min}–{h_max}\n(≥ 900)", fontsize=5.1, ha="left", va="center", rotation=90, weight="bold")
+    a1.plot([640, 775], [zm5, zm5], lw=0.4, ls=":", color="#666")
+    a1.plot([640, 775], [z_top_r, z_top_r], lw=0.4, ls=":", color="#666")
+    pg.text(a1, 350, 260, "Fen-S débute à Y 873 (après le décroché Y 850 : 0 gêne)", fontsize=4.8, ha="center", va="center", color="#555")
 
-    # Vue 2 : élévation mur gauche (Y–Z, X = 0) avec V1, V3, TR1, R1, Fen-S, Fen-C et ancrages A-GC1/3/4
-    a2 = pg.fig.add_axes([0.54, 0.28, 0.41, 0.56]); a2.set_xlim(-300, 1200); a2.set_ylim(-40, 2400)
-    a2.set_title("Élévation mur gauche (X = 0) : ancrages V3 / V1 / R1", fontsize=7.6, weight="bold", pad=6)
+    # Vue 2 : élévation mur gauche (Y–Z, X = 0) avec V1, V3, TR1, R1, Fen-S, Fen-C et ancrages A-GC5/3/4
+    a2 = pg.fig.add_axes([0.54, 0.28, 0.41, 0.56]); a2.set_xlim(-300, 1200); a2.set_ylim(-40, 2830)
+    a2.set_title("Élévation mur gauche (X = 0) : décroché Y 850, TR1 / V1", fontsize=7.4, weight="bold", pad=6)
     a2.set_xlabel("Y (mm) : mezzanine à gauche (0), salon à droite", fontsize=6.4); a2.set_ylabel("Z (mm)", fontsize=6.4)
     a2.tick_params(labelsize=5.8); a2.grid(True, lw=0.25, color="#ddd")
     a2.plot([-300, 1200], [0, 0], color="#222", lw=1.0)
+    a2.plot([-300, 850], [2775, 2775], color="#777", lw=0.7, ls=":")
+    pg.text(a2, -260, 2740, "Plafond mur Z 2775", fontsize=4.3, ha="left", va="top", color="#555")
     # Ossature murale
     for ok in ("V1", "V3", "TR1", "TR2", "TR3", "R1"):
         _, y0, y1, z0, z1, _, _ = M.OSSATURE[ok]
-        a2.add_patch(Rectangle((y0, z0), y1 - y0, min(z1, 2380) - z0, fc=lib.ORANGE, ec="#a55a00", lw=0.45, alpha=0.48, zorder=1.5))
-    pg.text(a2, 417, 2320, "V1", fontsize=4.9, ha="center", va="center", color="#6d3a00", weight="bold")
-    pg.text(a2, 855, 2200, "V3", fontsize=4.9, ha="center", va="center", color="#6d3a00", weight="bold")
+        a2.add_patch(Rectangle((y0, z0), y1 - y0, min(z1, 2775) - z0, fc=lib.ORANGE, ec="#a55a00", lw=0.45, alpha=0.48, zorder=1.5))
+    pg.text(a2, 417, 2670, "V1", fontsize=4.9, ha="center", va="center", color="#6d3a00", weight="bold")
+    pg.text(a2, 855, 1980, "V3", fontsize=4.9, ha="center", va="center", color="#6d3a00", weight="bold")
+    pg.text(a2, 650, 2080, "TR1", fontsize=4.6, ha="center", va="top", color="#6d3a00", weight="bold")
     pg.text(a2, 120, 2020, "R1", fontsize=4.9, ha="center", va="center", color="#6d3a00", weight="bold")
     # Fenêtres
     for fk, (fy0, fy1, fz0, fz1) in M.FENETRES.items():
@@ -167,44 +166,48 @@ def c17(n):
         pg.text(a2, (b[2] + b[3]) / 2, b[5] + 20, mk, fontsize=4.9, ha="center", va="bottom", weight="bold")
     a2.add_patch(Rectangle((-300, 2016), 300, 14, fc="#555", ec="#222", lw=0.5, zorder=2.5))
     pg.text(a2, -150, 2055, "Mezz. Z 2030", fontsize=4.8, ha="center", va="bottom", color="#333")
-    # Main courante volée 2 (V1 -> R1) + ancrages
-    a2.plot([anc["A-GC3"]["y"], anc["A-GC4"]["y"]], [2100, anc["A-GC4"]["z"][0]], color="#1d2d44", lw=2.2, ls="-", zorder=4)
-    for zz in anc["A-GC1"]["z"]:
-        a2.plot([anc["A-GC1"]["y"]], [zz], marker="o", ms=4.5, mfc="#d62728", mec="white", mew=0.5, zorder=6)
+    # Décroché du toit Y 850 + corde tissée M5+M4 -> toit + main courante volée 2 (TR1 -> V1 -> M8, pente 50°)
+    mc = GC["main_courante_volee2"]
+    a2.plot([DT["y"], DT["y"]], [DT["z_mur"], DT["z_plat"]], color="#8a6d3b", lw=1.6, ls="--", zorder=4.2)
+    a2.plot([p[1] for p in pts_all], [p[2] for p in pts_all], color="#2a6f97", lw=1.6, ls="-", zorder=4.3)
+    pg.text(a2, 920, 2420, "Décroché Y 850\n(Z 2130→2540)", fontsize=4.7, ha="left", va="center", color="#6d4c1d", weight="bold",
+            bbox=dict(fc="white", ec="#8a6d3b", lw=0.4, pad=1.0), zorder=7)
+    pg.text(a2, 650, 1600, "A-GC5\ncorde tissée\nM4 + M5", fontsize=4.7, ha="center", va="center", color="#1b4f62", weight="bold",
+            bbox=dict(fc="white", ec="#2a6f97", lw=0.4, pad=1.0), zorder=7)
+    a2.plot([mc["y"][0], mc["y"][1]], [mc["z"][0], mc["z"][1]], color="#1d2d44", lw=2.3, ls="-", zorder=4.5, solid_capstyle="round")
     for zz in anc["A-GC3"]["z"]:
         a2.plot([anc["A-GC3"]["y"]], [zz], marker="o", ms=4.5, mfc="#1a9641", mec="white", mew=0.5, zorder=6)
-    a2.plot([anc["A-GC4"]["y"]], [anc["A-GC4"]["z"][0]], marker="o", ms=4.5, mfc="#7b1fa2", mec="white", mew=0.5, zorder=6)
-    pg.text(a2, 855, 1180, "A-GC1\n(V3)", fontsize=4.8, ha="center", va="top", color="#b01818", weight="bold",
-            bbox=dict(fc="white", ec="#d62728", lw=0.4, pad=1.0), zorder=7)
-    pg.text(a2, 417, 1945, "A-GC3\n(V1, ph. 3.2)", fontsize=4.8, ha="center", va="top", color="#147533", weight="bold",
-            bbox=dict(fc="white", ec="#1a9641", lw=0.4, pad=1.0), zorder=7)
-    pg.text(a2, -135, 1945, "A-GC4\n(R1, ph. 3.2)", fontsize=4.8, ha="center", va="top", color="#5e177c", weight="bold",
-            bbox=dict(fc="white", ec="#7b1fa2", lw=0.4, pad=1.0), zorder=7)
-    a2.annotate("", xy=(55, 2015), xytext=(-60, 1925), arrowprops=dict(arrowstyle="->", lw=0.5, color="#7b1fa2"))
-    pg.text(a2, 240, 2195, "Appui montée\nvolée 2", fontsize=4.7, ha="center", va="bottom", color="#1d2d44")
+    for zz in anc["A-GC4"]["z"]:
+        a2.plot([anc["A-GC4"]["y"]], [zz], marker="o", ms=4.5, mfc="#7b1fa2", mec="white", mew=0.5, zorder=6)
+    pg.text(a2, 615, 2245, "A-GC3 (TR1)", fontsize=4.6, ha="left", va="center", color="#147533", weight="bold",
+            bbox=dict(fc="white", ec="#1a9641", lw=0.4, pad=0.9), zorder=7)
+    pg.text(a2, 270, 2260, "A-GC4 (V1)", fontsize=4.6, ha="right", va="center", color="#5e177c", weight="bold",
+            bbox=dict(fc="white", ec="#7b1fa2", lw=0.4, pad=0.9), zorder=7)
+    a2.annotate("", xy=(anc["A-GC3"]["y"], anc["A-GC3"]["z"][0]), xytext=(615, 2235), arrowprops=dict(arrowstyle="->", lw=0.5, color="#1a9641"))
+    a2.annotate("", xy=(anc["A-GC4"]["y"], anc["A-GC4"]["z"][0]), xytext=(275, 2260), arrowprops=dict(arrowstyle="->", lw=0.5, color="#7b1fa2"))
+    pg.text(a2, 130, 2550, "Main courante\nvolée 2 (+50°)", fontsize=4.6, ha="right", va="center", color="#1d2d44")
 
     # Tableau synthèse des ancrages
     tb = pg.ax([0.06, 0.11, 0.89, 0.11], equal=False); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
     tb.add_patch(Rectangle((0, 0), 1, 1, fc="#f6f7f9", ec="#555", lw=0.6))
     rows_t = [
-        ("A-GC1", "V3 (Y 855, Z 1300/1480/1660/1840/2025)", "Phase 3.2", anc["A-GC1"]["note"]),
-        ("A-GC2", "J5 + Tv3 (X 435, Y 820, Z 960/1015/1070/1095)", "Phase 2.1", anc["A-GC2"]["note"]),
-        ("A-GC3", "V1 (Y 417, Z 2000/2200)", "Phase 3.2", anc["A-GC3"]["note"]),
-        ("A-GC4", "R1 (Y 60, Z 2020)", "Phase 3.2", anc["A-GC4"]["note"]),
+        ("A-GC5", f"M5+M4 (Y 842) → toit (Y 850, Z {int(round(M.toit_z(GC['toit_m5_x'][0])))}–{int(round(z_top_r))})", "Phase 13.1", "1 corde Ø10–12 (~17,4 m nets, ach. 19–20 m), 14 brins en V, 15 pitons (M5+M4 ↔ toit)"),
+        ("A-GC3", "TR1 (Y 568, Z 2128)", "Phase 3.2", anc["A-GC3"]["note"]),
+        ("A-GC4", "V1 (Y 417, Z 2310)", "Phase 3.2", anc["A-GC4"]["note"]),
     ]
     for i, (cid, pos, ph, nt) in enumerate(rows_t):
-        yy = 0.82 - i * 0.21
+        yy = 0.78 - i * 0.28
         pg.text(tb, 0.015, yy, cid, fontsize=5.8, weight="bold", va="center", color="#1d2d44")
         pg.text(tb, 0.095, yy, pos, fontsize=5.5, va="center", color="#222")
         pg.text(tb, 0.50, yy, ph, fontsize=5.5, weight="bold", va="center", color="#b01818")
         pg.text(tb, 0.59, yy, nt, fontsize=5.3, va="center", color="#444")
-    pg.note("ATTENTION", "*À valider avant montage (13.1) : cordes horizontales (effet échelle) vs barreaudage/cordes verticales ≤ 110mm si présence d'enfants ; essai de poussée horizontale obligatoire.")
+    pg.note("ATTENTION", "*Option B M4+M5 validée : 1 corde continue Ø10–12mm tissée en V (14 brins, 7 pitons M5/M4 + 8 toit, entraxe ≤ 100mm, ~17,4 m nets / 19–20 m à acheter ; GC-P supprimé). Essai traction 13.1.")
     return [pg]
 
 @chap("C:2.1", "Tableau des fixations et assemblages")
 def c21(n):
     rows = [[r, v, q, e, c, nt] for r, v, q, e, c, nt in M.FIXATIONS]
-    rows.append(["—", "ASSEMBLAGES CAISSONS & MARCHES", "", "", "", "méthode unique : colle D3 + tasseau vissé (0 vis chant 5 ou 10mm)"])
+    rows.append(["—", "ASSEMBLAGES CAISSONS & MARCHES", "", "", "", "méthode unique : colle D3 + tasseau vissé (0 vis chant 5 ou 11,3mm)"])
     rows += [[r, v, q, e, c, nt] for r, v, q, e, c, nt in M.ASSEMBLAGES]
     tot = collections.Counter()
     for r, v, q, e, c, nt in M.FIXATIONS + M.ASSEMBLAGES:
@@ -227,15 +230,15 @@ def c22(n):
           ["4×50", "Ø2,5mm", "Ø4mm", "W1/W2 (PTa → M4 en biais ≈ 17°, essai chute préalable ; B:4.4) et Tv2 → Tv1"],
           ["4×40", "Ø2,5mm", "Ø4mm", "M5 → FM1/Tv3, M6 → Tm6, M3 ← Tv1/Tv2 (fraisé 3mm), AP2 → Tv4, PT ← cadre (V20)"],
           ["4×30", "Ø2,5mm", "Ø4mm (fraisé 2mm)", "Taquets → M1–M8 (14mm dans bouleau 21), Taquets → J5/J6/CL2 (CP 15), PL1/PL2 → S1 (35mm), BTv/FAP2, EQ1–EQ4"],
-          ["3,5×25", "Ø2,0mm", "Ø3,5mm", "Taquets 18mm → CM1–CM8 (7mm dans CP 10, 0 vis visible) ; taquets → E2–E5 (dessous) ; CT1–CT3 flancs/façades"],
+          ["3,5×25", "Ø2,0mm", "Ø3,5mm", "Taquets 18mm → CM1–CM8 (7mm dans CP 12 [11,3mm], 0 vis visible) ; taquets → E2–E5 (dessous) ; CT1–CT3 flancs/façades"],
           ["3,5×20", "Ø2,0mm", "Ø3,5mm", "Arrière J10/J10h (CP 5) → Ta17/18/6 AVANT pose (5+15mm) ; fonds CT1–CT3 ; JEv → AP1"],
-          ["3,5×10", "Ø2,0mm", "—", "Coulisses à billes sur CM3 (CP 10mm : ≤ 10mm impératif côté N2/N3 !), J5 et caisses CT1–CT3 (à plat en 2.2)"],
+          ["3,5×10", "Ø2,0mm", "—", "Coulisses à billes sur CM3 (CP 12 [11,3mm] : vis 10mm = 0 débouchage côté N2/N3), J5 et caisses CT1–CT3 (à plat en 2.2)"],
           ["4×20 (métal/bois)", "Ø2,0–2,5mm", "Ø4,5mm (acier)", "Cornière TQ1 40×40×3 → M8 bouleau 21mm par dessous (prise 17mm, marge 4mm ; B:4.5)"],
           ["Soudure", "—", "—", "PL1/PL2 alignées (0 débord X) soudées sur cornière TQ1 (B:4.4–B:4.5) ; meuler proprement"],
           ["Trous tests", "Ø2,0mm", "—", "Repérage des montants et traverses avant toute fixation murale (C:3.2)"]]
     return table_pages("C:2.2", "Tableau des avant-trous et contrôles", n, ["Vis / opération", "Avant-trou", "Perçage traversant", "Précaution / contrôle"], pt, [.17, .12, .17, .54], fs=6.4,
                        sub="Diamètres de perçage recommandés (sapin, contreplaqué et acier)",
-                       note=("NE PAS OUBLIER", "JAMAIS de vis dans un chant de 5mm ou 10mm. Essai en charge à blanc 120 kg sur chaque nez de marche avant collage (priorité M7 et M8). Jeu coulisses : 13,0/13,0mm ; marge L1/L2 = 40mm."))
+                       note=("NE PAS OUBLIER", "JAMAIS de vis dans un chant de 5mm ou 11,3mm. Essai en charge à blanc 120 kg sur chaque nez de marche avant collage (priorité M7 et M8). Jeu coulisses : 13,0/13,0mm ; marge L1/L2 = 40mm."))
 
 # ------------------------------------------------------------------ Document A, chap. 3 : Éléments et aménagement
 @chap("A:3.1", "Penderie et tiroirs", late=True)
@@ -254,7 +257,7 @@ def c31a(n):
     legende_coupes(pg, (i1, i2), "A:3.1", n)
     pg.triad(pg.fig.axes[0], None, [(-1, 0, "Y"), (0, 1, "Z")], 0, cote="gauche")
     pg.triad(pg.fig.axes[1], None, [(-1, 0, "Y"), (0, 1, "Z")], 0)
-    pg.ast("A:3.1"); pg.note("ATTENTION", f"Tringle Ø{M.TRINGLE['diam']}mm à Y {M.TRINGLE['y']}mm, Z {M.TRINGLE['z']}mm (285mm de PP et CL2, 58,5mm sous Ta12/Ta13, 965,5mm sous tringle = vestes/chemises).\nJoue murale J10/J10b/J10h (CP marine 5, X 0–5, passage FM2) ; E3–E5 CP 10 (430mm). Tiroirs : caisse 364mm, jeu 13,0/13,0mm, vis CM3 ≤ 10mm.")
+    pg.ast("A:3.1"); pg.note("ATTENTION", f"Tringle Ø{M.TRINGLE['diam']}mm à Y {M.TRINGLE['y']}mm, Z {M.TRINGLE['z']}mm (285mm de PP et CL2, 58,5mm sous Ta12/Ta13, 965,5mm sous tringle).\nJoue murale J10/J10b/J10h (CP marine 5) ; E3–E5 CP 12 [11,3] (430mm). Tiroirs (P6/P7, B:4.4 p.2) : caisse 362,7mm 5 faces (+avants CP 12), éclisses Ecl1–Ecl3 (500×60) sur J5/J6/J7 côté penderie, jeu 13,0/13,0mm.")
     return [pg]
 
 @chap("A:3.2", "Niches et étagères", late=True)
@@ -298,7 +301,7 @@ def c32a(n):
     _wy0, _wy1 = M.FENETRE_N5["y"]; _wz0, _wz1 = M.FENETRE_N5["z"]
     _n5s = f"Y {_wy0:g}–{_wy1:g} × Z {_wz0:g}–{_wz1:g}".replace(".", ",")
     pg.text(t, 0, 0.115, lib.u(f"N5 : Y 375–562,5, Z 1125–1329 ; repose sur M5 prolongée, fermée au sud (CM6), fenêtre ouverte dans J6 ({_n5s}, B:4.1)."), fontsize=6.8, va="center")
-    pg.text(t, 0, 0.04, lib.u("N4 : fermée côté cuisine (nord, Y 300–305) par FN4 en CP marine 5 (190 × 197 × 5mm, collé D3 sous Ta14 contre CM4 10mm). Étagères C7–C8 (CP 10, 430mm, X 5–435) : E3 Y 363 / E4 Y 365 sur Ta15/Ta16 ; CL2 ajourée (B:4.3)."), fontsize=6.5, va="center")
+    pg.text(t, 0, 0.04, lib.u("N4 : fermée côté cuisine (nord, Y 300–305) par FN4 en CP marine 5 (188,7 × 195,7 × 5mm, collé D3 sous Ta14 contre CM4 11,3mm). Étagères C7–C8 (CP 12 [11,3], 430mm, X 5–435) : E3 Y 363 / E4 Y 363,7 sur Ta15/Ta16 ; CL2 ajourée (B:4.3)."), fontsize=6.5, va="center")
     pg.ast("A:3.2"); pg.note("ATTENTION", "Fonds de N1/N2 sur planchers E7/E8 (V1) ; stabilité de la volée 1 sans J1, J2, J4 : à contrôler avant collage (V4, C:3.3).")
     return [pg]
 
@@ -321,7 +324,7 @@ def c33a(n):
     ticks(a, list(range(0, 1500, 250)), list(range(-750, 751, 250)), "X (mm)", "Y (mm)", yfmt=FMT_Y)
     pg.triad(a, (1300, 120), [(1, 0, "X"), (0, 1, "−Y")], 120)
     items, ent = [], []
-    for k in ("L1", "L2", "L3", "L4", "L5", "LM", "Tm6", "FM1", "FM2", "FM3", "TQ1", "Tv1", "Tv2", "Tv3", "L7", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4"):
+    for k in ("L1", "L2", "L3", "L4", "L5", "L6", "LM", "Tm6", "FM1", "FM2", "FM3", "TQ1", "Tv1", "Tv2", "Tv3", "L7", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4"):
         b = M.PIECES[k].box; d = dims3(k)
         items.append((k, ((b[0] + b[1]) / 2, -(b[2] + b[3]) / 2))); ent.append((k, f"{d[2]:g}×{d[1]:g}, L {d[0]:g}mm : {M.PIECES[k].desc}"))
     Rs = lib.rects("DESSUS", [k for k, _ in items])
@@ -366,7 +369,7 @@ def c11b(n):
                     if k in TIROIRS or k in ("CT1", "CT2", "CT3"):
                         continue
                     out_r.append(_row_piece(k))
-                out_r.append(["T1–T3 (×3)", "Caisses 500×364×170 (flancs/arr. CP10, fonds CP5)", "CP 10 + CP 5", "12 pièces (3×4)", None])
+                out_r.append(["T1–T3 (×3)", "Caisses 500×362,7×175 (flancs/arr. CP 12 [11,3], fonds CP5)", "CP 12 (11,3) + CP 5", "12 pièces (3×4)", None])
             else:
                 for k in ids:
                     if k == "FRIGO":
@@ -553,7 +556,7 @@ def cadre_cuisine_page(n):
     pg.text(b_ax, 0.5, 1.02, "perspective NE (PEv translucide : intérieur visible)", transform=b_ax.transAxes, ha="center", fontsize=6.6, weight="bold")
     # ---- légende à droite
     ent = [(k, M.PIECES[k].desc) for k in cadre + habillage] + [("FRIGO", "Frigo 595×545×818 (jeu 19mm)"), ("EVIER", "Évier 757×450 (bac Z 650–882)")]
-    lib.legend(pg, (0.785, 0.19, 0.205, 0.69), ent, "A:4.2", n, note="affleurant X 600 — CP marine 5 / CP 10", xn=0.28)
+    lib.legend(pg, (0.785, 0.19, 0.205, 0.69), ent, "A:4.2", n, note="affleurant X 600 — CP marine 5 / CP 12 (11,3)", xn=0.28)
     pg.note("INFO", "Cadre reculé 15mm (Tv4 X 558–585, AP1–AP3 X 540–585) : PEv (charnières Ø35 côté frigo Y −354, jeu 4mm), BTv et FAP2 affleurants X 600. Poubelle coulissante utile : 511 × 435 × 583mm (FTk à 15 cm, Z 0–650) — plan rapproché porte ouverte en A:4.5.")
     return [pg]
 
@@ -611,7 +614,10 @@ def c41a(n):
     lib.legend(pg, (0.765, 0.22, 0.22, 0.66), ent, "A:4.1", n, note="tirets : cachée ; bleu pâle : évier")
     pg.triad(a, None, [(1, 0, "X"), (0, 1, "−Y")], 0, cote="gauche")
     pg.triad(b, None, [(-1, 0, "Y"), (0, 1, "Z")], 0)
-    pg.ast("A:4.1"); pg.note("ATTENTION", "Jeu frigo : 64mm sous PT, 19mm sous Tv4 (masqué par BTv). Façade affleurante X 600 (PEv, BTv, FAP2, Plth) ; voir A:4.2 (cadre isolé + intérieur) et A:4.3 (évier/robinet).")
+    # Baguette chêne 12×15 mm arrondie (P5) à l'arête M4–PTa (X 450–600, Y 288–300, Z 900–915)
+    a.add_patch(Rectangle((450, -300), 150, 12, fc="#b8864b", ec="#3d270c", lw=0.6, zorder=6.5))
+    b.add_patch(Rectangle((-300, 900), 12, 15, fc="#b8864b", ec="#3d270c", lw=0.6, zorder=6.5))
+    pg.ast("A:4.1"); pg.note("ATTENTION", "Jeu frigo : 64mm sous PT, 19mm sous Tv4 (masqué par BTv). Baguette chêne 12×15 mm arrondie (P5) à Y 300 / X 450–600 / Z 900 (hors W1/W2). Façade affleurante X 600 ; voir A:4.2–A:4.3.")
     return [pg]
 
 @chap("A:4.5", "Détail porte PEv, charnières et poubelle", late=True)
@@ -628,7 +634,7 @@ def detail_pev_page(n):
     ap3 = M.PIECES["AP3"].box      # (540, 585, -920, -893, 0, 837)
     jev = M.PIECES["JEv"].box      # (55, 585, -382, -377, 0, 837)
     ftk = M.PIECES["FTk"].box      # (145, 150, -893, -382, 0, 650)
-    plev = M.PIECES["PlEv"].box    # (150, 585, -893, -382, 55, 67)
+    plev = M.PIECES["PlEv"].box    # (150, 585, -893, -382, 55, 66.3)
     plth = M.PIECES["Plth"].box    # (585, 590, -918, -354, 0, 70)
     tv4 = M.PIECES["Tv4"].box      # (558, 585, -920, 300, 837, 882)
     pt = M.PIECES["PT"].box        # (0, 600, -920, 250, 882, 900)
@@ -636,10 +642,10 @@ def detail_pev_page(n):
     E = M.EVIER; bz0, bz1 = E["bac_z"]; cx0, cx1, cy0, cy1 = E["decoupe"]
 
     # Enveloppe maxi poubelle coulissante (modèle commercial ≤ L 450 × P 425 × H 470 mm)
-    # Posée sur PlEv (Z 67), centrée côté SDB avec marge charnière côté JEv (Y −382)
+    # Posée sur PlEv (Z 66,3), centrée côté SDB avec marge charnière côté JEv (Y −382)
     pb_x0, pb_x1 = 155, 580        # P = 425 mm (sur 435 mm utiles PlEv)
     pb_y0, pb_y1 = -872, -422      # L = 450 mm (marge 40 mm côté charnières Y −382, 21 mm côté AP3)
-    pb_z0, pb_z1 = 67, 537         # H = 470 mm (jeu 113 mm sous le bac évier Z 650)
+    pb_z0, pb_z1 = 66.3, 536.3     # H = 470 mm (jeu 113,7 mm sous le bac évier Z 650)
 
     # Rotation porte PEv ouverte à 95° autour du pivot (592, -354) côté frigo
     ang = math.radians(95)
@@ -866,7 +872,7 @@ def detail_pev_page(n):
         ("AP1", "Pied sapin 27×45 (appui embases charnières)"),
         ("AP3", "Pied sapin 27×45 côté SDB (translucide en 3D)"),
         ("FTk", "Fond technique CP marine 5 démontable (15 cm)"),
-        ("PlEv", "Plancher surélevé CP 10, 435×511 (Z 55–65)"),
+        ("PlEv", "Plancher surélevé CP 12 (11,3), 435×511 (Z 55–66,3)"),
         ("Plth", "Plinthe CP marine 5, retrait 10mm (Z 0–70)"),
         ("Tv4", "Rail avant sapin 27×45 sur chant (Z 837–882)"),
         ("EVIER", "Bac évier 413×426 (dessous Z 650)"),
@@ -883,7 +889,7 @@ def detail_pev_page(n):
         ("Cuvettes PEv", "Ø35, prof. 12–13 mm, K = 5 mm (axe à 22,5 mm), Z 190 & 760"),
         ("Embases", "En ligne verticale (32 mm) à X 548 (37 mm du nu), vis 4×25 dans AP1"),
         ("Poubelle", "Modèle ≤ L 450 (Y) × P 425 (X) × H 470 (Z), utile 511×435×583"),
-        ("Fixation", "2 rails au fond : 4 vis M5/M6 + rondelles/écrous sous PlEv (CP 10)"),
+        ("Fixation", "2 rails au fond : 4 vis M5/M6 + rondelles/écrous sous PlEv (CP 12 [11,3])"),
         ("Accès siphon", "Retirer FTk (X 145–150, Z 0–650) avant intervention plomberie"),
     ]
     yy = 0.80
@@ -930,7 +936,7 @@ def c11d(n):
         ["Charnières Ø35 (×2)", "À acheter", "2 charnières invisibles grand recouvrement 28mm, embases en ligne à X 548 dans AP1 via 4×25 (A:4.5)"],
         ["Poubelle + siphon", "À acheter", "Poubelle coulissante ≤ 450×425×470mm (utile 511×435×583mm) + siphon déporté obligatoire"],
         ["Finition plan (V22)", "À trancher", "Option A (primaire époxy + PU bi-composant rec.), B (stratifié compact) ou C (vernis marine)"],
-        ["Garde-corps (V15)", "À trancher", "Cordes horizontales Ø10–12 vs barreaudage vertical ≤ 110mm (enfant) + finition capots PL1/PL2 (V5)"],
+        ["Garde-corps (V15)", "Validé", "Option B M4+M5 : 1 corde continue tissée en V (14 brins, 15 pitons, GC-P supprimé) ; P3 a/b, mezzanine et P4 différés fin de chantier"],
         ["Points chantier (5)", "À prévoir", "Éclairage marches/cuisine, détecteur de fumée, ventilation haute/basse, zone stockage, accès maintenance frigo"],
     ]
     a2 = pg.fig.add_axes((0.04, 0.115, 0.92, 0.45)); a2.set_xlim(0, 1); a2.set_ylim(0, 1); a2.axis("off")
@@ -953,6 +959,24 @@ def c11d(n):
 # ------------------------------------------------------------------ chapitre 5 : débit et calepinage
 KERF = 4
 FORMATS = {"CP Twin Okoumé CTBX 18": (2500, 1220)}; DEFAULT_FMT = (2500, 1220)
+STOCK_SHEETS = {
+    "CP marine 5": [
+        ("Plaque 1823×580", (1823, 580)),
+        ("Plaque 2504×458 A", (2504, 458)),
+        ("Plaque 2504×458 B", (2504, 458)),
+        ("Chute 590×550", (590, 550)),
+    ],
+    "CP 12 (11,3)": [
+        ("Stock 1800×656", (1800, 656)),
+        ("Stock 2200×562", (2200, 562)),
+        ("Stock 1470×1100", (1470, 1100)),
+        ("Stock 2200×1040", (2200, 1040)),
+        ("Stock 2200×1220 A", (2200, 1220)),
+        ("Stock 2200×1220 B", (2200, 1220)),
+        ("Stock 2200×1220 C", (2200, 1220)),
+        ("Stock 1220×100", (1220, 100)),
+    ],
+}
 
 def panel_pieces():
     out = collections.defaultdict(list)
@@ -964,17 +988,71 @@ def panel_pieces():
             d = sorted((max(xs) - min(xs), max(ys) - min(ys), p.box[5] - p.box[4]), reverse=True)
         elif k == "PT":
             d = sorted((600, 1220, 18), reverse=True)           # PT + PTa en une seule pièce en L (emprise)
-        elif k in ("CM1", "CM4", "CM6", "CM8"):
-            # P0.1 : 2 plis de CP marine 5mm contrecollés D3 (= 10mm dans le modèle)
-            d = dims3(k)
-            out[p.mat].append((f"{k}-a", d[0], d[1]))
-            out[p.mat].append((f"{k}-b", d[0], d[1]))
-            continue
         else: d = dims3(k)
         out[p.mat].append((k if k != "PT" else "PT+PTa", d[0], d[1]))
     for k, mat, desc, (a, b, c) in M.tiroirs():
         out[mat].append((k, max(a, b), min(a, b)))
     return out
+
+def pack_stock(pieces, sheets):
+    """Calepinage MaxRects avec rotation 90° sur une liste exacte de panneaux en stock."""
+    remaining = list(pieces)
+    panels = []
+    keys = (
+        lambda t: (-max(t[1], t[2]), -min(t[1], t[2])),
+        lambda t: (-min(t[1], t[2]), -max(t[1], t[2])),
+        lambda t: -(t[1] * t[2]),
+        lambda t: -(t[1] + t[2]),
+    )
+    heurs = (
+        lambda rx, ry, rw, rh, Lc, Wc: (ry, rx, min(rw - Lc, rh - Wc)),
+        lambda rx, ry, rw, rh, Lc, Wc: (rx, ry, min(rw - Lc, rh - Wc)),
+        lambda rx, ry, rw, rh, Lc, Wc: (min(rw - Lc, rh - Wc), max(rw - Lc, rh - Wc), ry, rx),
+        lambda rx, ry, rw, rh, Lc, Wc: (rw * rh - Lc * Wc, min(rw - Lc, rh - Wc), ry, rx),
+    )
+    for sname, (Lp, Wp) in sheets:
+        if not remaining:
+            break
+        best_sheet = None
+        for key in keys:
+            for heur in heurs:
+                free = [(0, 0, Lp, Wp)]
+                placed = []
+                leftover = []
+                for k, L, W in sorted(remaining, key=key):
+                    best = None
+                    for rx, ry, rw, rh in free:
+                        for Lc, Wc in ([(L, W), (W, L)] if L != W else [(L, W)]):
+                            if Lc <= rw and Wc <= rh:
+                                sc = heur(rx, ry, rw, rh, Lc, Wc)
+                                if best is None or sc < best[0]:
+                                    best = (sc, (k, rx, ry, Lc, Wc))
+                    if best is None:
+                        leftover.append((k, L, W))
+                        continue
+                    _, (k, px, py, Lc, Wc) = best
+                    placed.append((k, px, py, Lc, Wc))
+                    ix, iy, iw, ih = px, py, Lc + KERF, Wc + KERF
+                    nf = []
+                    for rx, ry, rw, rh in free:
+                        if ix >= rx + rw or ix + iw <= rx or iy >= ry + rh or iy + ih <= ry:
+                            nf.append((rx, ry, rw, rh))
+                        else:
+                            if ix > rx: nf.append((rx, ry, ix - rx, rh))
+                            if ix + iw < rx + rw: nf.append((ix + iw, ry, rx + rw - (ix + iw), rh))
+                            if iy > ry: nf.append((rx, ry, rw, iy - ry))
+                            if iy + ih < ry + rh: nf.append((rx, iy + ih, rw, ry + rh - (iy + ih)))
+                    free = [a for i, a in enumerate(nf) if not any(i != j and b[0] <= a[0] and b[1] <= a[1] and b[0] + b[2] >= a[0] + a[2] and b[1] + b[3] >= a[1] + a[3] for j, b in enumerate(nf))]
+                used_area = sum(Lc * Wc for _, _, _, Lc, Wc in placed)
+                score = (len(placed), used_area)
+                if best_sheet is None or score > best_sheet[0]:
+                    best_sheet = (score, placed, leftover)
+        if best_sheet and best_sheet[1]:
+            placed = best_sheet[1]
+            my = max(y + W for _, _, y, _, W in placed)
+            panels.append({"rows": [], "items": placed, "y": my, "fmt": (Lp, Wp), "label": sname})
+            remaining = best_sheet[2]
+    return panels, [k for k, _, _ in remaining]
 
 def shelf(pieces, fmt):
     """rangées avec essai de rotation 90° pour optimiser la mise en panneau"""
@@ -1003,9 +1081,9 @@ def shelf(pieces, fmt):
             if placed: break
         if not placed:
             Lc, Wc, _ = sorted(cands, key=lambda t: (0 if t[1] <= Wp and t[0] <= Lp else 1, -t[0]))[0]
-            pn = {"rows": [], "items": [], "y": 0}; row = {"y": 0, "h": Wc, "x": Lc + KERF}; pn["rows"].append(row); pn["y"] = Wc + KERF
+            pn = {"rows": [], "items": [], "y": 0, "fmt": fmt}; row = {"y": 0, "h": Wc, "x": Lc + KERF}; pn["rows"].append(row); pn["y"] = Wc + KERF
             pn["items"].append((k, 0, 0, Lc, Wc)); panels.append(pn)
-    # Optimisation : si maxrects compacte en moins de panneaux (ex. CP 10 : 22 pièces sur 1 seul 2500×1220), on le retient
+    # Optimisation : si maxrects compacte en moins de panneaux, on le retient
     if len(panels) > 1 and not big:
         keys = (
             lambda t: (-max(t[1], t[2]), -min(t[1], t[2])),
@@ -1051,17 +1129,17 @@ def shelf(pieces, fmt):
                     if best_pack is None or score < best_pack[0]:
                         best_pack = (score, placed, my)
         if best_pack is not None:
-            return [{"rows": [], "items": best_pack[1], "y": best_pack[2]}], []
+            return [{"rows": [], "items": best_pack[1], "y": best_pack[2], "fmt": fmt}], []
     return panels, big
 
 def tasseaux():
-    """Regroupe toutes les pièces sapin dans les 3 sections achetées (27×45, 18×18, 27×70 ; Ta23 refendu −3mm depuis 18×18)."""
+    """Regroupe toutes les pièces sapin dans les 4 sections achetées (27×45, 18×18, 27×70, 27×95 recoupé H 89 ; Ta23 refendu −3mm depuis 18×18)."""
     g = collections.defaultdict(list)
     for k, p in M.PIECES.items():
         if not p.mat.startswith("Sapin"): continue
         d = dims3(k)
         a_, b_ = sorted((round(d[1]), round(d[2])), reverse=True)
-        sect = {(45, 27): "27×45", (70, 27): "27×70", (18, 18): "18×18", (18, 15): "18×18"}.get((a_, b_), f"{b_:g}×{a_:g}")
+        sect = {(45, 27): "27×45", (70, 27): "27×70", (89, 27): "27×95→89", (18, 18): "18×18", (18, 15): "18×18"}.get((a_, b_), f"{b_:g}×{a_:g}")
         g[sect].append((k, d[0]))
     return g
 
@@ -1085,21 +1163,28 @@ def c21b(n):
             surf = sum(L * W for k, L, W in items_ext) / 1e6; tot = len(panels) * fmt[0] * fmt[1] / 1e6
             rows.append([mat, f"{fmt[0]}×{fmt[1]}mm", f"{len(items)} (+2 rés.)", f"{surf:.2f} m²", len(panels), f"{tot - surf:.2f} m² ({(tot - surf) / tot * 100:.0f} %)", ", ".join(big) or "—"])
             continue
+        if mat in STOCK_SHEETS:
+            sheets = STOCK_SHEETS[mat]
+            panels, big = pack_stock(items, sheets)
+            surf = sum(L * W for k, L, W in items) / 1e6
+            tot = sum(pn["fmt"][0] * pn["fmt"][1] for pn in panels) / 1e6
+            rows.append([mat, f"{len(panels)}/{len(sheets)} stock", str(len(items)), f"{surf:.2f} m²", "0 (stock)", f"{tot - surf:.2f} m² ({(tot - surf) / tot * 100:.0f} %)" if tot else "—", ", ".join(big) or "—"])
+            continue
         fmt = FORMATS.get(mat, DEFAULT_FMT); panels, big = shelf(items, fmt)
         surf = sum(L * W for k, L, W in items) / 1e6; tot = len(panels) * fmt[0] * fmt[1] / 1e6
-        rows.append([mat, f"{fmt[0]}×{fmt[1]}mm", str(len(items)), f"{surf:.2f} m²", "0 (stock)" if mat == "CP marine 5" else str(len(panels)), f"{tot - surf:.2f} m² ({(tot - surf) / tot * 100:.0f} %)" if tot else "—", ", ".join(big) or "—"])
+        rows.append([mat, f"{fmt[0]}×{fmt[1]}mm", str(len(items)), f"{surf:.2f} m²", str(len(panels)), f"{tot - surf:.2f} m² ({(tot - surf) / tot * 100:.0f} %)" if tot else "—", ", ".join(big) or "—"])
 
     achat = [
         ["CP peuplier 15", "Articonnex 6020 + 10991", "244×122 + 153×59 (chute 15 %)", "91,00 €", "26,8 kg ut.", "11 plis BB/CC · marge 3mm CL2"],
-        ["CP 10", "Leroy Merlin réf. 69123992", "250×122 × 1 (chute 12 %)", "79,99 €", "11,3 kg ut.", "420 kg/m³ · vernir chants PlEv"],
+        ["CP 12 (11,3)", "Stock perso Casto/LM (basique)", "3/8 stock (chute 23 %)", "0,00 €", "15,6 kg ut.", "450 kg/m³ · NON marine : vernir PlEv"],
         ["CP Twin Okoumé 18", "Articonnex réf. 13058 WBP", "244×122 × 1 (chute 48 %)", "120,00 €", "14,2 kg ut.", "13 plis Marine cl. 3 · sceller chants"],
         ["CP bouleau 21", "Bricomarché Malvaux 25151132", "250×122 × 1 (chute 70 %)", "125,00 €", "12,3 kg ut.", "641 kg/m³ · marches M1–M8"],
-        ["CP marine 5", "Stock perso Castorama", "Chutes (23 pièces)", "0,00 €", "Stock", "Doublages CM + fonds + J10/FTk"],
-        ["Total", "Quatuor éco Orléans retenu", "5 épaisseurs (chutes stock CP 5)", "415,99 €", "~64,6 kg ut.", "Variante poids min. : 502 € (~59 kg)"],
+        ["CP marine 5", "Stock perso Castorama (marine)", "2/4 stock (15 pcs, ch. 21 %)", "0,00 €", "3,9 kg ut.", "Fonds T1–T3, CI1–CI4, J10, JEv, FTk"],
+        ["Total", "Trio retenu + stock CP 5 & 12", "5 épaisseurs (stock CP 5 & 12)", "336,00 €", "~67,8 kg tot.", "Économie −79,99 € (var. min. : 422 €)"],
     ]
 
     pg = Page("Débit et liste d'achat panneaux (trait de scie 4mm, rotation 90°)", "B:2.1", n,
-              sub="Synthèse débit + liste d'achat retenue Orléans")
+              sub="Synthèse débit + liste d'achat retenue Orléans + réemploi intégral stock CP marine 5 & CP 12 (11,3mm)")
     # Haut : tableau débit panneaux
     a1 = pg.fig.add_axes((0.04, 0.565, 0.92, 0.325)); a1.set_xlim(0, 1); a1.set_ylim(0, 1); a1.axis("off")
     pg.sec(a1, 0, 0.94, "Débit : panneaux (calepinage B:3.1)", fs=8.3)
@@ -1116,7 +1201,7 @@ def c21b(n):
 
     # Bas : liste d'achat retenue Orléans
     a2 = pg.fig.add_axes((0.04, 0.115, 0.92, 0.425)); a2.set_xlim(0, 1); a2.set_ylim(0, 1); a2.axis("off")
-    pg.sec(a2, 0, 0.94, "Liste d'achat retenue (Orléans — quatuor économique)", fs=8.3)
+    pg.sec(a2, 0, 0.94, "Liste d'achat retenue (Orléans — trio économique + stock perso)", fs=8.3)
     c2 = ["Panneau", "Fournisseur & référence", "Format × Qté (chute)", "Coût TTC", "Poids utile", "Remarque / contrôle"]
     w2 = [0.155, 0.215, 0.195, 0.09, 0.095, 0.25]; xs2 = [sum(w2[:i]) for i in range(len(w2))]
     hh2 = 0.095; rh2 = (0.83 - hh2) / len(achat)
@@ -1133,7 +1218,7 @@ def c21b(n):
             a2.plot([0, 1], [y, y], color="#b9b9b4", lw=0.4, solid_capstyle="butt")
         for x, c in zip(xs2, r):
             pg.text(a2, x + 0.005, y + rh2 / 2, c, fontsize=6.2, weight="bold" if is_tot else "normal", va="center")
-    pg.note("CONSEIL", "Inventorier les chutes CP marine 5 (dont JEv 837×530, FTk 650×511) avant de compter 0 € ; bouleau 21 : format 1600×800 possible si dispo ; CP 10 : 1 plaque 2500×1220mm (B:3.1).")
+    pg.note("ATTENTION", "Stock intact en réserve : CP marine 5 (2504×458 + 590×550) et CP 12 [11,3] (2200×1040, 3×2200×1220, 1220×100 = 10,46 m² pour éclisses/capots/gabarit). CP 12 = qualité intérieure basique NON marine : VERNIR/HYDROFUGER PlEv (toutes faces + chants) avant pose 12.3 !")
     return [pg]
 
 @chap("B:2.2", "Débit : tasseaux et acier")
@@ -1146,8 +1231,8 @@ def c22b(n):
     rows2 += [["Platines acier 40×3 (PL1/PL2)", 2, "0,5 m", "1 barre de 600mm mini", "≥ 100 mm"],
               ["Cornière acier 40×40×3 (TQ1)", 1, "0,39 m X / 0,394 m réel", "1 barre > 400mm (ex. 500mm)", "≥ 106 mm"]]
     return table_pages("B:2.2", "Débit : tasseaux et acier (barres sapin 2400mm, trait 4mm)", n, ["Section", "Pièces", "Longueur utile", "Barres", "Chute"], rows2, [.34, .08, .23, .19, .16], fs=6.9,
-                       sub="Rationalisé : 3 sections standard achetées (27×45, 18×18, 27×70 ; calepinage B:3.2, cornière B:4.5)",
-                       note=("CONSEIL", "Tv1/Tv2/Tv6 passent en 27×45 plat, Ta1/Ta3 en 18×18 (Ta23 refendu −3mm dans chute 18×18) et FM1 en 27×70 comme FM2.\nVariante : remplacer FM3 27×45 + 4 équerres par 27×70 recoupé 68mm (+23mm côté salon)."))
+                       sub="4 sections sapin achetées (27×45 + L6, 18×18, 27×70 FM2, 27×95→89 FM1 P8 ; calepinage B:3.2, cornière B:4.5)",
+                       note=("CONSEIL", "FM1 (P8 Option A) : 27×95 recoupé H 89mm (Z 1015–1104, F1–F5 centrées TR2 Z 1033). L6 (P10) ajoutée en 27×45 sous CI1/CI2.\nVariante : remplacer FM3 27×45 + 4 équerres par 27×70 recoupé 68mm (+23mm côté salon)."))
 
 @chap("B:2.3", "Fournitures et quincaillerie")
 def c23b(n):
@@ -1164,7 +1249,7 @@ def c23b(n):
     rows3 = rows_vis + rows_lia + [
         ["Pions bois/acier Ø8mm", "3 pcs", "4 pcs", "pieds cuisine AP1, AP2, AP3 au sol (C:3.2)"],
         ["Tasseau d'étai temporaire (CL2)", "1 barre", "1 barre (~1,6 m)", "étaiement CL2 pendant phases 4.1 → 9.2 (sapin récup.)"],
-        ["Mastic-colle MS-polymère", "1–2 cart.", "2 cartouches", "lisses sol LM, L1–L5, AP1–AP4 bas, joint souple J10/J10h"],
+        ["Mastic-colle MS-polymère", "1–2 cart.", "2 cartouches", "lisses sol LM, L1–L6, AP1–AP4 bas, joint souple J10/J10h"],
         ["Bande Tescon Vana / butyle + patchs", "1 roul. + 25", "1 roul. + 30 patchs", "50mm sous FM1–FM3/L7 + patch étanche sur chaque tête (C:3.2)"],
         ["Ruban de masquage (peintre)", "1 roul.", "2 rouleaux", "masquage zones de collage avant finition (étape 2.3)"],
         ["Abrasifs (grains 80 / 120 / 180 / 240)", "1 lot", "1 lot assorti", "ponçage chants, nez de marche et finition"],
@@ -1173,7 +1258,7 @@ def c23b(n):
         ["Colle bois D4 ou PU (sous évier)", "250 ml", "1 flacon 250 ml", "milieu humide : PlEv, Ta27/Ta28, JEv, FTk (12.3)"],
         ["Colle PU (polyuréthane)", "1 cart.", "1 cartouche / flacon", "liaison PTa/M4 (W1/W2, B:4.4), collage bois/métal si besoin"],
         ["Silicone sanitaire (translucide/blanc)", "1 cart.", "1 cartouche", "joint périphérique évier et crédence"],
-        ["Coulisses à billes 500mm sortie totale 45kg", "3 paires", "3 paires", "ép. 12,7mm, H 45mm (type KA4532 / DZ3832 / Emuca Silver 45 ; jeu 13,0/13,0mm, caisse 364mm, B:4.4)"],
+        ["Coulisses à billes 500mm sortie totale 45kg", "3 paires", "3 paires", "ép. 12,7mm, H 45mm (jeu 13,0/13,0mm, caisse 362,7mm 5 faces + éclisses Ecl1–Ecl3, B:4.4 p.2)"],
         ["Tringle penderie Ø25mm + 2 supports", "1 ens.", "1 tube L 408mm + 2 brides", "Z 1015mm, Y 550mm (285mm de PP/CL2, 965,5mm sous tringle, A:3.1)"],
         ["Poignées / loquets PP & T1–T3", "4 ens.", "4 ens.", "porte penderie + 3 tiroirs (au choix)"],
         ["Charnières meuble évier (porte PEv)", "2 pcs", "2 charnières Ø35", "invisibles côté frigo Y −354 (D:1.1) — à valider"],
@@ -1181,9 +1266,9 @@ def c23b(n):
         ["Siphon déporté + bonde évier", "1 ens.", "1 ens.", "obligatoire sous bac (115mm libres au-dessus de poubelle 470mm)"],
         ["Crédence cuisine KC6", "1 pan.", "1 panneau (à arbitrer)", "ép. 5mm côté cuisine ; vis 5×80 de L7 la traverse (prise 30mm)"],
         ["Bande de chant thermocollante", "10 m", "1 rouleau (≥ 10 m)", "chants visibles CP (marches, étagères, façades)"],
-        ["Garde-corps sud M5 & main courante (V15)", "1 lot", "1 lot (C:1.7)", "potelet acier 30×30×2 (L 1105), 4× cordes Ø10–12 + tendeurs, 8 tirefonds inox 6×70 + 4 M6"],
+        ["Garde-corps sud M4+M5 & main courante (V15)", "1 lot", "1 lot (C:1.7)", "1 corde continue Ø10–12mm (~17,4 m nets, acheter 19–20 m) + 15 pitons/vis à œil + serre-câble, 3 tirefonds inox 6×70 (TR1/V1)"],
         ["Kit mode route & appuis", "1 lot", "1 lot", "5 push-locks (T1–T3, PP, PEv), butée frigo démontable, équerre EQ-L7 (40×40×3), rebords E3–E5"],
-        ["Kit sécurité escalier", "1 lot", "1 lot", "2 capots U PL1/PL2 (Z 1800–1990), vitrificateur antidérapant R10 (0,5 L) ou 8 bandes 25×400mm (~3,2 m), arête M4–PTa (150mm)"],
+        ["Kit sécurité escalier (P5 validé)", "1 lot", "1 lot", "vitrificateur mat antidérapant R10 (0,5 L, 2–3 couches) + baguette chêne 12×15mm arrondie (150mm, Y 300) ; P4 capots PL1/PL2 différé"],
         ["Finition plan (huile dure / époxy / PU)", "1 L", "1 L env.", "imprégnation chants découpe évier + 2–3 couches (D:2.1 V19, V22)"],
         ["Anticorrosion métal (apprêt / peinture)", "1 pot", "250 ml", "protection TQ1, PL1, PL2 après soudure/meulage (B:4.5)"],
         ["Cales de pose & bouchons bois", "1 lot", "1 lot", "cales plastique/bois (aplomb), tourillons/pâte pour rebouchage W1/W2"],
@@ -1196,12 +1281,12 @@ def c24b(n):
     outils = [["Scie circulaire plongeante + rail", "débit propre des panneaux CP, coupes droites et obliques 7,68° (B:4.2)"],
               ["Scie sauteuse (lame fine bois)", "découpe bac d'évier, échancrures J6/PS/CL2/M5, angles arrondis (B:4.1, B:4.3)"],
               ["Défonceuse (ou fraise à rainer)", "rainure en U sous paillasse d'évier, arrondis/chants (B:2.5, B:4.3)"],
-              ["Perceuse-visseuse + forets", "Ø2,0 / 2,5 / 3,5 / 4,5 / 6,5mm + fraise à ébavurer (C:2.2, pré-perçages A-GC2)"],
+              ["Perceuse-visseuse + forets", "Ø2,0 / 2,5 / 3,5 / 4,5 / 6,5mm + fraise à ébavurer (C:2.2)"],
               ["Scie cloche Ø35mm (bois/plan)", "perçage traversant du robinet sur PT (X 75, Y −661,5, B:2.5)"],
               ["Fraise à charnière Forstner Ø35mm", "cuvettes borgnes prof. 12–13mm sur PEv (DISTINCTE de la scie cloche !)"],
               ["Serre-joints (grands + petits)", "≥ 4 serre-joints 600–1200mm + sangles pour collage caissons"],
               ["Équerre, fausse équerre, niveau, mètre", "traçage nez oblique 7,68°/82,32° (A:2.4) et aplomb de la pose"],
-              ["Métal : scie / meuleuse + poste à souder", "cornière TQ1 40×40×3 + platines PL1/PL2 soudées (B:4.5) + forets HSS Ø4,5mm (repli : boulonné + test)"],
+              ["Métal : scie / meuleuse + poste à souder", "cornière TQ1 40×40×3 + platines PL1/PL2 soudées définitivement (soudeur pro, B:4.5)"],
               ["Finition : ponceuse, abrasifs 80–240, pinceau", "préparation chants, imprégnation évier, vitrificateur R10, pistolet à cartouche"]]
     return table_pages("B:2.4", "Outillage requis", n, ["Outil", "Usage principal"], outils, [.34, .66], fs=6.8, sub="Matériel de coupe, perçage, collage et finition (fraise Forstner Ø35 distincte de scie cloche)")
 
@@ -1223,37 +1308,53 @@ def c31b(n):
     for mat, items in panel_pieces().items():
         if mat == "CP Twin Okoumé CTBX 18":
             items = list(items) + [("Plan rés.1", 760, 500), ("Plan rés.2", 1000, 450)]
-        fmt = FORMATS.get(mat, DEFAULT_FMT); panels, big = shelf(items, fmt)
-        for i, pn in enumerate(panels): blocks.append((mat, fmt, i + 1, len(panels), pn))
-    # Dimensions de référence pour détecter la rotation 90° (sens du fil // 2500 mm)
+        if mat in STOCK_SHEETS:
+            panels, big = pack_stock(items, STOCK_SHEETS[mat])
+            for i, pn in enumerate(panels): blocks.append((mat, pn["fmt"], i + 1, len(panels), pn))
+        else:
+            fmt = FORMATS.get(mat, DEFAULT_FMT); panels, big = shelf(items, fmt)
+            for i, pn in enumerate(panels): blocks.append((mat, pn.get("fmt", fmt), i + 1, len(panels), pn))
+    # Dimensions de référence pour détecter la rotation 90° (sens du fil // longueur plaque)
     nat_lw = {}
     for mat_, items_ in panel_pieces().items():
         for k_, L_, W_ in items_:
             nat_lw[k_] = (L_, W_)
     for pi, (mat, fmt, idx, tot, pn) in enumerate(blocks):
-        pg = Page(f"Fiche de débit {pi + 1}/{len(blocks)} : {mat} ({idx}/{tot})", "B:3.1", n + pi,
-                  sub="Cotes X/Y sur panneau, ordre des traits de scie, sens du fil (2500mm) et cases à cocher")
+        pfmt = pn.get("fmt", fmt)
+        slbl = f" — {pn['label']}" if pn.get("label") else ""
+        pg = Page(f"Fiche de débit {pi + 1}/{len(blocks)} : {mat} ({idx}/{tot}{slbl})", "B:3.1", n + pi,
+                  sub=f"Cotes X/Y sur panneau ({pfmt[0]}×{pfmt[1]}mm), ordre des traits de scie, rotation 90° et cases à cocher")
         a = pg.fig.add_axes((0.045, 0.49, 0.91, 0.39))
-        a.set_xlim(-105, fmt[0] + 105); a.set_ylim(fmt[1] + 55, -105); a.set_aspect("equal", adjustable="box"); a.axis("off")
-        a.add_patch(Rectangle((0, 0), fmt[0], fmt[1], fc="white", ec="#222", lw=0.85))
-        # Flèche sens du fil au-dessus du panneau (parallèle à 2500 mm)
-        a.annotate("", xy=(900, -45), xytext=(220, -45), arrowprops=dict(arrowstyle="<->", color="#7a4e00", lw=1.1))
-        pg.text(a, 560, -68, f"Sens du fil // {fmt[0]}mm (X) · Panneau {fmt[0]} × {fmt[1]}mm · trait de scie {KERF}mm", fontsize=6.2, ha="center", va="bottom", color="#7a4e00", weight="bold")
+        a.set_xlim(-130, pfmt[0] + 130); a.set_ylim(pfmt[1] + 55, -105); a.set_aspect("equal", adjustable="box"); a.axis("off")
+        a.add_patch(Rectangle((0, 0), pfmt[0], pfmt[1], fc="white", ec="#222", lw=0.85))
+        # Flèche sens du fil au-dessus du panneau (parallèle à pfmt[0])
+        ax_x0, ax_x1 = min(220, int(pfmt[0] * 0.15)), min(900, pfmt[0] - 80)
+        a.annotate("", xy=(ax_x1, -45), xytext=(ax_x0, -45), arrowprops=dict(arrowstyle="<->", color="#7a4e00", lw=1.1))
+        pg.text(a, (ax_x0 + ax_x1) / 2, -68, f"Sens du fil // {pfmt[0]}mm (X) · Panneau {pfmt[0]} × {pfmt[1]}mm · trait de scie {KERF}mm", fontsize=6.2, ha="center", va="bottom", color="#7a4e00", weight="bold")
         # Traits de scie horizontaux (bandes Y) numérotés sans chevauchement (pistes gauche / droite)
-        raw_cuts = sorted({round(y + W, 1) for _, _, y, _, W in pn["items"] if 0 < y + W < fmt[1] - 2})
+        raw_cuts = sorted({round(y + W, 1) for _, _, y, _, W in pn["items"] if 0 < y + W < pfmt[1] - 2})
         y_cuts = []
         for yc in raw_cuts:
             if not y_cuts or yc - y_cuts[-1] > 4:
                 y_cuts.append(yc)
-        tracks = [(-18, "right", -999), (fmt[0] + 18, "left", -999), (-58, "right", -999), (fmt[0] + 58, "left", -999)]
+        min_dy = max(85, pfmt[1] * 0.085)
+        tracks = [(-18, "right", -999), (pfmt[0] + 18, "left", -999), (-78, "right", -999), (pfmt[0] + 78, "left", -999)]
         for c_num, yc in enumerate(y_cuts, 1):
             yc_line = yc + KERF / 2
-            a.plot([0, fmt[0]], [yc_line, yc_line], color="#c0504d", lw=0.55, ls="--", zorder=3)
+            a.plot([0, pfmt[0]], [yc_line, yc_line], color="#c0504d", lw=0.55, ls="--", zorder=3)
+            placed = False
             for ti, (tx, tha, last_y) in enumerate(tracks):
-                if yc_line - last_y >= 85 or ti == len(tracks) - 1:
+                if yc_line - last_y >= min_dy:
                     pg.text(a, tx, yc_line, f"{c_num}", fontsize=4.8, ha=tha, va="center", color="#c0504d", weight="bold")
                     tracks[ti] = (tx, tha, yc_line)
+                    placed = True
                     break
+            if not placed:
+                ti = min(range(len(tracks)), key=lambda i: tracks[i][2])
+                tx, tha, last_y = tracks[ti]
+                ty = last_y + min_dy
+                pg.text(a, tx, ty, f"{c_num}", fontsize=4.8, ha=tha, va="center", color="#c0504d", weight="bold")
+                tracks[ti] = (tx, tha, ty)
         for k, x, y, L, W in pn["items"]:
             hyp = k[:1] == "T" and "-" in k
             if k == "J6":
@@ -1414,11 +1515,11 @@ def c41b(n):
     lignes_j6 = [("Panneau", "CP 15mm, 1 seule pièce"), ("Emprise Y", f"{y0:g} → {y1:g}mm ({y1 - y0:g}mm)"),
                  ("Emprise Z", f"{z0:g} → {z1:g}mm ({z1 - z0:g}mm)"), ("Base au sol", "Y 250 → 562,5mm (Z 27mm)"),
                  ("Appui sur PT", "Y 63 → 250mm (Z 900mm)"), ("Fenêtre N5 Y", f"{wy0:g} → {wy1:g}mm ({wy1 - wy0:g}mm)"),
-                 ("Fenêtre N5 Z", f"{wz0:g} → {wz1:g}mm ({wz1 - wz0:g}mm)"), ("Linteau haut", f"{M.PIECES['M6'].box[4] - wz1:g}mm (V7 : fragile)"),
+                 ("Fenêtre N5 Z", f"{wz0:g} → {wz1:g}mm ({wz1 - wz0:g}mm)"), ("Linteau haut", f"{M.PIECES['M6'].box[4] - wz1:g}mm (P10, V7 réglé)"),
                  ("Emboîtement M5", "15×199,5mm (glissée ph. 8.1)")]
     yy = 0.88
     for k_, v_ in lignes_j6: p1.kv(t1, 0, yy, k_, v_, xv=0.45, fs=6.4, fil=0.028); yy -= 0.08
-    p1.note("ATTENTION", "Percer les 4 angles de la fenêtre N5 avant de scier à la scie sauteuse ; laisser le linteau de 15mm en appui continu sous M6 (D:2.1 V7). M5 glissée par le salon sur J6 déjà posée (8.1).")
+    p1.note("ATTENTION", "Percer les 4 angles de la fenêtre N5 avant de scier à la scie sauteuse ; laisser le linteau de 25mm (Z 1304–1329, P10, V7 réglé) en appui continu sous M6 + colle D3. M5 glissée par le salon sur J6 déjà posée (8.1).")
     return [p1]
 
 @chap("B:4.2", "Atelier : pièces obliques")
@@ -1428,9 +1529,9 @@ def c42b(n):
     ang = f"{math.degrees(math.atan(M.K)):.2f}".replace(".", ",")
     angc = f"{90 - math.degrees(math.atan(M.K)):.2f}".replace(".", ",")
     specs = [("M8", "CP bouleau 21", (0.035, 0.50, 0.29, 0.36)),
-             ("E3", "CP 10 (430 ; Y 363 ; enc. CL2 40×15 / 30×15)", (0.355, 0.50, 0.29, 0.36)),
-             ("E4", "CP 10 (430 ; Y 365 ; 360mm Y 250–365)", (0.675, 0.50, 0.29, 0.36)),
-             ("E5", "CP 10 (430 × 187,5)", (0.045, 0.14, 0.43, 0.31)),
+             ("E3", "CP 12 [11,3] (430 ; Y 363 ; enc. CL2 40×15 / 30×15)", (0.355, 0.50, 0.29, 0.36)),
+             ("E4", "CP 12 [11,3] (430 ; Y 363,7 ; 360mm Y 250–363,7)", (0.675, 0.50, 0.29, 0.36)),
+             ("E5", "CP 12 [11,3] (430 × 187,5)", (0.045, 0.14, 0.43, 0.31)),
              ("TQ1", "Cornière acier 40×40×3 (soudée)", (0.525, 0.14, 0.43, 0.31))]
     for k, sub_, rect in specs:
         ax = p2.fig.add_axes(rect); ax.set_aspect("equal", adjustable="box"); ax.axis("off")
@@ -1449,16 +1550,16 @@ def c42b(n):
             dim(p2, ax, (xlo, -250), (xhi, -250), -26, f"L {xhi - xlo:g} / 360mm arr.", fs=5.1)
             dim(p2, ax, (xlo, -250), (xlo, y_n0), -22, f"{250 - poly[0][1]:.1f}".replace(".", ","), fs=5.1, horiz=False)
             dim(p2, ax, (xhi, -250), (xhi, y_n1), 22, f"{250 - poly[1][1]:.1f}".replace(".", ","), fs=5.1, horiz=False)
-            ax.add_patch(Rectangle((5, -365), 40, 115, fc="none", ec="#c0504d", lw=0.6, ls="--"))
-            ax.add_patch(Rectangle((405, -365), 30, 115, fc="none", ec="#c0504d", lw=0.6, ls="--"))
-            p2.text(ax, 220, -155, f"E4 — CP 10\nbord nord Π+3 (X 5–435)\nlanguette 360mm\n(X 45–405, Y 250–365)", fontsize=4.9, ha="center", va="center", bbox=dict(fc="#fbf8ec", ec="none", pad=0.8))
+            ax.add_patch(Rectangle((5, -363.7), 40, 113.7, fc="none", ec="#c0504d", lw=0.6, ls="--"))
+            ax.add_patch(Rectangle((405, -363.7), 30, 113.7, fc="none", ec="#c0504d", lw=0.6, ls="--"))
+            p2.text(ax, 220, -155, "E4 — CP 12 (11,3)\nbord nord Π+3 (X 5–435)\nlanguette 360mm\n(X 45–405, Y 250–363,7)", fontsize=4.9, ha="center", va="center", bbox=dict(fc="#fbf8ec", ec="none", pad=0.8))
         elif k == "E3":
             dim(p2, ax, (xlo, ylo), (xhi, ylo), -26, f"L {xhi - xlo:g}mm", fs=5.4)
             dim(p2, ax, (xlo, ylo), (xlo, y_n0), -22, f"{b[3] - poly[0][1]:.1f}".replace(".", ","), fs=5.1, horiz=False)
             dim(p2, ax, (xhi, ylo), (xhi, y_n1), 22, f"{b[3] - poly[1][1]:.1f}".replace(".", ","), fs=5.1, horiz=False)
             ax.add_patch(Rectangle((5, -265), 40, 15, fc="white", ec="#c0504d", lw=0.6, ls="--"))
             ax.add_patch(Rectangle((405, -265), 30, 15, fc="white", ec="#c0504d", lw=0.6, ls="--"))
-            p2.text(ax, 220, -155, f"E3 — CP 10\nbord nord Π+3 (X 5–435)\nencoches CL2 15mm\n(40×15 g. / 30×15 d.)", fontsize=4.9, ha="center", va="center", bbox=dict(fc="#fbf8ec", ec="none", pad=0.8))
+            p2.text(ax, 220, -155, "E3 — CP 12 (11,3)\nbord nord Π+3 (X 5–435)\nencoches CL2 15mm\n(40×15 g. / 30×15 d.)", fontsize=4.9, ha="center", va="center", bbox=dict(fc="#fbf8ec", ec="none", pad=0.8))
         else:
             dim(p2, ax, (xlo, ylo), (xhi, ylo), -26, f"L {xhi - xlo:g}mm", fs=5.6)
             d0 = b[3] - poly[0][1]; d1 = b[3] - poly[1][1]
@@ -1466,7 +1567,7 @@ def c42b(n):
             dim(p2, ax, (xhi, ylo), (xhi, y_n1), 22, f"{d1:.1f}".replace(".", ","), fs=5.2, horiz=False)
             p2.text(ax, (xlo + xhi) / 2, (ylo + yhi) / 2 - 8, f"{k} — {sub_}\nbord nord : nez + 3mm\nY={poly[0][1]:.1f} → {poly[1][1]:.1f}mm".replace(".", ","), fontsize=5.1, ha="center", va="center", bbox=dict(fc="#fbf8ec", ec="none", pad=0.9))
         ax.set_xlim(xlo - 68, xhi + 68); ax.set_ylim(ylo - 58, yhi + 28)
-    p2.note("CONSEIL", f"Pente unique : {ang}° (complément {angc}°). E3–E5 en CP 10 à X 5–435 (430mm, contre J10 en CP marine 5) : E3 encoches 40×15 g. / 30×15 d. à Y 250–265 ; E4 rétrécie à 360mm (X 45–405) sur Y 250–365 (détail B:4.3).")
+    p2.note("CONSEIL", f"Pente unique : {ang}° (complément {angc}°). E3–E5 en CP 12 (11,3) à X 5–435 (430mm, contre J10 en CP marine 5) : E3 encoches 40×15 g. / 30×15 d. à Y 250–265 ; E4 rétrécie à 360mm (X 45–405) sur Y 250–363,7 (détail B:4.3).")
     return [p2]
 
 @chap("B:4.3", "Atelier : pièces entaillées")
@@ -1510,88 +1611,204 @@ def c43b(n):
     a2 = p3.fig.add_axes((0.65, 0.52, 0.31, 0.34)); a2.set_aspect("equal", adjustable="box"); a2.axis("off")
     ps = M.PIECES["PS"].box; a2.add_patch(Rectangle((ps[0], -ps[3]), ps[1] - ps[0], ps[3] - ps[2], fc="#e6e6e6", ec="#000", lw=0.9))
     a2.add_patch(Rectangle((0, -850), 27, 45, fc="white", ec="#c0504d", lw=0.7, ls="--"))
-    p3.text(a2, 217.5, -535, f"PS — CP 10mm\n{ps[1] - ps[0]:g} × {ps[3] - ps[2]:g}mm\nÉchancrure FM3 :\n27 × 45mm (si Y 850)", fontsize=5.1, ha="center", va="center")
+    p3.text(a2, 217.5, -535, f"PS — CP 12 (11,3)\n{ps[1] - ps[0]:g} × {ps[3] - ps[2]:g}mm\nÉchancrure FM3 :\n27 × 45mm (si Y 850)", fontsize=5.1, ha="center", va="center")
     dim(p3, a2, (0, -805), (435, -805), -45, "435", fs=5.2)
     dim(p3, a2, (435, -805), (435, -265), 65, "540", fs=5.2, horiz=False)
     a2.set_xlim(-60, 565); a2.set_ylim(-900, -210)
-    # Colonne droite bas : E4 (languette 360mm arrière Y 250-365)
+    # Colonne droite bas : E4 (languette 360mm arrière Y 250-363,7)
     a4 = p3.fig.add_axes((0.65, 0.16, 0.31, 0.32)); a4.set_aspect("equal", adjustable="box"); a4.axis("off")
     pts_e4 = [(x, -y) for x, y in lib.e_poly("E4")]
     a4.add_patch(Polygon(pts_e4, fc="#e6e6e6", ec="#000", lw=0.9))
-    a4.add_patch(Rectangle((5, -365), 40, 115, fc="white", ec="#c0504d", lw=0.7, ls="--"))
-    a4.add_patch(Rectangle((405, -365), 30, 115, fc="white", ec="#c0504d", lw=0.7, ls="--"))
-    p3.text(a4, 220, -155, "E4 — CP 10mm\nAvant 430mm (X 5–435, Π+3)\nArrière 360mm (X 45–405)\nDécoupes 40×115 g. / 30×115 d.", fontsize=4.7, ha="center", va="center")
-    dim(p3, a4, (45, -365), (405, -365), -42, "360", fs=5.1)
+    a4.add_patch(Rectangle((5, -363.7), 40, 113.7, fc="white", ec="#c0504d", lw=0.7, ls="--"))
+    a4.add_patch(Rectangle((405, -363.7), 30, 113.7, fc="white", ec="#c0504d", lw=0.7, ls="--"))
+    p3.text(a4, 220, -155, "E4 — CP 12 (11,3)\nAvant 430mm (X 5–435, Π+3)\nArrière 360mm (X 45–405)\nDécoupes 40×113,7 g. / 30×113,7 d.", fontsize=4.7, ha="center", va="center")
+    dim(p3, a4, (45, -363.7), (405, -363.7), -42, "360", fs=5.1)
     dim(p3, a4, (5, -250), (5, -M.pi(5, 3)), -45, f"{250 - M.pi(5, 3):.0f}", fs=4.9, horiz=False)
-    dim(p3, a4, (435, -365), (435, -250), 45, "115", fs=4.9, horiz=False)
+    dim(p3, a4, (435, -363.7), (435, -250), 45, "113,7", fs=4.9, horiz=False)
     a4.set_xlim(-95, 540); a4.set_ylim(-440, 25)
-    p3.note("INFO", "CL2 : Ø10mm aux angles des 2 fenêtres 360mm. E4 : découpes 40×115 g. / 30×115 d. ; E3 : encoches 40×15 g. / 30×15 d. (B:4.2).\nOption simplifiée : arrêter E3/E4 à CL2 (Y 250) supprime fenêtres CL2, encoches E3, languette E4 et Ta15/Ta16 (profondeur −10 cm).")
+    p3.note("INFO", "CL2 : Ø10mm aux angles des 2 fenêtres 360mm. E4 : découpes 40×113,7 g. / 30×113,7 d. ; E3 : encoches 40×15 g. / 30×15 d. (B:4.2).\nOption simplifiée : arrêter E3/E4 à CL2 (Y 250) supprime fenêtres CL2, encoches E3, languette E4 et Ta15/Ta16 (profondeur −10 cm).")
     return [p3]
 
-@chap("B:4.4", "Atelier : détails d'assemblage")
+@chap("B:4.4", "Atelier : détails d'assemblage et fiche tiroir éclatée")
 def c44b(n):
     from matplotlib.patches import Circle
-    # ---- Détails d'assemblage validés (PTa↔M4, TQ1+PL1/PL2 soudés, caisse tiroir 45kg)
-    p4 = Page("Atelier B:4.4 : Détails d'assemblage validés", "B:4.4", n, sub="Zoom W1/W2 (17°), ensemble soudé TQ1+PL1/PL2 et caisse tiroir 45kg")
-    # Zoom W1/W2
-    z1 = p4.fig.add_axes((0.045, 0.20, 0.28, 0.64)); z1.set_aspect("equal", adjustable="box"); z1.axis("off")
+    # ---- Page 1/2 : PTa↔M4 + baguette chêne 12×15 (P5), TQ1+PL1/PL2 soudés définitifs (soudeur pro)
+    p4 = Page("Atelier B:4.4 (1/2) : PTa/M4, baguette chêne 12×15 et soudure TQ1", "B:4.4", n,
+              sub="Zoom W1/W2 (17°) + baguette chêne arrondie (P5) et ensemble soudé définitif TQ1+PL1/PL2")
+    # Zoom W1/W2 + baguette chêne 12×15
+    z1 = p4.fig.add_axes((0.045, 0.20, 0.34, 0.64)); z1.set_aspect("equal", adjustable="box"); z1.axis("off")
     z1.add_patch(Rectangle((250, 882), 50, 18, fc="#c7c9cf", ec="#000", lw=0.8))   # PTa Y 250..300 Z 882..900
     z1.add_patch(Rectangle((300, 879), 65, 21, fc="#d9d0bd", ec="#000", lw=0.8))   # M4 Y 300.. Z 879..900
     z1.add_patch(Rectangle((300, 861), 18, 18, fc="#c9b48a", ec="#000", lw=0.7))   # Ta14
     z1.add_patch(Rectangle((300, 834), 6, 27, fc="#dfc596", ec="#000", lw=0.7))    # FN4 (haut)
-    z1.plot([280, 327.8], [900, 885.4], color="#e0218a", lw=1.6)
-    z1.plot([280], [900], marker="|", ms=5, color="#e0218a")
-    z1.text(275, 916, "PTa (18)", fontsize=5.8, ha="center")
+    # Baguette chêne 12×15 mm arrondie (P5) à Y 300 (288–300, Z 900–915)
+    z1.add_patch(Rectangle((288, 900), 12, 15, fc="#b8864b", ec="#3d270c", lw=0.9, zorder=4))
+    z1.plot([280, 327.8], [900, 885.4], color="#e0218a", lw=1.6, zorder=5)
+    z1.plot([280], [900], marker="|", ms=5, color="#e0218a", zorder=5)
+    z1.text(269, 916, "PTa (18)", fontsize=5.8, ha="center")
     z1.text(333, 916, "M4 (21)", fontsize=5.8, ha="center")
     z1.text(309, 870, "Ta14", fontsize=5.2, ha="center", va="center")
     z1.text(297, 847, "FN4", fontsize=4.8, ha="right", va="center")
-    p4.text(z1, 305, 832, "W1/W2 : 4×50 à ≈ 17° (de l'horiz.)\nY 280 → 328 ; pointe Z 885\nmarge 6,4mm sous M4 + colle PU (V3)", fontsize=5.2, ha="center", va="top")
-    z1.set_xlim(235, 380); z1.set_ylim(810, 930)
-    # Ensemble soudé TQ1 (cornière 40×40×3) + PL1/PL2 (alignées X 35–75 / 375–415, 0 débord)
-    z2 = p4.fig.add_axes((0.36, 0.20, 0.28, 0.64)); z2.set_aspect("equal", adjustable="box"); z2.axis("off")
+    z1.annotate("Baguette chêne\n12×15 arrondie\n(Y 300, X 450–600)", xy=(294, 915), xytext=(255, 938),
+                fontsize=4.9, color="#5c3a12", weight="bold", ha="center",
+                arrowprops=dict(arrowstyle="->", lw=0.6, color="#5c3a12", shrinkA=1, shrinkB=0),
+                bbox=dict(fc="#fff8ee", ec="#b8864b", lw=0.45, pad=0.7), zorder=6)
+    p4.text(z1, 305, 825, "W1/W2 : 4×50 à ≈ 17° (de l'horiz.)\nY 280 → 328 ; pointe Z 885\nmarge 6,4mm sous M4 + colle PU (V3)", fontsize=5.2, ha="center", va="top")
+    z1.set_xlim(225, 380); z1.set_ylim(800, 960)
+    # Ensemble soudé définitif TQ1 + PL1/PL2
+    z2 = p4.fig.add_axes((0.43, 0.20, 0.28, 0.64)); z2.set_aspect("equal", adjustable="box"); z2.axis("off")
     z2.add_patch(Rectangle((0, 0), 40, 250, fc="#c5c5c5", ec="#000", lw=0.9))
-    z2.add_patch(Rectangle((-5, -1), 50, 40, fc="#8f8f8f", ec="#000", lw=0.9, zorder=1))   # portion cornière TQ1 soudée
+    z2.add_patch(Rectangle((-5, -1), 50, 40, fc="#8f8f8f", ec="#000", lw=0.9, zorder=1))
     for zv in (215, 240):
         z2.add_patch(Circle((20, zv), 2.3, fc="white", ec="#c0504d", lw=0.9))
     z2.plot([0, 40], [2, 2], color="#d62728", lw=2.0, zorder=4)
     z2.plot([0, 40], [39, 39], color="#d62728", lw=1.2, ls="--", zorder=4)
     z2.plot([-15, 55], [60, 60], color="#333", lw=0.7, ls="--")
-    p4.text(z2, 20, 266, "PL1 / PL2 (40×3, L 250)\nSOUDÉES SUR TQ1", fontsize=5.4, ha="center", va="bottom", color="#1a5e2a", weight="bold")
+    p4.text(z2, 20, 266, "PL1 / PL2 (40×3, L 250)\nSOUDÉES SUR TQ1\n(soudure définitive — pro)", fontsize=5.2, ha="center", va="bottom", color="#1a5e2a", weight="bold")
     p4.text(z2, 50, 20, "Cornière TQ1\n40×40×3 (soudée)\n0 débord X", fontsize=4.8, ha="left", va="center")
     p4.text(z2, 50, 50, "M8 (4×25)", fontsize=4.8, ha="left", va="center")
     p4.text(z2, 50, 227, "S1\n(Z 1955/1980)", fontsize=4.8, ha="left", va="center")
-    z2.set_xlim(-35, 130); z2.set_ylim(-15, 290)
-    # Caisse tiroir CT1–CT3 : vue face (haut droite) + coupe longitudinale Y–Z
+    z2.set_xlim(-35, 130); z2.set_ylim(-15, 305)
+    # Synthèse P5 / P11 / P4
+    b_sum = p4.fig.add_axes((0.74, 0.24, 0.23, 0.56)); b_sum.set_xlim(0, 1); b_sum.set_ylim(0, 1); b_sum.axis("off")
+    b_sum.add_patch(Rectangle((0, 0), 1, 1, fc="#f6f7f9", ec="#555", lw=0.7))
+    p4.sec(b_sum, 0.06, 0.91, "Décisions validées", fs=7.2)
+    notes_s = [
+        ("P5 — Butée", "Baguette chêne 12×15mm arrondie (R 2–3), collée Y 300 (X 450–600, Z 900)."),
+        ("P5 — Finition", "Vitrificateur escalier mat antidérapant R10 (2–3 couches, ~0,5 L) + chanfrein R 2mm."),
+        ("P11 — Soudure", "PL1/PL2 soudées sur TQ1 (soudeur pro : aucun boulonnage prévu)."),
+        ("P4 — Capots", "À décider une fois le chantier terminé (accès vis S1 Z 1955/1980 libre)."),
+        ("P6/P7 — Tiroirs", "Fiche complète et vue éclatée 5 faces en page suivante (B:4.4 p.2)."),
+    ]
+    yy = 0.78
+    for tit, txt in notes_s:
+        p4.text(b_sum, 0.06, yy, tit, fontsize=6.0, weight="bold", color="#1d2d44", va="top")
+        p4.text(b_sum, 0.06, yy - 0.055, "\n".join(lib.textwrap.wrap(txt, 33)), fontsize=5.35, color="#333", va="top", linespacing=1.28)
+        yy -= 0.165
+    p4.note("INFO", "PL1/PL2 soudées définitivement sur TQ1 (B:4.5 ; soudeur pro). W1/W2 : biais 17° + PU retenu (P11-5b). FM3 45 mm + EQ1–EQ4 retenu (P11-5c). Voir page 2/2 pour l'éclaté complet des tiroirs CT1–CT3.")
+
+    # ---- Page 2/2 : Fiche tiroir complète — Vue éclatée 5 faces (P6 Option B + P7 Option A)
+    p42 = Page("Atelier B:4.4 (2/2) : Fiche tiroir complète — vue éclatée CT1–CT3", "B:4.4", n + 1,
+               sub="Caisses 5 faces CP 12 (11,3) + fond CP 5 (P6 Option B), éclisses Ecl1–Ecl3 (P7 Option A) et coulisses 500mm 45kg")
     _ct = M.PIECES["CT1"].box; _open = M.PIECES["CM3"].box[0] - M.PIECES["J5"].box[1]
     _cw = _ct[1] - _ct[0]; _gl = _ct[0] - M.PIECES["J5"].box[1]; _gr = M.PIECES["CM3"].box[0] - _ct[1]
-    z3 = p4.fig.add_axes((0.67, 0.50, 0.295, 0.36)); z3.set_aspect("equal", adjustable="box"); z3.axis("off")
+    _f = lambda v: f"{v:g}".replace(".", ",")
+
+    # Gauche : Vue éclatée axonométrique des 5 faces + façade T + coulisses + éclisses Ecl
+    ae = p42.fig.add_axes((0.04, 0.16, 0.56, 0.72)); ae.set_aspect("equal", adjustable="box"); ae.axis("off")
+    def _pr(x, y, z):
+        # projection axonometrique lisible (X vers droite-bas, Y profondeur vers droite-haut, Z vertical)
+        return (x * 0.88 + y * 0.52, z * 0.92 + y * 0.28 - x * 0.22)
+    def _box3(ax_, x0, y0, z0, dx, dy, dz, fc, ec="#222", lw=0.75, alpha=0.95, zorder=2):
+        # Faces visibles : avant (y=y0), droite (x=x0+dx), dessus (z=z0+dz)
+        pts = lambda L: [_pr(*q) for q in L]
+        ax_.add_patch(Polygon(pts([(x0, y0, z0), (x0 + dx, y0, z0), (x0 + dx, y0, z0 + dz), (x0, y0, z0 + dz)]), fc=fc, ec=ec, lw=lw, alpha=alpha, zorder=zorder))
+        ax_.add_patch(Polygon(pts([(x0 + dx, y0, z0), (x0 + dx, y0 + dy, z0), (x0 + dx, y0 + dy, z0 + dz), (x0 + dx, y0, z0 + dz)]), fc=iso.shade(fc, 0.82), ec=ec, lw=lw, alpha=alpha, zorder=zorder))
+        ax_.add_patch(Polygon(pts([(x0, y0, z0 + dz), (x0 + dx, y0, z0 + dz), (x0 + dx, y0 + dy, z0 + dz), (x0, y0 + dy, z0 + dz)]), fc=iso.shade(fc, 1.0), ec=ec, lw=lw, alpha=alpha, zorder=zorder))
+
+    # Pièces éclatées (coordonnées locales mm, décalages lisibles)
+    _w, _d, _h, _e, _ef = 362.7, 500.0, 175.0, 11.3, 15.0
+    _wi = _w - 2 * _e   # 340.1
+    # Fond CP marine 5 (décalé bas)
+    _box3(ae, 0, 0, -110, _w, _d, 5, "#cfa968", zorder=1.5)
+    # Arrière CP 12 (décalé arrière)
+    _box3(ae, _e, _d + 115, 0, _wi, _e, _h, "#d8c39b", zorder=2.0)
+    # Flanc gauche CP 12 (décalé gauche)
+    _box3(ae, -115, 0, 0, _e, _d, _h, "#dfc596", zorder=2.5)
+    # Éclisse Ecl (500×60×11,3) côté penderie sur J5/J6/J7 (encore plus à gauche)
+    _box3(ae, -285, 0, 57.5, 11.3, _d, 60, "#8fa8c2", ec="#1d3557", zorder=2.2)
+    # Coulisse gauche (entre flanc et éclisse)
+    _box3(ae, -195, 0, 62, 12.7, _d, 45, "#a0a6ad", ec="#333", zorder=2.4)
+    # Avant plein CP 12 (340,1 × 170) — Option B P6
+    _box3(ae, _e, -95, 5, _wi, _e, _h - 5, "#e6d1a8", ec="#1f4fd8", lw=0.95, zorder=3.5)
+    # Flanc droit CP 12 (décalé droite)
+    _box3(ae, _w + 100, 0, 0, _e, _d, _h, "#dfc596", zorder=3.0)
+    # Coulisse droite
+    _box3(ae, _w + 190, 0, 62, 12.7, _d, 45, "#a0a6ad", ec="#333", zorder=3.2)
+    # Façade décorative T1–T3 (CP peuplier 15, décalée avant)
+    _box3(ae, -11, -210, -10, 384.7, _ef, 215, "#e9d1a3", ec="#111", lw=0.95, zorder=4.2)
+
+    # Traits de rappel d'assemblage (pointillés)
+    for (p0, p1, col_) in (
+        ((_e, -195, 65), (_e, -95, 65), "#1f4fd8"),
+        ((_w - _e, -195, 65), (_w - _e, -95, 65), "#1f4fd8"),
+        ((_e, -84, 65), (-104, 15, 65), "#555"),
+        ((_w - _e, -84, 65), (_w + 100, 15, 65), "#555"),
+        ((_w / 2, _d, 80), (_w / 2, _d + 115, 80), "#555"),
+        ((_w / 2, _d / 2, -105), (_w / 2, _d / 2, 0), "#c0504d"),
+        ((-274, 250, 87.5), (-195, 250, 87.5), "#1d3557"),
+        ((-182, 250, 87.5), (-115, 250, 87.5), "#444"),
+        ((_w + 111, 250, 87.5), (_w + 190, 250, 87.5), "#444"),
+    ):
+        a0, a1 = _pr(*p0), _pr(*p1)
+        ae.plot([a0[0], a1[0]], [a0[1], a1[1]], color=col_, lw=0.6, ls="--", zorder=1.2)
+
+    # Étiquettes de l'éclaté
+    lbls_e = [
+        ("Façade T1–T3 (CP 15)\n384,7 × 215 (T3: 185)", _pr(180, -205, 210), (-150, -320), "#111"),
+        ("Avant plein CP 12 (P6)\n340,1 × 170 (T3: 140)\n4× 3,5×20 → façade", _pr(180, -90, 180), (-20, -260), "#1f4fd8"),
+        ("Fond CP marine 5\n500 × 362,7 (6× 3,5×20)", _pr(220, 260, -105), (410, -255), "#8c5a2b"),
+        ("Arrière CP 12\n340,1 × 175 (T3: 145)", _pr(180, 620, 180), (470, 385), "#333"),
+        ("Flanc gauche CP 12\n500 × 175 (T3: 145)", _pr(-110, 380, 180), (-150, 330), "#333"),
+        ("Flanc droit CP 12\n+ 4× 3,5×25 / bout", _pr(470, 320, 180), (620, 120), "#333"),
+        ("Coulisses 500mm 45kg\nép. 12,7 · H 45 · vis 3,5×10", _pr(560, 260, 85), (640, -110), "#444"),
+        ("Éclisses Ecl1–Ecl3 (P7)\n500×60 CP 12 sur J5/J6/J7\nD3 + 4× 3,5×20 penderie", _pr(-280, 300, 120), (-390, 130), "#1d3557"),
+    ]
+    for txt, xy, xytext, col_ in lbls_e:
+        ae.annotate(txt, xy=xy, xytext=xytext, fontsize=4.85, color=col_, weight="bold", ha="center", va="center",
+                    arrowprops=dict(arrowstyle="->", lw=0.6, color=col_, shrinkA=2, shrinkB=0),
+                    bbox=dict(fc="white", ec=col_, lw=0.4, pad=0.9), zorder=8)
+    p42.text(ae, 0.5, 1.01, "Vue éclatée axonométrique — caisse 5 faces CT1–CT3 + coulisses + éclisses Ecl1–Ecl3", transform=ae.transAxes, ha="center", fontsize=6.9, weight="bold")
+    ae.set_xlim(-550, 800); ae.set_ylim(-390, 460)
+
+    # Droite haut : vue de face (jeux 13,0/13,0 + éclisse côté penderie)
+    z3 = p42.fig.add_axes((0.635, 0.62, 0.33, 0.25)); z3.set_aspect("equal", adjustable="box"); z3.axis("off")
+    z3.add_patch(Rectangle((-11.3, 0), 11.3, 180, fc="#8fa8c2", ec="#1d3557", lw=0.8))           # Ecl côté penderie
     z3.add_patch(Rectangle((0, 0), _open, 180, fc="#fafafa", ec="#666", lw=0.7, ls="--"))
     z3.add_patch(Rectangle((_gl, 5), _cw, 170, fc="#e6e6e6", ec="#000", lw=0.9))
     z3.add_patch(Rectangle((_gl, 0), _cw, 5, fc="#cfa968", ec="#000", lw=0.6))
-    z3.add_patch(Rectangle((0, 35), 12.7, 45, fc="#bbb", ec="#333", lw=0.5))
-    z3.add_patch(Rectangle((_open - 12.7, 35), 12.7, 45, fc="#bbb", ec="#333", lw=0.5))
-    p4.text(z3, _open / 2, 193, f"Tiroir face : J5 → CM3 = {_open:g}mm", fontsize=5.4, ha="center", va="bottom", weight="bold")
-    _f = lambda v: f"{v:g}".replace(".", ",")
-    p4.text(z3, _open / 2, 95, f"Caisse {_f(_cw)}mm · Jeu {_f(_gl)}/{_f(_gr)}mm\ncoulisse 45kg ép. 12,7mm", fontsize=4.9, ha="center", va="center")
-    z3.set_xlim(-25, 415); z3.set_ylim(-20, 225)
-    # Coupe longitudinale Y–Z d'un tiroir (§8.4 : caisse, coulisse, façade, fond + façade fixés)
-    z4 = p4.fig.add_axes((0.67, 0.16, 0.295, 0.31)); z4.set_aspect("equal", adjustable="box"); z4.axis("off")
-    z4.add_patch(Rectangle((0, 5), 500, 170, fc="#efefef", ec="#222", lw=0.8))           # flanc CP 10 (L 500)
-    z4.add_patch(Rectangle((0, 5), 10, 170, fc="#d2d2d2", ec="#222", lw=0.7))             # arrière CP 10
-    z4.add_patch(Rectangle((0, 0), 500, 5, fc="#cfa968", ec="#000", lw=0.8))              # fond CP marine 5 (dessous)
+    z3.add_patch(Rectangle((0, 62), 12.7, 45, fc="#bbb", ec="#333", lw=0.5))
+    z3.add_patch(Rectangle((_open - 12.7, 62), 12.7, 45, fc="#bbb", ec="#333", lw=0.5))
+    p42.text(z3, _open / 2, 193, f"Face : J5 → CM3 = {_open:g}mm (éclisse 11,3 à gauche)", fontsize=5.2, ha="center", va="bottom", weight="bold")
+    p42.text(z3, _open / 2, 95, f"Caisse {_f(_cw)}mm · Jeu {_f(_gl)}/{_f(_gr)}mm\ncoulisse 45kg ép. 12,7mm", fontsize=4.8, ha="center", va="center")
+    z3.set_xlim(-40, 415); z3.set_ylim(-15, 222)
+
+    # Droite milieu : Coupe Y–Z tiroir (avec avant plein CP 12 + vis 3,5×20)
+    z4 = p42.fig.add_axes((0.635, 0.36, 0.33, 0.24)); z4.set_aspect("equal", adjustable="box"); z4.axis("off")
+    z4.add_patch(Rectangle((0, 5), 500, 170, fc="#efefef", ec="#222", lw=0.8))           # flanc CP 12 (11,3)
+    z4.add_patch(Rectangle((0, 5), 11.3, 170, fc="#d2d2d2", ec="#222", lw=0.7))           # arrière CP 12
+    z4.add_patch(Rectangle((488.7, 5), 11.3, 170, fc="#e6d1a8", ec="#1f4fd8", lw=0.85))   # avant plein CP 12 (P6)
+    z4.add_patch(Rectangle((0, 0), 500, 5, fc="#cfa968", ec="#000", lw=0.8))              # fond CP marine 5
     z4.add_patch(Rectangle((500, -10), 15, 200, fc="#dfc596", ec="#000", lw=0.9))         # façade T1–T3 (CP 15)
-    z4.add_patch(Rectangle((0, 42), 500, 45, fc="#bbb", ec="#333", lw=0.5, alpha=0.8))    # coulisse 500mm 45kg
+    z4.add_patch(Rectangle((0, 62), 500, 45, fc="#bbb", ec="#333", lw=0.5, alpha=0.8))    # coulisse 500mm 45kg
     for xv in (60, 250, 440):
-        z4.plot([xv, xv], [-2, 18], color="#c0504d", lw=1.2, zorder=5)                    # vis fond 3,5×20 par dessous
+        z4.plot([xv, xv], [-2, 18], color="#c0504d", lw=1.2, zorder=5)                    # vis fond 3,5×20
     for zv in (55, 130):
-        z4.plot([490, 511], [zv, zv], color="#1f4fd8", lw=1.2, zorder=5)                  # vis façade 3,5×25 intérieur
-    p4.text(z4, 250, 196, "Coupe Y–Z tiroir", fontsize=5.3, ha="center", va="bottom", weight="bold")
-    p4.text(z4, 250, 125, "Coulisse 500mm 45kg\n(vis 3,5×10 sur CM3 CP 10 !)", fontsize=4.6, ha="center", va="center")
-    p4.text(z4, 240, -18, "Fond CP 5 : 6× 3,5×20 dessous + D3", fontsize=4.6, ha="center", va="top", color="#c0504d", weight="bold")
-    p4.text(z4, 486, 155, "Façade T1–T3\n4× 3,5×25 int.", fontsize=4.5, ha="right", va="center", color="#1f4fd8", weight="bold")
-    z4.set_xlim(-25, 540); z4.set_ylim(-55, 225)
-    p4.note("INFO", f"PL1/PL2 soudées sur TQ1 (B:4.5 ; repli boulonné + test). W1/W2 : biais 17° + PU (repli tourillons/dominos + PU).\nTiroirs (,) : caisses {_f(_cw)}mm (arrière {_f(_cw - 20)}mm, fond 500×{_f(_cw)}mm vissé dessous 3,5×20, façade 3,5×25 intérieur), jeu {_f(_gl)}/{_f(_gr)}mm.")
-    return [p4]
+        z4.plot([488.7, 508.7], [zv, zv], color="#1f4fd8", lw=1.3, zorder=5)              # vis façade 3,5×20 (prise 8,7)
+    p42.text(z4, 250, 198, "Coupe Y–Z tiroir", fontsize=5.3, ha="center", va="bottom", weight="bold")
+    p42.text(z4, 240, 128, "Coulisse 500mm 45kg (vis 3,5×10)", fontsize=4.5, ha="center", va="center")
+    p42.text(z4, 240, -18, "Fond CP 5 : 6× 3,5×20 dessous + D3", fontsize=4.5, ha="center", va="top", color="#c0504d", weight="bold")
+    p42.text(z4, 480, 155, "Avant plein\n4× 3,5×20\n(prise 8,7)", fontsize=4.3, ha="right", va="center", color="#1f4fd8", weight="bold")
+    z4.set_xlim(-25, 540); z4.set_ylim(-50, 228)
+
+    # Droite bas : Tableau récapitulatif CT1/CT2/CT3 + séquence P7
+    tb = p42.fig.add_axes((0.625, 0.13, 0.345, 0.21)); tb.set_xlim(0, 1); tb.set_ylim(0, 1); tb.axis("off")
+    tb.add_patch(Rectangle((0, 0), 1, 1, fc="#f6f7f9", ec="#555", lw=0.6))
+    p42.sec(tb, 0.03, 0.90, "Dimensions & séquence (P6/P7)", fs=6.5)
+    trows = [
+        ("CT1/CT2 (Z 40–215 / 258–433)", "fl. 500×175 · arr. 340,1×175 · av. 340,1×170 · fd 500×362,7"),
+        ("CT3 (Z 476–621, jeu Tv1 = 6mm)", "fl. 500×145 · arr. 340,1×145 · av. 340,1×140 · fd 500×362,7"),
+        ("Éclisses Ecl1–Ecl3 (Option A)", "3× CP 12 500×60 côté penderie sur J5/J6/J7 (D3 + 4× 3,5×20)"),
+        ("Visserie / tiroir (colle D3)", "fl.-arr./av. 8× 3,5×25 · fd 6× 3,5×20 · faç. 4× 3,5×20 · coul. 12× 3,5×10"),
+        ("Séquence (P7)", "2.2 caisses+éclisses → 6.1 J5/J6/J7 + pose coulisses sur place → 11.1"),
+    ]
+    yy = 0.80
+    for k_, v_ in trows:
+        p42.text(tb, 0.03, yy, k_, fontsize=4.7, weight="bold", color="#1d2d44", va="top")
+        p42.text(tb, 0.03, yy - 0.062, v_, fontsize=4.45, color="#333", va="top")
+        yy -= 0.148
+    p42.note("INFO", "Façades T1–T3 (CP 15) vissées 3,5×20 depuis l'intérieur de l'avant plein CP 12 (11,3 mm) : prise nette 8,7 mm, zéro débouchage. Pose des coulisses sur place APRÈS 6.1 (ponts sur joints J7/J6/J5).")
+    return [p4, p42]
 
 @chap("B:4.5", "Atelier : cornière TQ1, PL1/PL2 et E5")
 def c45b(n):
@@ -1602,8 +1819,8 @@ def c45b(n):
     m8 = M.PIECES["M8"].box; tq1 = M.PIECES["TQ1"].box; pl1 = M.PIECES["PL1"].box; pl2 = M.PIECES["PL2"].box
     e5 = M.PIECES["E5"].box; ta5 = M.PIECES["Ta5"].box; ta6 = M.PIECES["Ta6"].box
     s1z0, s1z1 = M.MEZZANINE["S1_z"]; pz0, pz1 = M.MEZZANINE["plancher_z"]
-    gap_tq = tq1[4] - e5[5]   # 1739 - 1566 = 173 mm
-    gap_m8 = m8[4] - e5[5]    # 1779 - 1566 = 213 mm
+    gap_tq = tq1[4] - e5[5]   # 1739 - 1565.3 = 173.7 mm
+    gap_m8 = m8[4] - e5[5]    # 1779 - 1565.3 = 213.7 mm
 
     # Gauche : vraie vue NORD (depuis la cuisine, axe horizontal -X : mur X=0 à droite)
     an = p5.fig.add_axes((0.06, 0.16, 0.50, 0.70)); an.set_aspect("equal", adjustable="box")
@@ -1612,10 +1829,10 @@ def c45b(n):
     # Mezzanine + S1 (derrière/au-dessus)
     an.add_patch(Rectangle((-490, pz0), 490, pz1 - pz0, fc="#d6d6d6", ec="#555", lw=0.6, hatch="\\\\", zorder=1.0))
     an.add_patch(Rectangle((-490, s1z0), 490, s1z1 - s1z0, fc="#c2c2c2", ec="#444", lw=0.7, zorder=1.5))
-    # J10h (joue murale haute X 0–5, CP marine 5) et CM8 (au fond, X 5–435, 430mm, CP marine 5)
+    # J10h (joue murale haute X 0–5, CP marine 5) et CM8 (au fond, X 5–435, 430mm, CP 12 [11,3])
     j10h = M.PIECES["J10h"].box
     an.add_patch(Rectangle((-j10h[1], j10h[4]), j10h[1] - j10h[0], j10h[5] - j10h[4], fc="#dfc596", ec="#222", lw=0.8, zorder=2.8))
-    an.add_patch(Rectangle((-435, 1564), 430, 215, fc="#f2f2f2", ec="#999", lw=0.5, ls=":", zorder=1.2))
+    an.add_patch(Rectangle((-435, 1565.3), 430, 213.7, fc="#f2f2f2", ec="#999", lw=0.5, ls=":", zorder=1.2))
     # Ta5 / Ta6 et étagère du haut E5
     an.add_patch(Rectangle((-ta6[1], ta6[4]), ta6[1] - ta6[0], ta6[5] - ta6[4], fc="#cfa968", ec="#333", lw=0.6, zorder=2.5))
     an.add_patch(Rectangle((-ta5[1], ta5[4]), ta5[1] - ta5[0], ta5[5] - ta5[4], fc="#cfa968", ec="#333", lw=0.6, zorder=2.5))
@@ -1644,18 +1861,18 @@ def c45b(n):
     p5.text(an, -235, 1789.5, "M8 (bouleau 21)", fontsize=5.3, ha="center", va="center", weight="bold",
             bbox=dict(fc="#e9d1a3", ec="none", pad=0.5), zorder=5.2)
     p5.text(an, -225, 1759, "TQ1 : cornière acier 40×40×3", fontsize=5.5, ha="center", va="center", color="white", weight="bold", zorder=5)
-    p5.text(an, -220, 1559, "E5 (étagère haut, CP 10 — 430mm)", fontsize=5.1, ha="center", va="center", zorder=5)
+    p5.text(an, -220, 1559, "E5 (étagère haut, CP 12 [11,3] — 430mm)", fontsize=5.1, ha="center", va="center", zorder=5)
     p5.text(an, -225, 1975, "S1 (nez mezz.)", fontsize=5.8, ha="center", va="center", weight="bold", zorder=5)
-    p5.text(an, -220, 1650, "CM8 (CP marine 5)\n430mm, fond", fontsize=4.9, ha="center", va="center", color="#666", zorder=2)
+    p5.text(an, -220, 1650, "CM8 (CP 12 [11,3])\n430mm, fond", fontsize=4.9, ha="center", va="center", color="#666", zorder=2)
     p5.text(an, -2.5, 1650, "J10h", fontsize=4.4, ha="center", va="center", rotation=90, color="#222", weight="bold", zorder=3.6)
     p5.text(an, 17, 1660, "mur\nX=0", fontsize=5.0, ha="center", va="center", rotation=90, color="#444")
     # Cotes de dégagement libre au-dessus d'E5 (le point clé pour Henri !)
     dim(p5, an, (-458, e5[5]), (-458, tq1[4]), 0, f"{gap_tq:g} mm", fs=6.2, horiz=False)
     dim(p5, an, (-515, e5[5]), (-515, m8[4]), 0, f"{gap_m8:g} mm", fs=5.9, horiz=False)
     dim(p5, an, (-tq1[1], 1715), (-tq1[0], 1715), 0, "390", fs=5.3)
-    ticks(an, [-450, -415, -375, -280, -190, -100, -75, -35, 0], [1536, 1564, 1739, 1779, 1800, 1934, 1990, 2030],
+    ticks(an, [-450, -415, -375, -280, -190, -100, -75, -35, 0], [1536, 1565.3, 1739, 1779, 1800, 1934, 1990, 2030],
           "−X (mm) : mur à droite", "Z (mm)", xfmt=lambda v: f"{-v:g}")
-    lib.positions(an, [-450, -415, -375, -75, -35, 0], [1554, 1564, 1739, 1779, 1800, 1934, 1990, 2016], fx=lambda v: f"{-v:g}", tol=18, tolx=24)
+    lib.positions(an, [-450, -415, -375, -75, -35, 0], [1554, 1565.3, 1739, 1779, 1800, 1934, 1990, 2016], fx=lambda v: f"{-v:g}", tol=18, tolx=24)
     an.set_xlim(-555, 55); an.set_ylim(1460, 2080)
     p5.text(an, 0.5, 1.02, "vue NORD depuis la cuisine (X 0–450, mur à droite)", transform=an.transAxes, ha="center", fontsize=6.9, weight="bold")
     p5.triad(an, None, [(-1, 0, "X"), (0, 1, "Z")], 0, cote="gauche")
@@ -1682,19 +1899,19 @@ def c45b(n):
     ap.plot([-16.5, -16.5], [1774, 1796], color="#1f4fd8", lw=1.4, zorder=4.6)
     ap.plot([-16.5], [1774], marker="^", ms=3.2, color="#1f4fd8", zorder=4.6)
     # Étagère E5 en dessous
-    ap.add_patch(Rectangle((-120, 1554), 117, 12, fc="#dfc596", ec="#222", lw=0.9, zorder=3.0))
-    # Cotes verticales 40, 173 et 213
+    ap.add_patch(Rectangle((-120, 1554), 117, 11.3, fc="#dfc596", ec="#222", lw=0.9, zorder=3.0))
+    # Cotes verticales 40, 173,7 et 213,7
     dim(p5, ap, (-56, 1739), (-56, 1779), 0, "40", fs=5.2, horiz=False)
-    dim(p5, ap, (-86, 1566), (-86, 1739), 0, f"{gap_tq:g}", fs=5.8, horiz=False)
-    dim(p5, ap, (-110, 1566), (-110, 1779), 0, f"{gap_m8:g}", fs=5.4, horiz=False)
+    dim(p5, ap, (-86, 1565.3), (-86, 1739), 0, f"{gap_tq:g}", fs=5.8, horiz=False)
+    dim(p5, ap, (-110, 1565.3), (-110, 1779), 0, f"{gap_m8:g}", fs=5.4, horiz=False)
     p5.text(ap, -60, 1812, "M8 (21)", fontsize=5.2, ha="center", va="bottom", weight="bold")
     p5.text(ap, -25, 1720, "TQ1\nL 40×40×3", fontsize=4.8, ha="center", va="top", color="#333", weight="bold")
     p5.text(ap, -22, 1890, "PL1/PL2\n(3mm)", fontsize=4.9, ha="right", va="center", weight="bold")
     p5.text(ap, 18, 1975, "S1", fontsize=5.0, ha="center", va="center", weight="bold")
-    p5.text(ap, -60, 1538, "E5 (12)", fontsize=5.2, ha="center", va="top", weight="bold")
+    p5.text(ap, -60, 1538, "E5 (11,3)", fontsize=5.2, ha="center", va="top", weight="bold")
     ap.set_xlim(-132, 72); ap.set_ylim(1460, 2080)
     ap.set_xticks([-43, 0, 35]); ap.set_xticklabels(["43", "0", "−35"], fontsize=5.0)
-    ap.set_yticks([1554, 1566, 1739, 1779, 1800, 1934, 2016]); ap.tick_params(axis="y", labelsize=5.0)
+    ap.set_yticks([1554, 1565.3, 1739, 1779, 1800, 1934, 2016]); ap.tick_params(axis="y", labelsize=5.0)
     ap.set_xlabel("Y' (mm) : escalier ← | → cuisine", fontsize=5.5)
     p5.text(ap, 0.5, 1.02, "coupe de profil EST (L réel)", transform=ap.transAxes, ha="center", fontsize=6.7, weight="bold")
 
@@ -1710,7 +1927,7 @@ def c45b(n):
     yy = 0.89
     for k_, v_ in kvs:
         p5.kv(tp5, 0, yy, k_, v_, xv=0.44, fs=5.8, fil=0.025); yy -= 0.068
-    p5.note("INFO", f"Hauteur libre sur E5 (X 5–435) : {gap_tq:g}mm sous TQ1 et {gap_m8:g}mm sous M8. Soudure PL1/PL2 alignée (repli : platines boulonnées + test charge M8 obligatoire) ; capotage obligatoire Z 1800–1990 (V5).")
+    p5.note("INFO", f"Hauteur libre sur E5 (X 5–435) : {gap_tq:g}mm sous TQ1 et {gap_m8:g}mm sous M8. Soudure PL1/PL2 définitive sur TQ1 (soudeur pro) ; P4 capots Z 1800–1990 différé après chantier (V5).")
     return [p5]
 
 @chap("B:4.6", "Atelier : joue murale J10b et J10+J10h")
@@ -1751,7 +1968,7 @@ def c46b(n):
         tb = M.PIECES[tk].box
         a.add_patch(Rectangle((-tb[3], tb[4]), tb[3] - tb[2], tb[5] - tb[4], fc="#c9a15d", ec="#222", lw=0.75, zorder=3.0))
         a.plot([-250, -6], [ez0, ez0], color="#444", lw=0.6, ls=":", zorder=2.8)
-        a.plot([-250, -6], [ez0 + 12, ez0 + 12], color="#444", lw=0.6, ls=":", zorder=2.8)
+        a.plot([-250, -6], [ez0 + 11.3, ez0 + 11.3], color="#444", lw=0.6, ls=":", zorder=2.8)
         p6.text(a, -(tb[2] + tb[3]) / 2, (tb[4] + tb[5]) / 2, lbl, fontsize=4.5, ha="center", va="center", weight="bold", color="#111", zorder=4.0)
     p6.text(a, -128, 1220, "J10\n(244 × 509)\nCP 5mm", fontsize=5.8, ha="center", va="center", weight="bold", zorder=3.5)
     p6.text(a, -97, 1666.5, "J10h\n(181,5 × 225)", fontsize=5.3, ha="center", va="center", weight="bold", zorder=3.5)
@@ -1799,27 +2016,27 @@ def c31c(n):
     _n5y0, _n5y1 = M.FENETRE_N5["y"]; _n5z0, _n5z1 = M.FENETRE_N5["z"]
     _n5lbl = f"Y {_n5y0:g}–{_n5y1:g} × Z {_n5z0:g}–{_n5z1:g}mm".replace(".", ",")
     steps = [
-        ("0.1", "JALON PRÉ-DÉBIT BLOQUANT (avant 1.1) : décisions ouvertes closes, modèle corrigé et calepinage validé ; lever les points D:1.1 (crédence KC6, finition PT V22, languette évier, robinet, charnières PEv 28mm, siphon + poubelle), inventorier les chutes CP marine 5, vérifier l'approvisionnement et les cotes réelles (CP okoumé 18mm V23, coulisses 500mm 45kg V25 AVANT débit tiroirs). Construire un gabarit 3 marches avant débit du bouleau (escalier raide : montée 225 / giron 187,5–200mm). Prévoir éclairage, détecteur fumée, ventilation, zone de stockage et accès maintenance frigo.", "Panneaux CP, barres sapin 2400mm, pied à coulisse, fiches quincaillerie, gabarit 3 marches", "B:2.1–B:2.3 · D:1.1, D:2.1 V22, V23, V25"),
-        ("1.1", f"Atelier — débit CP 15 / CP 10 / CP bouleau 21 et étiquetage (ID + sens haut/nord) : J3, J5, J6 unique en gradins (zones J7, J8, J9 + fenêtre N5 {_n5lbl}, 4 angles Ø10mm), CL2 (+ 2 fenêtres 360mm + entaille FM2), PS, PSb, CM2, CM3, CM7, E1, E2, E7, E8, M1–M8 (M5 entaille 15×199,5mm ; M8, E3–E5 pente 7,68° + encoches), PP, T1–T3, PEv ; + lot finitions cuisine (BTv, FAP2, PlEv réservés pour phase 12). RAPPEL : valider les coulisses achetées en 0.1 juste avant le débit des flancs et fonds de tiroirs.", "Scie circulaire + rail, scie sauteuse, foret Ø10mm, crayon", "B:1.1, B:3.1, B:4.1–B:4.3 · V7, V25"),
-        ("1.2", "Atelier — débit CP marine 5mm (lot 23 pcs en stock) : J10b (244×75), J10 et J10h (brut 244×734 puis coupe 62,5×225), CI1–CI4, FN4 (190×197mm), FN5 (Y 375–552,5), doublages CM1, CM4, CM6, CM8 (×2 contrecollés D3 = 10mm : encollage plein, pressage à plat sous charge répartie jusqu'à prise pour éviter tout tuilage), fonds CT1–CT3 (500×364mm) ; + lot finitions cuisine (JEv, FTk, Plth pour phase 12).", "Scie + rail, colle D3, serre-joints et charge répartie (contrecollage CM)", "B:3.1, B:4.6"),
-        ("1.3", "Atelier — débit sapin en 3 sections & acier : 27×45 (LM, L1–L5, L7, FM3, Tm6, Tv1–Tv6, AP1–AP4), 27×70 (FM1, FM2), 18×18 (Ta1–Ta28 dont Ta23 refendu −3mm). Couper TQ1 (40×40×3, 390mm X / 393,5mm réel, barre > 400mm) et PL1, PL2 (40×3, barre ≥ 600mm) ; percer Ø4,5mm, aligner, souder (repli boulonné + test), meuler et peindre antirouille.", "3 sections sapin 2400mm, TQ1, PL1, PL2, EQ-L7, poste à souder, forets Ø4,5mm", "B:2.2, B:3.2, B:4.4, B:4.5"),
-        ("1.4", "Atelier — plan de travail PT et avancée PTa (1 pièce en L, 600×1220mm) : découpe bac (426×413mm), rainure en U paillasse, perçage robinet Ø35mm (X 75, Y −661,5). Imprégner à cœur TOUS les chants sensibles et appliquer la finition étanche (V19, V22) ; laisser sécher hors poussière.", "PT, PTa, défonceuse, scie cloche Ø35mm, finition V22", "A:4.3, B:2.5 · D:2.1 V19, V22"),
-        ("2.1", "Atelier — taquets & perçages À PLAT (0 vis dans chant 5/10mm) : coller D3 + visser par l'arrière 3,5×20 Ta17, Ta18, Ta6 sur J10 (B:4.6). Fixer à plat 4×30 sur J5/J6 Ta7, Ta8a, Ta8b, Ta12 ; visser 3,5×25 sur CM1 (Ta19a, Ta19b), CM2 (Ta9a, Ta9b, Ta20a, Ta20b), CM3 (Ta10a, Ta10b, Ta21), CM4 (Ta22a, Ta22b), CM6 (Ta23 refendu 15×18), CM7 (Ta11, Ta24) et CM8 (Ta25). Pré-percer A-GC2 (J5/Tv3), les 2 cuvettes Ø35mm sur PEv (K = 5mm, Z 190/760) et tracer 3 paumelles PP.", "J5, J6, J10, PP, CM1–CM4, CM6–CM8, PEv, Forstner Ø35mm, foret Ø6,5mm, D3, vis", "A:4.5, B:4.4, B:4.6, C:1.7, C:2.1, C:2.2"),
-        ("2.2", "Atelier — coulisses & caisses À PLAT (vérifier les coulisses achetées en 0.1 avant débit) : tracer et visser à plat les 3 paires de coulisses à billes 500mm 45kg (ép. 12,7mm) sur J5 et CM3 (ATTENTION CM3 = CP 10mm : vis ≤ 10mm côté N2/N3). Assembler à sec d'abord (diagonales égales) puis coller les caisses CT1, CT2, CT3 (largeur 364mm, arrière 344mm, jeu 13,0/13,0mm) et vérifier le glissement.", "J5, CM3, CT1, CT2, CT3, 3 paires coulisses 45kg, vis 3,5×10mm, colle D3", "A:3.1, B:4.4 · V25"),
-        ("2.3", "Atelier — ponçage, finition escalier & kits sécurité : poncer (180–240), chanfrein R 2mm sur nez de marche, MASQUER TOUTES LES ZONES DE COLLAGE au ruban de peintre avant toute finition, préparer vitrificateur antidérapant R10 (ou 8 bandes 25×400mm) sur M1–M8, les 2 capots U amovibles PL1/PL2 (Z 1800–1990, V5) et l'arête M4–PTa (150mm). Stocker à l'abri FRIGO, évier, robinet et lot finitions cuisine (BTv, FAP2, JEv, FTk, PlEv, Plth) jusqu'à phase 12.", "Ruban de masquage, abrasif 180–240, vitrificateur R10 / bandes, capots PL1/PL2, arête M4–PTa, bâche", "B:2.3"),
+        ("0.1", "JALON PRÉ-DÉBIT BLOQUANT (avant 1.1) : décisions ouvertes closes, modèle corrigé et calepinage validé ; lever les points D:1.1 (crédence KC6, finition PT V22, languette évier, robinet, charnières PEv 28mm, siphon + poubelle), mesurer les cotes réelles à réception (CP okoumé 18mm V23, coulisses 500mm 45kg V25 AVANT débit tiroirs). Construire un gabarit 3 marches avant débit du bouleau (escalier raide : montée 225 / giron 187,5–200mm). Prévoir éclairage, détecteur fumée, ventilation, zone de stockage et accès maintenance frigo.", "Panneaux CP (trio + stock CP 5 & 12), barres sapin 2400mm, pied à coulisse, fiches quincaillerie, gabarit 3 marches", "B:2.1–B:2.3 · D:1.1, D:2.1 V22, V23, V25"),
+        ("1.1", f"Atelier — débit CP 15 / CP 12 (11,3mm en stock, 3/8 plaques) / CP bouleau 21 et étiquetage (ID + sens haut/nord) : J3, J5, J6 unique en gradins (zones J7, J8, J9 + fenêtre N5 {_n5lbl}, 4 angles Ø10mm), CL2 (+ 2 fenêtres 360mm + entaille FM2), PS, PSb, CM1–CM4, CM6–CM8, E1–E5, E7, E8, M1–M8 (M5 entaille 15×199,5mm ; M8, E3–E5 pente 7,68° + encoches), PP, T1–T3, flancs/arrières/avants pleins CT1–CT3 (500 / 340,1×170–140mm, P6) et éclisses Ecl1, Ecl2, Ecl3 (500×60mm, P7) ; + lot finitions cuisine (BTv, FAP2, PlEv réservés pour phase 12). RAPPEL : valider les coulisses achetées en 0.1 juste avant le débit des tiroirs.", "Scie circulaire + rail, scie sauteuse, foret Ø10mm, crayon", "B:1.1, B:3.1, B:4.1–B:4.4 · V7, V25"),
+        ("1.2", "Atelier — débit CP marine 5mm (stock perso, 2/4 plaques, 15 pcs — zéro contrecollage CM) : J10b (244×75), J10 et J10h (brut 244×734 puis coupe 62,5×225), CI1–CI4, FN4 (188,7×195,7mm), FN5 (Y 375–551,2), fonds CT1–CT3 (500×362,7mm) ; + lot finitions cuisine (JEv, FTk, Plth pour phase 12). Chutes intactes en réserve (2504×458 + 590×550).", "Scie + rail, scie sauteuse, crayon, étiquettes", "B:3.1, B:4.6"),
+        ("1.3", "Atelier — débit sapin en 4 sections & acier : 27×45 (LM, L1–L6, L7, FM3, Tm6, Tv1–Tv6, AP1–AP4), 27×70 (FM2), 27×95 recoupé H 89mm (FM1, P8 Option A), 18×18 (Ta1–Ta28 dont Ta23 refendu −3mm). Couper TQ1 (40×40×3, 390mm X / 393,5mm réel, barre > 400mm) et PL1, PL2 (40×3, barre ≥ 600mm) ; aligner, souder définitivement (soudeur pro, 0 boulonnage), meuler et peindre antirouille.", "4 sections sapin 2400mm, TQ1, PL1, PL2, EQ-L7, poste à souder", "B:2.2, B:3.2, B:4.4, B:4.5"),
+        ("1.4", "Atelier — plan de travail PT et avancée PTa (1 pièce en L, 600×1220mm) : découpe bac (426×413mm), rainure en U paillasse, perçage robinet Ø35mm (X 75, Y −661,5). Imprégner à cœur TOUS les chants sensibles et appliquer la finition étanche (V19, V22) ; profiter de la passe pour vernir/hydrofuger PlEv (CP 12 basique NON marine) sur toutes faces et chants.", "PT, PTa, PlEv, défonceuse, scie cloche Ø35mm, finition V22", "A:4.3, B:2.5 · D:2.1 V19, V22"),
+        ("2.1", "Atelier — taquets & perçages À PLAT (0 vis dans chant 5/11,3mm) : coller D3 + visser par l'arrière 3,5×20 Ta17, Ta18, Ta6 sur J10 (B:4.6). Fixer à plat 4×30 sur J5/J6 Ta7, Ta8a, Ta8b, Ta12 ; visser 3,5×25 sur CM1 (Ta19a, Ta19b), CM2 (Ta9a, Ta9b, Ta20a, Ta20b), CM3 (Ta10a, Ta10b, Ta21), CM4 (Ta22a, Ta22b), CM6 (Ta23 refendu 15×18), CM7 (Ta11, Ta24) et CM8 (Ta25). Percer les 2 cuvettes Ø35mm sur PEv (K = 5mm, Z 190/760) et tracer 3 paumelles PP.", "J5, J6, J10, PP, CM1–CM4, CM6–CM8, PEv, Forstner Ø35mm, D3, vis", "A:4.5, B:4.4, B:4.6, C:2.1, C:2.2"),
+        ("2.2", "Atelier — caisses 5 faces (P6) & préparation éclisses (P7) : assembler à sec (diagonales égales) puis coller D3 les caisses CT1, CT2, CT3 à 5 faces (largeur 362,7mm, arrière 340,1mm, avants pleins CP 12 340,1×170/140mm, fonds CP 5 500×362,7mm, jeu 13,0/13,0mm). Préparer et pré-percer les 3 éclisses Ecl1, Ecl2, Ecl3 (500×60 CP 12 stock) ; pose finale des coulisses 45kg SUR PLACE après 6.1 (P7 Option A).", "CT1–CT3 (15 pcs), Ecl1–Ecl3, vis 3,5×25 / 3,5×20, colle D3", "A:3.1, B:4.4 p.2 · V25"),
+        ("2.3", "Atelier — ponçage, finition escalier & baguette chêne (P5) : poncer (180–240), chanfrein R 2mm sur nez de marche, MASQUER TOUTES LES ZONES DE COLLAGE au ruban de peintre avant finition, appliquer vitrificateur escalier mat antidérapant R10 (2–3 couches, ~0,5 L) sur M1–M8, préparer la baguette chêne 12×15mm arrondie (150mm, Y 300). Stocker FRIGO, évier, robinet et lot cuisine jusqu'en phase 12. (Capots PL1/PL2 P4 : après chantier.)", "Ruban de masquage, abrasif 180–240, vitrificateur R10, baguette chêne 12×15, bâche", "B:2.3, B:4.4"),
     ]
-    return _step_page("C:3.1", "Fiche pas à pas 1/4 : décisions, achats et atelier (Phases 0–2)", "Jalon pré-débit bloquant, gabarit 3 marches, encollage CM sous charge, masquage avant finition", n, steps, ast="C:3.1",
-                      note=("CONSEIL", "Masquer les zones de collage (2.3), presser les doublages CM à plat (1.2), contrôler les coulisses avant débit (0.1/2.2) et valider le gabarit 3 marches évitent toute reprise. Lot cuisine réservé pour la phase 12."))
+    return _step_page("C:3.1", "Fiche pas à pas 1/4 : décisions, achats et atelier (Phases 0–2)", "Jalon pré-débit bloquant, stock CP marine 5 & CP 12 (11,3), caisses 5 faces (P6), vitrificateur R10 (P5)", n, steps, ast="C:3.1",
+                      note=("CONSEIL", "Masquer les zones de collage (2.3), hydrofuger PlEv (1.4), contrôler les coulisses avant débit (0.1/2.2) et valider le gabarit 3 marches évitent toute reprise. Lot cuisine réservé pour la phase 12."))
 
 @chap("C:3.2", "Pas à pas : mur, sol, CL2, cuisine et plan")
 def c32c(n):
     steps = [
         ("3.1", "Sur place — origine unique (X=0 pare-vapeur / Y=0 nez mezz. mur / Z=0 sol) : nettoyer sol (peuplier 24mm) et mur, contrôler niveau/aplomb (règle 2 m). Reporter les axes MC2, MC1, V1, V3, TR2, TR3 (confirmer par trous tests Ø2mm) et tracer le nez oblique (7,68° : Y = 6, 30, 55, 61mm).", "Niveau, règle 2 m, crayon gras, foret Ø2mm, fausse équerre", "A:2.1, A:2.4, C:1.8 · D:2.1 V24"),
-        ("3.2", "Mur & tasseaux (+ ancrages garde-corps) : bande Tescon/butyle 50mm sous FM1, FM2, FM3. Visser FM1 et FM2 (F1–F9, 5×80 + patchs étanches), Tm6 (Y 375–552,5, F14–F15 dans V1 + D3, V10) et FM3 au nu de V3 (4 équerres EQ1–EQ4, 16 vis 4×30, Z 220/445/670/890, patchs). Pré-poser A-GC1 (V3), A-GC3 (V1) et A-GC4 (R1) avec patchs Tescon (C:1.7).", "FM1, FM2, FM3, Tm6, EQ1–EQ4, vis 5×80, 4×30, tirefonds 6×70, Tescon, patchs", "C:1.1–C:1.3, C:1.7, C:1.8, C:2.1 · V10, V15"),
-        ("3.3", "Lisses de sol & plancher penderie : présenter à sec LM, L1, L2 (X 836–1240mm), L3, L4, L5. Cordon continu MS-polymère + 23 vis 5×70. CRITIQUE : vis de bout L1/L2 reculées à X 1200mm (marge 40mm avant X 1240mm). Poser PS et PSb (échancrure autour de FM3).", "LM, L1, L2, L3, L4, L5, PS, PSb, MS-polymère, 23 vis 5×70", "B:4.3, C:1.4, C:1.8, C:2.1 · V13"),
+        ("3.2", "Mur & tasseaux (+ ancrages main courante) : bande Tescon/butyle 50mm sous FM1, FM2, FM3. Visser FM1 et FM2 (F1–F9, 5×80 + patchs étanches), Tm6 (Y 375–551,2, F14–F15 dans V1 + D3, V10) et FM3 au nu de V3 (4 équerres EQ1–EQ4, 16 vis 4×30, Z 220/445/670/890, patchs). Pré-poser A-GC3 (TR1) et A-GC4 (V1) avec patchs Tescon (C:1.7).", "FM1, FM2, FM3, Tm6, EQ1–EQ4, vis 5×80, 4×30, tirefonds 6×70, Tescon, patchs", "C:1.1–C:1.3, C:1.7, C:1.8, C:2.1 · V10, V15"),
+        ("3.3", "Lisses de sol & plancher penderie : présenter à sec LM, L1, L2 (X 836–1238,7mm), L3, L4, L5 et L6 (X 850–1238,7, Y 549–594 sous CI1/CI2, P10). Cordon continu MS-polymère + 26 vis 5×70 confirmées (P9 : seule la laine de bois dessous). CRITIQUE : vis de bout L1/L2 reculées à X 1200mm. Poser PS et PSb (échancrure autour de FM3).", "LM, L1–L6, PS, PSb, MS-polymère, 26 vis 5×70", "B:4.3, C:1.4, C:1.8, C:2.1 · V1, V13"),
         ("4.1", "Pose CL2 & lisse L7 (+ réservations câbles AVANT fermeture) : repérer et réserver les passages de câbles (éclairage marches, prise frigo ; électricité hors dossier). Présenter à blanc puis emboîter CL2 sur FM2 (colle D3), caler et ÉTAYER temporairement au sol jusqu'en 9.2. Poser crédence éventuelle (KC6, V24). CRITIQUE avant plan/frigo : bande Tescon + visser L7 dans MC1 et MC2 (4× 5×80, prise 30mm, patchs étanches, V21) + fixer Ta26 et équerre EQ-L7 (40×40×3, 6× 4×30) sous bout L7/Tv6 contre CL2.", "CL2, étai, L7, Ta26, EQ-L7, gaines/réservations, 4× 5×80, 6× 4×30, Tescon, patchs", "A:1.5, A:4.2, B:4.3, C:1.8, C:1.9 · V11, V21"),
         ("4.2", "Cadre cuisine autoportant (retrait 15mm, face avant X 585mm) : poser Tv6 sur CL2. Fixer AP1, AP2, AP3 (chacun : pion Ø8 + mastic MS au sol + 2× 4×40 sous Tv4) et AP4 (mastic MS au sol + 2× 4×40 sous L7, SANS percer le pare-vapeur X 0). Poser Tv4 SUR CHANT (Z 837–882) et Tv5 (raidisseur seul — aucun appui sol). Contrôler niche frigo (600mm, H 837mm) et Z 882mm.", "Tv6, AP1–AP4, Tv4, Tv5, pions Ø8, vis 4×40, MS-polymère, niveau", "A:3.3, A:4.1, A:4.2, C:1.9 · V17"),
-        ("5.1", "Plan de travail par le DESSUS & essai flèche : essai biais 17° (W1/W2) sur chute bouleau 21 (V3 ; repli tourillons Ø8/dominos + PU). Poser PT + PTa (Z 882–900), contrôler la flèche sous charge simulée C7–C8 avant collage (V14, V16, V17), puis visser par dessous depuis L7/Tv4/Tv5/Tv6 (12× 4×40 + D3, jamais dans chant V20). Ne pas encore coller contre M4 (7.2).", "PT, PTa, chute CP 21, gabarit 17°, règle, 12× 4×40", "A:4.1, B:4.4, C:1.9 · V3, V14, V16, V20"),
+        ("5.1", "Plan de travail par le DESSUS & essai flèche : essai biais 17° (W1/W2) sur chute bouleau 21 (V3 ; solution retenue P11-5b + PU, sans dominos). Poser PT + PTa (Z 882–900), contrôler la flèche sous charge simulée C7–C8 avant collage (V14, V16, V17), puis visser par dessous depuis L7/Tv4/Tv5/Tv6 (12× 4×40 + D3, jamais dans chant V20). Ne pas encore coller contre M4 (7.2).", "PT, PTa, chute CP 21, gabarit 17°, règle, 12× 4×40", "A:4.1, B:4.4, C:1.9 · V3, V14, V16, V20"),
     ]
     return _step_page("C:3.2", "Fiche pas à pas 2/4 : mur, sol, CL2, cadre cuisine et plan (Phases 3–5)", "Origine unique X=0/Y=0/Z=0, réservations câbles avant 4.1, membrane intacte, L7 avant frigo/plan", n, steps,
                       note=("NE PAS OUBLIER", "Le frigo et l'évier restent HORS chantier jusqu'à la phase 12. L'étai de CL2 reste en place jusqu'en phase 9.2."))
@@ -1827,26 +2044,26 @@ def c32c(n):
 @chap("C:3.3", "Pas à pas : J6 tôt, volée 1, M5 et volée 2")
 def c33c(n):
     steps = [
-        ("6.1", "CRITIQUE — poser J6 AVANT la volée 1 : glisser la joue unique J6 debout depuis le SALON (sa partie haute J8/J9 passe au-dessus du plan PT, sa base J7 se cale au sol Y 250–375). Puis présenter et fixer J5 (Y 562,5–835, sur L5, coulisses et taquets Ta7/Ta8a/Ta8b/Ta12 déjà posés en atelier 2.1–2.2).", "J6 (J7, J8, J9), J5, équerre, niveau, serre-joints", "A:1.5, B:4.1 · D:2.1 V7"),
+        ("6.1", "CRITIQUE — poser J6 AVANT la volée 1 + éclisses & coulisses sur place (P7) : glisser la joue unique J6 debout depuis le SALON (J8/J9 passent au-dessus du plan PT, base J7 au sol Y 250–375). Fixer J5 (Y 562,5–835, sur L5, taquets posés en 2.1). Coller D3 + visser (4× 3,5×20/écl.) côté penderie les 3 éclisses Ecl1, Ecl2, Ecl3 (500×60 sur J7/J6/J5), PUIS poser sur place les 3 paires de coulisses 500mm 45kg (vis 3,5×10 ; CM3 = CP 12 [11,3] sans débouchage).", "J6 (J7, J8, J9), J5, Ecl1–Ecl3, 3 paires coulisses 45kg, 3,5×20, 3,5×10, D3, niveau", "A:1.5, B:4.1, B:4.4 p.2 · V7, V25"),
         ("7.1", "MONTAGE À BLANC COMPLET (volées 1 et 2 ensemble, avant le premier collage) : caler C1–C4 (E7, E8, CM1–CM4, J3, CI1, CI2, CI3, CI4, E1, E2, Ta14, Tv1, Tv2, FN4) et vérifier la continuité avec volée 2 (M5–M8 à sec, équerrage et diagonales égales). Contrôler rigidité latérale (V4) et faire l'essai en charge à blanc sur chaque nez M1–M4 (consigner dans la grille d'essai : point, charge, flèche, résiduelle, résultat).", "Volées 1 et 2 à sec, équerre, règle, grille d'essai", "A:1.4, A:3.2, B:4.7 · V1, V2, V4"),
-        ("7.2", "Collage volée 1 & jonction plan : coller D3 et serrer C1–C4, puis poser/coller M1, M2, M3, M4 (vis 4×30 par dessous dans taquets fraisé 2mm + 4×40 dans Tv1/Tv2, C:2.1 ; M4 alignée Z 900mm, chant collé PU contre PTa), visser W1/W2 (2 vis 4×50 en biais 17° depuis PTa, noyer/boucher, V3) et coller l'arête/butée M4–PTa (X 450–600, Y 300).", "M1–M4, colle D3/PU, vis 4×30/4×40, 2 vis 4×50 (W1/W2), arête M4–PTa", "A:1.6, B:4.4, B:4.7, C:2.1 · V3"),
+        ("7.2", "Collage volée 1 & jonction plan : coller D3 et serrer C1–C4, puis poser/coller M1, M2, M3, M4 (vis 4×30 par dessous dans taquets fraisé 2mm + 4×40 dans Tv1/Tv2, C:2.1 ; M4 alignée Z 900mm, chant collé PU contre PTa), visser W1/W2 (2 vis 4×50 en biais 17° depuis PTa, noyer/boucher, V3) et coller la baguette chêne 12×15mm arrondie M4–PTa (P5 : X 450–600, Y 300, Z 900).", "M1–M4, colle D3/PU, vis 4×30/4×40, 2 vis 4×50 (W1/W2), baguette chêne 12×15", "A:1.6, B:4.4, B:4.7, C:2.1 · V3"),
         ("8.1", "Traverse penderie & marche M5 : coller Tv3 (entre FM3 et J5, Z 1059–1104) et poser Ta13 (sur FM1). Engager M5 prolongée (Y 363–850mm) depuis le SALON : son entaille 15×199,5mm glisse autour de J6 déjà posée. Coller D3 et visser M5 sur FM1/Tv3 (4×40) et sur Ta12/Ta13 (4×30 par dessous, C:2.1).", "Tv3, Ta13, M5, colle D3, vis 4×40 et 4×30, niveau", "A:1.5, B:4.1, B:4.2, B:4.7, C:2.1"),
-        ("9.1", "Joue murale, niche N5 & étagères C6–C7 — ESSAI BLOQUANT AVANT COLLAGE : tester IMPÉRATIVEMENT à sec J10b (Z 900–975) et J10+J10h (CP marine 5mm, jusqu'à 1,78 m) : aucun jeu, aucun flambage, appui continu sur FM2/CL2/M8 — ne coller qu'après validation de l'essai. Puis poser Ta1, Ta2, Ta15 (D3 + 4 vis biais 3,5×25 bas→haut dans M5 sur contact 6mm) et E3. Poser CM6 (Ta23), CM7 (Ta11/Ta24), FN5, D3 sous M6 (V7), puis Ta3, Ta4, Ta16 et glisser E4 à travers CL2.", "J10b, J10, J10h, Ta1–Ta4, Ta15, Ta16, E3, E4, CM6, CM7, FN5, D3, MS, 3,5×25", "A:1.5, B:4.3, B:4.6, B:4.7 · V7"),
-        ("9.2", "Fin volée 2 & PROTECTION PROVISOIRE : poser M6, M7, Ta5, E5 (430mm, 3,5×25 dessous sur Ta5/Ta6) et CM8 (10mm, Ta25 déjà posé en 2.1). Faire l'essai en charge à blanc sur M6 et M7 avant collage (grille : point, charge, flèche, résiduelle, résultat), coller D3 + visser 4×30 dans Ta11/Ta23/Ta24 (et 4×40 Tm6), puis RETIRER l'étai temporaire de CL2. INTERDIRE LA MONTÉE ou poser une protection provisoire dès cette étape (jusqu'à pose définitive du garde-corps et main courante).", "M6, M7, Ta5, E5, CM8, colle D3, vis 4×30/4×40, serre-joints, barrière provisoire", "A:1.5, A:2.1, B:4.7, C:2.1"),
+        ("9.1", "Joue murale, niche N5 & étagères C6–C7 — ESSAI BLOQUANT AVANT COLLAGE : tester IMPÉRATIVEMENT à sec J10b (Z 900–975) et J10+J10h (CP marine 5mm, jusqu'à 1,78 m) : aucun jeu, aucun flambage, appui continu sur FM2/CL2/M8 — ne coller qu'après validation de l'essai. Puis poser Ta1, Ta2, Ta15 (D3 + 4 vis biais 3,5×25 bas→haut dans M5 sur contact 6mm) et E3. Poser CM6 (Ta23), CM7 (Ta11/Ta24), FN5, D3 sous M6 (linteau J6 25mm, V7 réglé), puis Ta3, Ta4, Ta16 et glisser E4 à travers CL2.", "J10b, J10, J10h, Ta1–Ta4, Ta15, Ta16, E3, E4, CM6, CM7, FN5, D3, MS, 3,5×25", "A:1.5, B:4.3, B:4.6, B:4.7 · V7"),
+        ("9.2", "Fin volée 2 & PROTECTION PROVISOIRE : poser M6, M7, Ta5, E5 (430mm, 3,5×25 dessous sur Ta5/Ta6) et CM8 (CP 12 [11,3mm], Ta25 déjà posé en 2.1). Faire l'essai en charge à blanc sur M6 et M7 avant collage (grille : point, charge, flèche, résiduelle, résultat), coller D3 + visser 4×30 dans Ta11/Ta23/Ta24 (et 4×40 Tm6), puis RETIRER l'étai temporaire de CL2. INTERDIRE LA MONTÉE ou poser une protection provisoire dès cette étape (jusqu'à pose définitive du garde-corps et main courante).", "M6, M7, Ta5, E5, CM8, colle D3, vis 4×30/4×40, serre-joints, barrière provisoire", "A:1.5, A:2.1, B:4.7, C:2.1"),
     ]
     return _step_page("C:3.3", "Fiche pas à pas 3/4 : J6 tôt, volée 1, M5 et volée 2 (Phases 6–9)", "Montage à blanc 2 volées avant premier collage, essai bloquant J10/J10h, montée interdite dès 9.2", n, steps,
-                      note=("ATTENTION", "Conserver l'étai de CL2 jusqu'au collage de la volée 2 (9.2). Méthode unique : 0 vis dans un chant 5/10mm. Interdire l'accès aux marches tant que la main courante et le garde-corps ne sont pas posés."))
+                      note=("ATTENTION", "Conserver l'étai de CL2 jusqu'au collage de la volée 2 (9.2). Méthode unique : 0 vis dans un chant 5/11,3mm. Interdire l'accès aux marches tant que la main courante et le garde-corps ne sont pas posés."))
 
 @chap("C:3.4", "Pas à pas : nez acier, aménagements et réception")
 def c34c(n):
     steps = [
-        ("10.1", "Marche oblique M8 & acier soudé (à l'établi avant pose !) : visser TQ1 + PL1/PL2 SOUS M8 à l'établi (4 vis 4×20 à X 100/190/280/350, prise 17mm, marge 4mm). Présenter l'ensemble à blanc et faire un ESSAI À SEC AVANT tout perçage de S1 (vérifier alignement, contremarche 230mm jusqu'à Z 2030, V8, et appui sur Ta25/CM8/E5/Ta5/Ta6). Réaliser l'essai en charge sur nez M8 (consigner dans la grille : point, charge, flèche, résiduelle, résultat), puis percer/fixer PL1 et PL2 dans S1 (4 vis 4×30 à Z 1955/1980, réserve ≈ 8mm), coller D3 + 3 vis 4×30 dans Ta25. Poser les 2 capots U obligatoires sur PL1/PL2 (Z 1800–1990, accès vis S1, V5) et vérifier 175mm libres sur E5.", "M8, TQ1, PL1, PL2, capots U, Ta25, 4 vis 4×20, 7 vis 4×30, colle D3", "A:2.4, B:4.5, B:4.7, C:1.6, C:2.1 · V5, V8"),
-        ("11.1", "Penderie & tiroirs : poser la porte PP (418mm, jeu 3mm côté FM3, 3 paumelles surface à Z 180/565/950) et la tringle Ø25mm (L 408mm, Y 550mm, Z 1015mm : 285mm de PP/CL2, 58,5mm sous Ta12/Ta13, 965,5mm utiles ; appui J6/FM1 ou suspendue sous M5). Engager CT1, CT2, CT3 (montés en 2.2), régler T1–T3 et poser poignées/loquets.", "PP, 3 paumelles, tringle Ø25, CT1, CT2, CT3, T1, T2, T3, poignées", "A:3.1, B:4.4, C:2.1"),
+        ("10.1", "Marche oblique M8 & acier soudé (à l'établi avant pose !) : visser TQ1 + PL1/PL2 SOUS M8 à l'établi (4 vis 4×20 à X 100/190/280/350, prise 17mm, marge 4mm). Présenter l'ensemble à blanc et faire un ESSAI À SEC AVANT tout perçage de S1 (vérifier alignement, contremarche 230mm jusqu'à Z 2030, V8, et appui sur Ta25/CM8/E5/Ta5/Ta6). Réaliser l'essai en charge sur nez M8, puis percer/fixer PL1 et PL2 dans S1 (4 vis 4×30 à Z 1955/1980, réserve ≈ 8mm), coller D3 + 3 vis 4×30 dans Ta25. Vérifier 173,7mm libres sur E5. (Capots PL1/PL2 P4 : à décider après chantier, V5.)", "M8, TQ1, PL1, PL2, Ta25, 4 vis 4×20, 7 vis 4×30, colle D3", "A:2.4, B:4.5, B:4.7, C:1.6, C:2.1 · V5, V8"),
+        ("11.1", "Penderie & tiroirs : poser la porte PP (418mm, jeu 3mm côté FM3, 3 paumelles surface à Z 180/565/950) et la tringle Ø25mm (L 408mm, Y 550mm, Z 1015mm : 285mm de PP/CL2, 58,5mm sous Ta12/Ta13, 965,5mm utiles). Engager CT1, CT2, CT3 (5 faces, assemblés en 2.2), régler les façades T1, T2, T3 (vis 3,5×20 depuis l'intérieur de l'avant plein, P6) et poser poignées/loquets.", "PP, 3 paumelles, tringle Ø25, CT1–CT3, T1–T3, 12× 3,5×20, poignées", "A:3.1, B:4.4 p.2, C:2.1"),
         ("12.1", "Lot finitions cuisine (1/2) & frigo (en fin de chantier !) : fixer BTv (cache Tv4) et FAP2 (cache AP2) affleurants X 600 AVANT de glisser le FRIGO Beldeko (pieds au plus bas H 818mm, avant X 600, arrière X 55). Contrôler jeu 19mm sous Tv4, ventilation socle frontale > 200 cm², accès maintenance frigo et prise accessible (V18).", "BTv, FAP2, vis 4×30, FRIGO Beldeko, niveau", "A:4.1, A:4.2 · D:1.1, D:2.1 V18"),
         ("12.2", "Évier & plomberie : poser l'évier (silicone sanitaire + languette rainure en U) et le robinet col de cygne (perçage Ø35mm, essai ouverture Fen-C 50°). Tester l'étanchéité de la bonde et du siphon déporté AVANT de refermer le fond technique.", "Évier, robinet, silicone, bonde, siphon", "A:4.3, D:1.1 · D:2.1 V19, V26"),
-        ("12.3", "Lot finitions cuisine (2/2 — habillage sous évier) : poser JEv (contre AP1, Y −382→−377), FTk démontable (X 145–150, Z 0–650), fixer Ta27/Ta28 (18×18, colle D4/PU + 10× 3,5×25 + 2 cales sol Z 0–37) sous PlEv (CP 10, Z 55–65), poser Plth (retrait 10mm), poubelle coulissante (≤ 450×425×470mm) et porte PEv (2 charnières Ø35 grand recouvrement 28mm, cuvettes K = 5mm / Z 190 et 760, embases en ligne X 548 dans AP1 via 4×25, jeu 4mm).", "JEv, FTk, Ta27, Ta28, PlEv, Plth, PEv, 2 charnières Ø35, poubelle, D4/PU", "A:4.2, A:4.5, C:1.6 · D:1.1"),
-        ("13.1", "Garde-corps (C:1.7), sécurité escalier, chantier & mode route (C:1.9) : poser GC-P (4× M6 dans A-GC2), main courante Z 2025mm ; 4× cordes (A-GC1), main courante volée 2 (A-GC3/A-GC4, OBLIGATOIRE dès usage), essai poussée horizontale (V15). Vérifier antidérapant M1–M8 (R10/bandes + chanfrein R 2mm), capots PL1/PL2 (V5) et butée M4–PTa. Contrôler éclairage, détecteur de fumée, ventilation, stockage et maintenance frigo (D:1.1). Mode route : 5 push-locks (T1–T3, PP, PEv), butée frigo, rebords E3–E5 (12–15mm), bilan d'essieu ET équilibre gauche/droite (peser par roue).", "GC-P, cordes, capots PL1/PL2, 5 push-locks, butée frigo, rebords E3–E5, 4× M6, 8× 6×70", "A:1.1, C:1.7, C:1.9, D:1.1 · V5, V15"),
-        ("Essais", "GRILLE D'ESSAI DE CHARGE À REMPLIR (valeurs limites à valider) : Point (M1–M4, M5, M6, M7, M8, E7/E8, PT/Tv4, GC-P) | Charge appliquée (kg) | Flèche mesurée (mm) | Résiduelle après décharge (mm) | Craquement (O/N) | Résultat (OK / NOK) | Date & signature.", "Poids d'essai, réglet/comparateur, fiche imprimée", "C:3.3, C:3.4 · V1, V4, V15–V17"),
+        ("12.3", "Lot finitions cuisine (2/2 — habillage sous évier) : contrôler IMPÉRATIVEMENT que PlEv (CP 12 [11,3mm] basique NON marine) a été verni/hydrofugé sur toutes faces et chants (1.4). Poser JEv (contre AP1, Y −382→−377), FTk démontable (X 145–150, Z 0–650), fixer Ta27/Ta28 (18×18, colle D4/PU + 10× 3,5×25 + 2 cales sol Z 0–37) sous PlEv (Z 55–66,3), poser Plth (retrait 10mm), poubelle coulissante (≤ 450×425×470mm) et porte PEv (2 charnières Ø35 grand recouvrement 28mm, cuvettes K = 5mm / Z 190 et 760, embases en ligne X 548 dans AP1 via 4×25, jeu 4mm).", "JEv, FTk, Ta27, Ta28, PlEv, Plth, PEv, 2 charnières Ø35, poubelle, D4/PU", "A:4.2, A:4.5, C:1.6 · D:1.1"),
+        ("13.1", "Garde-corps (C:1.7), sécurité escalier, chantier & mode route (C:1.9) : poser 1 corde continue Ø10–12mm tissée de haut en bas en V (Option B M4+M5 : 7 pitons M5/M4 à Y 842 et 8 au décroché toit à Y 850, Z 2138–2476 ; 14 brins, entraxe ≤ 100mm, ~17,4 m nets), poser la main courante volée 2 (A-GC3/A-GC4, OBLIGATOIRE dès usage), essai tension/traction (V15). Vérifier vitrificateur R10 sur M1–M8 (+ chanfrein R 2mm) et baguette chêne 12×15mm Y 300 (P5). Différés après chantier : P3 a/b, garde-corps mezzanine et P4 capots PL1/PL2. Mode route : 5 push-locks (T1–T3, PP, PEv), butée frigo, rebords E3–E5 (12–15mm), bilan d'essieu ET équilibre gauche/droite.", "Corde Ø10–12 (19–20 m), 15 pitons, 5 push-locks, butée frigo, rebords E3–E5, 3× 6×70", "A:1.1, C:1.7, C:1.9, D:1.1 · V5, V15"),
+        ("Essais", "GRILLE D'ESSAI DE CHARGE (P12 Option A validée : 120 kg, flèche ≤ 2,0 mm, résiduelle ≤ 0,5 mm, 0 craquement ; marge vis–bord Ø5 ≥ 15 mm) : Point (M1–M4, M5, M6, M7, M8, E7/E8, PT/Tv4, Corde A-GC5) | Charge (kg) | Flèche (mm) | Résiduelle (mm) | Craquement (O/N) | Résultat (OK/NOK) | Date & signature.", "Poids d'essai 120 kg, réglet/comparateur, fiche imprimée", "C:1.9, C:3.3, C:3.4 · V1, V4, V15–V17"),
     ]
     return _step_page("C:3.4", "Fiche pas à pas 4/4 : nez acier, aménagements et réception (Phases 10–13)", "TQ1+PL1/PL2 vissés sous M8 à l'établi, main courante obligatoire, équilibre G/D, grille d'essais", n, steps, ast="C:3.4",
                       note=("NE PAS OUBLIER", "Le garde-corps côté salon (V15, plan C:1.7), la main courante obligatoire dès usage, l'équilibre gauche/droite et les verrouillages de transport (C:1.9) sont requis avant usage ou roulage."))
@@ -1858,27 +2075,27 @@ def _short(s, n=300):
     return (cut[:i + 1] if i > n * 0.5 else cut.rstrip()) + " …"
 
 ACTION_D21 = {
-    "V1":  "Tester portée libre 460mm d'E7/E8 (CP 10) sous charge ; repli lisse L6 sous CI1/CI2 ou CP 12.",
-    "V3":  "Faire essai biais 17° (4×50) sur chute bouleau 21 (repli tourillons Ø8/dominos + PU).",
+    "V1":  "Tester portée libre 460mm d'E7/E8 (CP 12 [11,3]) sous charge ; repli lisse L6 sous CI1/CI2.",
+    "V3":  "Faire essai biais 17° (4×50) sur chute bouleau 21 (solution retenue P11-5b + PU, sans dominos).",
     "V4":  "Contrôler rigidité latérale (X) à blanc de C1–C4 (CI1–CI4 collées 4 bords) avant collage M1–M4.",
-    "V5":  "Poser 2 capots U obligatoires sur PL1/PL2 (Z 1800–1990, vis S1 accessibles) ; choisir finition.",
-    "V7":  f"Coller D3 obligatoirement sous M6 sur linteau J6 (15×15 sur {_fmt(M.FENETRE_N5['y'][1] - M.FENETRE_N5['y'][0])}mm, fenêtre N5).",
+    "V5":  "P4 différé : à décider une fois le chantier terminé (accès vis S1 Z 1955/1980 libre).",
+    "V7":  f"Coller D3 sous M6 sur linteau J6 (25×15 sur {_fmt(M.FENETRE_N5['y'][1] - M.FENETRE_N5['y'][0])}mm, fenêtre N5 Z 1140–1304, P10 réglé).",
     "V8":  "Contrôler serrage 4×30 PL1/PL2 dans S1 (ép. 35mm, réserve ≈ 8mm) et contremarche 230mm sous M8.",
     "V10": "Vérifier aplomb V1 derrière Tm6 (Y 417) ; poser 2 vis 5×80 (F14–F15) + colle D3.",
     "V11": "Valider collage D3 de CL2 sur les 3 faces de l'entaille FM2 (sans vis ; Lc3 supprimée).",
     "V14": "Vérifier plan 1 couche 18mm (noyau peuplier) : appuis, étanchéité, vissage ; frigo non porteur.",
-    "V15": "Trancher cordes horiz. vs barreaudage ≤ 110mm (C:1.7) ; essai poussée horizontale en phase 13.1.",
+    "V15": "Lacer 1 corde continue tissée en V (Option B M4+M5 → décroché toit, 14 brins, 15 pitons, C:1.7) et tester en 13.1.",
     "V16": "Vérifier Tv5 raidisseur seul + Ta26/EQ-L7 + AP1–AP4 ; essai charge plan avec C7–C8 avant collage.",
     "V17": "Mesurer flèche de Tv4 (portée 613mm entre AP1/AP2) sous C7–C8 à blanc avant collage définitif.",
     "V18": "Confirmer jeu 19mm/socle > 200 cm² sans plinthe, prise accessible en permanence et sens porte.",
-    "V19": "Imprégner à cœur découpe bac, rainure U, perçage robinet et chants + silicone sanitaire.",
+    "V19": "Imprégner à cœur découpe bac, rainure U, perçage robinet, chants PT et PlEv (CP 12 basique) + silicone.",
     "V20": "Respecter avant-trous C:2.2 et visser 4×40 par dessous depuis tasseaux (0 vis dans chant PT).",
     "V21": "Visser L7 dans MC1/MC2 (5×80 + patchs Tescon, encoche SDB) AVANT pose du frigo et du plan.",
     "V22": "Trancher finition plan avant débit : A (époxy+PU rec.), B (stratifié compact) ou C (vernis marine).",
     "V23": "Contrôler épaisseur réelle (18mm nom.) au pied à coulisse à réception du panneau PT.",
     "V24": "Trous tests Ø2mm avant toute vis murale (repérer solives) ; valider ép. crédence 5mm sous L7.",
-    "V25": "Contrôler largeur réelle coulisses (12,7mm / jeu 13,0mm) avant débit caisses CT1–CT3 (364mm).",
-    "V26": "Lever les 7 points ouverts en D:1.1 : crédence KC6, languette évier, robinet, charnières, poubelle.",
+    "V25": "Contrôler fiche coulisses (12,7mm / jeu 13,0mm) ; caisses 5 faces P6 + éclisses Ecl1–Ecl3 P7 (B:4.4 p.2).",
+    "V26": "Lever les points ouverts D:1.1 (languette évier, robinet, charnières, poubelle) ; crédence KC6 après chantier.",
 }
 
 # ------------------------------------------------------------------ Document D, chap. 2 : Vigilances ouvertes
@@ -1894,8 +2111,11 @@ def c21d(n):
         act = ACTION_D21.get(code, _short(v["texte"], 130))
         sujet = re.sub(r"\s*\([^)]*(?:\d{2}/\d{2}|\b\d+:[AC]\b|\bD\d{2}\b)[^)]*\)", "", v["titre"])
         rows.append([code, sujet, act, v["statut"], pg_])
+    nb_ver = sum(1 for v in V if v.get("statut") == "À VÉRIFIER")
+    nb_ouv = sum(1 for v in V if v.get("statut") == "OUVERT")
+    reg_codes = [v["code"] for v in V if v.get("statut") == "RÉGLÉ"]
     return table_pages("D:2.1", "Points de vigilance ouverts", n,
                        ["Réf.", "Sujet", "À faire / contrôle chantier", "Statut", "Astérisque"],
                        rows, [.055, .235, .52, .10, .09], fs=6.4, ratio=0.90,
-                       sub="Vigilances ouvertes uniquement (18 À VÉRIFIER + 3 OUVERT) — 1 action chantier par point",
-                       note=("INFO", "Les 5 vigilances réglées (V2, V6, V9, V12, V13) sont masquées ici et archivées intégralement dans model/vigilances.json et l'index web."))
+                       sub=f"Vigilances ouvertes uniquement ({nb_ver} À VÉRIFIER + {nb_ouv} OUVERT) — 1 action chantier par point",
+                       note=("INFO", f"Les {len(reg_codes)} vigilances réglées ({', '.join(reg_codes)}) sont masquées ici et archivées intégralement dans model/vigilances.json et l'index web."))

@@ -17,6 +17,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
+import LivePlanView, { LivePlanData } from './components/LivePlanView';
 
 interface PdfDoc {
   id: string;
@@ -105,6 +106,15 @@ function statusBadgeClass(statut: string): string {
   return 'bg-stone-200 text-stone-800 border-stone-300';
 }
 
+const LIVE_CHAPTER_MAP: Record<string, { ref: string; title: string }> = {
+  'A:3': { ref: 'A:1.2', title: 'Perspective depuis le sud-est' },
+  'A:4': { ref: 'A:1.3', title: 'Perspective depuis le nord-est' },
+  'A:5': { ref: 'A:1.4', title: 'Vue SUD' },
+  'A:6': { ref: 'A:1.5', title: 'Vue EST' },
+  'A:7': { ref: 'A:1.6', title: 'Vue NORD' },
+  'C:8': { ref: 'C:1.7', title: 'Garde-corps et ancrages (V15)' },
+};
+
 export default function App() {
   const [docs, setDocs] = useState<PdfDoc[]>([]);
   const [searchIndex, setSearchIndex] = useState<SearchIndex | null>(null);
@@ -122,6 +132,8 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [searchTab, setSearchTab] = useState<SearchTab>('all');
   const [selectedPieceId, setSelectedPieceId] = useState<string | null>(null);
+  const [liveData, setLiveData] = useState<LivePlanData | null>(null);
+  const [useLiveView, setUseLiveView] = useState<boolean>(true);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -133,10 +145,14 @@ export default function App() {
       fetch('/search-index.json')
         .then((res) => (res.ok ? (res.json() as Promise<SearchIndex>) : null))
         .catch(() => null),
+      fetch('/live-plan-data.json')
+        .then((res) => (res.ok ? (res.json() as Promise<LivePlanData>) : null))
+        .catch(() => null),
     ])
-      .then(([manifest, index]) => {
+      .then(([manifest, index, live]) => {
         setDocs(manifest);
         setSearchIndex(index);
+        setLiveData(live);
         if (manifest.length > 0) setActiveDocId(manifest[0].id);
         setLoading(false);
       })
@@ -165,6 +181,17 @@ export default function App() {
       ) ?? null
     );
   }, [searchIndex, activeDoc, pageIndex]);
+
+  const livePageInfo = useMemo(() => {
+    if (!activeDoc || !liveData) return null;
+    const key = `${activeDoc.id}:${pageIndex + 1}`;
+    const mapped = LIVE_CHAPTER_MAP[key];
+    if (mapped) return mapped;
+    if (currentChapter && ['A:1.2', 'A:1.3', 'A:1.4', 'A:1.5', 'A:1.6', 'C:1.7'].includes(currentChapter.ref)) {
+      return { ref: currentChapter.ref, title: currentChapter.title };
+    }
+    return null;
+  }, [activeDoc, pageIndex, liveData, currentChapter]);
 
   const selectDoc = useCallback((id: string) => {
     setActiveDocId(id);
@@ -391,6 +418,16 @@ export default function App() {
                 <span className="hidden sm:inline">Recherche</span>
               </button>
             )}
+            <a
+              href="/DECISIONS_VISUELLES_EN_SUSPENS_v15.16.txt"
+              download="DECISIONS_VISUELLES_EN_SUSPENS_v15.16.txt"
+              className="flex items-center gap-1.5 rounded border border-[#b8964a]/60 bg-[#b8964a]/20 px-2.5 py-1.5 text-xs font-semibold text-[#f5e6bb] transition hover:bg-[#b8964a] hover:text-[#111110]"
+              title="Télécharger la liste complète des points à trancher et éléments non dessinés (TXT)"
+            >
+              <Download className="h-3.5 w-3.5 shrink-0" />
+              <span className="sm:hidden">TXT</span>
+              <span className="hidden sm:inline">À trancher TXT</span>
+            </a>
             <a
               href="/AUDIT_SUIVI_v15.16.csv"
               download="AUDIT_SUIVI_v15.16.csv"
@@ -627,20 +664,96 @@ export default function App() {
               ))}
             </div>
           ) : (
-            <div className="flex min-h-full items-start justify-center">
+            <div className="flex min-h-full flex-col items-center justify-start gap-2.5">
+              {livePageInfo && (
+                <div
+                  className="flex w-full flex-wrap items-center justify-between gap-2 rounded border border-[#c9c6bc] bg-[#f8f7f3] px-3 py-1.5 text-xs shadow-xs"
+                  style={
+                    fitWidth
+                      ? { maxWidth: '1169px' }
+                      : { width: `${Math.round(11.69 * zoom)}px`, maxWidth: 'none' }
+                  }
+                >
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex items-center gap-0.5 rounded border border-[#d4d2c9] bg-white p-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setUseLiveView(true)}
+                        className={`rounded px-2 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                          useLiveView
+                            ? 'bg-[#1a1a18] text-[#f0dfad]'
+                            : 'text-[#444] hover:bg-[#efefec]'
+                        }`}
+                      >
+                        Vue à jour (cordes tissées)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setUseLiveView(false)}
+                        className={`rounded px-2 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                          !useLiveView
+                            ? 'bg-[#1a1a18] text-white'
+                            : 'text-[#444] hover:bg-[#efefec]'
+                        }`}
+                      >
+                        PDF statique
+                      </button>
+                    </div>
+
+                    {useLiveView && liveData && (
+                      <span className="rounded border border-[#2a6f97]/40 bg-[#2a6f97]/10 px-2 py-1 text-[11px] font-semibold text-[#1b4f62]">
+                        Option B M4+M5 validée · {liveData.gardeCorps.brins} brins · {liveData.gardeCorps.pitons} pitons
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 text-[11px]">
+                    {livePageInfo.ref !== 'C:1.7' ? (
+                      <button
+                        type="button"
+                        onClick={() => jumpTo('C', 8)}
+                        className="rounded border border-[#b8964a] bg-[#b8964a]/15 px-2 py-1 font-semibold text-[#5c4814] transition hover:bg-[#b8964a] hover:text-[#111] cursor-pointer"
+                      >
+                        Détail C:1.7
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => jumpTo('A', 3)}
+                        className="rounded border border-[#b8964a] bg-[#b8964a]/15 px-2 py-1 font-semibold text-[#5c4814] transition hover:bg-[#b8964a] hover:text-[#111] cursor-pointer"
+                      >
+                        Perspective A:1.2
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
               <div
-                className="overflow-hidden rounded-[2px] border border-[#b5b2a8] bg-white shadow-lg"
                 style={
                   fitWidth
                     ? { width: '100%', maxWidth: '1169px' }
                     : { width: `${Math.round(11.69 * zoom)}px`, maxWidth: 'none' }
                 }
               >
-                <img
-                  src={activeDoc.pages[pageIndex]}
-                  alt={`${activeDoc.filename} — page ${pageIndex + 1}`}
-                  className="block w-full h-auto select-none"
-                />
+                {livePageInfo && useLiveView && liveData ? (
+                  <LivePlanView
+                    chapterRef={livePageInfo.ref}
+                    chapterTitle={livePageInfo.title}
+                    docId={activeDoc.id}
+                    pageNumber={pageIndex + 1}
+                    pageCount={activeDoc.pageCount}
+                    data={liveData}
+                  />
+                ) : (
+                  <div className="overflow-hidden rounded-[2px] border border-[#b5b2a8] bg-white shadow-lg">
+                    <img
+                      src={activeDoc.pages[pageIndex]}
+                      alt={`${activeDoc.filename} — page ${pageIndex + 1}`}
+                      className="block w-full h-auto select-none"
+                    />
+                  </div>
+                )}
               </div>
             </div>
           )}
