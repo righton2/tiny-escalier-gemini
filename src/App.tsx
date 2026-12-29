@@ -392,6 +392,16 @@ export default function App() {
               </button>
             )}
             <a
+              href="/AUDIT_SUIVI_v15.16.csv"
+              download="AUDIT_SUIVI_v15.16.csv"
+              className="flex items-center gap-1.5 rounded border border-[#b8964a]/60 bg-[#b8964a]/20 px-2.5 py-1.5 text-xs font-semibold text-[#f5e6bb] transition hover:bg-[#b8964a] hover:text-[#111110]"
+              title="Télécharger le tableau d'audit v15.16 (CSV)"
+            >
+              <Download className="h-3.5 w-3.5 shrink-0" />
+              <span className="sm:hidden">CSV</span>
+              <span className="hidden sm:inline">Audit CSV</span>
+            </a>
+            <a
               href={encodeURI(activeDoc.url)}
               download={activeDoc.filename}
               className="flex items-center gap-1.5 rounded border border-[#b8964a]/60 bg-[#b8964a]/15 px-3 py-1.5 text-xs font-semibold text-[#f0dfad] transition hover:bg-[#b8964a] hover:text-[#111110]"

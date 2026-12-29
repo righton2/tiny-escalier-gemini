@@ -113,7 +113,7 @@ PIECES = {
     'FM1': P('FM', 'Sapin 27×70', 'Tasseau de fixation murale', (0,27,400,800,1034,1104), "27×70 (§7c, même section que FM2) ; vissé ossature (F1-F5)"),
     'FM2': P('FM', 'Sapin 27×70', 'Tasseau de fixation murale', (0,27,0,400,975,1045), "27×70 ; vissé dans l'ossature (F6-F9)"),
     'FM3': P('FM', 'Sapin 27×45', 'Tasseau de fixation murale', (0,27,805,850,0,1104), "4 équerres L 25×20×2 (chant sud FM3 / V3, Z 220/445/670/890 ; var. §7b 68mm +23mm)"),
-    'TQ1': P('TQ', 'Acier cornière 40×40×3', 'Cornière sous M8 (soudée PL1/PL2)', (30,420,pi(30,3),pi(420,40),1739,1779), '390mm en X / 393,5mm réel (pente 7,68°) ; soudée PL1/PL2 ; 4× 4×25 dans M8'),
+    'TQ1': P('TQ', 'Acier cornière 40×40×3', 'Cornière sous M8 (soudée PL1/PL2)', (30,420,pi(30,3),pi(420,40),1739,1779), '390mm en X / 393,5mm réel (pente 7,68°) ; soudée PL1/PL2 ; 4× 4×20 dans M8'),
     'FRIGO': P('ENV', '—', 'Frigo Beldeko 595×545×818', (55,600,-345,250,0,818), 'Environnement cuisine'),
     'CT1': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463,827,335,835,40,215), 'Largeur 364mm, jeu 13,0mm/côté (coulisse 45kg ép. 12,7mm)'),
     'CT2': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463,827,335,835,258,433), 'Largeur 364mm, jeu 13,0mm/côté (coulisse 45kg ép. 12,7mm)'),
@@ -177,6 +177,7 @@ MODE_ROUTE = dict(
         AP4="2 vis 4×40 sous L7 + mastic MS au sol (0 vis pare-vapeur X 0)",
     ),
     essieu="intégrer poids total complet (bois + plan + frigo + évier + poubelle + quincaillerie) au bilan par essieu",
+    equilibre_gd="vérifier la répartition gauche / droite sur la remorque (bloc escalier + frigo + évier concentrés côté mur X = 0 : compenser à l'opposé et peser par roue avant roulage)",
 )
 # Sécurité chutes et accrochages escalier (P1.3b, P1.3c, P1.3d — v15.9)
 SECURITE_ESCALIER = dict(
@@ -250,7 +251,7 @@ FIXATIONS = [
  ("F14-F15", "5×80", 2, "Tm6", "V1", "Y 417 ; Z 1295, 1318 ; + colle D3"),
  ("L7", "5×80", 4, "L7", "MC1, MC2", "2 par montant, positions à définir (V21)"),
  ("M5-FM1", "4×40", 3, "M5", "FM1", "Y 600, 700, 790 ; + colle D3"),
- ("TQ1-M8", "4×25", 4, "TQ1 (cornière)", "M8", "X 100, 190, 280, 350 ; par dessous dans bouleau 21"),
+ ("TQ1-M8", "4×20", 4, "TQ1 (cornière)", "M8", "X 100, 190, 280, 350 ; par dessous dans bouleau 21 (17 mm de prise, marge 4 mm)"),
  ("PL-haut", "4×30", 4, "PL1, PL2", "S1", "Z 1955 et 1980 ; 2 par platine"),
  ("PL-bas", "soudure", 2, "PL1, PL2", "TQ1 (cornière)", "cordons soudés sur cornière 40×40×3 (repli boulonné)"),
  ("AP2-haut", "4×40", 2, "AP2", "Tv4", "liaison haute sous Tv4 (équerre ou vis biais)"),
@@ -315,7 +316,7 @@ FPOINTS = [("F1", 417, 1042, "V1", "FM1")] + [(f"F{i+2}", y, 1042, "TR2", "FM1")
 SOLVIS = [(49.5, y) for y in (300, 420, 540, 660, 780)] + [(x, 322.5) for x in (500, 700, 900, 1100, 1200)] + \
          [(x, 827.5) for x in (900, 1100, 1200)] + [(x, 827.5) for x in (130, 260, 390)] + \
          [(x, 272.5) for x in (130, 255, 380)] + [(427.5, y) for y in (350, 470, 590, 710)]
-TQ1_VIS_X = (100, 190, 280, 350)           # 4×25 par le dessous (cornière 40×40×3 → M8 bouleau 21)
+TQ1_VIS_X = (100, 190, 280, 350)           # 4×20 par le dessous (cornière 40×40×3 → M8 bouleau 21, prise 17 mm)
 M5_VIS = [(13.5, y) for y in (600, 700, 790)]     # 4×40 dans FM1, à l'axe du tasseau (X, Y)
 W_VIS = [(500, 280), (560, 280)]                  # 4×50 en biais W1/W2 (X, Y ≈)
 # Caissons (h, l, p) : C1…C8

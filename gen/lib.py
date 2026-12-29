@@ -758,7 +758,7 @@ def legend(pg, rect, entries, ref, page, note="", xn=0.20):
 
 # ---- cotes et vis (maquette lot C) ------------------------------------------------------------------------
 VIS_COUL = {"5×80": "#d62728", "5×70": "#1f4fd8", "4×60": "#1a9641", "4×50": "#e0218a",
-            "4×40": "#7b1fa2", "4×30": "#8c5a2b", "4×25": "#00897b"}
+            "4×40": "#7b1fa2", "4×30": "#8c5a2b", "4×25": "#00897b", "4×20": "#00695c"}
 
 def vis(a, x, y, t, ms=6.4):
     """vis : cercle avec croix, une couleur par type"""

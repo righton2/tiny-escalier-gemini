@@ -91,8 +91,8 @@
   "code": "V12",
   "titre": "cornière acier TQ1 soudée sous M8 (réglé 5:A + 16:C)",
   "probleme": "TQ1 bois remplacé par une cornière acier 40×40×3 (X 30–420, Z 1739–1779, 390 mm en X / 393,5 mm réel en pente 7,68°) soudée aux platines PL1/PL2 (0 mm débord en X).",
-  "solution": "Fixation sous M8 (bouleau 21 mm) par 4 vis 4×25 tête plate/fraisée par dessous (X 100, 190, 280, 350), sans gêner l’étagère du haut (E5).",
-  "texte": "**Décisions 5:A et 16:C appliquées.** TQ1 en cornière acier 40×40×3 (390 mm en X / 393,5 mm réel en pente) soudée aux platines PL1/PL2 (alignées X 35–75 et 375–415, 0 mm débord). Fixation sous M8 par 4 vis 4×25 par dessous (bouleau 21 mm), étagère haute dégagée.",
+  "solution": "Fixation sous M8 (bouleau 21 mm) par 4 vis 4×20 tête plate/fraisée par dessous (X 100, 190, 280, 350 ; 17 mm de prise nette, marge 4 mm), sans gêner l’étagère du haut (E5).",
+  "texte": "**Décisions 5:A et 16:C appliquées.** TQ1 en cornière acier 40×40×3 (390 mm en X / 393,5 mm réel en pente) soudée aux platines PL1/PL2 (alignées X 35–75 et 375–415, 0 mm débord). Fixation sous M8 par 4 vis 4×20 par dessous (bouleau 21 mm, prise 17 mm), étagère haute dégagée.",
   "statut": "RÉGLÉ"
  },
  {

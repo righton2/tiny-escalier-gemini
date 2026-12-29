@@ -31,7 +31,7 @@ CONTENU = {"A": "vues, support, éléments, plan de travail", "B": "liste des é
 
 @chap("0c", "Couverture, sommaire et repères", late=True)
 def cover(n):
-    """page d'en-tête unique par document (§9) : blueprint N&B + sommaire p.X + repères X/Y/Z compacts + perspective + cartouche"""
+    """page d'en-tête unique par document : blueprint N&B + sommaire p.X + repères X/Y/Z compacts + perspective + cartouche"""
     from reg import CH, VOLS, CHAP_TITRES
     pg = Plain(); f = pg.fig; BG, LN, AC = "#ffffff", "#000000", "#444444"; f.patch.set_facecolor(BG)
     GR = "#888888"
@@ -190,7 +190,7 @@ def c11(n):
     for k, v in cles: pg.kv(b, 0, y, k, v, xv=0.5, fs=7.2, fil=0.02); y -= 0.04
     y -= 0.04; pg.sec(b, 0, y, "Environnement"); y -= 0.055
     for k, v in env: pg.kv(b, 0, y, k, v, xv=0.5, fs=7.2, fil=0.02); y -= 0.04
-    pg.ast("A:1.1"); pg.note("ATTENTION", "Cotes de la mezzanine relevées au mètre (V8) ; platines saillantes à capoter obligatoirement (V5, P1.3b) ; plan de travail porteur (V14). Voir A:2.4 et D:2.1.")
+    pg.ast("A:1.1"); pg.note("ATTENTION", "Cotes de la mezzanine relevées au mètre (V8) ; platines saillantes à capoter obligatoirement (V5) ; plan de travail porteur (V14). Voir A:2.4 et D:2.1.")
     return [pg]
 
 def persp(ref, cam, titre, n, sub):
@@ -733,9 +733,9 @@ def _c1_page(z, n):
         pg.ast("C:1.1")
         pg.note("INFO", "Emplacement détaillé de chaque vis (F1 à F15, L7) dans le tableau C:2.1 ; zooms en C:1.2 et C:1.3.")
     elif z == 1:
-        pg.note("INFO", "Positions exactes des 11 vis 5×80 (F1–F9, F14–F15) dans le tableau C:2.1.")
+        pg.note("INFO", "Positions exactes des 11 vis 5×80 (F1–F9, F14–F15) dans C:2.1. Distances vis–bord : FM1 Y 17/10mm des bouts (Z : voir ajustement en attente), FM2 Y 60/40mm des bouts et Z 22mm du bas (TR3 : 20/18mm), Tm6 Y 17,5mm du bord / Z 11mm du haut.")
     elif z == 2:
-        pg.note("INFO", "EQ1–EQ4 (F10–F13) : 4 équerres L 25×20×2 (chant sud FM3 Y 850 / plat V3 Y 850–870, patch étanche), décalées paumelles PP (Z 220/445/670/890).\nVariante §7b écartée : FM3 68mm (4× 5×80 dans V3, +23mm salon).")
+        pg.note("INFO", "EQ1–EQ4 (F10–F13) : 4 équerres L 25×20×2 (chant sud FM3 Y 850 / plat V3 Y 850–870, patch étanche), décalées paumelles PP (Z 220/445/670/890).\nDistances vis–bord : aile 25 à 13mm du chant X 0 sur FM3, aile 20 à 10mm du bord Y 850 sur V3, entraxe verticales 225mm (haut Z 890 à 214mm de la fin FM3).")
     return [pg]
 
 @chap("C:1.1", "Fixation murale : vue EST d'ensemble", late=True)
@@ -757,7 +757,7 @@ def c_14(n):
         pg.text(a, -72, -(my0 + my1) / 2, mk, fontsize=5.8, color="#a55a00", ha="right", va="center", weight="bold")
     pg.text(a, -22, 420, "mur", fontsize=6.5, rotation=90, ha="center", va="center")
     tq = [(x, -M.pi(x, 16.5)) for x in M.TQ1_VIS_X]
-    for t, pts in (("5×70", [(x, -y) for x, y in M.SOLVIS]), ("4×25", tq), ("4×40", [(x, -y) for x, y in M.M5_VIS]), ("4×50", [(x, -y) for x, y in M.W_VIS])):
+    for t, pts in (("5×70", [(x, -y) for x, y in M.SOLVIS]), ("4×20", tq), ("4×40", [(x, -y) for x, y in M.M5_VIS]), ("4×50", [(x, -y) for x, y in M.W_VIS])):
         for x, y in pts: lib.vis(a, x, y, t, ms=5.4)
     B = {k: M.PIECES[k].box for k in ("L1", "L2", "L3", "L4", "L5", "LM", "FM1", "TQ1", "L7", "AP2")}
     lib.chaine(pg, a, [(x, -y) for x, y in M.SOLVIS if y == 827.5], -895, cote=-1)
@@ -789,7 +789,7 @@ def c_14(n):
     lib.legend(pg, (0.725, 0.275, 0.265, 0.615), ent, "C:1.4", n, note="tirets : cachée ; orange : MC1/MC2 ; bleu pâle : évier")
     nb = len(M.SOLVIS)
     lib.legende_vis(pg, (0.725, 0.13, 0.265, 0.13), [("5×70", f"{nb} vis : LM, L1–L5 → sol (+MS) — C:2.1"),
-                                                      ("4×25", f"{len(tq)} vis : cornière TQ1 → M8 — C:2.1"),
+                                                      ("4×20", f"{len(tq)} vis : cornière TQ1 → M8 (prise 17mm) — C:2.1"),
                                                       ("4×40", f"{len(M.M5_VIS)} vis : M5 → FM1 (+2 AP2-haut) — C:2.1"),
                                                       ("4×50", f"{len(M.W_VIS)} vis : PTa → M4, en biais — C:2.1")])
     pg.ast("C:1.4"); pg.note("INFO", "Sol : voir fiche pas à pas C:3.2 (phase 3.3) pour le mastic-colle MS et le retrait des vis de bout L1/L2 à X 1200mm. TQ1 soudée à PL1/PL2 (B:4.5). Détails des vis : tableau C:2.1.")

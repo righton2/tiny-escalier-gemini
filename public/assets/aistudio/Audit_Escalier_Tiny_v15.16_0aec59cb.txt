@@ -1,0 +1,259 @@
+AUDIT DE MAÎTRISE D'ŒUVRE - ESCALIER TINY (plan A850) - v15.16
+Dépôt righton2/tiny-escalier-gemini, commit 6a60210. Audit du 28/12/2026.
+Rien n'a été modifié ni poussé.
+
+======================================================================
+0. AVIS
+======================================================================
+NE PAS ACHETER LE CP 15 NI DÉBITER EN L'ÉTAT.
+
+check.py passe, et les gros défauts de l'audit v15.1 que j'ai recontrôlés
+sont corrigés (vides de 7 mm, caisses à 364, J6 posée tôt, tringle,
+assemblages définis).
+Il reste des erreurs que check.py ne voit pas (chapitre 1).
+
+Limites : pas de calcul de structure ; prix repris du dossier, NON
+revérifiés ; poids estimés avec des densités supposées ; contrôle sur
+model.py et le texte des PDF, pas de relecture visuelle des dessins.
+
+[V] = constaté dans le modèle ou les PDF    [A] = mon avis
+
+======================================================================
+1. PRIORITÉ 0 - BLOQUANT
+======================================================================
+
+0.1  Le CP 15 acheté ne suffit pas au débit                        [V]
+     B:2.1 achète 1 plaque 2440x1220 + 1 chute 1530x590.
+     B:3.1 débite sur 2 plaques 2500x1220. La 2e porte :
+        PP 1071x418, J5 1077x272, T1, T2, T3
+     Sur 1530x590 :
+        PP + J5 en largeur  : 418 + 272 = 690 > 590
+        PP + J5 en longueur : 1071 + 1077 = 2148 > 1530
+     Je n'ai pas trouvé de réagencement qui passe.
+     -> Refaire le calepinage sur les formats réellement achetés, ou
+        acheter 2 plaques entières (le noyau en prévoyait le débit).
+
+0.2  Vis de TQ1 : la pointe traverse la marche M8                   [V]
+        vis 4x25 - cornière 3 = 22 mm dans un CP de 21
+
+              dessus M8  ____^____   <- 1 mm de pointe
+                        |    |    |  21
+                        |____|____|
+              cornière  =====T=====  3
+
+     -> Vis 4x20 (17 mm de prise). Corriger FIXATIONS et B:2.3.
+
+0.3  Garde-corps : le potelet traverse trois pièces                [V]
+     GC-P (X 420-450, Y 805-835, Z 920-2025) passe à travers M5, J5
+     et Tv3. Aucune entaille n'est prévue ; le garde-corps n'est pas
+     contrôlé par check.py.
+     -> Décider AVANT débit : entaille 30x30 dans M5 et potelet déporté
+        contre J5, ou potelet fixé sur le chant de M5.
+     [A] Un potelet de 900 boulonné dans 15 mm de peuplier est à
+     dimensionner : l'effort en tête fait levier sur les 4 boulons.
+
+0.4  Tiroirs : il manque l'avant de caisse                         [V]
+     Caisses = 2 flancs + arrière + fond. L'étape T-CT visse la façade
+     "depuis l'intérieur" sur un avant qui n'existe pas.
+
+           arrière
+          +-------+
+          |       |  flancs
+          |       |
+          +  ???  +   <- avant absent
+          =========   façade T
+
+     -> Ajouter 3 avants (344 x 175) en CP 10 (+0,8 kg) ou CP 5
+        (+0,4 kg).
+
+0.5  Coulisses à cheval sur deux joues                             [V]
+     J5 ne couvre que Y 562,5-835 (272 mm). Coulisse : 500 mm.
+
+        Y 335            562,5                 835
+          |----- J6 --------|------- J5 ---------|
+          |=========== coulisse 500 =============|
+
+     L'étape 2.2 ("visser à plat à l'atelier sur J5") est impossible,
+     et aucune liaison J5/J6 n'est définie.
+     -> Recommandé : éclisse collée J5/J6 côté penderie, tracé à blanc,
+        coulisses posées sur place après 6.1. Autre voie : élargir J6
+        ou J5 pour porter toute la coulisse (débit à refaire).
+
+0.6  FM1 : vis trop près des bords                                 [V]
+     F2 à F5 à Z 1042 : FM1 commence à 1034, TR2 finit à 1051.
+
+        1104 +--------+ FM1 (porte M5)
+             |        |
+        1051 |- - - - |====  haut TR2
+        1042 |   x    |      vis : 8 mm du bas FM1, 9 mm du haut TR2
+        1034 +--------+
+        1015          ====   bas TR2
+
+     Risque de fente, et pivot très bas : la vis travaille mal.
+     -> FM1 descendu à Z 1015 (hauteur 89), vis à Z 1033 (18 mm de
+        chaque bord). +0,1 kg.
+
+======================================================================
+2. PRIORITÉ 1 - SÉCURITÉ ET SOLIDITÉ
+======================================================================
+1.1  [V] V4 (volée 1 sans J1, J2, J4), V1 (planchers N1/N2 sur 460),
+     V16/V17 (plan) ne reposent sur aucun calcul.
+     -> Essai en charge à blanc avec critère écrit AVANT : par exemple
+        120 kg sur chaque nez, flèche mesurée à la règle, rien qui
+        craque, aucune déformation après retrait.
+1.2  [V] CM1, CM4, CM6, CM8 : 2 x CP 5 contrecollés. Coller à plat
+     sous charge uniforme, sinon tuilage.
+1.3  [V] J10/J10b/J10h en CP 5, jusqu'à 1,78 m, portent un côté de
+     E3-E5. [A] Point faible sur route : essai avant collage définitif.
+1.4  [V] Frigo à Y 250, contre CL2 : jeu latéral 0.
+     -> Vérifier les jeux exigés par la notice.
+1.5  [V] Vis de sol 5x70 : 43 mm sous la lisse dans un plancher de 24,
+     donc 19 mm dépassent dessous, solives non localisées.
+     -> Vérifier qu'aucun tuyau, câble ou pièce de remorque n'est là.
+        [A] 5x50 : 23 mm dans le plancher, sans traverser ; tenue à
+        confirmer avec la colle MS.
+1.6  Route [A] : tout le bois, le frigo et l'évier sont du côté gauche.
+     Faire un bilan droite/gauche, pas seulement par essieu.
+1.7  [A] Marches de 225 pour 187,5 à 200 de giron : escalier très
+     raide. Gabarit en chutes de 3 marches à essayer avant débit du
+     bouleau, et main courante obligatoire à la montée.
+
+======================================================================
+3. PRIORITÉ 2 - ACHATS ET PRIX (chiffres du dossier, non revérifiés)
+======================================================================
+  Panneau          Liste B:2.1                       Montant
+  CP peuplier 15   Articonnex (1 plaque + 1 chute)    91,00
+  CP 10            Leroy Merlin 69123992              79,99
+  CP okoumé 18     Articonnex 13058                  120,00
+  CP bouleau 21    Bricomarché 25151132              125,00
+  CP marine 5      stock                               0,00
+  TOTAL panneaux                                     415,99 EUR
+
+2.1  [V] Plan de travail contradictoire : le noyau et D05 valident le
+     LM 65508716 (CTBX, DoP, densité 510) ; B:2.1 retient Articonnex
+     13058 "WBP" ; la note de B:2.3 revient au LM.
+     -> Trancher. Vérifier le collage et la face avant d'acheter.
+2.2  [V] CP marine 5 : il faut 2,58 m2 pour 23 pièces. "Chutes en
+     stock" reste à prouver : mesurer chaque chute et les placer
+     (JEv 837x530, FTk 650x511 d'abord).
+2.3  [V] CP bouleau : 70 % de chute. Chercher un 1600x800 ou une
+     demi-plaque (le calepinage actuel demande 2149 de long : à refaire).
+2.4  [V] PL1 + PL2 = 2 x 250 : impossible dans une barre de 500 avec
+     le trait de scie. Acheter 600 mm ou plus.
+2.5  [V] Quantités de vis = compte exact, malgré la mention "+10 %".
+     Acheter par boîtes.
+2.6  À ajouter à la liste (absents de B:2.3, sauf erreur) :
+     - vernis ou peinture des faces hors marches, apprêt
+     - abrasifs, ruban de masquage, rouleaux
+     - visserie de la butée frigo, des capots et des pattes d'évier
+     - matière des rebords E3-E5
+     - cales de pose, gabarit 17°, forets de rechange
+     - protections : masque FFP2/P3, lunettes, casque antibruit
+     - matériel de l'essai de charge (poids, règle)
+     Outil : renvoi d'angle (voir 4.3).
+
+======================================================================
+4. PRIORITÉ 3 - PAS À PAS
+======================================================================
+4.1  Avant toute découpe, ajouter un jalon "décisions closes + modèle
+     corrigé + calepinage refait + matériaux mesurés".
+4.2  Étape 2.3 (finition avant collage) : préciser de MASQUER toutes les
+     zones de colle, sinon les joints tiennent mal.
+4.3  Étape 10.1 : visser TQ1 sous M8 à l'établi (avec PL soudées),
+     puis présenter l'ensemble. Sur place, il faudrait visser vers le
+     haut dans 175 mm entre E5 et M8.
+4.4  Tiroirs : valider les coulisses achetées à l'étape 0, avant le
+     débit (tolérance d'épaisseur).
+4.5  Ajouter "montage à blanc complet" (volées 1 et 2 ensemble) avant
+     le premier collage, avec repérage des pièces.
+4.6  Passage des câbles (éclairage de marches, prise du frigo) : à
+     placer avant l'étape 4.1. Une prise derrière le frigo est exclue.
+4.7  Usage avant garde-corps (13.1) : interdire la montée ou poser une
+     protection provisoire dès 9.2.
+
+     Ordre critique :
+     décisions -> modèle -> calepinage -> achat -> mesure -> débit
+     -> perçages à plat -> essai à blanc -> mur/sol -> plan -> J6/J5
+     -> coulisses -> volée 1 -> M5 -> volée 2 -> M8 -> garde-corps
+     -> aménagements -> frigo/évier
+
+======================================================================
+5. PRIORITÉ 4 - POIDS ET SIMPLIFICATIONS
+======================================================================
+Estimation : environ 66 kg de bois et d'acier (J6 déduite de ses
+gradins), hors quincaillerie, coulisses, évier, frigo. Marches et joues
+et plan/meuble font l'essentiel.
+
+  Mesure                              Gain environ   Réserve [A]
+  PP en CP 10                           1,0 kg       voilement, paumelles
+  Supprimer FTk                         0,75 kg      tuyaux visibles
+  J3 en CP 10                           0,55 kg      essai rigidité
+  Façades T1-T3 en CP 10                0,5 kg       voilement
+  TOTAL                                 2,8 kg
+  Marches en bouleau 18                 1,8 kg       déconseillé
+
+Simplicité [A], à décider :
+  a) E3/E4 arrêtées à Y 250 : supprime les fenêtres de CL2, les encoches
+     et Ta15/Ta16. C'est le meilleur gain de temps (repli déjà prévu).
+  b) W1/W2 à 17° : tourillons + PU (repli déjà prévu).
+  c) FM3 en 68 mm : 4 vis au lieu de 4 équerres et 16 vis ; +23 mm.
+  d) Sans poste à souder maîtrisé : faire souder TQ1 par un tiers.
+
+======================================================================
+6. PRIORITÉ 5 - OUBLIS ET DÉCISIONS OUVERTES
+======================================================================
+Décisions à clore avant débit ou perçage :
+  [ ] finition du plan (V22)          [ ] crédence (avant L7)
+  [ ] languette d'évier               [ ] robinet (perçage, socle)
+  [ ] charnières Ø35, recouvrement 28 : trouver la référence AVANT de
+      percer
+  [ ] poubelle + siphon (115 mm libres : très juste)
+  [ ] Tm6 (V10), N1/N2 (V1), linteau J6 (V7)
+  [ ] garde-corps : cordes ou barreaux (enfants)
+
+Oublis :
+  - éclairage de l'escalier et interrupteur haut/bas
+  - emplacement d'un détecteur de fumée près de la mezzanine
+  - ventilation derrière les caissons fermés contre le pare-vapeur
+  - stockage des panneaux à plat, au sec, quelques jours avant débit
+  - accès de maintenance au frigo une fois butée et BTv posés
+
+======================================================================
+7. PLANS ET SCHÉMAS À AJOUTER (par utilité)
+======================================================================
+  1. Calepinage sur les formats achetés, chutes marine 5 comprises.
+  2. Élévation du mur 1:1 ou gabarit : chaque vis, avec sa distance aux
+     bords de la pièce et du montant.
+  3. Fiche tiroir : 5 faces, coulisse, jeux, joint J5/J6.
+  4. Détail du potelet : entailles, boulons, contre-plaque.
+  5. Coupe M8 / TQ1 / platines / S1 avec longueurs de vis.
+  6. Coupe évier / siphon / poubelle / FTk.
+  7. Schéma électrique avec passages de câbles.
+  8. Tableau "essai de charge" : point, charge, flèche, résultat.
+
+======================================================================
+8. CE QU'ON PEUT SUPPRIMER OU CONDENSER
+======================================================================
+  - B:1.1 (3 pages) : recoupe largement B:3.1 et B:4.7. Une page suffit.
+  - Codes internes visibles (P1.2, §7a, §7f, P0.3) : à retirer des PDF,
+    tu avais demandé aucune note interne.
+  - "CSV externe", comparatifs, variantes écartées : hors PDF chantier.
+  - Pages d'accueil des 4 documents : garder une page courte, sans
+    sommaire redondant.
+  - Vigilances réglées : garder seulement les ouvertes, avec l'action.
+  - check.py : y ajouter les contrôles qui ont manqué ici
+    (longueur vis / épaisseur, distance au bord, garde-corps dans les
+    collisions, pièces tenant sur les formats ACHETÉS).
+
+======================================================================
+9. ACTIONS, DANS L'ORDRE
+======================================================================
+  [ ] 1. TQ1 en 4x20 (0.2)               - rapide
+  [ ] 2. FM1 (0.6)
+  [ ] 3. Tiroirs et J5/J6 (0.4, 0.5)
+  [ ] 4. Potelet (0.3)
+  [ ] 5. Plan de travail : quel panneau (2.1)
+  [ ] 6. Calepinage + liste d'achat (0.1, 2.2 à 2.6)
+  [ ] 7. Décisions ouvertes (6)
+  [ ] 8. Pas à pas, plans, nettoyage des PDF
+  [ ] 9. Relecture chantier, puis PDF final sur ton "feu vert"
