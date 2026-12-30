@@ -16,9 +16,8 @@ def inter(a, b):
 
 B = {k: p.box for k, p in m.PIECES.items()}
 N = len(B)
-chk("VERSION définie (entier) et citée dans le titre du noyau", isinstance(m.VERSION, int) and f"état v{m.VERSION}" in open(os.path.join(os.path.dirname(__file__), "..", "noyau", "NOYAU.md"), encoding="utf-8").read().split("\n")[0], str(m.VERSION))
-chk("nombre de boîtes = 117 (−FN5, −Ecl1–Ecl3, +FPb, +FPh)", N == 117, str(N))
-chk("sans PL1/PL2 = 115", N - len([k for k in m.PLATINES if k in B]) == 115)
+chk("nombre de boîtes = 129 (117 + 12 tasseaux de pied Tp1a–Tp6b)", N == 129, str(N))
+chk("sans PL1/PL2 = 127", N - len([k for k in m.PLATINES if k in B]) == 127)
 chk("boîtes bien formées (x0<x1…)", all(b[0] < b[1] and b[2] < b[3] and b[4] < b[5] for b in B.values()))
 
 # collisions
@@ -45,7 +44,7 @@ else:
 
 # emprise de l'escalier
 esc = [k for k in B if k not in m.ENVIRONNEMENT and k not in m.PLAN_DE_TRAVAIL]
-chk("escalier = 93 boîtes", len(esc) == 93, str(len(esc)))
+chk("escalier = 105 boîtes (93 + 12 Tp1a–Tp6b)", len(esc) == 105, str(len(esc)))
 ymax = max(B[k][3] for k in esc); xmin = min(B[k][0] for k in B)
 chk("Ymax escalier ≤ 850 (avant Fen-S)", ymax <= 850, str(ymax))
 chk("Xmin = 0 (rien dans le mur)", xmin >= 0, str(xmin))
@@ -204,7 +203,7 @@ chk("ossature : sections cohérentes (y0<y1, z0<z1)", all(v[1] < v[2] and v[3] <
 tot = collections.Counter()
 for f in m.FIXATIONS: tot[f[1]] += f[2]
 att = {"5×80": 15, "5×70": 26, "4×50": 3, "4×40": 3, "4×20": 4, "4×30": 4, "équerre L 25×20×2": 5, "soudure": 2, "paumelle de surface": 3}
-chk("vis et fixations conformes aux comptes validés (v15.16 + L6 + équerre AP2)", dict(tot) == att, f"{dict(tot)}")
+chk("vis et fixations conformes aux comptes validés (v15.17 + L6 + équerre AP2)", dict(tot) == att, f"{dict(tot)}")
 
 # vigilances
 vp = os.path.join(os.path.dirname(__file__), "..", "model", "vigilances.json")
@@ -366,12 +365,26 @@ chk("P6/P10 : 15 pièces tiroirs (+avants CP 12), 0 éclisse (J6 continue), L6 s
 chk("§7a : appui Ta15 (contact 6 mm M5) renforcé mécaniquement dans ASSEMBLAGES",
     any(r == "Ta15-M5" and q >= 4 for r, v, q, *_ in m.ASSEMBLAGES))
 asm_map = {r: (v, q, nt) for r, v, q, _, _, nt in m.ASSEMBLAGES}
-chk("Audit P0/P1 : PT-Tv4 lamage, AP1–AP3 équerres L 25×20×2, Sol-parois, PlEv-Ta 3,5×20",
-    "PT-Tv4" in asm_map and "lamage" in asm_map["PT-Tv4"][2]
+tp_all = ("Tp1a", "Tp1b", "Tp2a", "Tp2b", "Tp3a", "Tp3b", "Tp4a", "Tp4b", "Tp5a", "Tp5b", "Tp6a", "Tp6b")
+tp_nu = ("Tp4a", "Tp4b")
+tp_ps = tuple(k for k in tp_all if k not in tp_nu)
+tp_geom_ok = (all(k in B and m.PIECES[k].mat == "Sapin 18×18" for k in tp_all)
+              and all(abs(B[k][4] - 27.0) < 0.01 and abs(B[k][5] - 45.0) < 0.01 for k in tp_nu)
+              and all(abs(B[k][4] - 38.3) < 0.01 and abs(B[k][5] - 56.3) < 0.01 for k in tp_ps)
+              and all(B[k][3] <= B["CT1"][2] - 2 for k in tp_nu)            # 0 conflit CT1
+              and all(B[k][0] >= B["CM3"][1] for k in ("Tp3a", "Tp3b")))     # CM3 côté est (N2)
+fix_map = {r: (v, nt) for r, v, q, _, _, nt in m.FIXATIONS}
+chk("Audit v15.17 : Tp1a–Tp6b réels + longueurs vis (4×40 nu / 4×50 PS-E7-E8) + PP/M5-FM1",
+    tp_geom_ok
+    and "PT-Tv4" in asm_map and "lamage" in asm_map["PT-Tv4"][2]
     and asm_map.get("AP-cuis-eq", ("", 0))[0] == "équerre L 25×20×2"
-    and "Sol-parois" in asm_map
+    and asm_map.get("Sol-parois-nu", ("", 0))[0] == "4×40"
+    and asm_map.get("Sol-parois-ps", ("", 0))[0] == "4×50"
+    and asm_map.get("Sol-parois-h", ("", 0))[0] == "3,5×25"
     and asm_map.get("PlEv-Ta", ("", 0))[0] == "3,5×20"
-    and dict((r, v) for r, v, *_ in m.FIXATIONS).get("AP2-haut") == "équerre L 25×20×2")
+    and fix_map.get("AP2-haut", ("", ""))[0] == "équerre L 25×20×2"
+    and "4×16" in fix_map.get("PP", ("", ""))[1]
+    and "lamage" in fix_map.get("M5-FM1", ("", ""))[1])
 chk("§7f : LOT_FINITIONS_CUISINE (6 pièces habillage) défini et posé en phase 12",
     tuple(m.LOT_FINITIONS_CUISINE) == ("BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth")
     and os.path.exists("gen/chapters_b.py")

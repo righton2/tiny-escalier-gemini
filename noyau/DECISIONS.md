@@ -30,13 +30,13 @@
 | D19 | Géométriser meuble, AP1, AP3, AP4, Tv5 (V16) | D07, D15–D18 | ●●● | A:4.1–A:4.2, C:3.3 | FAIT (3:A) ; contrôle flèche sous charge au montage |
 | D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.3, D:2.1 | À VÉRIFIER (entraxes MC1/MC2 ; pose impérative avant frigo et plan) |
 | | **D. Finalisation** | | | | |
-| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (30/12) : 73 p. (A 20, B 32, C 18, D 3), recadrage serré, 0 chevauchement |
+| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (30/12) : 74 p. (A 20, B 32, C 19, D 3), recadrage serré, 0 chevauchement |
 | D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (30/12) : T3 dans encoche J5+J6 (0 € hausse), FPb/FPh dans stock CP marine 5 (4/4), poids 70,2 kg |
 | D23 | Relecture croisée chantier | D22 | ●● | tout | À FAIRE |
 | D24 | Jalon v15 | D21–D22 | ● | tout | FAIT (v15, 21/12/2026) |
-| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.16 régénérés, 73 p.) |
+| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.17 régénérés, 74 p.) |
 | D27 | Découpage en 4 documents (`gen/reg.py`) | — | ● | tout | FAIT (17/12, numérotation v15) |
-| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (30/12) : 26 étapes (FPb/FPh en 3.3, coulisses 2.2 sans éclisse, J5+J6 pleine en 6.1, CM7 entière en 9.1) |
+| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (30/12) : 27 étapes (FPb/FPh en 3.3, coulisses 2.2 sans éclisse, J5+J6 pleine en 6.1, Tp1a–Tp6b en 6.1/7.2, CM7 entière en 9.1, frigo 12.4) |
 | | **E. Reporté (après fin du chantier)** | | | | |
 | D26 | Garde-corps corde continue tissée en V M4+M5 → toit (V15) | — | ●●● | 0c, A:1.2–1.6, C:1.7, D:2.1 | VALIDÉ M4+M5 (29/12) · DIFFÉRÉS après chantier : P3 a/b, garde-corps mezzanine, P4 capots PL1/PL2 |
 

@@ -171,7 +171,7 @@ def c11(n):
     for nom, desc, kg in lignes:
         pg.kv(a, 0, y, f"{nom} ({desc})" + (" : indicatif" if nom == "Tiroirs" else ""), f"{kg:.0f}kg", xv=0.82, fs=7, fil=0.0185); y -= 0.039
     pg.kv(a, 0, y, "Total de l'ouvrage (frigo exclu)", f"{total:.0f}kg", xv=0.82, fs=7.5, fil=0.0185, bold=True); y -= 0.045
-    for l in lib.textwrap.wrap(f"Poids = volume des pièces du modèle (fenêtre de J6, échancrures et entailles non déduites) × densité supposée : {ens.texte_densites()}. "
+    for l in lib.textwrap.wrap(f"Poids = volume des pièces du modèle (échancrures et entailles non déduites) × densité supposée : {ens.texte_densites()}. "
                                "Hypothèses à confirmer avec les fiches du fournisseur (V23).", 125):
         pg.text(a, 0, y, l, fontsize=6.2, va="center", color="#555"); y -= 0.028
     b = pg.fig.add_axes((0.58, 0.13, 0.38, 0.77)); b.set_xlim(0, 1); b.set_ylim(0, 1); b.axis("off")
@@ -799,6 +799,13 @@ def c_14(n):
     tq = [(x, -M.pi(x, 16.5)) for x in M.TQ1_VIS_X]
     for t, pts in (("5×70", [(x, -y) for x, y in M.SOLVIS]), ("4×20", tq), ("4×40", [(x, -y) for x, y in M.M5_VIS]), ("4×50", [(x, -y) for x, y in M.W_VIS])):
         for x, y in pts: lib.vis(a, x, y, t, ms=5.4)
+    # Tasseaux de pied Tp1a–Tp6b (18×18 cachés) et leurs vis verticales (4×40 sur L1 nue / 4×50 à travers E7, E8, PS)
+    tp_keys = [k for k in M.PIECES if k.startswith("Tp")]
+    for tk in tp_keys:
+        bx0, bx1, by0, by1, *_ = M.PIECES[tk].box
+        a.add_patch(Rectangle((bx0, -by1), bx1 - bx0, by1 - by0, fc="#fff3cd", ec="#a55a00", lw=0.7, ls="-", zorder=4))
+    for x, y, vt in M.SOL_TASSEAUX_VIS:
+        lib.vis(a, x, -y, vt, ms=4.2)
     B = {k: M.PIECES[k].box for k in ("L1", "L2", "L3", "L4", "L5", "L6", "LM", "FM1", "TQ1", "L7", "AP2")}
     lib.chaine(pg, a, [(x, -y) for x, y in M.SOLVIS if y == 827.5], -895, cote=-1)
     lib.chaine(pg, a, [(x, -y) for x, y in M.SOLVIS if y in (272.5, 322.5)], -355, cote=-1)
@@ -819,6 +826,7 @@ def c_14(n):
         x0, x1, y0, y1, *_ = M.PIECES[k].box; p = lib.visible("DESSUS", k)
         if p is None: cachee(a, k); p = ((x0 + x1) / 2, -(y0 + y1) / 2)
         items.append((k, p)); ent.append((k, M.PIECES[k].desc))
+    ent.append(("Tp1–Tp6", "12 tasseaux pied 18×18 cachés (C:2.1)"))
     E = M.EVIER; ev_pt = ((E["decoupe"][0] + E["decoupe"][1]) / 2, -(E["decoupe"][2] + E["decoupe"][3]) / 2)
     ent.append(("EVIER", "Évier 757 × 450mm (bac + robinet)"))
     mg = lib.marge(lib.PLAN, (1830, 2000)); lib.clip(a, xw, yw, (0, mg))
@@ -826,11 +834,11 @@ def c_14(n):
     if not lib.inline_label(pg, a, "EVIER", *ev_pt, fs=5.8, fc=lib.PALE, pad=0.6):
         items.append(("EVIER", ev_pt))
     lib.side_labels(pg, a, items, xr=xw[1] + 45)
-    lib.legend(pg, (0.725, 0.275, 0.265, 0.615), ent, "C:1.4", n, note="tirets : cachée ; orange : MC1/MC2 ; bleu pâle : évier")
+    lib.legend(pg, (0.725, 0.285, 0.265, 0.605), ent, "C:1.4", n, note="tirets : cachée ; jaune : Tp1–Tp6 ; orange : MC1/MC2")
     nb = len(M.SOLVIS)
-    lib.legende_vis(pg, (0.725, 0.13, 0.265, 0.13), [("5×70", f"{nb} vis : LM, L1–L6 → sol (+MS, P9) — C:2.1"),
-                                                      ("4×20", f"{len(tq)} vis : cornière TQ1 → M8 (prise 17mm) — C:2.1"),
-                                                      ("4×40", f"{len(M.M5_VIS)} vis : M5 → FM1 (+2 AP2-haut) — C:2.1"),
-                                                      ("4×50", f"{len(M.W_VIS)} vis : PTa → M4, en biais — C:2.1")])
-    pg.ast("C:1.4"); pg.note("INFO", "Sol : voir fiche pas à pas C:3.2 (phase 3.3) pour le mastic-colle MS et le retrait des vis de bout L1/L2 à X 1200mm. TQ1 soudée à PL1/PL2 (B:4.5). Détails des vis : tableau C:2.1.")
+    lib.legende_vis(pg, (0.725, 0.125, 0.265, 0.145), [("5×70", f"{nb} vis : LM, L1–L6 → sol (+MS, P9)"),
+                                                       ("4×20", f"{len(tq)} vis : TQ1 → M8 (prise 17mm)"),
+                                                       ("4×40", f"{len(M.M5_VIS)} M5→FM1 + 4 Tp4a/b→L1 nue"),
+                                                       ("4×50", f"{len(M.W_VIS)} PTa→M4 + 14 Tp1–3/5–6 (E7/E8/PS)")])
+    pg.ast("C:1.4"); pg.note("INFO", "Sol : phase 3.3 (MS + L1/L2 reculées X 1200mm) ; Tp1a–Tp6b posés en 6.1/7.2 (AP2 : équerre L + 4×20, C:2.1). TQ1 soudée PL1/PL2 (B:4.5).")
     return [pg]
