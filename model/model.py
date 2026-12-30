@@ -8,7 +8,7 @@ Une décision n'existe que si elle est dans ce fichier. Modifier ici, puis lance
 """
 from collections import namedtuple
 VERSION = 15                      # version majeure du modèle (jalon)
-REVISION = 17                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
+REVISION = 18                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
 K = 0.1348
 def pi(x, off=0): return K * x + off
 P = namedtuple("P", "grp mat desc box role")   # groupe, matériau, désignation, boîte, rôle
@@ -112,18 +112,18 @@ PIECES = {
     'Ta26': P('Ta', 'Sapin 18×18', 'Taquet appui L7/Tv6', (0,45,232,250,837,855), 'Reprise porte-à-faux L7 (365mm) sur CL2 + équerre EQ-L7 (P1.4)'),
     'Ta27': P('Ta', 'Sapin 18×18', 'Taquet sous PlEv (sud)', (150,585,-893,-875,37,55), 'Porte PlEv côté AP3/SDB (collé D4/PU + cales sol, P1.4)'),
     'Ta28': P('Ta', 'Sapin 18×18', 'Taquet sous PlEv (nord)', (150,585,-400,-382,37,55), 'Porte PlEv côté JEv/AP1 (collé D4/PU + cales sol, P1.4)'),
-    'Tp1a': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM1 (L1/E7)', (1220.7,1238.7,302,342,38.3,56.3), 'Sur E7 (11,3) au droit de L1 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. CM1'),
-    'Tp1b': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM1 (L2/E7)', (1220.7,1238.7,805,845,38.3,56.3), 'Sur E7 (11,3) au droit de L2 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. CM1'),
-    'Tp2a': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM2 (L1/E7)', (1050,1068,302,342,38.3,56.3), 'Sur E7 (11,3) au droit de L1 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. CM2'),
-    'Tp2b': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM2 (L2/E7)', (1050,1068,805,845,38.3,56.3), 'Sur E7 (11,3) au droit de L2 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. CM2'),
-    'Tp3a': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM3 (L1/E8)', (850,868,302,342,38.3,56.3), 'Face est (N2, 0 conflit CT1) sur E8 (11,3)/L1 : 4×50 vert. + 3,5×25 horiz. CM3'),
-    'Tp3b': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM3 (L2/E8)', (850,868,805,845,38.3,56.3), 'Face est (N2, 0 conflit CT1) sur E8 (11,3)/L2 : 4×50 vert. + 3,5×25 horiz. CM3'),
-    'Tp4a': P('Ta', 'Sapin 18×18', 'Tasseau de pied J3 (L1 nue)', (480,560,315,333,27,45), 'Sur L1 nue (2mm avant CT1 Y 335) : 4×40 vert. (22mm prise) + 3,5×25 horiz. J3'),
-    'Tp4b': P('Ta', 'Sapin 18×18', 'Tasseau de pied J3 (L1 nue)', (710,790,315,333,27,45), 'Sur L1 nue (2mm avant CT1 Y 335) : 4×40 vert. (22mm prise) + 3,5×25 horiz. J3'),
-    'Tp5a': P('Ta', 'Sapin 18×18', 'Tasseau de pied J5+J6 (L5/PS)', (417,435,310,410,38.3,56.3), 'Côté penderie sur PS (11,3)/L5 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. J5+J6'),
-    'Tp5b': P('Ta', 'Sapin 18×18', 'Tasseau de pied J5+J6 (L5/PS)', (417,435,680,780,38.3,56.3), 'Côté penderie sur PS (11,3)/L5 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. J5+J6'),
-    'Tp6a': P('Ta', 'Sapin 18×18', 'Tasseau de pied CL2 (L4/PS)', (90,190,265,283,38.3,56.3), 'Côté penderie sur PS (11,3)/L4 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. CL2'),
-    'Tp6b': P('Ta', 'Sapin 18×18', 'Tasseau de pied CL2 (L4/PS)', (290,390,265,283,38.3,56.3), 'Côté penderie sur PS (11,3)/L4 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. CL2'),
+    'Tp1a': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM1 (L1/E7)', (1220.7,1238.7,302,342,38.3,56.3), 'Prémonté établi (2.1) ; visible N1 bord cuisine (D-A) ; 4×50 vert. (20,7mm) + 3,5×25 horiz. décalée 12mm'),
+    'Tp1b': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM1 (L2/E7)', (1220.7,1238.7,805,845,38.3,56.3), 'Prémonté établi (2.1) ; visible N1 bord salon (D-A) ; 4×50 vert. (20,7mm) + 3,5×25 horiz. décalée 12mm'),
+    'Tp2a': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM2 (L1/E7)', (1050,1068,302,342,38.3,56.3), 'Prémonté établi (2.1) ; visible N1 bord cuisine (D-A) ; 4×50 vert. (20,7mm) + 3,5×25 horiz. décalée 12mm'),
+    'Tp2b': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM2 (L2/E7)', (1050,1068,805,845,38.3,56.3), 'Prémonté établi (2.1) ; visible N1 bord salon (D-A) ; 4×50 vert. (20,7mm) + 3,5×25 horiz. décalée 12mm'),
+    'Tp3a': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM3 (L1/E8)', (850,868,302,342,38.3,56.3), 'Prémonté établi (2.1) ; face est N2 (0 conflit CT1, visible D-A) ; 4×50 vert. + 3,5×25 horiz. décalée 12mm'),
+    'Tp3b': P('Ta', 'Sapin 18×18', 'Tasseau de pied CM3 (L2/E8)', (850,868,805,845,38.3,56.3), 'Prémonté établi (2.1) ; face est N2 (0 conflit CT1, visible D-A) ; 4×50 vert. + 3,5×25 horiz. décalée 12mm'),
+    'Tp4a': P('Ta', 'Sapin 18×18', 'Tasseau de pied J3 (L1 nue)', (480,560,315,333,27,45), 'L1 nue (couvre 5×70 X 500 : tête fraisée à fleur) ; 2mm avant CT1 ; 4×40 vert. + 3,5×25 horiz. décalée'),
+    'Tp4b': P('Ta', 'Sapin 18×18', 'Tasseau de pied J3 (L1 nue)', (710,790,315,333,27,45), 'Sur L1 nue (2mm avant CT1 Y 335) : 4×40 vert. (22mm prise) + 3,5×25 horiz. décalée ≥15mm'),
+    'Tp5a': P('Ta', 'Sapin 18×18', 'Tasseau de pied J5+J6 (L5/PS)', (417,435,310,410,38.3,56.3), 'Côté penderie sur PS (11,3)/L5 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. décalée 20mm'),
+    'Tp5b': P('Ta', 'Sapin 18×18', 'Tasseau de pied J5+J6 (L5/PS)', (417,435,680,780,38.3,56.3), 'Côté penderie sur PS (11,3)/L5 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. décalée 20mm'),
+    'Tp6a': P('Ta', 'Sapin 18×18', 'Tasseau de pied CL2 (L4/PS)', (90,190,265,283,38.3,56.3), 'Côté penderie sur PS (11,3)/L4 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. décalée 20mm'),
+    'Tp6b': P('Ta', 'Sapin 18×18', 'Tasseau de pied CL2 (L4/PS)', (290,390,265,283,38.3,56.3), 'Côté penderie sur PS (11,3)/L4 : 4×50 vert. (20,7mm prise) + 3,5×25 horiz. décalée 20mm'),
     'FM1': P('FM', 'Sapin 27×95 recoupé H 89', 'Tasseau de fixation murale', (0,27,400,800,1015,1104), "27×95 recoupé H 89 mm (Option A P8) ; vissé ossature V1/TR2 (F1-F5 à Z 1033)"),
     'FM2': P('FM', 'Sapin 27×70', 'Tasseau de fixation murale', (0,27,0,400,975,1045), "27×70 ; vissé dans l'ossature (F6-F9)"),
     'FM3': P('FM', 'Sapin 27×45', 'Tasseau de fixation murale', (0,27,805,850,0,1104), "Retenu (préco 5c) : 4 équerres L 25×20×2 (chant sud FM3 / V3, Z 220/445/670/890 ; zéro débord salon)"),
@@ -302,7 +302,7 @@ FIXATIONS = [
  ("F10-F13", "équerre L 25×20×2", 4, "FM3", "V3 (plat)", "Z 220, 445, 670, 890 : aile 25 FM3 + aile 20 V3 (4×30/éq. ; var. §7b 68mm)"),
  ("F14-F15", "5×80", 2, "Tm6", "V1", "Y 417 ; Z 1295, 1318 ; + colle D3"),
  ("L7", "5×80", 4, "L7", "MC1, MC2", "2 par montant, positions à définir (V21)"),
- ("M5-FM1", "4×40", 3, "M5", "FM1", "Y 600, 700, 790 ; par dessus + lamage Ø10 / bouchon bouleau + retouche R10 + D3"),
+ ("M5-FM1", "4×40", 3, "M5", "FM1", "Y 600, 700, 790 ; par dessus + lamage Ø10 prof. 6 mm / bouchon bouleau + retouche R10 + D3"),
  ("TQ1-M8", "4×20", 4, "TQ1 (cornière)", "M8", "X 100, 190, 280, 350 ; par dessous dans bouleau 21 (17 mm de prise, marge 4 mm)"),
  ("PL-haut", "4×30", 4, "PL1, PL2", "S1", "Z 1955 et 1980 ; 2 par platine"),
  ("PL-bas", "soudure", 2, "PL1, PL2", "TQ1 (cornière)", "cordons soudés définitifs sur cornière 40×40×3 (soudeur pro)"),
@@ -310,7 +310,7 @@ FIXATIONS = [
  ("W1-W2", "4×50", 2, "PTa", "M4", "retenu (P11-5b / D04) : biais ≈ 17°, X 500 et 560, Y ≈ 280 ; + PU (sans dominos)"),
  ("Tv2-Tv1", "4×50", 1, "Tv2", "Tv1", "about collé et vissé à Y 790 (≥ 1)"),
  ("LM", "5×70", 5, "LM", "plancher", "Y 300, 420, 540, 660, 780 ; + mastic-colle MS"),
- ("L1", "5×70", 5, "L1", "plancher", "X 500, 700, 900, 1100, 1200 (reculé 40mm du bout) ; + MS"),
+ ("L1", "5×70", 5, "L1", "plancher", "X 500 (tête fraisée à fleur sous Tp4a), 700, 900, 1100, 1200 (reculé 40mm du bout) ; + MS"),
  ("L2", "5×70", 3, "L2", "plancher", "X 900, 1100, 1200 (reculé 40mm du bout) ; + MS"),
  ("L3", "5×70", 3, "L3", "plancher", "X 130, 260, 390 ; + mastic-colle MS"),
  ("L4", "5×70", 3, "L4", "plancher", "X 130, 255, 380 ; + mastic-colle MS"),
@@ -329,9 +329,9 @@ ASSEMBLAGES = [
  ("M3-Tv", "4×40", 6, "Tv1, Tv2", "M3 (bouleau 21)", "par dessous traversant 27mm plat (13mm prise, 15mm si fraisé 2mm) + D3"),
  ("M4-Ta", "4×30", 11, "Ta8a/b, Ta14, Ta22a/b", "M4 (bouleau 21)", "4 (Ta8) + 3 (Ta14) + 4 (Ta22), par dessous fraisé 2mm + colle D3"),
  ("M5-Ta", "4×30", 6, "Ta12, Ta13", "M5 (bouleau 21)", "par dessous, fraisé 2mm + colle D3"),
- ("M5-Tv3", "4×40", 3, "M5 (bouleau 21)", "Tv3 (sapin 45)", "par dessus (21+19=40mm) + lamage/bouchon bouleau + retouche R10 + D3"),
+ ("M5-Tv3", "4×40", 3, "M5 (bouleau 21)", "Tv3 (sapin 45)", "par dessus + lamage Ø10 prof. 6 mm / bouchon bouleau + retouche R10 + D3 (25mm prise)"),
  ("M6-Ta", "4×30", 6, "Ta11, Ta23", "M6 (bouleau 21)", "par dessous, fraisé 2mm + colle D3 (Ta23 18×18 standard, sans N5)"),
- ("M6-Tm6", "4×40", 2, "M6 (bouleau 21)", "Tm6 (sapin 45)", "par dessus + lamage/bouchon bouleau + retouche R10 + D3 (complément F14–F15)"),
+ ("M6-Tm6", "4×40", 2, "M6 (bouleau 21)", "Tm6 (sapin 45)", "par dessus + lamage Ø10 prof. 6 mm / bouchon bouleau + retouche R10 + D3 (complément F14–F15)"),
  ("M7-Ta", "4×30", 3, "Ta24", "M7 (bouleau 21)", "par dessous, fraisé 2mm + colle D3 (essai 120 kg prioritaire)"),
  ("M8-Ta", "4×30", 3, "Ta25", "M8 (bouleau 21)", "par dessous, fraisé 2mm + colle D3 (essai 120 kg prioritaire)"),
  ("Ta-J", "4×30", 23, "Ta1–Ta5, Ta7, Ta8a/b, Ta12", "J6/CL2", "par le tasseau vers CP 15 (fraisé 2mm, butée prof. 1 mm max → 14mm prise) + D3"),
@@ -353,9 +353,9 @@ ASSEMBLAGES = [
  ("AP-cuis-eq", "équerre L 25×20×2", 2, "AP1, AP3", "Tv4 (45 mm chant)", "1 équerre acier/pied sous Tv4 + pion Ø8/MS (AP2 comptée dans AP2-haut)"),
  ("AP-cuis-vis", "4×20", 12, "EQ AP1–AP3", "AP1–AP3 + Tv4", "4 vis/équerre (2 pied + 2 Tv4) : AP1 + AP2 + AP3"),
  ("AP4-haut", "4×40", 2, "AP4", "L7 (27 mm plat)", "2 vis par dessus/dessous sous L7 + mastic MS au sol (0 vis pare-vapeur X 0)"),
- ("Sol-parois-h", "3,5×25", 18, "Tp1a–Tp6b", "CM1–CM3, J3, J5+J6, CL2", "horizontales dans paroi (1/Tp1–Tp3, 2/Tp4–Tp6 ; avant-trou Ø2, prise 7mm) + D3"),
- ("Sol-parois-nu", "4×40", 4, "Tp4a, Tp4b (18×18)", "L1 nue (27mm)", "verticales sur lisse nue (2/tasseau ; 18mm trav. → 22mm prise L1, 5mm réserve)"),
- ("Sol-parois-ps", "4×50", 14, "Tp1–Tp3, Tp5–Tp6 (18×18)", "E7/E8/PS (11,3) + L1/L2/L4/L5", "verticales (1/Tp1–Tp3, 2/Tp5–Tp6 ; 29,3mm trav. → 20,7mm prise lisse)"),
+ ("Sol-parois-h", "3,5×25", 18, "Tp1a–Tp6b", "CM1–CM3, J3, J5+J6, CL2", "horiz. décalées ≥12mm des vert. (C:1.4 p.2 ; Tp1–3 prémontés établi 2.1, avant-trou Ø2, prise 7mm) + D3"),
+ ("Sol-parois-nu", "4×40", 4, "Tp4a, Tp4b (18×18)", "L1 nue (27mm)", "vert. lisse nue (embout long léger biais ; 22mm prise L1 ; Tp4a sur 5×70 X 500 fraisée à fleur)"),
+ ("Sol-parois-ps", "4×50", 14, "Tp1–Tp3, Tp5–Tp6 (18×18)", "E7/E8/PS (11,3) + L1/L2/L4/L5", "vert. (embout long léger biais ; Tp1–3 avant pose M1/E1 ; 29,3mm trav. → 20,7mm prise)"),
  ("EQ-L7", "4×30", 6, "Ta26 + équerre EQ-L7", "L7/Tv6 → CL2", "reprise porte-à-faux 365mm de L7 sur CL2 (P1.4, +19mm sur FRIGO)"),
  ("PlEv-Ta", "3,5×20", 10, "Ta27, Ta28", "PlEv + AP3/JEv", "support plancher sous évier + colle D4/PU + 2 cales sol Z 0–37 (0 dépassement côté frigo)"),
 ]
@@ -378,13 +378,28 @@ SOLVIS = [(49.5, y) for y in (300, 420, 540, 660, 780)] + [(x, 322.5) for x in (
          [(x, 827.5) for x in (900, 1100, 1200)] + [(x, 827.5) for x in (130, 260, 390)] + \
          [(x, 272.5) for x in (130, 255, 380)] + [(427.5, y) for y in (350, 470, 590, 710)] + \
          [(x, 571.5) for x in (895, 1095, 1195)]
-# Vis verticales des tasseaux de pied Tp1a–Tp6b : (X, Y, type) — 4×40 lisse nue L1, 4×50 à travers E7/E8/PS (11,3)
+# Vis verticales (4×40 nue / 4×50 E7-E8-PS) et horizontales décalées (3,5×25) des tasseaux Tp1a–Tp6b : (id, x, y, type)
 SOL_TASSEAUX_VIS = [
     (1229.7, 322, "4×50"), (1229.7, 825, "4×50"), (1059, 322, "4×50"), (1059, 825, "4×50"),
     (859, 322, "4×50"), (859, 825, "4×50"),
-    (520, 324, "4×40"), (545, 324, "4×40"), (730, 324, "4×40"), (770, 324, "4×40"),
+    (512, 324, "4×40"), (550, 324, "4×40"), (725, 324, "4×40"), (765, 324, "4×40"),
     (426, 325, "4×50"), (426, 395, "4×50"), (426, 695, "4×50"), (426, 765, "4×50"),
-    (105, 274, "4×50"), (175, 274, "4×50"), (305, 274, "4×50"), (360, 274, "4×50"),
+    (105, 274, "4×50"), (175, 274, "4×50"), (305, 274, "4×50"), (375, 274, "4×50"),
+]
+# Coordonnées détaillées des vis par tasseau (décalage longitudinal ≥ 12 mm entre horiz. et vert. dans 18×18)
+SOL_TASSEAUX_DETAIL = [
+    ("Tp1a", "CM1 / E7+L1", "Y", [(1229.7, 322, "4×50")], [(1238.7, 310, "3,5×25")], "établi 2.1 ; vert. avant M1 (D-A visible N1)"),
+    ("Tp1b", "CM1 / E7+L2", "Y", [(1229.7, 825, "4×50")], [(1238.7, 813, "3,5×25")], "établi 2.1 ; vert. avant M1 (D-A visible N1)"),
+    ("Tp2a", "CM2 / E7+L1", "Y", [(1059, 322, "4×50")], [(1050, 310, "3,5×25")], "établi 2.1 ; vert. avant M1 (D-A visible N1)"),
+    ("Tp2b", "CM2 / E7+L2", "Y", [(1059, 825, "4×50")], [(1050, 813, "3,5×25")], "établi 2.1 ; vert. avant M1 (D-A visible N1)"),
+    ("Tp3a", "CM3 est / E8+L1", "Y", [(859, 322, "4×50")], [(850, 310, "3,5×25")], "établi 2.1 ; vert. avant E1 (0 conflit CT1, D-A N2)"),
+    ("Tp3b", "CM3 est / E8+L2", "Y", [(859, 825, "4×50")], [(850, 813, "3,5×25")], "établi 2.1 ; vert. avant E1 (0 conflit CT1, D-A N2)"),
+    ("Tp4a", "J3 / L1 nue", "X", [(512, 324, "4×40"), (550, 324, "4×40")], [(492, 315, "3,5×25"), (531, 315, "3,5×25")], "5×70 X 500 fraisée à fleur ; 2mm avant CT1"),
+    ("Tp4b", "J3 / L1 nue", "X", [(725, 324, "4×40"), (765, 324, "4×40")], [(745, 315, "3,5×25"), (780, 315, "3,5×25")], "2mm avant CT1 ; embout long léger biais"),
+    ("Tp5a", "J5+J6 / PS+L5", "Y", [(426, 325, "4×50"), (426, 395, "4×50")], [(435, 345, "3,5×25"), (435, 375, "3,5×25")], "penderie cachée ; 5×70 Y 350 sous PS"),
+    ("Tp5b", "J5+J6 / PS+L5", "Y", [(426, 695, "4×50"), (426, 765, "4×50")], [(435, 715, "3,5×25"), (435, 745, "3,5×25")], "penderie cachée ; 5×70 Y 710 sous PS"),
+    ("Tp6a", "CL2 / PS+L4", "X", [(105, 274, "4×50"), (175, 274, "4×50")], [(125, 265, "3,5×25"), (155, 265, "3,5×25")], "penderie cachée ; embout long léger biais"),
+    ("Tp6b", "CL2 / PS+L4", "X", [(305, 274, "4×50"), (375, 274, "4×50")], [(325, 265, "3,5×25"), (355, 265, "3,5×25")], "penderie cachée ; embout long léger biais"),
 ]
 TQ1_VIS_X = (100, 190, 280, 350)           # 4×20 par le dessous (cornière 40×40×3 → M8 bouleau 21, prise 17 mm)
 M5_VIS = [(13.5, y) for y in (600, 700, 790)]     # 4×40 dans FM1, à l'axe du tasseau (X, Y)

@@ -385,6 +385,20 @@ chk("Audit v15.17 : Tp1a–Tp6b réels + longueurs vis (4×40 nu / 4×50 PS-E7-E
     and fix_map.get("AP2-haut", ("", ""))[0] == "équerre L 25×20×2"
     and "4×16" in fix_map.get("PP", ("", ""))[1]
     and "lamage" in fix_map.get("M5-FM1", ("", ""))[1])
+tp_det_ok = (len(m.SOL_TASSEAUX_DETAIL) == 12
+             and all(abs((hx - vx) if ax == "X" else (hy - vy)) >= 12.0
+                     for _, _, ax, vs, hs, _ in m.SOL_TASSEAUX_DETAIL
+                     for vx, vy, _ in vs for hx, hy, _ in hs))
+chk("Audit v15.18 : SOL_TASSEAUX_DETAIL décalage ≥ 12 mm, lamage prof. 6 mm, Tp4a fraisée, Tp1–3 établi 2.1",
+    tp_det_ok
+    and "prof. 6 mm" in fix_map.get("M5-FM1", ("", ""))[1]
+    and "prof. 6 mm" in asm_map.get("M5-Tv3", ("", 0, ""))[2]
+    and "prof. 6 mm" in asm_map.get("M6-Tm6", ("", 0, ""))[2]
+    and "fraisée à fleur" in fix_map.get("L1", ("", ""))[1]
+    and "fraisée à fleur" in m.PIECES["Tp4a"].role
+    and m.VERSION == 15 and m.REVISION == 18
+    and "Tp1a/Tp1b" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
+    and "AVANT de poser M1 et E1" in pas[pas.find('("7.2"'):pas.find('("8.1"')])
 chk("§7f : LOT_FINITIONS_CUISINE (6 pièces habillage) défini et posé en phase 12",
     tuple(m.LOT_FINITIONS_CUISINE) == ("BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth")
     and os.path.exists("gen/chapters_b.py")

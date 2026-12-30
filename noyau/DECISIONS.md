@@ -1,4 +1,4 @@
-# Décisions et suivi — Escalier Tiny (v15.16)
+# Décisions et suivi — Escalier Tiny (v15.18)
 *Une ligne = une décision ou action. Chaque résultat validé est écrit dans `model/model.py` et `noyau/NOYAU.md`, contrôlé par `check.py`. Les renvois suivent la nouvelle numérotation unique **`Fichier:Chapitre`** (ex. `A:3.2`, `B:4.1`, `C:1.4`, `D:2.1`). Cotes : `model/model.py` prévaut. Importance : ●●● bloque la structure ou la sécurité · ●● bloque une découpe ou un achat · ● confort, forme.*
 
 ## Suivi
@@ -14,13 +14,13 @@
 | D06 | Finition du plan (V22, V19) | — | ●● | B:2.3, C:3.1, D:2.1 | À FAIRE (choix produit époxy+PU / stratifié / vernis) |
 | D07 | Appui avant de Tv4 : pied visible AP2 (V17) | D05 | ●●● | A:4.2, C:3.3 | FAIT (16/12 + 3:A) : 2 vis 4×40 haut + pion/MS bas, Tv4 sur chant |
 | D08 | Tenue de CL2 posée seule | — | ●●● | A:1.5, C:3.3–C:3.4 | FAIT (17/12) : étai de montage jusqu'en phase 4d |
-| D09 | Convention de comptage « 117 boîtes (115 sans PL1/PL2) » | — | ● | A:1.1, B:1.1 | FAIT (30/12) : 117 boîtes (115 sans PL1/PL2 ; −FN5, −Ecl1–Ecl3, +FPb, +FPh) |
+| D09 | Convention de comptage « 129 boîtes (127 sans PL1/PL2) » | — | ● | A:1.1, B:1.1 | FAIT (30/12) : 129 boîtes (127 sans PL1/PL2 ; −FN5, −Ecl1–Ecl3, +FPb, +FPh, +12 Tp1a–Tp6b) |
 | D10 | Platines et cornière acier TQ1 (V6, V5, V12) | D01 | ●● | B:4.4–B:4.5, C:1.4, C:3.4 | FAIT (29/12) : soudure définitive soudeur pro (0 boulonnage) ; capots P4 (V5) différés après chantier |
 | D11 | Vis de Tm6 (V10) | D02 | ●● | C:1.2, C:2.1, D:2.1 | À VÉRIFIER (F14–F15 en 5×80 + D3 proposées dans V1) |
 | D12 | Planchers des niches N1/N2 (V1) | — | ●● | A:3.2, C:1.4, D:2.1 | FAIT (29/12) : L6 ajoutée sous CI1/CI2 (Sapin 27×45, 3× 5×70 + MS) |
-| D13 | Joue unique pleine J5+J6 & suppression N5 (V7) | — | ●● | B:4.1, B:3.1, D:2.1 | FAIT (30/12) : Choix A — J5+J6 pleine (`1752×772`), M5 entaillée, N5/FN5/Ecl1–3 supprimées, CM7 entière, Ta23 18×18, V7 RÉGLÉ |
+| D13 | Joue unique pleine J5+J6 & suppression N5 (V7) | — | ●● | B:4.1, B:3.1, D:2.1 | FAIT (30/12) : Choix A — J5+J6 pleine (`1752×772`), M5 entaillée, N5/FN5/Ecl1–3 supprimées, CM7 entière, Ta23 18×18, V7 RÉGLÉ (confirmation formelle D-B) |
 | D14 | Porte PP et fixation FM3 (V9) | — | ●● | C:1.3, C:2.1, C:3.4 | FAIT (préco 5c) : PP 418 mm (jeu 3 mm, 3 paumelles), FM3 45 mm + 4 équerres L 25×20×2 (zéro débord salon) |
-| D29 | Erreurs et incohérences corrigées (dont CM6b, J5+J6, E6) | — | ●●● | tout | FAIT (v15.16) : 14/14 + CM6b supprimée + E6→M5 + J5+J6 unique pleine (0 N5) + fond penderie FPb/FPh (0 vis mur) |
+| D29 | Erreurs et incohérences corrigées (dont CM6b, J5+J6, E6) | — | ●●● | tout | FAIT (v15.18) : 14/14 + CM6b supprimée + E6→M5 + J5+J6 pleine + FPb/FPh + Tp1a–Tp6b (C:1.4 p.2, Δ≥12mm, Tp1–3 établi 2.1, lamage 6mm) |
 | D30 | CL2 ajourée, E3/E4 prolongées à Y 363, Ta15/Ta16 | D08 | ●●● | A:1.6, A:3.1–A:3.2, B:4.2–B:4.3, C:3.4 | FAIT (21/12) : 2 fenêtres 360mm (Z 1110–1314, 1332–1524) ; E3 encoches 15mm ; E4 360mm Y 250–363 |
 | | **C. Meuble cuisine, AP1, Tv5** | | | | |
 | D15 | Évier, Fen-C, réseaux (KC1, KC2, KC7) | D02 | ●●● | A:4.3, B:2.5, D:1.1 | FAIT (17–20/12) ; restent languette d'évier et référence du robinet |
@@ -30,11 +30,11 @@
 | D19 | Géométriser meuble, AP1, AP3, AP4, Tv5 (V16) | D07, D15–D18 | ●●● | A:4.1–A:4.2, C:3.3 | FAIT (3:A) ; contrôle flèche sous charge au montage |
 | D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.3, D:2.1 | À VÉRIFIER (entraxes MC1/MC2 ; pose impérative avant frigo et plan) |
 | | **D. Finalisation** | | | | |
-| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (30/12) : 74 p. (A 20, B 32, C 19, D 3), recadrage serré, 0 chevauchement |
+| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (30/12) : 75 p. (A 20, B 32, C 20, D 3), recadrage serré, 0 chevauchement |
 | D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (30/12) : T3 dans encoche J5+J6 (0 € hausse), FPb/FPh dans stock CP marine 5 (4/4), poids 70,2 kg |
 | D23 | Relecture croisée chantier | D22 | ●● | tout | À FAIRE |
 | D24 | Jalon v15 | D21–D22 | ● | tout | FAIT (v15, 21/12/2026) |
-| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.17 régénérés, 74 p.) |
+| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.18 régénérés, 75 p. ; D-A/D-B/D-C ouverts) |
 | D27 | Découpage en 4 documents (`gen/reg.py`) | — | ● | tout | FAIT (17/12, numérotation v15) |
 | D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (30/12) : 27 étapes (FPb/FPh en 3.3, coulisses 2.2 sans éclisse, J5+J6 pleine en 6.1, Tp1a–Tp6b en 6.1/7.2, CM7 entière en 9.1, frigo 12.4) |
 | | **E. Reporté (après fin du chantier)** | | | | |

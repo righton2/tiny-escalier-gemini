@@ -801,9 +801,20 @@ def c_14(n):
         for x, y in pts: lib.vis(a, x, y, t, ms=5.4)
     # Tasseaux de pied Tp1a–Tp6b (18×18 cachés) et leurs vis verticales (4×40 sur L1 nue / 4×50 à travers E7, E8, PS)
     tp_keys = [k for k in M.PIECES if k.startswith("Tp")]
+    tp_lbl = {
+        "Tp1a": (0, 26, "center", "bottom"), "Tp1b": (0, 26, "center", "bottom"),
+        "Tp2a": (0, 26, "center", "bottom"), "Tp2b": (0, 26, "center", "bottom"),
+        "Tp3a": (0, 26, "center", "bottom"), "Tp3b": (0, 26, "center", "bottom"),
+        "Tp4a": (0, 26, "center", "bottom"), "Tp4b": (0, 26, "center", "bottom"),
+        "Tp5a": (-20, 0, "right", "center"), "Tp5b": (-20, 0, "right", "center"),
+        "Tp6a": (0, 24, "center", "bottom"), "Tp6b": (0, 24, "center", "bottom"),
+    }
     for tk in tp_keys:
         bx0, bx1, by0, by1, *_ = M.PIECES[tk].box
         a.add_patch(Rectangle((bx0, -by1), bx1 - bx0, by1 - by0, fc="#fff3cd", ec="#a55a00", lw=0.7, ls="-", zorder=4))
+        ox, oy, ha, va = tp_lbl.get(tk, (0, 24, "center", "bottom"))
+        a.text((bx0 + bx1) / 2 + ox, -(by0 + by1) / 2 + oy, tk, fontsize=4.1, color="#8a4b00", ha=ha, va=va, weight="bold",
+               bbox=dict(boxstyle="square,pad=0.08", fc="#fbf8ec", ec="none", alpha=0.88), zorder=8)
     for x, y, vt in M.SOL_TASSEAUX_VIS:
         lib.vis(a, x, -y, vt, ms=4.2)
     B = {k: M.PIECES[k].box for k in ("L1", "L2", "L3", "L4", "L5", "L6", "LM", "FM1", "TQ1", "L7", "AP2")}
@@ -826,7 +837,7 @@ def c_14(n):
         x0, x1, y0, y1, *_ = M.PIECES[k].box; p = lib.visible("DESSUS", k)
         if p is None: cachee(a, k); p = ((x0 + x1) / 2, -(y0 + y1) / 2)
         items.append((k, p)); ent.append((k, M.PIECES[k].desc))
-    ent.append(("Tp1–Tp6", "12 tasseaux pied 18×18 cachés (C:2.1)"))
+    ent.append(("Tp1–Tp6", "12 tasseaux pied 18×18 cachés (détail p.2)"))
     E = M.EVIER; ev_pt = ((E["decoupe"][0] + E["decoupe"][1]) / 2, -(E["decoupe"][2] + E["decoupe"][3]) / 2)
     ent.append(("EVIER", "Évier 757 × 450mm (bac + robinet)"))
     mg = lib.marge(lib.PLAN, (1830, 2000)); lib.clip(a, xw, yw, (0, mg))
@@ -840,5 +851,25 @@ def c_14(n):
                                                        ("4×20", f"{len(tq)} vis : TQ1 → M8 (prise 17mm)"),
                                                        ("4×40", f"{len(M.M5_VIS)} M5→FM1 + 4 Tp4a/b→L1 nue"),
                                                        ("4×50", f"{len(M.W_VIS)} PTa→M4 + 14 Tp1–3/5–6 (E7/E8/PS)")])
-    pg.ast("C:1.4"); pg.note("INFO", "Sol : phase 3.3 (MS + L1/L2 reculées X 1200mm) ; Tp1a–Tp6b posés en 6.1/7.2 (AP2 : équerre L + 4×20, C:2.1). TQ1 soudée PL1/PL2 (B:4.5).")
-    return [pg]
+    pg.ast("C:1.4"); pg.note("INFO", "Sol : phase 3.3 (MS + L1/L2 reculées X 1200mm) ; détail vis décalées & accès Tp1a–Tp6b : C:1.4 p.2 (Tp4a couvre 5×70 X 500 fraisée à fleur).\nTp1a–Tp3b prémontés établi (2.1), vis vert. avant M1/E1 (7.2). TQ1 soudée PL1/PL2 (B:4.5).")
+    # Page 2 : tableau détaillé des coordonnées, vis décalées et consignes de pose
+    rows_tp = []
+    for tid, appui, axe, vs, hs, rmk in M.SOL_TASSEAUX_DETAIL:
+        x0, x1, y0, y1, z0, z1 = M.PIECES[tid].box
+        bbox_s = f"X {x0:g}–{x1:g} / Y {y0:g}–{y1:g}"
+        v_s = " · ".join(f"({x:g}, {y:g}) {vt}" for x, y, vt in vs)
+        h_s = " · ".join(f"({x:g}, {y:g}) {ht}" for x, y, ht in hs)
+        rows_tp.append([tid, appui, bbox_s, v_s, h_s, rmk])
+    pg2 = lib.table_pages(
+        "C:1.4",
+        "Tasseaux de pied Tp1a–Tp6b : coordonnées X/Y, vis décalées et pose",
+        n + 1,
+        ["Réf.", "Paroi / appui", "Emprise (mm)", "Vis vert. (X, Y)", "Vis horiz. décalée (X, Y)", "Pose / remarque"],
+        rows_tp,
+        [.07, .15, .17, .19, .20, .22],
+        fs=5.95,
+        sub="Section sapin 18×18 mm · décalage longitudinal ≥ 12 mm entre vis horizontales et verticales · contrôle tools/check.py",
+        note=("ATTENTION", "Décalage horiz./vert. ≥ 12 mm (section 18×18). Vis vert. à 9 mm de la paroi : embout long, léger biais. Tp4a couvre 5×70 X 500 (tête fraisée à fleur).\nTp1a–Tp3b prémontés à l'établi (2.1), vis vert. avant M1/E1 (7.2) ; visibles en fond de N1–N2 (en attente D-A)."),
+    )
+    return [pg] + pg2
+

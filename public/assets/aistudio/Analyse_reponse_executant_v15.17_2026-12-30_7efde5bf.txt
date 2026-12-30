@@ -1,0 +1,125 @@
+ANALYSE DE LA RÉPONSE DE L'EXÉCUTANT - ESCALIER TINY, PLAN A850, v15.17
+Date : 30/12/2026
+Analysé : noyau/REPONSE_ANALYSE_SUPERVISEUR_v15.17_2026-12-30.txt (commit 92d1d3c)
+Référence : Analyse_des_modifications_Escalier_Tiny_v15.16_c2808b72.txt
+Rien n'a été modifié ni poussé.
+
+Rejoué : tools/check.py passe ; PDF v15.17 = A 20 + B 32 + C 19 + D 3 = 74 pages.
+[V] vérifié dans le modèle ou par calcul   [L] lu dans les PDF/notes   [A] avis de maître d'œuvre
+
+
+===============================================================================
+0. VERDICT
+===============================================================================
+La réponse est globalement fidèle. Vis de paumelles et version des 4 PDF : corrigés.
+Tasseaux de pied : géométrie et longueurs de vis justes, mais la POSE telle qu'écrite
+ne paraît pas faisable et des tasseaux restent visibles. Pas encore prêt pour le débit.
+
+
+===============================================================================
+1. PRIORITÉ 1 - AVANT DÉBIT
+===============================================================================
+
+1.1  Tp1-Tp3 : ACCÈS DE VISSAGE DANS LES NICHES N1/N2 [V cotes, A faisabilité]
+     Étape 7.2 : collage des caissons C1-C4 (E1 compris) PUIS tasseaux.
+
+     Coupe N1 (vue de face, X en mm)
+
+          CM2                                      CM1
+           |<------------ 188,7 libre ------------>|
+           |          ____ dessous M1, Z 204 ____  |
+           |             147,7 au-dessus du Tp     |
+           |[Tp2]<--------- 152,7 ----------->[Tp1]|
+           |___________________E7__________________|
+
+     - Vis horizontale 3,5x25 : 152,7 mm entre faces en N1 ; 170,7 mm en N2 (Tp3).
+     - Vis verticale 4x50 : 147,7 mm sous M1 (N1) ; 173,7 mm sous E1 (N2).
+     - Visseuse droite + embout + vis : en général plus long. À mesurer sur la vôtre.
+     Proposition [A] : visser et coller Tp1-Tp3 sur leurs CM à l'établi (étape 2.1),
+     puis vis verticales sur site AVANT la pose de M1 et de E1 ; réécrire 7.2.
+     Tous les Tp : la vis verticale est à 9 mm de la paroi -> embout long, léger biais.
+
+1.2  Tp1-Tp3 VISIBLES DANS LES NICHES [V]
+     N1-N3 sont traversantes. Tp1b/2b/3b sont à 5 mm en retrait de la face salon,
+     Tp1a/2a/3a à 2 mm de la face cuisine. La réponse ne le signale pas, et NOYAU §4
+     exige : aucun tasseau/taquet visible. Ils sont pourtant dits « cachés » (C:3.3).
+     -> Décision D-A ci-dessous.
+
+1.3  CONFIRMATIONS DE CONCEPTION (votre accord) [L]
+     N5 supprimée, J5+J6 unique, Ecl1-Ecl3 supprimées, CM7 entière, Ta23 18x18,
+     FPb/FPh. La réponse demande votre confirmation, alors que NOYAU §2 les note
+     déjà « VALIDÉ ... Henri (30/12) ». -> Décision D-B.
+
+
+===============================================================================
+2. PRIORITÉ 2 - À CORRIGER PAR L'EXÉCUTANT
+===============================================================================
+
+2.1  Tp non cotés [L] : C:1.4 les dessine mais sans repère individuel ni cote de
+     position. Ajouter X/Y de chaque tasseau et de chaque vis.
+2.2  Vis horizontales des Tp non positionnées [V] : en section 18x18, elles peuvent
+     croiser la verticale. Coter un décalage le long du tasseau.
+2.3  Vis de ferrures absentes de la liste d'achat B:2.3 [L] : 4x16 (PP), 4x25 (FM3,
+     embases AP1), <= 16 mm (PEv). Les ajouter, ou écrire « fournies » seulement
+     après contrôle des ferrures.
+2.4  « Notes alignées sur v15.17 » : INCOMPLET [L]
+     - NOYAU.md, titre : (v15.16) ; §0 r.11 : 117 boîtes / 115 (au lieu de 129 / 127).
+     - DECISIONS.md, titre : (v15.16) ; D09 : 117 boîtes / 115.
+2.5  Anciens PDF [V] : les 4 PDF v14.101 sont encore dans public/pdfs/. À supprimer
+     pour éviter un mauvais tirage (avec votre accord au push).
+2.6  Plan de travail [L] : PDF = Articonnex 13058 ; DECISIONS D05 et EN_ATTENTE
+     rang 14 = LM 65508716. Aligner après votre choix (D-C).
+
+
+===============================================================================
+3. PRIORITÉ 3 - DÉTAILS
+===============================================================================
+3.1  M5-FM1 : lamage Ø10 sans profondeur indiquée.
+3.2  Tp4a recouvre la tête de la vis de sol 5x70 (X 500, Y 322,5) : noter
+     « tête fraisée à fleur ».
+
+
+===============================================================================
+4. AFFIRMATIONS CONTRÔLÉES
+===============================================================================
+CONFIRMÉ
+  - 12 tasseaux dans le modèle, le débit et C:1.4 ; 18 vis verticales [V][L].
+  - 4x40 sur L1 nue : 22 mm de prise ; 4x50 à travers E7/E8/PS : 20,7 mm ;
+    chaque vis verticale tombe dans une lisse [V].
+  - PP 4x16 / PEv <= 16 mm écrits dans les tableaux [L].
+  - Totaux 5x80, 4x40, 4x20, 4x30, 4x50, 5x70, 3,5x25, 3,5x20 cohérents [V].
+  - Ligne « vis colle MS » disparue ; légende 4x40 de C:1.4 corrigée [L].
+  - B:2.2 : 7 barres 27x45 et 6 barres 18x18 ; encadrés B:2.2 et C:1.9 dans le
+    cadre [L].
+  - « Ordre des traits de scie », « avant pose 12.3 », « fenêtre de J6 » : absents [L].
+  - Étape 7.1 reformulée [L].
+PARTIEL : tasseaux (1.1, 1.2, 2.1, 2.2) ; alignement des notes (2.4).
+NON CONTRÔLÉ : compilation/lint, serveur, plan interactif, aperçus PNG, note
+  écrou M4, relecture des 74 pages une à une.
+
+
+===============================================================================
+5. TOUJOURS OUVERT (liste de l'exécutant, conforme à l'analyse v15.16)
+===============================================================================
+Avant débit : P0-5 (chevrons, lisse d'ancrage), P0-6 (chute), V22 (finition du plan),
+  P0-9 (calepinage guillotine, si souhaité).
+Avant pose  : P0-3, P1-1, P1-6, P1-9, P2-7, coulisses (axe Z et retrait), retenue
+  FPb/FPh pour la route.
+Ensuite     : P1-7, P2-8, poids W-2 à W-4, réserve P0-2, B:4.7 en dur, nouveaux plans.
+
+
+===============================================================================
+6. VOS DÉCISIONS
+===============================================================================
+D-A  Tasseaux dans les niches N1-N3
+     A. Les garder, visibles, prémontés à l'établi.
+     B. Supprimer Tp1-Tp3 et étudier une fixation invisible des pieds CM1-CM3.
+     Recommandation : A (solution déjà modélisée, peu de poids, démontable avant
+     collage) ; exception à noter dans NOYAU §4.
+D-B  Confirmer (ou non) N5, J5+J6, éclisses, CM7/Ta23, FPb/FPh.
+D-C  Plan de travail : Articonnex 13058 (avec collage marine confirmé par écrit)
+     ou LM 65508716. Recommandation : Articonnex si l'écrit est obtenu (format et
+     débit déjà faits pour lui), sinon LM après revérification du débit.
+
+Ordre conseillé : D-A, D-B, D-C -> corrections §2 et §3 en v15.18 -> P0-6 / P0-5
+-> achats et débit. PDF final sur « feu vert ».
