@@ -656,7 +656,8 @@ def _c1_page(z, n):
                 a.plot(-860, zz + dz, marker="o", ms=2.1 if z == 0 else 3.2, mfc="white", mec="#111", mew=0.65, zorder=5.45)
             if xl[0] < -860 < xl[1] and yl[0] < zz < yl[1]:
                 items.append((eq_id, (-860, zz)))
-                ent.append((eq_id, f"Équerre d'angle L 25×20×2 + 4 vis 4×30 (chant sud {el} / plat {cible})"))
+                if not any(k == "EQ1–EQ4" for k, _ in ent):
+                    ent.append(("EQ1–EQ4", f"4 équerres L 25×20×2 + 4 vis 4×30 (chant sud {el} / plat {cible})"))
         else:
             lib.vis(a, -y, zz, "5×80", ms=4.2 if z == 0 else 6.4)
     for k in P_:
@@ -869,7 +870,7 @@ def c_14(n):
         [.07, .15, .17, .19, .20, .22],
         fs=5.95,
         sub="Section sapin 18×18 mm · décalage longitudinal ≥ 12 mm entre vis horizontales et verticales · contrôle tools/check.py",
-        note=("ATTENTION", "Décalage horiz./vert. ≥ 12 mm (section 18×18). Vis vert. à 9 mm de la paroi : embout long, léger biais. Tp4a couvre 5×70 X 500 (tête fraisée à fleur).\nTp1a–Tp3b prémontés à l'établi (2.1), vis vert. avant M1/E1 (7.2) ; visibles en fond de N1–N2 (en attente D-A)."),
+        note=("ATTENTION", "Décalage horiz./vert. ≥ 12 mm (18×18). Vis vert. à 9 mm de la paroi : embout long/coudé ; tester 1 tasseau à blanc (alt. petites équerres métal à comparer).\nTp4a couvre 5×70 X 500 (fraisée à fleur). Tp1a–Tp3b vissés à sec (2.1), vert. avant M1/E1 (7.2) ; visibles fond N1–N2 (choix à confirmer)."),
     )
     return [pg] + pg2
 

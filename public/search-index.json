@@ -1,7 +1,7 @@
 {
-  "edition": "15.18",
+  "edition": "15.19",
   "version": 15,
-  "totalPages": 75,
+  "totalPages": 74,
   "boxesTotal": 129,
   "boxesNoPlatines": 127,
   "chapters": [
@@ -443,16 +443,16 @@
       "docId": "C",
       "docName": "Fabrication et pose",
       "page": 16,
-      "endPage": 17,
-      "pageCount": 2
+      "endPage": 16,
+      "pageCount": 1
     },
     {
       "ref": "C:3.2",
       "title": "Pas à pas : mur, sol, CL2, cuisine et plan",
       "docId": "C",
       "docName": "Fabrication et pose",
-      "page": 18,
-      "endPage": 18,
+      "page": 17,
+      "endPage": 17,
       "pageCount": 1
     },
     {
@@ -460,8 +460,8 @@
       "title": "Pas à pas : J5+J6 tôt, volée 1, M5 et volée 2",
       "docId": "C",
       "docName": "Fabrication et pose",
-      "page": 19,
-      "endPage": 19,
+      "page": 18,
+      "endPage": 18,
       "pageCount": 1
     },
     {
@@ -469,8 +469,8 @@
       "title": "Pas à pas : nez acier, aménagements et réception",
       "docId": "C",
       "docName": "Fabrication et pose",
-      "page": 20,
-      "endPage": 20,
+      "page": 19,
+      "endPage": 19,
       "pageCount": 1
     },
     {
@@ -1010,7 +1010,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -1352,7 +1352,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -1518,12 +1518,12 @@
         },
         {
           "docId": "C",
-          "page": 18,
+          "page": 17,
           "ref": "C:3.2"
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -1565,12 +1565,12 @@
         },
         {
           "docId": "C",
-          "page": 18,
+          "page": 17,
           "ref": "C:3.2"
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -1607,7 +1607,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -1654,7 +1654,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -1965,7 +1965,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -2136,7 +2136,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -2235,6 +2235,16 @@
         },
         {
           "docId": "B",
+          "page": 8,
+          "ref": "B:2.3"
+        },
+        {
+          "docId": "B",
+          "page": 9,
+          "ref": "B:2.4"
+        },
+        {
+          "docId": "B",
           "page": 20,
           "ref": "B:3.1"
         },
@@ -2242,16 +2252,6 @@
           "docId": "B",
           "page": 32,
           "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 7,
-          "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 13,
-          "ref": "C:2.1"
         }
       ]
     },
@@ -2292,6 +2292,16 @@
         },
         {
           "docId": "B",
+          "page": 8,
+          "ref": "B:2.3"
+        },
+        {
+          "docId": "B",
+          "page": 9,
+          "ref": "B:2.4"
+        },
+        {
+          "docId": "B",
           "page": 18,
           "ref": "B:3.1"
         },
@@ -2299,16 +2309,6 @@
           "docId": "B",
           "page": 32,
           "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 7,
-          "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 13,
-          "ref": "C:2.1"
         }
       ]
     },
@@ -2586,7 +2586,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -2861,6 +2861,11 @@
         },
         {
           "docId": "B",
+          "page": 9,
+          "ref": "B:2.4"
+        },
+        {
+          "docId": "B",
           "page": 16,
           "ref": "B:3.1"
         },
@@ -2868,11 +2873,6 @@
           "docId": "B",
           "page": 25,
           "ref": "B:4.2"
-        },
-        {
-          "docId": "B",
-          "page": 29,
-          "ref": "B:4.5"
         }
       ]
     },
@@ -3441,7 +3441,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -3478,11 +3478,6 @@
         },
         {
           "docId": "B",
-          "page": 7,
-          "ref": "B:2.3"
-        },
-        {
-          "docId": "B",
           "page": 8,
           "ref": "B:2.3"
         },
@@ -3500,6 +3495,11 @@
           "docId": "B",
           "page": 32,
           "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 8,
+          "ref": "C:1.6"
         }
       ]
     },
@@ -3602,7 +3602,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -3634,7 +3634,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -3676,7 +3676,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -3713,7 +3713,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -3750,7 +3750,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -3797,7 +3797,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -4098,12 +4098,7 @@
         },
         {
           "docId": "C",
-          "page": 16,
-          "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -4150,7 +4145,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -4192,7 +4187,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -4363,7 +4358,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -4773,7 +4768,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -4820,12 +4815,7 @@
         },
         {
           "docId": "C",
-          "page": 16,
-          "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -4849,6 +4839,11 @@
           "docId": "A",
           "page": 13,
           "ref": "A:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 9,
+          "ref": "B:2.4"
         },
         {
           "docId": "B",
@@ -4879,11 +4874,6 @@
           "docId": "C",
           "page": 16,
           "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 19,
-          "ref": "C:3.3"
         }
       ]
     },
@@ -4914,7 +4904,7 @@
         },
         {
           "docId": "C",
-          "page": 18,
+          "page": 17,
           "ref": "C:3.2"
         }
       ]
@@ -4956,7 +4946,7 @@
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 19,
           "ref": "C:3.4"
         }
       ]
@@ -5003,7 +4993,7 @@
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 19,
           "ref": "C:3.4"
         }
       ]
@@ -5050,7 +5040,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5087,7 +5077,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5124,7 +5114,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5161,7 +5151,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5198,7 +5188,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5235,7 +5225,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5277,7 +5267,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5314,7 +5304,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5346,7 +5336,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5383,7 +5373,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5420,7 +5410,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5462,7 +5452,7 @@
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 18,
           "ref": "C:3.3"
         }
       ]
@@ -5851,7 +5841,7 @@
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 19,
           "ref": "C:3.4"
         }
       ]
@@ -5955,7 +5945,7 @@
         },
         {
           "docId": "C",
-          "page": 18,
+          "page": 17,
           "ref": "C:3.2"
         }
       ]
@@ -6240,8 +6230,8 @@
         },
         {
           "docId": "B",
-          "page": 6,
-          "ref": "B:2.3"
+          "page": 5,
+          "ref": "B:2.2"
         }
       ]
     },
@@ -7203,9 +7193,9 @@
     },
     {
       "code": "V8",
-      "titre": "cotes de la mezzanine (relevées au mètre le 16/12)",
+      "titre": "serrage PL1/PL2 dans S1 (ép. 35 mm) et cotes mezzanine",
       "statut": "À VÉRIFIER",
-      "texte": "Relevé au mètre (Henri, 16/12) : dessus du plancher 2030, CP 14, dessous de S1 1934, épaisseur de S1 en Y 35, rive au mur 1905. Conséquences : dernière contremarche (M8 → plancher) 230 ; espace M8 → dessous de S1 ≈ 134 ; vis hautes des platines (Z 1955, 1980) à 21 du bord bas de S1. Reste à vérifier : les vis hautes 4×30 des platines entrent dans S1 de 35 d'épaisseur en Y : 4×30 moins 3 de platine = 27 dans le bois, réserve ≈ 8 mm : 4×30 conservées, à contrôler au montage.",
+      "texte": "Relevé au mètre : dessus plancher 2030, CP 14, dessous S1 1934, ép. S1 en Y 35, rive mur 1905 ; dernière contremarche 230. À contrôler au montage : vis hautes 4×30 PL1/PL2 dans S1 de 35 mm (27 mm dans bois, réserve ≈ 8 mm).",
       "astRef": {
         "docId": "A",
         "page": 2,
@@ -7299,12 +7289,12 @@
     },
     {
       "code": "V15",
-      "titre": "garde-corps sud corde tissée / main courante (P1.3a)",
-      "statut": "À VÉRIFIER",
-      "texte": "Option B M4 + M5 VALIDÉE (29/12, plan C:1.7) : 1 corde unique Ø10–12 mm tissée en V (14 brins, 15 pitons, entraxe ≤ 100 mm, ~17,4 m nets) : `M5+Tv3` (`Y 821`), `M4` traversant (`Y 825`), et décroché toit (`Y 850`) sur lisse d'ancrage reprise sur chevrons + Tescon ; + main courante `TR1/V1` (+50°). À faire : essai traction en 13.1.",
+      "titre": "garde-corps sud corde tissée / support haut & main courante",
+      "statut": "OUVERT",
+      "texte": "POINT D'ARRÊT avant perçage : corde Ø10–12 tissée en V (14 brins, 15 pitons, C:1.7) + main courante volée 2. Manquent : relevé chevrons, coupe/section/vis lisse haute, réf./charge pitons, système de tension/arrêt. Volée 1 et côté est ouverts : à trancher avant fermeture caissons.",
       "astRef": {
         "docId": "C",
-        "page": 20,
+        "page": 19,
         "ref": "C:3.4"
       },
       "ch7Page": {
@@ -7389,9 +7379,9 @@
     },
     {
       "code": "V21",
-      "titre": "fixation de L7 dans l'ossature",
-      "statut": "À VÉRIFIER",
-      "texte": "Problème : le plan va à Y −920 (validé) : L7 (Y −950→205, §7c) ne rencontre que MC1 (Y −195 → −160, relevé 20/12, derrière le frigo) et MC2, montant de rive (Y −950→−915, 35 de large dont 5 hors de la cloison SDB, au bout). V1 (Y 400–435) est derrière CL2 et la penderie, hors plage. Le schéma confirme la cavité vide entre MC1 et MC2 (≈ 720) : L7 n'y a aucun appui mural ; ossature montée et isolée (pas de traverse ajoutée) ; chaque vis perce le pare-vapeur ; jeu de 64 sous le plan et de 37 sous L7 au-dessus du frigo : pas d'accès au tournevis une fois le frigo en place. Solution provisoire : L7 vissée avant le frigo et le plan ; vis 5×80 + patchs Tescon ou butyle, 2 vis par montant décalées (L7 fait 27 de haut), vis dans MC2 (35 de large, relevé 17/12) : découper la cloison SDB, qui en couvre 30, et prolonger L7 jusqu'à Y −950 (encoche 30 × 45 × 27) ; entre MC1 et MC2, L7 est portée par le meuble et collée au plan (D:1.1, D:2.1 V26) ; appui complémentaire par Tv6 (27×45 plat §7c) côté escalier ; entraxes à définir.",
+      "titre": "fixation de L7 dans l'ossature (POINT D'ARRÊT MC2)",
+      "statut": "OUVERT",
+      "texte": "POINT D'ARRÊT MC2 : MC2 ne dépasse que de 5 mm de la cloison SDB (Y −920) — les 2 vis prévues tombent dans la cloison. Opt. a (rec.) : MC1 + AP4 sans vis MC2. Opt. b : trappe cloison SDB. Positions X/Y et encoche à relever avant 4.1.",
       "astRef": {
         "docId": "C",
         "page": 12,
@@ -7434,9 +7424,9 @@
     },
     {
       "code": "V24",
-      "titre": "relevé d'ossature (consolidé 21/12)",
+      "titre": "relevé d'ossature et crédence KC6",
       "statut": "OUVERT",
-      "texte": "Ossature consolidée (relevé final 17–20/12, correction Fen-S du 21/12) : MC2 Y −950→−915, MC1 Y −195→−160, V1 Y 400→435, V3 Y 838→873 ; Fen-C Y −915→−195 (Z 1222→1736, ouvrant 40 mm validé IRL) ; Fen-S Y 873→1428 (Z 1222→1695, calée au nu de V3) ; TR3 Z 977→1015, TR2 Z 1015→1051. Plancher peuplier 24 sur solives non localisées. Crédence PVC 5 côté cuisine : vis horizontale 5×80 à travers L7 (45 mm en X) + 5 mm = 30 mm de prise dans l'ossature. À faire : trous tests Ø2 (C:3.2).",
+      "texte": "Ossature consolidée (MC2 −950→−915, MC1 −195→−160, V1 400→435, V3 838→873 ; Fen-C/Fen-S calées). Plancher peuplier 24 sur solives non localisées. KC6 : à trancher avant 4.1 (rec. : au-dessus du plan, hors L7). À faire : trous tests Ø2 (C:3.2).",
       "astRef": {
         "docId": "A",
         "page": 9,
@@ -7464,9 +7454,9 @@
     },
     {
       "code": "V26",
-      "titre": "meuble cuisine : cadre modélisé, finitions ouvertes",
+      "titre": "meuble cuisine : points ouverts, charnières & KC6",
       "statut": "OUVERT",
-      "texte": "Meuble évier affleurant X 600 modélisé : PEv + lot finitions §7f (BTv, FAP2, JEv, FTk, PlEv, Plth) posé après l'escalier (phase 12). Reste ouvert : languette d’évier, référence robinet, 2 charnières Ø35 + poubelle (KC4). Après chantier : crédence KC6 (Option A au-dessus de PT).",
+      "texte": "POINT D'ARRÊT : acheter/tester charnières Ø35 (recouv. 28 mm rare : sinon tasseau-support) AVANT perçage 2.1 ; jeu haut PEv 2 → viser 3–4 mm. Ouverts : languette évier, robinet, poubelle, KC6 (à trancher avant 4.1 ; rec. : au-dessus de PT, hors L7).",
       "astRef": {
         "docId": "D",
         "page": 2,

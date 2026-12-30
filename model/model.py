@@ -8,7 +8,7 @@ Une décision n'existe que si elle est dans ce fichier. Modifier ici, puis lance
 """
 from collections import namedtuple
 VERSION = 15                      # version majeure du modèle (jalon)
-REVISION = 18                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
+REVISION = 19                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
 K = 0.1348
 def pi(x, off=0): return K * x + off
 P = namedtuple("P", "grp mat desc box role")   # groupe, matériau, désignation, boîte, rôle
@@ -247,8 +247,12 @@ SECURITE_ESCALIER = dict(
         solution="baguette chêne 12×15 mm arrondie (R 2–3 mm) collée à Y 300 sur X 450–600, Z 900 (P5 validé)",
     ),
 )
-# Critères chiffrés d'essai de charge et marge vis–bord Ø5 (P12 Option A validée par Henri)
-CRITERES_ESSAIS = dict(charge_kg=120, fleche_max_mm=2.0, residuelle_max_mm=0.5, craquement=False, marge_bord_d5_mm=15)
+# Critères d'essais (3 protocoles distincts — C:3.4 : marches, plan PT/Tv4, corde A-GC5)
+CRITERES_ESSAIS = dict(
+    charge_kg=120, fleche_max_mm=2.0, residuelle_max_mm=0.5, craquement=False, marge_bord_d5_mm=15,
+    plan_note="charge d'usage à fixer (Tv4 seul 27×45 portée 613 mm fléchit ≈ 2,5 mm sous 120 kg au centre : ne pas juger un défaut à 2 mm)",
+    corde_note="traction horizontale (charge et déplacement admis à fixer avec le choix des pitons et de la lisse haute)",
+)
 # Meuble cuisine affleurant (27/12) : porte PEv + poubelle coulissante modélisés ; ouverts : charnières Ø35, crédence KC6
 
 # Évier (D15 reliquat + D19, relevé de Henri 19-20/12, VALIDÉ 20/12) : hors PIECES (le plan PT reste une boîte ; découpe et rainure = données)
@@ -301,7 +305,7 @@ FIXATIONS = [
  ("F6-F9", "5×80", 4, "FM2", "TR3", "Y 60, 160, 260, 360 ; Z 997"),
  ("F10-F13", "équerre L 25×20×2", 4, "FM3", "V3 (plat)", "Z 220, 445, 670, 890 : aile 25 FM3 + aile 20 V3 (4×30/éq. ; var. §7b 68mm)"),
  ("F14-F15", "5×80", 2, "Tm6", "V1", "Y 417 ; Z 1295, 1318 ; + colle D3"),
- ("L7", "5×80", 4, "L7", "MC1, MC2", "2 par montant, positions à définir (V21)"),
+ ("L7", "5×80", 4, "L7", "MC1, MC2", "POINT D'ARRÊT MC2 (5 mm visibles : opt. a rec. = MC1+AP4 sans vis MC2 ; opt. b = trappe SDB) ; pos. X/Y et encoche à relever (V21)"),
  ("M5-FM1", "4×40", 3, "M5", "FM1", "Y 600, 700, 790 ; par dessus + lamage Ø10 prof. 6 mm / bouchon bouleau + retouche R10 + D3"),
  ("TQ1-M8", "4×20", 4, "TQ1 (cornière)", "M8", "X 100, 190, 280, 350 ; par dessous dans bouleau 21 (17 mm de prise, marge 4 mm)"),
  ("PL-haut", "4×30", 4, "PL1, PL2", "S1", "Z 1955 et 1980 ; 2 par platine"),
@@ -348,7 +352,7 @@ ASSEMBLAGES = [
  ("Coul.", "3,5×10", 36, "3 paires coulisses", "J6 unique, CM3, CT1–CT3", "18 mur directement sur face continue J6 (0 éclisse) + CM3 (CP 12 sans déboucher) + 18 caisse"),
  ("PT-cad", "4×40", 8, "L7, Tv5, Tv6 (27 mm plats)", "PT, PTa (CP 18)", "par dessous depuis tasseaux 27mm plats (4 L7 + 2 Tv5 + 2 Tv6, prise 13mm) + D3"),
  ("PT-Tv4", "4×40", 4, "Tv4 (45 mm chant)", "PT, PTa (CP 18)", "par dessous avec lamage Ø10 prof. 20mm (prise 15mm, marge 3mm ; alt. 4×60) + D3"),
- ("Cuis.", "4×30", 6, "BTv, FAP2", "Tv4, AP2", "lot finitions §7f : pose AVANT de glisser le frigo (12.1)"),
+ ("Cuis.", "4×30", 6, "BTv, FAP2", "Tv4, AP2", "habillage cuisine : pose en 12.3, AVANT de glisser le frigo (12.4)"),
  ("JEv", "3,5×20", 4, "JEv (CP 5)", "AP1", "par la face externe (embase charnières PEv traversant dans AP1)"),
  ("AP-cuis-eq", "équerre L 25×20×2", 2, "AP1, AP3", "Tv4 (45 mm chant)", "1 équerre acier/pied sous Tv4 + pion Ø8/MS (AP2 comptée dans AP2-haut)"),
  ("AP-cuis-vis", "4×20", 12, "EQ AP1–AP3", "AP1–AP3 + Tv4", "4 vis/équerre (2 pied + 2 Tv4) : AP1 + AP2 + AP3"),

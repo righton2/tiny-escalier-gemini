@@ -236,8 +236,8 @@ if os.path.exists(cb_path):
     chk("§10.5 (P0.4) : 100 % des pièces citées dans le pas à pas C:3.1–C:3.4", not manquantes, str(manquantes))
     # §6 : vérifie l'ordre 0 → 13, les jalons clés et l'absence de références de phases périmées
     phase_nums = [tuple(map(int, x.split("."))) for x in re.findall(r'\("(\d+\.\d+)"', pas)]
-    expected_phases = [(0,1),(1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,3),(3,1),(3,2),(3,3),(4,1),(4,2),(5,1),(6,1),(7,1),(7,2),(8,1),(9,1),(9,2),(10,1),(11,1),(12,1),(12,2),(12,3),(12,4),(13,1)]
-    chk("§6 (P0.4) : pas à pas complet en 27 étapes ordonnées (0.1 → 13.1)", phase_nums == expected_phases, str(phase_nums))
+    expected_phases = [(0,1),(1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,3),(2,4),(2,5),(3,1),(3,2),(3,3),(4,1),(4,2),(5,1),(6,1),(7,1),(7,2),(8,1),(9,1),(9,2),(10,1),(11,1),(12,1),(12,2),(12,3),(12,4),(13,1),(13,2)]
+    chk("§6 (P0.4) : pas à pas complet en 30 étapes ordonnées (0.1 → 13.2)", phase_nums == expected_phases, str(phase_nums))
     p_coul, p_j6, p_v1, p_frigo, p_gc = pas.find('("2.2"'), pas.find('("6.1"'), pas.find('("7.1"'), pas.find('("12.4"'), pas.find('("13.1"')
     chk("§6 (P0.4) : caisses atelier (2.2) < J6 unique (6.1) < volée 1 (7.1) < FRIGO (12.4) < GC (13.1)",
         0 <= p_coul < p_j6 < p_v1 < p_frigo < p_gc)
@@ -396,9 +396,16 @@ chk("Audit v15.18 : SOL_TASSEAUX_DETAIL décalage ≥ 12 mm, lamage prof. 6 mm, 
     and "prof. 6 mm" in asm_map.get("M6-Tm6", ("", 0, ""))[2]
     and "fraisée à fleur" in fix_map.get("L1", ("", ""))[1]
     and "fraisée à fleur" in m.PIECES["Tp4a"].role
-    and m.VERSION == 15 and m.REVISION == 18
+    and m.VERSION == 15 and m.REVISION == 19
     and "Tp1a/Tp1b" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
     and "AVANT de poser M1 et E1" in pas[pas.find('("7.2"'):pas.find('("8.1"')])
+chk("Audit MOE v15.18 : Tv6 en 4.1, SANS colle avant 7.1, 2.4/2.5/13.2, 3 protocoles Essais, Cuis. 12.3/12.4, MC2 arrêt",
+    "Tv6" in pas[pas.find('("4.1"'):pas.find('("4.2"')]
+    and "SANS COLLE" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
+    and "SANS COLLE" in pas[pas.find('("6.1"'):pas.find('("7.1"')]
+    and "3 PROTOCOLES DISTINCTS" in pas[pas.find('("Essais"'):]
+    and "12.3" in asm_map.get("Cuis.", ("", 0, ""))[2] and "12.4" in asm_map.get("Cuis.", ("", 0, ""))[2]
+    and "POINT D'ARRÊT MC2" in fix_map.get("L7", ("", ""))[1])
 chk("§7f : LOT_FINITIONS_CUISINE (6 pièces habillage) défini et posé en phase 12",
     tuple(m.LOT_FINITIONS_CUISINE) == ("BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth")
     and os.path.exists("gen/chapters_b.py")

@@ -57,10 +57,10 @@
  },
  {
   "code": "V8",
-  "titre": "cotes de la mezzanine (relevées au mètre le 16/12)",
+  "titre": "serrage PL1/PL2 dans S1 (ép. 35 mm) et cotes mezzanine",
   "probleme": "**Relevé au mètre (Henri, 16/12) :** dessus du plancher **2030**, CP **14**, dessous de S1 **1934**, épaisseur de S1 en Y **35**, rive au mur **1905**. **Conséquences :** dernière contremarche (M8 → plancher) **230** ; espace M8 → dessous de S1 ≈ 134 ; vis hautes des platines (Z 1955, 1980) à 21 du bord bas de S1. **Reste à vérifier :** les vis hautes 4×30 des platines entrent dans S1 de 35 d'épaisseur en Y : 4×30 moins 3 de platine = 27 dans le bois, réserve ≈ 8 mm : 4×30 conservées, à contrôler au montage.",
   "solution": "",
-  "texte": "**Relevé au mètre (Henri, 16/12) :** dessus du plancher **2030**, CP **14**, dessous de S1 **1934**, épaisseur de S1 en Y **35**, rive au mur **1905**. **Conséquences :** dernière contremarche (M8 → plancher) **230** ; espace M8 → dessous de S1 ≈ 134 ; vis hautes des platines (Z 1955, 1980) à 21 du bord bas de S1. **Reste à vérifier :** les vis hautes 4×30 des platines entrent dans S1 de 35 d'épaisseur en Y : 4×30 moins 3 de platine = 27 dans le bois, réserve ≈ 8 mm : 4×30 conservées, à contrôler au montage.",
+  "texte": "**Relevé au mètre :** dessus plancher **2030**, CP **14**, dessous S1 **1934**, ép. S1 en Y **35**, rive mur **1905** ; dernière contremarche **230**. **À contrôler au montage :** vis hautes 4×30 PL1/PL2 dans S1 de 35 mm (27 mm dans bois, réserve ≈ 8 mm).",
   "statut": "À VÉRIFIER"
  },
  {
@@ -113,11 +113,11 @@
  },
  {
   "code": "V15",
-  "titre": "garde-corps sud corde tissée / main courante (P1.3a)",
-  "probleme": "le bord sud de M5 (Z 1125, chute 1,125 m) et éventuellement M4 (Z 900) sont ouverts côté salon (Y 850) et la volée 2 manquait d'appui mural.",
-  "solution": "**Option B M4 + M5 VALIDÉE (Henri, 29/12, plan C:1.7) :** potelet acier `GC-P` supprimé ; **1 corde unique Ø10–12 mm (~17,4 m nets, prévoir 19–20 m) tissée d'un seul tenant en V** (14 brins serrés, entraxe ≤ 100 mm) : 5 pitons longs dans `M5+Tv3` (`X 58..398`, `Y 821`, marge 29), 2 pitons traversants dans `M4` (`X 490/590`, `Y 825`, marge 25 + rondelle/écrou) et 8 au décroché du toit (`Y 850`, `X 15..640`, `Z 2138–2476`) **sur lisse d'ancrage reprise sur chevrons + Tescon + essai traction**. Main courante volée 2 (`A-GC3`/`A-GC4`).",
-  "texte": "**Option B M4 + M5 VALIDÉE (29/12, plan C:1.7) :** **1 corde unique Ø10–12 mm tissée en V** (14 brins, 15 pitons, entraxe ≤ 100 mm, ~17,4 m nets) : `M5+Tv3` (`Y 821`), `M4` traversant (`Y 825`), et décroché toit (`Y 850`) **sur lisse d'ancrage reprise sur chevrons + Tescon** ; + main courante `TR1/V1` (+50°). **À faire :** essai traction en 13.1.",
-  "statut": "À VÉRIFIER"
+  "titre": "garde-corps sud corde tissée / support haut & main courante",
+  "probleme": "Le bord sud de M5 (Z 1125) et M4 (Z 900) est ouvert ; volée 1 et côté est de volée 2 restent ouverts (corde non rigide, main courante volée 2 seulement). Le support haut (« lisse d'ancrage + chevrons ») n'est ni relevé ni dimensionné ; référence/charge des pitons et système de tension/arrêt de corde absents.",
+  "solution": "**POINT D'ARRÊT avant tout perçage :** relever les chevrons, dessiner la coupe (toit, membrane, lisse, piton), ajouter lisse/vis aux achats, choisir référence/diamètre/charge des pitons et le système de tension/arrêt de corde. Décider la protection de la volée 1 et du côté est avant fermeture des caissons. Essai par traction horizontale (déplacement admis à fixer).",
+  "texte": "**POINT D'ARRÊT avant perçage :** corde Ø10–12 tissée en V (14 brins, 15 pitons, C:1.7) + main courante volée 2. **Manquent :** relevé chevrons, coupe/section/vis lisse haute, réf./charge pitons, système de tension/arrêt. Volée 1 et côté est ouverts : à trancher avant fermeture caissons.",
+  "statut": "OUVERT"
  },
  {
   "code": "V16",
@@ -161,11 +161,11 @@
  },
  {
   "code": "V21",
-  "titre": "fixation de L7 dans l'ossature",
-  "probleme": "le plan va à **Y −920** (validé) : L7 (Y −950→205, §7c) ne rencontre que **MC1** (Y −195 → −160, relevé 20/12, derrière le frigo) et **MC2**, montant de rive (Y −950→−915, 35 de large dont 5 hors de la cloison SDB, au bout). V1 (Y 400–435) est derrière CL2 et la penderie, hors plage. **Le schéma confirme la cavité vide entre MC1 et MC2 (≈ 720)** : L7 n'y a aucun appui mural ; ossature montée et isolée (pas de traverse ajoutée) ; chaque vis perce le pare-vapeur ; jeu de 64 sous le plan et de 37 sous L7 au-dessus du frigo : pas d'accès au tournevis une fois le frigo en place.",
-  "solution": "L7 vissée **avant** le frigo et le plan ; vis 5×80 + patchs Tescon ou butyle, 2 vis par montant décalées (L7 fait 27 de haut), vis dans MC2 (35 de large, relevé 17/12) : découper la cloison SDB, qui en couvre 30, et prolonger L7 jusqu'à Y −950 (encoche 30 × 45 × 27) ; entre MC1 et MC2, L7 est **portée par le meuble et collée au plan** (D:1.1, D:2.1 V26) ; appui complémentaire par Tv6 (27×45 plat §7c) côté escalier ; entraxes à définir.",
-  "texte": "**Problème :** le plan va à **Y −920** (validé) : L7 (Y −950→205, §7c) ne rencontre que **MC1** (Y −195 → −160, relevé 20/12, derrière le frigo) et **MC2**, montant de rive (Y −950→−915, 35 de large dont 5 hors de la cloison SDB, au bout). V1 (Y 400–435) est derrière CL2 et la penderie, hors plage. **Le schéma confirme la cavité vide entre MC1 et MC2 (≈ 720)** : L7 n'y a aucun appui mural ; ossature montée et isolée (pas de traverse ajoutée) ; chaque vis perce le pare-vapeur ; jeu de 64 sous le plan et de 37 sous L7 au-dessus du frigo : pas d'accès au tournevis une fois le frigo en place. **Solution provisoire :** L7 vissée **avant** le frigo et le plan ; vis 5×80 + patchs Tescon ou butyle, 2 vis par montant décalées (L7 fait 27 de haut), vis dans MC2 (35 de large, relevé 17/12) : découper la cloison SDB, qui en couvre 30, et prolonger L7 jusqu'à Y −950 (encoche 30 × 45 × 27) ; entre MC1 et MC2, L7 est **portée par le meuble et collée au plan** (D:1.1, D:2.1 V26) ; appui complémentaire par Tv6 (27×45 plat §7c) côté escalier ; entraxes à définir.",
-  "statut": "À VÉRIFIER"
+  "titre": "fixation de L7 dans l'ossature (POINT D'ARRÊT MC2)",
+  "probleme": "L7 (Y −950→205) ne rencontre que **MC1** (Y −195 → −160) et **MC2** (Y −950→−915), qui ne dépasse que de **5 mm** de la cloison SDB (Y −920) : les 2 vis prévues dans MC2 tombent vers Y −932, DANS la cloison (inaccessibles sans trappe ; vis en rive exclue). Positions X/Y des 4 vis et encoche SDB non relevées.",
+  "solution": "**POINT D'ARRÊT avant pose de L7 :** vérifier sur place. Option a (recommandée) : **MC1 + appui vertical AP4** déjà prévu, sans vis dans MC2. Option b : ouvrir une trappe dans la cloison SDB, visser, refermer. Relever les positions exactes X/Y avant perçage ; poser L7 + Tv6 avant frigo et plan.",
+  "texte": "**POINT D'ARRÊT MC2 :** MC2 ne dépasse que de 5 mm de la cloison SDB (Y −920) — les 2 vis prévues tombent dans la cloison. **Opt. a (rec.) :** MC1 + AP4 sans vis MC2. **Opt. b :** trappe cloison SDB. Positions X/Y et encoche à relever avant 4.1.",
+  "statut": "OUVERT"
  },
  {
   "code": "V22",
@@ -185,10 +185,10 @@
  },
  {
   "code": "V24",
-  "titre": "relevé d'ossature (consolidé 21/12)",
-  "probleme": "ossature recalée sur le relevé final (17–20/12) et conflit V3/Fen-S résolu (21/12) : MC2 Y −950→−915, MC1 Y −195→−160, V1 Y 400→435, V3 Y 838→873 ; Fen-C Y −915→−195 (Z 1222→1736, ouvrant ép. 40 mm validé IRL), Fen-S Y 873→1428 (Z 1222→1695, calée au nu de V3) ; TR3 Z 977→1015, TR2 Z 1015→1051 ; mur d'aplomb, sol de niveau, plancher peuplier 24 sur solives (non localisées). Crédence PVC 5 côté cuisine (vis horizontale 5×80 dans L7 : 80 − 45 mm de largeur en X − 5 mm de crédence = 30 mm de prise dans le montant).",
-  "solution": "trous tests Ø2 avant toute fixation (phase 3.1, C:3.2). **Reste ouvert :** position et sens des solives (V13 réglée par 4:C).",
-  "texte": "Ossature consolidée (relevé final 17–20/12, correction Fen-S du 21/12) : MC2 Y −950→−915, MC1 Y −195→−160, V1 Y 400→435, V3 Y 838→873 ; Fen-C Y −915→−195 (Z 1222→1736, ouvrant 40 mm validé IRL) ; Fen-S Y 873→1428 (Z 1222→1695, calée au nu de V3) ; TR3 Z 977→1015, TR2 Z 1015→1051. Plancher peuplier 24 sur solives non localisées. Crédence PVC 5 côté cuisine : vis horizontale 5×80 à travers L7 (45 mm en X) + 5 mm = 30 mm de prise dans l'ossature. **À faire :** trous tests Ø2 (C:3.2).",
+  "titre": "relevé d'ossature et crédence KC6",
+  "probleme": "ossature recalée sur le relevé final (MC2 Y −950→−915, MC1 Y −195→−160, V1 Y 400→435, V3 Y 838→873 ; Fen-C Y −915→−195, Fen-S Y 873→1428 ; TR3 Z 977→1015, TR2 Z 1015→1051 ; plancher peuplier 24 sur solives non localisées). Crédence KC6 : à trancher avant 4.1 (ne pas la faire traverser par L7 tant que non décidée ; préférence : posée après chantier au-dessus du plan).",
+  "solution": "trous tests Ø2 avant toute fixation (phase 3.1, C:3.2). **Reste ouvert :** position des solives et arbitrage KC6 avant 4.1.",
+  "texte": "Ossature consolidée (MC2 −950→−915, MC1 −195→−160, V1 400→435, V3 838→873 ; Fen-C/Fen-S calées). Plancher peuplier 24 sur solives non localisées. **KC6 :** à trancher avant 4.1 (rec. : au-dessus du plan, hors L7). **À faire :** trous tests Ø2 (C:3.2).",
   "statut": "OUVERT"
  },
  {
@@ -201,10 +201,10 @@
  },
  {
   "code": "V26",
-  "titre": "meuble cuisine : cadre modélisé, finitions ouvertes",
-  "probleme": "Meuble évier affleurant X 600 modélisé (PEv 1 porte, BTv, FAP2, JEv, FTk à 15 cm, PlEv, Plth) et positions d’évier validées. Restent : languette de l’évier, référence du robinet, 2 charnières Ø35 côté frigo, modèle de poubelle coulissante (KC4) ; crédence (KC6, Option A au-dessus de PT) différée après chantier.",
-  "solution": "Relever la languette d’évier (hauteur, épaisseur), choisir le robinet (h ≤ 302 + 0,84·x), acheter 2 charnières invisibles Ø35 (ouverture côté frigo) + poubelle coulissante (≤ 450×425×470 mm). Crédence KC6 (Option A : Dibond/PVC 3–5 mm posé au-dessus de PT) : à décider après chantier.",
-  "texte": "**Meuble évier affleurant X 600 modélisé :** PEv + lot finitions §7f (BTv, FAP2, JEv, FTk, PlEv, Plth) posé après l'escalier (phase 12). **Reste ouvert :** languette d’évier, référence robinet, 2 charnières Ø35 + poubelle (KC4). **Après chantier :** crédence KC6 (Option A au-dessus de PT).",
+  "titre": "meuble cuisine : points ouverts, charnières & KC6",
+  "probleme": "Meuble évier affleurant X 600 modélisé. Restent : languette d'évier, référence robinet, poubelle coulissante, **charnière Ø35 recouvrement 28 mm** (standard ≤ 20 mm : à acheter et tester AVANT perçage Ø35 en 2.1 ; sinon tasseau-support ; jeu haut PEv 2 mm → viser 3–4 mm) et **crédence KC6** (à trancher avant 4.1).",
+  "solution": "Acheter charnières, évier, frigo et coulisses AVANT perçages/découpes. Pour KC6, option recommandée : posée après chantier AU-DESSUS du plan (hors L7, remplaçable).",
+  "texte": "**POINT D'ARRÊT :** acheter/tester charnières Ø35 (recouv. 28 mm rare : sinon tasseau-support) AVANT perçage 2.1 ; jeu haut PEv 2 → viser 3–4 mm. **Ouverts :** languette évier, robinet, poubelle, **KC6** (à trancher avant 4.1 ; rec. : au-dessus de PT, hors L7).",
   "statut": "OUVERT"
  }
 ]

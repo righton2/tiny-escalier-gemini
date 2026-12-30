@@ -287,5 +287,5 @@ def c19_charges_route(n):
     pg.text(ar, 0.5, 1.02, "MODE ROUTE : 5 loquets, butée frigo, rebords & pieds", transform=ar.transAxes, ha="center", fontsize=6.5, weight="bold")
 
     # Bandeau récapitulatif mode route
-    pg.note("ATTENTION", f"Essais P12 (Option A) : 120 kg, flèche ≤ 2,0 mm, résid. ≤ 0,5 mm, 0 craquement, marge Ø5 ≥ 15 mm.\nAvant roulage (13.1) : 5 push-locks ({', '.join(M.MODE_ROUTE['loquets'])}), butée frigo, rebords E3–E5, pions Ø8 + MS AP1–AP4, évier bridé, équilibre G/D.")
+    pg.note("ATTENTION", f"3 protocoles d'essai (C:3.4) : marches 120 kg (≤ 2,0 / ≤ 0,5 mm) · plan PT/Tv4 (charge d'usage à fixer) · corde (traction horiz.).\nROULAGE INTERDIT sans (13.2) : 5 push-locks ({', '.join(M.MODE_ROUTE['loquets'])}), butée frigo, rebords E3–E5 (à détailler), pions Ø8/MS, évier bridé, équilibre G/D.")
     return [pg]

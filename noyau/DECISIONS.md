@@ -1,4 +1,4 @@
-# Décisions et suivi — Escalier Tiny (v15.18)
+# Décisions et suivi — Escalier Tiny (v15.19)
 *Une ligne = une décision ou action. Chaque résultat validé est écrit dans `model/model.py` et `noyau/NOYAU.md`, contrôlé par `check.py`. Les renvois suivent la nouvelle numérotation unique **`Fichier:Chapitre`** (ex. `A:3.2`, `B:4.1`, `C:1.4`, `D:2.1`). Cotes : `model/model.py` prévaut. Importance : ●●● bloque la structure ou la sécurité · ●● bloque une découpe ou un achat · ● confort, forme.*
 
 ## Suivi
@@ -20,25 +20,25 @@
 | D12 | Planchers des niches N1/N2 (V1) | — | ●● | A:3.2, C:1.4, D:2.1 | FAIT (29/12) : L6 ajoutée sous CI1/CI2 (Sapin 27×45, 3× 5×70 + MS) |
 | D13 | Joue unique pleine J5+J6 & suppression N5 (V7) | — | ●● | B:4.1, B:3.1, D:2.1 | FAIT (30/12) : Choix A — J5+J6 pleine (`1752×772`), M5 entaillée, N5/FN5/Ecl1–3 supprimées, CM7 entière, Ta23 18×18, V7 RÉGLÉ (confirmation formelle D-B) |
 | D14 | Porte PP et fixation FM3 (V9) | — | ●● | C:1.3, C:2.1, C:3.4 | FAIT (préco 5c) : PP 418 mm (jeu 3 mm, 3 paumelles), FM3 45 mm + 4 équerres L 25×20×2 (zéro débord salon) |
-| D29 | Erreurs et incohérences corrigées (dont CM6b, J5+J6, E6) | — | ●●● | tout | FAIT (v15.18) : 14/14 + CM6b supprimée + E6→M5 + J5+J6 pleine + FPb/FPh + Tp1a–Tp6b (C:1.4 p.2, Δ≥12mm, Tp1–3 établi 2.1, lamage 6mm) |
+| D29 | Erreurs et incohérences corrigées (incl. Audit MOE v15.18) | — | ●●● | tout | FAIT (v15.19) : 14/14 + J5+J6 + FPb/FPh + Tp1a–Tp6b + Tv6 en 4.1, SANS colle avant 7.1, 2.4/2.5/13.2, Cuis. 12.3/12.4, EQ-L7 B:2.2, renvoi angle B:2.4, 3 protocoles Essais, EQ1–EQ4 regroupé C:1.1, 7 points d'arrêt |
 | D30 | CL2 ajourée, E3/E4 prolongées à Y 363, Ta15/Ta16 | D08 | ●●● | A:1.6, A:3.1–A:3.2, B:4.2–B:4.3, C:3.4 | FAIT (21/12) : 2 fenêtres 360mm (Z 1110–1314, 1332–1524) ; E3 encoches 15mm ; E4 360mm Y 250–363 |
 | | **C. Meuble cuisine, AP1, Tv5** | | | | |
 | D15 | Évier, Fen-C, réseaux (KC1, KC2, KC7) | D02 | ●●● | A:4.3, B:2.5, D:1.1 | FAIT (17–20/12) ; restent languette d'évier et référence du robinet |
 | D16 | Structure et façade du meuble (KC3, KC4) | D15 | ●● | A:4.2, D:1.1 | FAIT (18/12 + 3:A) : cadre sapin modélisé ; restent 2 charnières Ø35 PEv et poubelle |
-| D17 | Crédence (KC6) | D15, D06 | ● | D:1.1 | DIFFÉRÉ après chantier (Option A : Dibond/PVC 3–5 mm au-dessus de PT) |
+| D17 | Crédence (KC6) | D15, D06 | ● | D:1.1 | À TRANCHER avant 4.1 (ne pas faire traverser KC6 par L7 ; rec. : au-dessus de PT) |
 | D18 | Position d'AP1 (KC5) | D05, D16 | ●●● | A:4.2, C:3.3 | FAIT (3:A) : AP1 à Y −377→−350 (niche frigo 600 mm) |
-| D19 | Géométriser meuble, AP1, AP3, AP4, Tv5 (V16) | D07, D15–D18 | ●●● | A:4.1–A:4.2, C:3.3 | FAIT (3:A) ; contrôle flèche sous charge au montage |
-| D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.3, D:2.1 | À VÉRIFIER (entraxes MC1/MC2 ; pose impérative avant frigo et plan) |
+| D19 | Géométriser meuble, AP1, AP3, AP4, Tv5 (V16) | D07, D15–D18 | ●●● | A:4.1–A:4.2, C:3.3 | FAIT (3:A) ; essai charge plan (protocole dédié C:3.4) |
+| D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.2, D:2.1 | POINT D'ARRÊT MC2 (5 mm visibles : opt. a rec. = MC1+AP4 sans vis MC2 ; opt. b = trappe SDB) ; pos. X/Y avant 4.1 |
 | | **D. Finalisation** | | | | |
-| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (30/12) : 75 p. (A 20, B 32, C 20, D 3), recadrage serré, 0 chevauchement |
+| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (v15.19) : 74 p. (A 20, B 32, C 19, D 3), recadrage serré, 0 chevauchement |
 | D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (30/12) : T3 dans encoche J5+J6 (0 € hausse), FPb/FPh dans stock CP marine 5 (4/4), poids 70,2 kg |
 | D23 | Relecture croisée chantier | D22 | ●● | tout | À FAIRE |
 | D24 | Jalon v15 | D21–D22 | ● | tout | FAIT (v15, 21/12/2026) |
-| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.18 régénérés, 75 p. ; D-A/D-B/D-C ouverts) |
+| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.19 régénérés, 74 p. ; 7 points d'arrêt + D-A/D-B/D-C ouverts) |
 | D27 | Découpage en 4 documents (`gen/reg.py`) | — | ● | tout | FAIT (17/12, numérotation v15) |
-| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (30/12) : 27 étapes (FPb/FPh en 3.3, coulisses 2.2 sans éclisse, J5+J6 pleine en 6.1, Tp1a–Tp6b en 6.1/7.2, CM7 entière en 9.1, frigo 12.4) |
+| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (v15.19) : 30 étapes (`0.1→13.2`, SANS colle avant 7.1, 2.4 chants, 2.5 vernis, 4.1 Tv6 avant Ta26, 10.1 main courante, 13.2 mode route interdit sans lot, 3 protocoles Essais) |
 | | **E. Reporté (après fin du chantier)** | | | | |
-| D26 | Garde-corps corde continue tissée en V M4+M5 → toit (V15) | — | ●●● | 0c, A:1.2–1.6, C:1.7, D:2.1 | VALIDÉ M4+M5 (29/12) · DIFFÉRÉS après chantier : P3 a/b, garde-corps mezzanine, P4 capots PL1/PL2 |
+| D26 | Garde-corps corde continue tissée en V M4+M5 → toit (V15) | — | ●●● | 0c, A:1.2–1.6, C:1.7, D:2.1 | POINT D'ARRÊT avant perçage (chevrons, lisse haute, réf. pitons, tension/arrêt corde ; volée 1 & est ouverts) |
 
 Bloc B : sans dépendance sauf D07, D10, D11 ; à prendre si un relevé n'est pas possible tout de suite.
 

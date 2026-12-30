@@ -1,0 +1,184 @@
+AUDIT DE MAÎTRISE D'ŒUVRE — ESCALIER TINY, PLAN A850, v15.18
+Date : 30/12/2026 — dépôt righton2/tiny-escalier-gemini (commit 0c60ff9)
+
+PÉRIMÈTRE
+  Lu : noyau, audit v15.16 et réponse v15.17, texte des documents C et D, début du document B,
+  quelques pages de plans A et C, cotes clés du modèle. tools/check.py : tous les contrôles passent.
+  Non vérifié : site, ossature et toiture réelles, notices, calepinage page par page, relecture
+  graphique complète, normes, électricité, plomberie.
+  Source : [M] modèle ou calcul, [L] lu dans les PDF, [A] avis de maître d'œuvre.
+  Rien n'a été modifié ni poussé.
+
+VERDICT
+  Géométrie et visserie ont bien progressé depuis la v15.16. Je ne donnerais pourtant PAS le feu vert
+  chantier : un ancrage semble inaccessible, le garde-corps n'a pas de support défini, et le pas à pas
+  contient des inversions et des contradictions.
+
+================================================================================
+PRIORITÉ 1 — BLOQUANT (avant achat, débit ou pose)
+================================================================================
+
+1.1  L7 : LES 2 VIS DANS MC2 SEMBLENT IMPOSSIBLES  [M]+[A]   (C:2.1 L7, étape 4.1)
+     L7 : Y -950 à 205. Cloison SDB : face à Y -920. MC2 : Y -950 à -915.
+     MC2 ne dépasse que de 5 mm de la cloison : une vis dans MC2 se pose vers Y -932,
+     donc DANS l'épaisseur de la cloison, sans passage pour la visseuse.
+
+                 cloison SDB | pièce
+          Y -950          -920  -915
+            |== MC2 (35) =====|==|          visible : 5 mm
+            |== bout de L7 ===|=====> vers MC1
+                   ^ vis prévue ici, face avant masquée
+
+     À faire : vérifier sur place. Options :
+       a) MC1 + appui vertical AP4 (déjà prévu), sans vis dans MC2. Le plus simple [A].
+       b) Ouvrir la cloison au droit de L7 (trappe), visser, refermer.
+     Une vis en rive (3 mm de bois) fendrait MC2 : à exclure.
+
+1.2  GARDE-CORPS : LE SUPPORT HAUT N'EXISTE PAS ENCORE  [L]   (C:1.7, B:2.3, 13.1)
+     « Lisse d'ancrage + chevrons » : aucune section, longueur, vis, pièce au débit ni relevé
+     des chevrons. 8 pitons portent donc sur une pièce inconnue, à travers le parement.
+     Pitons : ni référence, ni diamètre, ni charge admissible. Corde : aucun système de
+     tension ni d'arrêt des extrémités décrit.
+     À faire : relever les chevrons, dessiner la coupe (toit, membrane, lisse, piton),
+     ajouter lisse et vis aux achats. Aucun perçage de corde avant cela.
+
+1.3  PROTECTION CONTRE LA CHUTE INCOMPLÈTE  [A]
+     La corde ne ferme que le côté sud. Volée 1 et côté est de la volée 2 restent ouverts, et une
+     corde n'est pas un appui rigide. La main courante ne couvre que la volée 2.
+     Escalier très raide (225 de montée pour 187,5 à 200 de giron).
+     À décider avant de fermer les caissons. Provisoire obligatoire dès que l'on monte.
+
+1.4  CRÉDENCE KC6 : « APRÈS CHANTIER » MAIS SOUS L7  [L]
+     Le noyau et V26 la diffèrent ; l'étape 4.1 la pose derrière L7 et B:2.3 dit que les vis de
+     L7 la traversent. Une fois plan, évier et frigo posés, L7 n'est plus démontable.
+     À faire : trancher maintenant. Soit panneau posé en 4.1, soit crédence collée plus tard
+     AU-DESSUS du plan (ma préférence : plus simple, remplaçable) [A].
+
+1.5  PORTE D'ÉVIER PEv : CHARNIÈRE « RECOUVREMENT 28 mm »  [L]+[A]   (B:2.3, 12.3)
+     Les charnières Ø35 courantes couvrent en général 20 mm au plus. Risque de ne pas trouver la
+     pièce, alors que les cuvettes sont percées dès 2.1.
+     À faire : acheter la charnière AVANT de percer, essai sur chutes ; sinon ajouter un
+     tasseau-support pour revenir à un recouvrement standard.
+     Aussi : 2 mm seulement entre le haut de PEv (Z 880) et le plan (882) : viser 3 à 4 mm.
+
+1.6  ESSAIS DE CHARGE MAL DÉFINIS  [M]+[A]   (C:3.4, grille)
+     Le même critère (120 kg, flèche 2 mm) s'applique aux marches, au plan et à la corde.
+     - Plan / Tv4 : Tv4 seul (27×45 sur chant, portée 613, E = 11 000 MPa supposé, appuis
+       simples) fléchirait d'environ 2,5 mm sous 120 kg au centre. Le plan aide, mais le
+       critère de 2 mm risque de ne pas passer sans que ce soit un défaut.
+     - Corde : « flèche au centre du nez » n'a aucun sens.
+     À faire : 3 fiches distinctes (marches ; plan avec une charge d'usage à fixer ; corde avec
+     traction horizontale et déplacement admis).
+
+================================================================================
+PRIORITÉ 2 — ORDRE ET LOGIQUE DU PAS À PAS
+================================================================================
+
+2.1  Étape 4.1 pose Ta26 et EQ-L7 « sous L7/Tv6 », mais Tv6 n'arrive qu'en 4.2.  [L]
+     -> Poser Tv6 en 4.1, avant Ta26 et l'équerre.
+
+2.2  COLLAGE AVANT MONTAGE À BLANC  [L]
+     Tp1 à Tp3 sont collés à l'établi (2.1), J6 et Tp5/Tp6 fixés à la colle (6.1), alors que
+     le montage à blanc est en 7.1.
+     -> Tout vissé sans colle jusqu'à la fin de 7.1. Puis démontage et collage.
+
+2.3  FINITIONS ABSENTES  [L]
+     Le pas à pas ne traite que les marches (2.3), le plan et PlEv (1.4). Joues, contremarches,
+     porte, façades : vernis acheté, aucune étape. Bande de chant : 25 m achetés, aucune étape.
+     -> Ajouter 2.4 « chants » puis 2.5 « vernis autres faces », zones de collage masquées.
+
+2.4  MODE ROUTE CONTRADICTOIRE  [L]
+     13.1 et C:1.9 exigent 5 push-locks, butée frigo et rebords E3–E5 avant roulage ; le noyau
+     les classe « différés après chantier ». Rebords : ni matière, ni ID, ni dessin.
+     -> Les réintégrer avec une étape 13.2, ou interdire par écrit de rouler sans eux.
+
+2.5  Référence périmée : C:2.1 « Cuis. » dit « avant de glisser le frigo (12.1) » ;
+     c'est 12.3 puis 12.4.  [L]
+
+2.6  VISSAGES PAR DESSOUS EN ESPACE RÉDUIT  [A]
+     Ta25 sous M8 avec E5 déjà posé (173,7 mm libres), taquets dans les niches.
+     -> Prévoir un renvoi d'angle ou un embout coudé (absent de l'outillage relevé) et essayer
+     l'accès pendant 7.1.
+
+2.7  Accès à l'escalier : interdit de 9.2 à 13.1, alors que 10 à 12 se font à côté et autour.
+     -> Poser la main courante juste après l'essai 10.1 ; garder une barrière provisoire.
+
+ORDRE CONSEILLÉ
+  A. Relevés : chevrons, MC2, stocks, notices (frigo, évier, charnières, coulisses).
+  B. Décisions : KC6, finition du plan (V22), protection antichute, référence des pitons.
+  C. Achats, soudeur, débit.
+  D. Atelier : perçages, coulisses, chants, vernis.
+  E. Mur, sol, CL2 + Tv6, L7, cadre cuisine, plan.
+  F. Montage à blanc complet SANS colle, puis collage volée 1, M5, volée 2.
+  G. M8 sur S1, 24 h, essais, main courante et corde.
+  H. Penderie, tiroirs, évier et étanchéité, façades, frigo.
+  I. Mode route, pesée par roue, réception.
+
+================================================================================
+PRIORITÉ 3 — SIMPLICITÉ DE MISE EN ŒUVRE
+================================================================================
+
+3.1  Trop de vis différentes : 5×80, 5×70, 4×50, 4×40, 4×30, 4×25, 4×20, 4×16, 3,5×25,
+     3,5×20, 3,5×16, 3,5×10, plus des tirefonds 6×70.  [L]
+     -> Étudier la suppression du 4×25 (vers 4×20 ou 4×30 selon épaisseur) et du 3,5×16
+     (vers 3,5×10), seulement après contrôle vis par vis. Sinon, une boîte étiquetée par
+     longueur : une erreur peut percer une face visible.
+
+3.2  Tasseaux Tp1 à Tp6 : 12 petites pièces, vis à 9 mm de la paroi « en léger biais »,
+     têtes à contourner. C'est le montage le plus délicat du dossier.  [A]
+     -> Essayer une pièce à blanc ; comparer avec de petites équerres métal, plus rapides à
+     poser (à chiffrer en poids et à vérifier en collision).
+
+3.3  Lamages Ø10 profondeur 20 dans Tv4, percés d'en bas dans la niche : les faire à l'établi,
+     Tv4 posé à plat, après traçage des positions.  [A]
+
+3.4  Jeu latéral du frigo : 5 mm d'un côté, 0 côté CL2.  [L]
+     Vérifier la notice et prévoir comment le ressortir pour entretien.
+
+================================================================================
+PRIORITÉ 4 — OUBLIS
+================================================================================
+  - Positions X/Y des 4 vis de L7 (toujours « à définir ») et dessin de l'encoche SDB.
+  - Équerre EQ-L7 (40×40×3) : longueur, perçages et ligne au débit acier à préciser.
+  - Main courante : supports sans référence, profil des extrémités, avant-trou des 6×70.
+  - Butée frigo et pattes d'évier : aucun dessin, visserie non détaillée.
+  - Temps de prise entre étapes et nombre de personnes (J6 : 1752 × 772, à deux).
+  - Cales de maintien de FPb/FPh pendant la prise du MS.
+  - Entretien : resserrage, tension de corde, joint d'évier, contrôle après les premiers 100 km.
+  - Ménage du dépôt : les PDF v14.101 sont toujours à côté des v15.18 dans public/pdfs.
+    Risque d'imprimer le mauvais dossier. À supprimer (avec votre accord).
+
+================================================================================
+PRIORITÉ 5 — PLANS ET SCHÉMAS UTILES (par intérêt)
+================================================================================
+  1. Coupe de détail de l'ancrage haut de la corde.
+  2. Coupe cotée L7 / cloison SDB / MC2 / crédence / plan.
+  3. Une vignette par étape : pièce du jour en couleur, reste en gris.
+  4. Vue éclatée par sous-ensemble avec repères de vis.
+  5. C:1.4 en deux pages (escalier / cuisine) : illisible en densité sur un A4.
+  6. Coupe PEv / AP1 / JEv avec la charnière réelle.
+  7. Gabarits 1:1 : nez oblique 7,68°, pitons, cuvettes Ø35.
+
+================================================================================
+PRIORITÉ 6 — À ALLÉGER, SUPPRIMER OU CORRIGER
+================================================================================
+  - Pas à pas : retirer les codes internes (P1.4, P5, P6, P9, P10, P11-5b, D04, D-A, §7).
+  - Retirer l'historique (« ex-N5 », « sans Ecl1–Ecl3 », « GC-P supprimé ») : le chantier
+    n'a besoin que de ce qui se construit.
+  - Étapes 0.1, 1.1, 7.2, 10.1, 13.1 : paragraphes trop denses. Une action = une case.
+  - C:1.9 : remplacer la perspective par une liste « avant de rouler » à cocher.
+  - D:1.1 et D:2.1 : fusionner les points ouverts en une seule liste, datée et avec échéance.
+  - C:1.1 : la légende répète 4 fois le même texte pour EQ1 à EQ4 : une ligne suffit.
+  - V8 (D:2.1) : le sujet « cotes de la mezzanine » ne correspond pas à l'action (serrage PL1/PL2).
+  - D:1.1 : KC6 « à trancher » contre V26 « après chantier » (voir 1.4).
+
+================================================================================
+POINTS D'ARRÊT CHANTIER (à afficher)
+================================================================================
+  [ ] MC2 / L7 résolu avant de fixer L7.
+  [ ] Charnières, évier, frigo, coulisses en main avant perçage et découpe.
+  [ ] Montage à blanc validé avant tout collage.
+  [ ] Platines vissées dans S1 et 24 h de prise avant toute charge.
+  [ ] Ancrage haut validé avant de lacer la corde.
+  [ ] Personne sur l'escalier sans protection provisoire.
+  [ ] Pas de roulage sans verrouillages, butée et rebords.
