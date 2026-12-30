@@ -49,10 +49,10 @@
  },
  {
   "code": "V7",
-  "titre": "linteau de J6 de 25 mm (réglé P10)",
-  "probleme": "Fenêtre N5 réduite de 10 mm en haut (Z 1140–1304, P10) pour renforcer le linteau de J6 sous M6 en transport routier.",
-  "solution": "Fenêtre N5 dans J6 (source unique `FENETRE_N5`, P10) : Y 390–534,2 × Z 1140–1304 (144,2 × 164 mm ; marges 15 mm CM7 / 17 mm CM6-FN5 / 15 mm M5 / 25 mm M6), linteau Z 1304–1329 de **25 × 15 mm** sur 144,2 mm de portée. Colle D3 sous M6 conservée.",
-  "texte": "**Réglé (P10) :** fenêtre N5 dans J6 réduite à **Z 1140–1304** (144,2 × 164 mm) → linteau **25 × 15 mm** (Z 1304–1329) sous M6, recommandé pour le transport routier. Marges : 15 mm CM7 / 17 mm CM6-FN5 / 15 mm M5 / 25 mm M6. Colle D3 sous M6.",
+  "titre": "linteau de J6 supprimé (N5 fermée, J5+J6 pleine)",
+  "probleme": "Niche N5 supprimée : la joue unique J5+J6 (Y 63–835 × Z 27–1779) est désormais pleine sans fenêtre ni linteau.",
+  "solution": "J5+J6 fusionnée en **1 seule pièce CP peuplier 15** pleine (sans fenêtre N5 ; FN5 supprimée ; CM7 entière sous M6). M5 entaillée 15×199,5 mm autour de J6 (Choix A). Ta23 redevient Sapin 18×18 standard.",
+  "texte": "**Réglé (N5 supprimée) :** **J5+J6** fusionnée en **1 pièce pleine** CP peuplier 15 (`Y 63–835 × Z 27–1779`), **0 fenêtre, 0 linteau**, `FN5` supprimée, `CM7` entière (volume ex-N5 fermé), `Ta23` en `18×18` standard.",
   "statut": "RÉGLÉ"
  },
  {
@@ -115,24 +115,24 @@
   "code": "V15",
   "titre": "garde-corps sud corde tissée / main courante (P1.3a)",
   "probleme": "le bord sud de M5 (Z 1125, chute 1,125 m) et éventuellement M4 (Z 900) sont ouverts côté salon (Y 850) et la volée 2 manquait d'appui mural.",
-  "solution": "**Option B M4 + M5 VALIDÉE (Henri, 29/12, plan C:1.7) :** potelet acier `GC-P` supprimé ; **1 corde unique Ø10–12 mm (~17,4 m nets, prévoir 19–20 m) tissée d'un seul tenant en V** (14 brins serrés, entraxe ≤ 100 mm) vissée par **15 pitons** : 5 dans `M5` (`X 58..398`), 2 dans `M4` (`X 490/590`, `Y 842`) et 8 au décroché du toit (`Y 850`, `X 15..640`, `Z 2138–2476`), + main courante volée 2 (`A-GC3`/`A-GC4`). **À faire :** essai tension/traction en 13.1.",
-  "texte": "**Option B M4 + M5 VALIDÉE (29/12, plan C:1.7) :** **1 corde unique Ø10–12 mm tissée en V de haut en bas** (14 brins, 15 pitons, entraxe ≤ 100 mm, ~17,4 m nets) vissée dans `M5 + M4` (`Y 842`) et le décroché du toit (`Y 850`, `Z 2138–2476`), `GC-P` supprimé, + main courante montante `TR1/V1` (+50°). **À faire :** essai tension en 13.1.",
+  "solution": "**Option B M4 + M5 VALIDÉE (Henri, 29/12, plan C:1.7) :** potelet acier `GC-P` supprimé ; **1 corde unique Ø10–12 mm (~17,4 m nets, prévoir 19–20 m) tissée d'un seul tenant en V** (14 brins serrés, entraxe ≤ 100 mm) : 5 pitons longs dans `M5+Tv3` (`X 58..398`, `Y 821`, marge 29), 2 pitons traversants dans `M4` (`X 490/590`, `Y 825`, marge 25 + rondelle/écrou) et 8 au décroché du toit (`Y 850`, `X 15..640`, `Z 2138–2476`) **sur lisse d'ancrage reprise sur chevrons + Tescon + essai traction**. Main courante volée 2 (`A-GC3`/`A-GC4`).",
+  "texte": "**Option B M4 + M5 VALIDÉE (29/12, plan C:1.7) :** **1 corde unique Ø10–12 mm tissée en V** (14 brins, 15 pitons, entraxe ≤ 100 mm, ~17,4 m nets) : `M5+Tv3` (`Y 821`), `M4` traversant (`Y 825`), et décroché toit (`Y 850`) **sur lisse d'ancrage reprise sur chevrons + Tescon** ; + main courante `TR1/V1` (+50°). **À faire :** essai traction en 13.1.",
   "statut": "À VÉRIFIER"
  },
  {
   "code": "V16",
   "titre": "descente de charges de J8/J9 et appuis cuisine (3:A, P1.4)",
   "probleme": "J8/J9 et E3–E5 reposent sur le plan au-dessus du frigo ; L7 présentait un porte-à-faux de 365 mm depuis MC1 (§7c, ex 383 mm) ; Tv5 n'a aucun appui au sol et ne doit PAS être compté comme appui porteur.",
-  "solution": "Tv5 = **raidisseur seul** (P1.4). Reprise du bout de L7 sur CL2 via Tv6 (27×45 plat §7c) + **Ta26 + équerre EQ-L7** (Z 837–855, +19 mm sur frigo). Fixations sol/haut définies pour **AP1, AP2, AP3 et AP4** (pion Ø8 + MS au sol, 2× 4×40 en haut ; AP4 : 0 vis pare-vapeur, P1.1). **Essai de charge du plan avec C7–C8 posés + mesure de flèche avant collage.**",
-  "texte": "**P1.1/P1.4 (v15.8) / §7c :** **Tv5** = raidisseur seul (pas d'appui au sol). Bout de **L7** (365 mm depuis MC1) repris sur CL2 via **Ta26 + équerre EQ-L7** (Z 837–855). Fixations **AP1–AP4** définies (pion + MS au sol, 2× 4×40 en haut ; AP4 hors pare-vapeur). **À faire :** essai de charge du plan avec C7–C8 posés et mesure de flèche avant collage.",
+  "solution": "Tv5 = **raidisseur seul** (P1.4). Reprise du bout de L7 sur CL2 via Tv6 (27×45 plat §7c) + **Ta26 + équerre EQ-L7** (Z 837–855, +19 mm sur frigo). Fixations sol/haut définies : **AP1–AP3** (pion Ø8 + MS au sol, **1 équerre L 25×20×2 + 4× 4×20** sous Tv4) et **AP4** (MS au sol + 2× 4×40 sous L7, 0 vis pare-vapeur). **Essai de charge du plan avec C7–C8 posés + mesure de flèche avant collage.**",
+  "texte": "**P1.1/P1.4 / §7c :** **Tv5** = raidisseur seul. Bout de **L7** (365 mm) repris sur CL2 via **Ta26 + EQ-L7** (Z 837–855). **AP1–AP3** : pion + MS + équerre L 25×20×2 (`4× 4×20`) sous Tv4 ; **AP4** : 2× 4×40 sous L7 (0 vis mur). **À faire :** essai de charge du plan avant collage.",
   "statut": "À VÉRIFIER"
  },
  {
   "code": "V17",
   "titre": "appui avant de Tv4 au-dessus du frigo : portée et flèche",
   "probleme": "Portée libre ≈ 613 mm entre AP1 (Y −350) et AP2 (Y 263–290) sous Tv4 sur chant 27×45.",
-  "solution": "AP1, AP2 et AP3 fixés au sol (pion Ø8 + MS-polymère) et sous Tv4 (2 vis 4×40/pied, P1.1). Mesurer la flèche du plan avec C7–C8 posés avant collage définitif (P1.4).",
-  "texte": "**P1.1/P1.4 (v15.8) :** AP1, AP2, AP3 fixés (pion + MS au sol, 2× 4×40 sous Tv4). Mesurer la flèche du plan avec C7–C8 posés à blanc avant collage définitif.",
+  "solution": "AP1, AP2 et AP3 fixés au sol (pion Ø8 + MS-polymère) et sous Tv4 (**1 équerre acier L 25×20×2 + 4× 4×20** par pied). Mesurer la flèche du plan avec C7–C8 posés avant collage définitif (P1.4).",
+  "texte": "**P1.1/P1.4 :** AP1, AP2, AP3 fixés (pion + MS au sol, équerre L 25×20×2 sous Tv4). Mesurer la flèche du plan avec C7–C8 posés à blanc avant collage définitif.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -178,9 +178,9 @@
  {
   "code": "V23",
   "titre": "données du CP okoumé du plan",
-  "probleme": "**Problème :** données du CP okoumé 18 reçues : densité 510 kg/m³ (fiche du panneau LM réf. 65508716, 27,45 kg), module de flexion 3 340 N/mm² et résistance 23,5 N/mm² dans le sens // (DoP Malvaux Marine Okoumé BS1088, à confirmer si c'est bien le produit LM). Poids du plan ≈ 6,4 kg (9,0 kg/m²). **À vérifier :** épaisseur réelle (18 nominal) au pied à coulisse à la réception.",
+  "probleme": "**Problème :** panneau retenu pour le plan : **Articonnex réf. 13058 WBP** (2440×1220×18 mm, 13 plis, 120 €) — tient PT+PTa + Plan rés.1 (760×500) + Plan rés.2 (1000×450) sur 1 panneau (chute 48 %). **À vérifier :** densité, DoP et épaisseur réelle (18 nominal) au pied à coulisse à la réception.",
   "solution": "",
-  "texte": "**Problème :** données du CP okoumé 18 reçues : densité 510 kg/m³ (fiche du panneau LM réf. 65508716, 27,45 kg), module de flexion 3 340 N/mm² et résistance 23,5 N/mm² dans le sens // (DoP Malvaux Marine Okoumé BS1088, à confirmer si c'est bien le produit LM). Poids du plan ≈ 6,4 kg (9,0 kg/m²). **À vérifier :** épaisseur réelle (18 nominal) au pied à coulisse à la réception.",
+  "texte": "**Panneau retenu (B:2.1 / B:3.1) :** **Articonnex réf. 13058 WBP** (2440×1220×18 mm, 120 € ; PT+PTa + 2 rés. sur 1 panneau). **À vérifier :** fiche DoP, densité et épaisseur réelle au pied à coulisse à la réception.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -193,10 +193,10 @@
  },
  {
   "code": "V25",
-  "titre": "tiroir T1 (bas), lisse L2 et coulisses 45 kg (réglé D03 + 17:A)",
+  "titre": "tiroir T1 (bas), lisse L2 et coulisses 45 kg sur J6 continue",
   "probleme": "L2 raccourcie sous CM3–CM1 (X 836–1238) ; ancien jeu latéral CT1–CT3 de 13 mm/côté pour coulisses 12,7 mm (marge 0,3 mm trop faible).",
-  "solution": "Coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm). Caisses CT1–CT3 à **5 faces** (P6 Option B : 3 avants pleins CP 12 stock `340,1×170/140`, façades T1–T3 vissées 3,5×20 depuis l'intérieur). **P7 Option A :** 3 éclisses `Ecl1–Ecl3` CP 12 stock `500×60` côté penderie sur J5/J6/J7 (ponts joints Y 375/562,5) ; pose finale des coulisses **sur place après 6.1**. À confirmer sur la fiche réelle avant débit.",
-  "texte": "**P6 Option B + P7 Option A validés :** caisses CT1–CT3 (L 362,7 mm, jeu 13,0/13,0) à **5 faces** (+3 avants pleins CP 12 `340,1×170/140`, vis façade `3,5×20`) ; 3 éclisses `Ecl1–Ecl3` (`500×60`) sur J5/J6/J7 côté penderie ; coulisses posées sur place **après 6.1** (fiche éclatée B:4.4 p.2). **À vérifier** sur fiche coulisses avant débit.",
+  "solution": "Coulisses à billes 500 mm sortie totale 45 kg (ép. 12,7 mm, H 45 mm). Caisses CT1–CT3 à **5 faces** (P6 Option B : 3 avants pleins CP 12 stock `340,1×170/140`, façades T1–T3 vissées 3,5×20 depuis l'intérieur). Grâce à la joue unique continue **J5+J6**, les **3 éclisses `Ecl1–Ecl3` sont supprimées** : coulisses vissées directement à plat sur la face est de `J6` (en atelier `2.2` ou sur place `6.1`). À confirmer sur la fiche réelle avant débit.",
+  "texte": "**P6 Option B + J5+J6 unifiée :** caisses CT1–CT3 (L 362,7 mm, jeu 13,0/13,0) à **5 faces** (+3 avants pleins CP 12 `340,1×170/140`, vis façade `3,5×20`) ; **0 éclisse** (`Ecl1–Ecl3` supprimées) : coulisses 500 mm 45 kg posées directement sur `J6` continue (fiche éclatée B:4.4 p.2). **À vérifier** sur fiche coulisses avant débit.",
   "statut": "À VÉRIFIER"
  },
  {

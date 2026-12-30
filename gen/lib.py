@@ -214,26 +214,11 @@ def visible(vue, k, keys=None):
 def style(grp):
     fc, hatch = M.GROUPES[grp]; return fc, hatch
 
-JOUE_IDS = ("J6", "J7", "J8", "J9")
+JOUE_IDS = ("J5", "J6", "J7", "J8", "J9")
 
 def joue_patch(vue, **kwargs):
-    """Patch de la joue unique J6 : avec vraie découpe ouverte de la fenêtre N5 en vue EST."""
-    from matplotlib.path import Path
-    from matplotlib.patches import PathPatch
-    ext = joue_poly(vue)
-    if vue != "EST":
-        return Polygon(ext, **kwargs)
-    wy0, wy1 = M.FENETRE_N5["y"]
-    wz0, wz1 = M.FENETRE_N5["z"]
-    hole = [(-wy1, wz0), (-wy1, wz1), (-wy0, wz1), (-wy0, wz0)]           # orientation inverse pour percer le trou
-    # Assurer un sens opposé au contour extérieur
-    area = lambda pts: sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
-    if (area(ext) > 0) == (area(hole) > 0):
-        hole = hole[::-1]
-    verts = list(ext) + [ext[0]] + hole + [hole[0]]
-    codes = [Path.MOVETO] + [Path.LINETO] * (len(ext) - 1) + [Path.CLOSEPOLY] + \
-            [Path.MOVETO] + [Path.LINETO] * (len(hole) - 1) + [Path.CLOSEPOLY]
-    return PathPatch(Path(verts, codes), **kwargs)
+    """Patch de la joue unique pleine J5+J6 (sans fenêtre N5)."""
+    return Polygon(joue_poly(vue), **kwargs)
 
 def cl2_patch(vue, **kwargs):
     """Patch de CL2 ajourée (2 fenêtres X 45–405, Z 1110–1314 et 1332–1524) en vues SUD et NORD."""
@@ -355,7 +340,7 @@ def draw_vue(pg, a, vue, pieces=None, ossature=False, evier=False):
         if is_ev:
             draw_evier(a, vue, zorder=zi)
             continue
-        if merge_j and k in ("J7", "J8", "J9"):
+        if merge_j and k in ("J5", "J7", "J8", "J9"):
             continue
         fc, hatch = style(grp)
         if merge_j and k == "J6":
@@ -390,7 +375,7 @@ def draw_dessus(pg, a, evier=False):
         if is_ev:
             draw_evier(a, "DESSUS", zorder=zi)
             continue
-        if k in ("J7", "J8", "J9"): continue
+        if k in ("J5", "J7", "J8", "J9"): continue
         x0, x1, y0, y1, z0, z1 = bx; fc, hatch = style(grp)
         if k == "J6":
             a.add_patch(Polygon(joue_poly("DESSUS"), fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
@@ -505,7 +490,7 @@ def draw_cut(pg, a, axis, val, mode, label=True):
         return b[0], b[1], -b[3], -b[2]
     cut = {k for k, b in cut_rects(axis, val)}
     for k, p in M.PIECES.items():
-        if mode == "X" and k in ("J7", "J8", "J9"): continue
+        if mode == "X" and k in ("J5", "J7", "J8", "J9"): continue
         if mode == "X" and k == "J6":
             if any(j in cut for j in JOUE_IDS): a.add_patch(joue_patch("EST", fc=M.GROUPES[p.grp][0], ec="#000", lw=0.7, hatch="////", zorder=3))
             else: a.add_patch(joue_patch("EST", fc="#f4f4f4", ec="#aaa", lw=0.3, zorder=1))

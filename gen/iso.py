@@ -98,7 +98,7 @@ def draw_evier_iso(a, cam, color_mode="gris", z=3.95, alpha=0.92):
     solid(a, cam, [(rx - r_, ry - r_), (rx + r_, ry - r_), (rx + r_, ry + r_), (rx - r_, ry + r_)], 912, 900 + R["hauteur"], rim_fc, ec=rim_ec, lw=0.4, z=z + 0.1, alpha=alpha)
 
 def _joue_yz_contour():
-    bx = [M.PIECES[j].box for j in ("J6", "J7", "J8", "J9")]
+    bx = [M.PIECES[j].box for j in ("J5", "J6", "J7", "J8", "J9")]
     Z = sorted({b[i] for b in bx for i in (4, 5)})
     haut, bas = [], []
     for za, zb in zip(Z, Z[1:]):
@@ -122,21 +122,16 @@ def _subtract_intervals(base, holes):
     return [(a, b) for a, b in segs if b - a > 0.5]
 
 def _joue_virtual_boxes(keys, merge_j=True):
-    """Découpe visuellement J6 (fenêtre N5 ouverte), J7, M5 (entaille J6), CL2 (2 fenêtres 360mm) et E3/E4 pour supprimer tout cycle ou chevauchement 3D."""
+    """Découpe visuellement J6 (pleine, sans N5), J7, M5 (entaille J6), CL2 (2 fenêtres 360mm) et E3/E4 pour supprimer tout cycle ou chevauchement 3D."""
     out = {}
     z_m5_0, z_m5_1 = M.PIECES["M5"].box[4], M.PIECES["M5"].box[5]
-    wy0, wy1 = M.FENETRE_N5["y"]
-    wz0, wz1 = M.FENETRE_N5["z"]
     j6x0, j6y1 = M.PIECES["J6"].box[0], M.PIECES["J6"].box[3]             # 435, 562.5
     for k in keys:
         b = M.PIECES[k].box
         if merge_j and k == "J6" and b[4] < z_m5_0 and b[5] > z_m5_1:
             out["J6#b"] = (k, (b[0], b[1], b[2], b[3], b[4], z_m5_0))
             out["J6#m"] = (k, (b[0], b[1], b[2], b[3], z_m5_0, z_m5_1))
-            out["J6#hsill"] = (k, (b[0], b[1], b[2], b[3], z_m5_1, wz0))
-            out["J6#hn"] = (k, (b[0], b[1], b[2], wy0, wz0, wz1))
-            out["J6#hs"] = (k, (b[0], b[1], wy1, b[3], wz0, wz1))
-            out["J6#ht"] = (k, (b[0], b[1], b[2], b[3], wz1, b[5]))
+            out["J6#h"] = (k, (b[0], b[1], b[2], b[3], z_m5_1, b[5]))
         elif merge_j and k == "J7" and b[4] < z_m5_0 and b[5] > z_m5_1:
             out["J7#b"] = (k, (b[0], b[1], b[2], b[3], b[4], z_m5_0))
             out["J7#m"] = (k, (b[0], b[1], b[2], b[3], z_m5_0, z_m5_1))
@@ -367,7 +362,7 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
     alpha_keys = alpha_keys or {}
     pal = PAL.get(color_mode); bp = pal is not None
     EC, LW = (pal["ec"], pal["lw"]) if bp else ("#333", 0.25)
-    merge_j = all(j in keys for j in ("J6", "J7", "J8", "J9"))
+    merge_j = all(j in keys for j in ("J5", "J6", "J7", "J8", "J9"))
     # sol (plancher Z=0) : bande de repère
     floor = [(0, ylim[0]), (1400, ylim[0]), (1400, ylim[1]), (0, ylim[1])]
     a.add_patch(Polygon([proj(cam, x, y, 0) for x, y in floor], fc=pal["sol"] if bp else "#e8e8e8" if color_mode == "gris" else "#efe9dc", ec=pal["bord"] if bp else "#aaa", lw=0.3, zorder=0.5))
@@ -392,7 +387,7 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
         vmap["EVIER#rim"] = ("EVIER", (kx0, kx1, ky0, ky1, 900, 912))
         vmap["EVIER#rob"] = ("EVIER", (rx - r_, rx + r_, ry - r_, ry + r_, 912, 900 + R["hauteur"]))
     B = {vid: bx for vid, (_, bx) in vmap.items()}
-    all_j_boxes = [bx for vid, (orig, bx) in vmap.items() if orig in ("J6", "J7", "J8", "J9")] if merge_j else []
+    all_j_boxes = [bx for vid, (orig, bx) in vmap.items() if orig in ("J5", "J6", "J7", "J8", "J9")] if merge_j else []
     for i, vid in enumerate(_order_boxes(cam, B)):
         k, bx = vmap[vid]
         zi = 2 + i * 1e-3
@@ -407,7 +402,7 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
         alp = alpha_keys.get(k, 1.0)
         if k == "TQ1":
             _draw_tq1_angle_iso(a, cam, col, EC, LW, zi)
-        elif merge_j and k in ("J6", "J7", "J8", "J9"):
+        elif merge_j and k in ("J5", "J6", "J7", "J8", "J9"):
             jpoly = [(bx[0], bx[2]), (bx[1], bx[2]), (bx[1], bx[3]), (bx[0], bx[3])]
             solid(a, cam, jpoly, bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
             _stroke_joue_slice_edges(a, cam, bx, all_j_boxes, EC, LW, zi + 4e-4)

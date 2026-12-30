@@ -11,12 +11,11 @@ def nom_oss(k):
     """désignation d'un repère de plan : ossature, fenêtre, mezzanine ou pièce du modèle"""
     if k in M.FENETRES: return "Fenêtre (ouverture)"
     if k in M.OSSATURE: return M.OSSATURE[k][0]
-    if k in ("J7", "J8", "J9"): return "Joue J6 (pièce unique)"
-    if k == "N5": return f"Niche N5 (fenêtre dans J6, Z {M.FENETRE_N5['z'][0]:g}–{M.FENETRE_N5['z'][1]:g})"
+    if k in ("J5", "J7", "J8", "J9"): return f"J5+J6 (zone {k} : repère contrôle)"
     if k in ("N1", "N2", "N3", "N4"): return f"Niche {k} (tableau des niches)"
     if k == "EVIER": return "Évier 757 × 450mm (bac + robinet)"
     if k == "A-GC5": return "Corde tissée Ø10–12 (M4+M5 → toit)"
-    if k == "MC": return "Main courante volée 2 (+50°)"
+    if k == "M-Cr": return "Main courante volée 2 (+50°)"
     if k == "Butée": return "Baguette chêne 12×15 arrondie (Y 300)"
     if k == "S1": return "Solive nez de mezzanine (35×82mm)"
     return "Mezzanine (plancher et S1)" if k == "Mezz." else M.PIECES[k].desc
@@ -194,7 +193,7 @@ def c11(n):
     for k, v in cles: pg.kv(b, 0, y, k, v, xv=0.5, fs=7.2, fil=0.02); y -= 0.04
     y -= 0.04; pg.sec(b, 0, y, "Environnement"); y -= 0.055
     for k, v in env: pg.kv(b, 0, y, k, v, xv=0.5, fs=7.2, fil=0.02); y -= 0.04
-    pg.ast("A:1.1"); pg.note("ATTENTION", "Cotes de la mezzanine relevées au mètre (V8) ; platines saillantes à capoter obligatoirement (V5) ; plan de travail porteur (V14). Voir A:2.4 et D:2.1.")
+    pg.ast("A:1.1"); pg.note("ATTENTION", "Cotes de la mezzanine relevées au mètre (V8) ; capots PL1/PL2 différés après chantier (P4, V5) ; plan de travail porteur (V14). Voir A:2.4 et D:2.1.")
     return [pg]
 
 def persp(ref, cam, titre, n, sub):
@@ -257,12 +256,11 @@ def persp(ref, cam, titre, n, sub):
             "N2": ((944, 850, 132), [(-0.8, -1.6), (0.6, -1.7), (-1.5, -1.1)]),
             "N3": ((944, 850, 335), [(-1.5, -0.8), (-2.1, -0.4), (-1.1, -1.3)]),
             "N4": ((544, 850, 772), [(-1.6, 0.5), (-2.2, 0.1), (-1.3, 1.2)]),
-            "N5": ((450, (M.FENETRE_N5["y"][0] + M.FENETRE_N5["y"][1]) / 2, (M.FENETRE_N5["z"][0] + M.FENETRE_N5["z"][1]) / 2), [(1.6, -0.3), (2.2, 0.2), (1.1, -1.0)]),
         }
         nics = [nm for nm, (pt, of) in nic_pts.items() if auto_label(pg, a, nm, iso.proj(cam, *pt), fs=5.6, offs=of)]
         extra_cfg = {
-            "A-GC5": ((313, 842, 1650), [(-1.7, 0.4), (-2.2, -0.2), (-1.4, 1.0)]),
-            "MC": ((25, 377, 2356), [(-1.5, 0.6), (-2.0, 0.1), (-1.1, 1.2)]),
+            "A-GC5": ((313, 821, 1650), [(-1.7, 0.4), (-2.2, -0.2), (-1.4, 1.0)]),
+            "M-Cr": ((25, 377, 2356), [(-1.5, 0.6), (-2.0, 0.1), (-1.1, 1.2)]),
             "Butée": ((525, 300, 908), [(1.5, 0.9), (1.9, 0.3), (0.9, 1.4)]),
             "S1": ((1150, 140, 1975), [(1.2, 1.0), (1.8, 0.5), (0.5, 1.5)]),
         }
@@ -309,8 +307,8 @@ def persp(ref, cam, titre, n, sub):
         }
         ids = iso.label_ids(pg, a, cam, vis_ids, fs=5.8, targets=targets, offs=offs)
         extra_cfg = {
-            "A-GC5": ((313, 842, 1650), [(-1.6, 0.7), (-2.1, 0.1), (-1.2, 1.2)]),
-            "MC": ((25, 377, 2356), [(1.4, 0.6), (1.9, 0.1), (0.9, 1.2)]),
+            "A-GC5": ((313, 821, 1650), [(-1.6, 0.7), (-2.1, 0.1), (-1.2, 1.2)]),
+            "M-Cr": ((25, 377, 2356), [(1.4, 0.6), (1.9, 0.1), (0.9, 1.2)]),
             "Butée": ((525, 300, 908), [(-1.6, 0.6), (-2.0, 0.0), (-1.1, 1.2)]),
             "S1": ((1150, 140, 1975), [(-1.2, 1.0), (-1.8, 0.4), (0.4, 1.4)]),
         }
@@ -436,16 +434,15 @@ def c14(n):
 def c15(n):
     pg, a, xw, yw = vue_page("A:1.5", "EST", "Vue EST — depuis l'entrée", n, "Profil de la volée, de la mezzanine et du mur", ossature=True, evier=True)
     nez = M.pi(450, 0); bout = max(y for _, y in M.MEZZANINE["S1_poly"])
-    pg.note("INFO", f"Nez oblique (A:2.4) : la mezzanine vue de l'est dépasse jusqu'à Y {lib.mm(bout)} ; au droit de l'escalier elle s'arrête à Y {lib.mm(round(nez))} au plus. Ouverture N5 visible dans J6.")
+    pg.note("INFO", f"Nez oblique (A:2.4) : la mezzanine vue de l'est dépasse jusqu'à Y {lib.mm(bout)} ; au droit de l'escalier elle s'arrête à Y {lib.mm(round(nez))} au plus. Joue unique J5+J6 pleine (sans N5).")
     all_pts = [(k, (-(y0 + y1) / 2, (z0 + z1) / 2)) for k, (y0, y1, z0, z1) in M.FENETRES.items()]
     for k in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "J5", "J6", "PTa", "Tv4", "BTv", "FAP2", "PEv", "Plth", "AP1", "AP2", "AP3", "FRIGO", "PL2"):
         p = lib.visible("EST", k)
         if p: all_pts.append((k, p))
     all_pts.append(("PT", (-40, 891)))
-    all_pts.append(("N5", (-(M.FENETRE_N5["y"][0] + M.FENETRE_N5["y"][1]) / 2, 1227)))
     E = M.EVIER; all_pts.append(("EVIER", (-(E["contour"][2] + E["contour"][3]) / 2, 906)))
     inline_pos = {"FRIGO": (-100, 420), "PEv": (636, 475), "Plth": (636, 35), "BTv": (50, 859.5),
-                  "J5": (-705, 1000), "N5": (-468, 1227), "J6": (-280, 1450),
+                  "J5": (-705, 1000), "J6": (-280, 1450),
                   "Fen-S": (-1075, 1560), "Fen-C": (560, 1560)}
     placed = {k for k, pos in inline_pos.items() if lib.inline_label(pg, a, k, *pos, fs=5.2 if k == "BTv" else 5.7, fc="white" if k == "BTv" else None, pad=0.25)}
     pg.texts.append(a.text(-275, 610, "FAP2", fontsize=5.1, ha="center", va="center", weight="bold", color="#111", rotation=90, zorder=9.2))

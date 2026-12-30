@@ -47,14 +47,15 @@ PIECES = {
     'T1': P('T', 'CP peuplier 15', 'Façade de tiroir', (452,836.7,835,850,30,245), ''),
     'T2': P('T', 'CP peuplier 15', 'Façade de tiroir', (452,836.7,835,850,248,463), ''),
     'T3': P('T', 'CP peuplier 15', 'Façade de tiroir', (452,836.7,835,850,466,651), ''),
-    'J5': P('J', 'CP peuplier 15', 'Joue', (435,450,562.5,835,27,1104), 'Joue sous M5, côté nord'),
-    'J6': P('J', 'CP peuplier 15', 'Joue unique en gradins C6-C8', (435,450,375,562.5,27,1329), 'Pièce unique en gradins ; fenêtre N5 Y 390–534,2 × Z 1140–1304 (linteau 25 mm)'),
+    'J5': P('J', 'CP peuplier 15', 'Zone de J6 (boîte de contrôle)', (435,450,562.5,835,27,1104), 'Zone sud-basse de la joue unique J6 (sous M5, jusqu\'au sol)'),
+    'J6': P('J', 'CP peuplier 15', 'Joue unique en gradins J5+J6 (C5-C8)', (435,450,375,562.5,27,1329), 'Pièce unique pleine Y 63–835 × Z 27–1779 (sans fenêtre N5) ; M5 entaillée 15×199,5'),
     'J7': P('J', 'CP peuplier 15', 'Zone de J6 (boîte de contrôle)', (435,450,250,375,27,1554), 'Zone basse de la joue unique J6 (jusqu\'au sol)'),
     'CL2': P('CL', 'CP peuplier 15', 'Cloison nord de C7', (0,435,250,265,27,1554), 'Au sol ; ajourée par 2 fenêtres 360mm (Z 1110–1314 et 1332–1524 ; pleine Z 27–1110) ; entaille FM2 ; étayée'),
-    'CM7': P('CM', 'CP 12 (11,3)', 'Contremarche / cloison', (0,435,363.7,375,1125,1554), 'CP 12 (11,3 mm) ; repose sur M5 prolongée (Z 1125)'),
+    'CM7': P('CM', 'CP 12 (11,3)', 'Contremarche / cloison', (0,435,363.7,375,1125,1554), 'CP 12 (11,3 mm) ; entière (volume ex-N5 fermé), repose sur M5 (Z 1125)'),
     'CM6': P('CM', 'CP 12 (11,3)', 'Contremarche / cloison', (0,435,551.2,562.5,1125,1329), 'CP 12 (11,3 mm) ; repose sur M5 à Z 1125'),
     'FN4': P('FN', 'CP marine 5', 'Fond de N4 (côté cuisine)', (450,638.7,300,305,665.3,861), 'CP marine 5mm collé D3 sur 4 bords (E2, J7, CM4, Ta14) ; ferme N4 côté frigo'),
-    'FN5': P('FN', 'CP marine 5', 'Fond de N5', (22,27,375,551.2,1125,1284), 'CP marine 5mm collé D3, sans vis ; repose sur M5 à Z 1125'),
+    'FPb': P('FN', 'CP marine 5', 'Fond de penderie bas (contre pare-vapeur)', (0,5,265,805,38.3,588.3), 'CP marine 5mm (chute 590×550) ; cordon MS périphérique, 0 vis pare-vapeur X 0'),
+    'FPh': P('FN', 'CP marine 5', 'Fond de penderie haut (contre pare-vapeur)', (0,5,265,805,588.3,975), 'CP marine 5mm (plaque 2504×458 B) ; sous FM2 (Z 975), jeu 40mm sous FM1, cordon MS'),
     'PP': P('PP', 'CP peuplier 15', 'Porte de penderie', (30,448,835,850,30,1101), 'Jeu 3mm côté FM3 pour paumelles de surface'),
     'PS': P('PS', 'CP 12 (11,3)', 'Plancher de penderie', (0,435,265,805,27,38.3), 'Échancrure pour FM3 (PS + PSb), CP 12 (11,3 mm)'),
     'J8': P('J', 'CP peuplier 15', 'Zone de J6 (boîte de contrôle)', (435,450,63,187.5,900,1779), 'Zone haute de la joue unique J6 (sur le plan, sous M8)'),
@@ -105,7 +106,7 @@ PIECES = {
     'Ta21': P('Ta', 'Sapin 18×18', 'Taquet nez', (820.7,838.7,315,790,636,654), 'Porte nez M3 contre CM3 (P1.2, 15mm sur CT3 ; contre Tv1 à Y 790)'),
     'Ta22a': P('Ta', 'Sapin 18×18', 'Taquet nez', (620.7,638.7,318,569,861,879), 'Porte nez M4 contre CM4 (P1.2)'),
     'Ta22b': P('Ta', 'Sapin 18×18', 'Taquet nez', (620.7,638.7,574,835,861,879), 'Porte nez M4 contre CM4 (P1.2)'),
-    'Ta23': P('Ta', 'Sapin 15×18', 'Taquet nez', (27,435,536.2,551.2,1311,1329), 'Porte nez M6 contre CM6 (P1.2, 2mm hors FENETRE_N5 ; refendu −3mm dans 18×18, §7c)'),
+    'Ta23': P('Ta', 'Sapin 18×18', 'Taquet nez', (27,435,533.2,551.2,1311,1329), 'Porte nez M6 contre CM6 (18×18 standard, plus de refente sans N5)'),
     'Ta24': P('Ta', 'Sapin 18×18', 'Taquet nez', (0,435,345.7,363.7,1536,1554), 'Porte nez M7 contre CM7 (P1.2, 12mm hors fenêtre CL2)'),
     'Ta25': P('Ta', 'Sapin 18×18', 'Taquet nez', (5,435,158.2,176.2,1761,1779), 'Porte nez M8 contre CM8 (P1.2, 61,6mm avant TQ1)'),
     'Ta26': P('Ta', 'Sapin 18×18', 'Taquet appui L7/Tv6', (0,45,232,250,837,855), 'Reprise porte-à-faux L7 (365mm) sur CL2 + équerre EQ-L7 (P1.4)'),
@@ -119,9 +120,6 @@ PIECES = {
     'CT1': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463,825.7,335,835,40,215), 'Largeur 362,7mm, jeu 13,0mm/côté (coulisse 45kg ép. 12,7mm)'),
     'CT2': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463,825.7,335,835,258,433), 'Largeur 362,7mm, jeu 13,0mm/côté (coulisse 45kg ép. 12,7mm)'),
     'CT3': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463,825.7,335,835,476,621), 'Largeur 362,7mm, jeu 13,0mm/côté (coulisse 45kg ép. 12,7mm)'),
-    'Ecl1': P('J', 'CP 12 (11,3)', 'Éclisse coulisse CT1 (côté penderie)', (423.7,435,335,835,97.5,157.5), '500×60 CP 12 stock (Option A P7), pont J7/J6/J5 ; collée D3 + 4 vis 3,5×20'),
-    'Ecl2': P('J', 'CP 12 (11,3)', 'Éclisse coulisse CT2 (côté penderie)', (423.7,435,335,835,315.5,375.5), '500×60 CP 12 stock (Option A P7), pont J7/J6/J5 ; collée D3 + 4 vis 3,5×20'),
-    'Ecl3': P('J', 'CP 12 (11,3)', 'Éclisse coulisse CT3 (côté penderie)', (423.7,435,335,835,518.5,578.5), '500×60 CP 12 stock (Option A P7), pont J7/J6/J5 ; collée D3 + 4 vis 3,5×20'),
     'PSb': P('PS', 'CP 12 (11,3)', 'Plancher de penderie', (27,435,805,835,27,38.3), 'Échancrure pour FM3 (PS + PSb), CP 12 (11,3 mm)'),
     'PL1': P('PL', 'Acier 40×3', 'Platine droite (soudée TQ1)', (35,75,pi(35),pi(75,3),1740,1990), 'Alignée dans TQ1 (0 débord X) ; soudée en bas'),
     'PL2': P('PL', 'Acier 40×3', 'Platine droite (soudée TQ1)', (375,415,pi(375),pi(415,3),1740,1990), 'Alignée dans TQ1 (0 débord X) ; soudée en bas'),
@@ -154,8 +152,8 @@ PLAN_DE_TRAVAIL = ("PT", "PTa", "L7", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", 
 LOT_FINITIONS_CUISINE = ("BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth")
 # Tringle de penderie (accessoire hors boîtes de découpe bois) : centrée Y 550 (P2.1 : 285 mm de PP et CL2), Z 1015 (58,5mm libres sous Ta12/Ta13, 965,5mm sous tringle)
 TRINGLE = dict(diam=25, x=(27, 435), y=550, z=1015, support="2 supports suspendus sous M5 (ou brides sur J6 à Y 550 / cale sous FM1 à X 27)")
-# Fenêtre de la niche N5 ouverte dans la joue J6 — source unique (P0.2, P10, V7 réglé) : linteau 25 mm (Z 1304–1329) pour transport routier
-FENETRE_N5 = dict(y=(390, 534.2), z=(1140, 1304))
+# Niche N5 supprimée : joue unique J5+J6 pleine (Y 63–835 × Z 27–1779), sans fenêtre ni linteau
+FENETRE_N5 = None
 # Décroché du toit à 2 pentes (relevé Henri 29/12/2026) : au droit de Y = 850 (juste avant Fen-S),
 # monte de Z 2130 (mur X = 0) à Z 2540 (X = 759), reste plat jusqu'à X = 1541 puis redescend à Z 2130 (X = 2300).
 DECROCHE_TOIT = dict(y=850, z_mur=2130, x_plat=(759, 1541), z_plat=2540, x_max=2300)
@@ -166,22 +164,24 @@ def toit_z(x):
     return 2540.0 - (2540.0 - 2130.0) * (x - 1541.0) / (2300.0 - 1541.0)
 
 # Garde-corps sud par corde unique tissée de haut en bas en zig-zag — OPTION B M4 + M5 VALIDÉE (Henri 29/12/2026 ; V15, D26, GC-P supprimé)
-# Une seule corde Ø10–12 mm lacée d'un seul tenant entre 7 pitons/vis à œil vissés dans M5 (5 pitons, Y 842, Z 1125) et M4 (2 pitons, Y 842, Z 900)
-# et 8 pitons dans le décroché du toit (Y 850, Z 2138–2476), soit 14 brins continus serrés qui s'écartent en V (entraxe ≤ 100 mm).
+# Une seule corde Ø10–12 mm lacée d'un seul tenant entre 7 pitons/vis à œil : M5 (5 pitons, Y 821 = axe Tv3, Z 1125, prise M5+Tv3)
+# et M4 (2 pitons, Y 825, Z 900, traversant + rondelle large + écrou) et 8 pitons dans le décroché du toit (Y 850, Z 2138–2476),
+# soit 14 brins continus serrés qui s'écartent en V (entraxe ≤ 100 mm).
 GARDE_CORPS = dict(
     type="corde_tissee_continue",
     potelet=None,
     option_retenue="M4+M5",
     corde_diam=12,
-    cordes_y=842,
+    cordes_y=821,
+    marches_m4_y=825,
     marches_m5_x=(58, 143, 228, 313, 398),
     toit_m5_x=(15, 100, 185, 270, 355, 440),
     marches_m4_option_x=(490, 590),
     toit_m4_option_x=(540, 640),
     main_courante_volee2=dict(x=25, y=(568, 187), z=(2128, 2585)),
     ancrages=dict(
-        **{"A-GC5": dict(cible="M5 + M4 + décroché toit", y=842, x=(58, 143, 228, 313, 398, 490, 590), phase="13.1",
-                         note="1 corde continue Ø10–12 mm (~17,4 m nets, prévoir 19–20 m) lacée en V entre 7 pitons (M5 : 5, M4 : 2, Y 842) et 8 au décroché toit (Y 850, entraxe ≤ 100 mm)"),
+        **{"A-GC5": dict(cible="M5 + M4 + décroché toit", y=821, x=(58, 143, 228, 313, 398, 490, 590), phase="13.1",
+                         note="1 corde continue Ø10–12 mm (~17,4 m nets, ach. 19–20 m) en V : 5 pitons longs M5+Tv3 (Y 821, marge 29), 2 pitons traversants M4 (Y 825, marge 25 + rondelle/écrou), 8 pitons toit sur lisse d'ancrage reprise sur chevrons + Tescon + essai traction"),
            "A-GC3": dict(cible="TR1", y=568, z=(2128,), phase="3.2", note="pied bas main courante volée 2 (pente 50°), tirefond 6×70 + patch Tescon"),
            "A-GC4": dict(cible="V1", y=417, z=(2310,), phase="3.2", note="appui haut main courante volée 2 (2× 6×70 + patchs Tescon) ; barre prolongée jusqu'à M8 (Y 187, Z 2585)")}
     ),
@@ -189,16 +189,17 @@ GARDE_CORPS = dict(
 
 def garde_corps_path(include_m4=True):
     """Chemin continu [(x, y, z), ...] de la corde tissée en V (Option B M4 + M5 par défaut) du décroché du toit (Y 850) aux marches (Y 842)."""
-    GC = GARDE_CORPS; dy = DECROCHE_TOIT["y"]; cy = GC["cordes_y"]
+    GC = GARDE_CORPS; DT = DECROCHE_TOIT; cy5 = GC["cordes_y"]; cy4 = GC.get("marches_m4_y", cy5)
+    dy = DT["y"]
     zm5 = PIECES["M5"].box[5]; zm4 = PIECES["M4"].box[5]
     ts, bs = GC["toit_m5_x"], GC["marches_m5_x"]
     pts = [(ts[0], dy, toit_z(ts[0]))]
     for bx, tx in zip(bs, ts[1:]):
-        pts.append((bx, cy, zm5))
+        pts.append((bx, cy5, zm5))
         pts.append((tx, dy, toit_z(tx)))
     if include_m4:
         for bx, tx in zip(GC["marches_m4_option_x"], GC["toit_m4_option_x"]):
-            pts.append((bx, cy, zm4))
+            pts.append((bx, cy4, zm4))
             pts.append((tx, dy, toit_z(tx)))
     return pts
 # Sécurité transport sur route (P1.1 — tiny house sur remorque)
@@ -208,9 +209,9 @@ MODE_ROUTE = dict(
     evier="silicone élastique continu + pattes de serrage sous PT",
     etageres="rebords anti-glisse 12–15 mm sur E3, E4, E5",
     pieds=dict(
-        AP1="pion Ø8 + mastic MS au sol + 2 vis 4×40 sous Tv4",
-        AP2="pion Ø8 + mastic MS au sol + 2 vis 4×40 sous Tv4",
-        AP3="pion Ø8 + mastic MS au sol + 2 vis 4×40 sous Tv4",
+        AP1="pion Ø8 + mastic MS au sol + 1 équerre L 25×20×2 (4× 4×20) sous Tv4",
+        AP2="pion Ø8 + mastic MS au sol + 1 équerre L 25×20×2 (4× 4×20) sous Tv4",
+        AP3="pion Ø8 + mastic MS au sol + 1 équerre L 25×20×2 (4× 4×20) sous Tv4",
         AP4="2 vis 4×40 sous L7 + mastic MS au sol (0 vis pare-vapeur X 0)",
     ),
     essieu="intégrer poids total complet (bois + plan + frigo + évier + poubelle + quincaillerie) au bilan par essieu",
@@ -293,7 +294,7 @@ FIXATIONS = [
  ("TQ1-M8", "4×20", 4, "TQ1 (cornière)", "M8", "X 100, 190, 280, 350 ; par dessous dans bouleau 21 (17 mm de prise, marge 4 mm)"),
  ("PL-haut", "4×30", 4, "PL1, PL2", "S1", "Z 1955 et 1980 ; 2 par platine"),
  ("PL-bas", "soudure", 2, "PL1, PL2", "TQ1 (cornière)", "cordons soudés définitifs sur cornière 40×40×3 (soudeur pro)"),
- ("AP2-haut", "4×40", 2, "AP2", "Tv4", "liaison haute sous Tv4 (équerre ou vis biais)"),
+ ("AP2-haut", "équerre L 25×20×2", 1, "AP2", "Tv4", "liaison haute sous Tv4 sur chant (4 vis 4×20, impossible en 4×40 traversant 45 mm)"),
  ("W1-W2", "4×50", 2, "PTa", "M4", "retenu (P11-5b / D04) : biais ≈ 17°, X 500 et 560, Y ≈ 280 ; + PU (sans dominos)"),
  ("Tv2-Tv1", "4×50", 1, "Tv2", "Tv1", "about collé et vissé à Y 790 (≥ 1)"),
  ("LM", "5×70", 5, "LM", "plancher", "Y 300, 420, 540, 660, 780 ; + mastic-colle MS"),
@@ -316,29 +317,33 @@ ASSEMBLAGES = [
  ("M3-Tv", "4×40", 6, "Tv1, Tv2", "M3 (bouleau 21)", "par dessous traversant 27mm plat (13mm prise, 15mm si fraisé 2mm) + D3"),
  ("M4-Ta", "4×30", 11, "Ta8a/b, Ta14, Ta22a/b", "M4 (bouleau 21)", "4 (Ta8) + 3 (Ta14) + 4 (Ta22), par dessous fraisé 2mm + colle D3"),
  ("M5-Ta", "4×30", 6, "Ta12, Ta13", "M5 (bouleau 21)", "par dessous, fraisé 2mm + colle D3"),
- ("M5-Tv3", "4×40", 3, "M5 (bouleau 21)", "Tv3 (sapin 45)", "par dessus (21+19=40mm) + colle D3"),
- ("M6-Ta", "4×30", 6, "Ta11, Ta23", "M6 (bouleau 21)", "par dessous, fraisé 2mm + colle D3 (Ta23 refendu −3mm depuis 18×18, §7c)"),
- ("M6-Tm6", "4×40", 2, "M6 (bouleau 21)", "Tm6 (sapin 45)", "par dessus + colle D3 (complément F14–F15)"),
+ ("M5-Tv3", "4×40", 3, "M5 (bouleau 21)", "Tv3 (sapin 45)", "par dessus (21+19=40mm) + lamage/bouchon bouleau + retouche R10 + D3"),
+ ("M6-Ta", "4×30", 6, "Ta11, Ta23", "M6 (bouleau 21)", "par dessous, fraisé 2mm + colle D3 (Ta23 18×18 standard, sans N5)"),
+ ("M6-Tm6", "4×40", 2, "M6 (bouleau 21)", "Tm6 (sapin 45)", "par dessus + lamage/bouchon bouleau + retouche R10 + D3 (complément F14–F15)"),
  ("M7-Ta", "4×30", 3, "Ta24", "M7 (bouleau 21)", "par dessous, fraisé 2mm + colle D3 (essai 120 kg prioritaire)"),
  ("M8-Ta", "4×30", 3, "Ta25", "M8 (bouleau 21)", "par dessous, fraisé 2mm + colle D3 (essai 120 kg prioritaire)"),
- ("Ta-J", "4×30", 23, "Ta1–Ta5, Ta7, Ta8a/b, Ta12", "J5/J6/J8/J9/CL2", "par le tasseau vers CP 15 (fraisé 2mm → 14mm prise) + colle D3"),
+ ("Ta-J", "4×30", 23, "Ta1–Ta5, Ta7, Ta8a/b, Ta12", "J6/CL2", "par le tasseau vers CP 15 (fraisé 2mm, butée prof. 1 mm max → 14mm prise) + D3"),
  ("Ta-CM", "3,5×25", 39, "Ta9a/b–Ta11, Ta16, Ta19a/b–Ta25", "CM1–CM4, CM6–CM8", "par le tasseau 18mm → 7mm dans CP 12 (11,3 mm, 0 vis visible) + D3"),
  ("Ta-J10", "3,5×20", 9, "Ta17, Ta18, Ta6", "J10, J10h (CP 5)", "par l'arrière du CP 5 AVANT pose (5+15mm dans tasseau) + colle D3"),
  ("Ta15-M5", "3,5×25", 4, "Ta15 (appui 6mm M5)", "sous-face M5 + E3", "§7a : 4 vis biais bas→haut dans M5 + D3 (renforce appui chant 6mm)"),
  ("E-Ta", "3,5×25", 19, "Ta1–Ta7, Ta17, Ta18", "E2, E3, E4, E5", "par dessous du tasseau (18+7mm dans CP 12 [11,3], 0 trou dessus) + D3"),
- ("CI-FN", "colle D3", 6, "CI1–CI4, FN4, FN5", "caissons N1–N5", "collage plein sur 4 bords (0 vis dans chant 5mm) ; E1/E7/E8 idem"),
- ("CT-fl", "3,5×25", 12, "CT1–CT3 flancs", "arrière CP 12 (11,3)", "4 vis/caisse à plat en atelier (2.2) + colle D3"),
- ("CT-av", "3,5×25", 12, "CT1–CT3 avants pleins", "flancs CP 12 (11,3)", "Option B P6 : 3 avants CP 12 stock (340,1×170/140) + colle D3 (2.2)"),
- ("CT-fd", "3,5×20", 18, "CT1–CT3 fonds", "chants caisse CP 12", "6 vis/fond par dessous à plat (2.2) + colle D3"),
+ ("CI-FN", "colle D3", 5, "CI1–CI4, FN4", "caissons N1–N4", "collage plein sur 4 bords (0 vis dans chant 5mm) ; E1/E7/E8 idem"),
+ ("FP-MS", "colle MS", 2, "FPb, FPh (CP 5)", "pare-vapeur X 0", "cordon MS périphérique + appui PS/CL2/FM3/FM2 (0 vis pare-vapeur X 0)"),
+ ("CT-fl", "3,5×25", 12, "CT1–CT3 flancs", "arrière CP 12 (11,3)", "4 vis/caisse à plat (2.2) : exception chant CP 12, avant-trou Ø2 oblig. + serrage latéral + D3"),
+ ("CT-av", "3,5×25", 12, "CT1–CT3 avants pleins", "flancs CP 12 (11,3)", "Option B P6 (2.2) : exception chant CP 12, avant-trou Ø2 oblig. + serrage latéral + D3"),
+ ("CT-fd", "3,5×20", 18, "CT1–CT3 fonds", "chants caisse CP 12", "6 vis/fond par dessous (2.2) : exception chant CP 12, avant-trou Ø2 oblig. + D3"),
  ("T-CT", "3,5×20", 12, "T1–T3 (façades)", "CT1–CT3 (avant plein)", "4 vis/façade depuis l'intérieur (prise 8,7 mm CP 15, 0 débouchage)"),
- ("Ecl-J", "3,5×20", 12, "Ecl1–Ecl3 (éclisses)", "J5/J6/J7 (CP 15)", "Option A P7 : 3 éclisses 500×60 CP 12 stock, D3 + 4 vis/éclisse côté penderie"),
- ("Coul.", "3,5×10", 36, "3 paires coulisses", "J5/J6/J7, CM3, CT1–CT3", "18 mur sur place après 6.1 (3,5×10 OK dans CM3 CP 12 sans déboucher) + 18 caisse"),
- ("PT-cad", "4×40", 12, "L7, Tv4, Tv5, Tv6", "PT, PTa (CP 18)", "par dessous depuis tasseaux 27mm (+ colle D3 ; 0 vis chant V20)"),
+ ("Coul.", "3,5×10", 36, "3 paires coulisses", "J6 unique, CM3, CT1–CT3", "18 mur directement sur face continue J6 (0 éclisse) + CM3 (CP 12 sans déboucher) + 18 caisse"),
+ ("PT-cad", "4×40", 8, "L7, Tv5, Tv6 (27 mm plats)", "PT, PTa (CP 18)", "par dessous depuis tasseaux 27mm plats (4 L7 + 2 Tv5 + 2 Tv6, prise 13mm) + D3"),
+ ("PT-Tv4", "4×40", 4, "Tv4 (45 mm chant)", "PT, PTa (CP 18)", "par dessous avec lamage Ø10 prof. 20mm (prise 15mm, marge 3mm ; alt. 4×60) + D3"),
  ("Cuis.", "4×30", 6, "BTv, FAP2", "Tv4, AP2", "lot finitions §7f : pose AVANT de glisser le frigo (12.1)"),
  ("JEv", "3,5×20", 4, "JEv (CP 5)", "AP1", "par la face externe (embase charnières PEv traversant dans AP1)"),
- ("AP-cuis", "4×40", 6, "AP1, AP3, AP4", "Tv4, L7", "2 vis/pied en haut + pion Ø8/mastic MS au sol (P1.1 ; AP4 : 0 vis mur)"),
+ ("AP-cuis-eq", "équerre L 25×20×2", 2, "AP1, AP3", "Tv4 (45 mm chant)", "1 équerre acier/pied sous Tv4 + pion Ø8/MS (AP2 comptée dans AP2-haut)"),
+ ("AP-cuis-vis", "4×20", 12, "EQ AP1–AP3", "AP1–AP3 + Tv4", "4 vis/équerre (2 pied + 2 Tv4) : AP1 + AP2 + AP3"),
+ ("AP4-haut", "4×40", 2, "AP4", "L7 (27 mm plat)", "2 vis par dessus/dessous sous L7 + mastic MS au sol (0 vis pare-vapeur X 0)"),
+ ("Sol-parois", "3,5×25", 24, "CM1–CM3, J3, J5+J6, CL2", "lisses L1–L5/LM", "tasseaux 18×18 de pied côté caché : vis horiz. panneau + vis vert. lisse + colle D3"),
  ("EQ-L7", "4×30", 6, "Ta26 + équerre EQ-L7", "L7/Tv6 → CL2", "reprise porte-à-faux 365mm de L7 sur CL2 (P1.4, +19mm sur FRIGO)"),
- ("PlEv-Ta", "3,5×25", 10, "Ta27, Ta28", "PlEv + AP3/JEv", "support plancher sous évier + colle D4/PU + 2 cales sol Z 0–37 (P1.4)"),
+ ("PlEv-Ta", "3,5×20", 10, "Ta27, Ta28", "PlEv + AP3/JEv", "support plancher sous évier + colle D4/PU + 2 cales sol Z 0–37 (0 dépassement côté frigo)"),
 ]
 
 # Pièces obliques (vue de dessus) : bord bas = Π + off0 ; bord haut = constante y1 de la boîte ('const')
@@ -365,13 +370,13 @@ W_VIS = [(500, 280), (560, 280)]                  # 4×50 en biais W1/W2 (X, Y �
 # Caissons (h, l, p) : C1…C8
 CAISSONS = [("C1", 225, 550, 200, "niche N1"), ("C2", 450, 550, 200, "niches N2 (bas), N3 (haut)"),
             ("C3", 675, 550, 200, "tiroirs T1-T3, niche N4"), ("C4", 900, 550, 200, "tiroirs T1-T3, niche N4"),
-            ("C5", 1125, 287.5, 450, "penderie P"), ("C6", 1350, 187.5, 450, "penderie P, niche N5"),
+            ("C5", 1125, 287.5, 450, "penderie P (fond FPb/FPh)"), ("C6", 1350, 187.5, 450, "penderie P (J6 pleine, sans N5)"),
             ("C7", 1575, 187.5, 450, "étagères E3-E4 ; bas de la penderie"), ("C8", 1800, 187.5, 450, "étagères E3-E4, E5")]
 # Niches N1–N4 : (X, Z intérieur, bas, haut, gauche, droite, CI)
 NICHES = [("N1", "1050–1238.7", "38.3–204", "E7", "dessous M1", "CM2", "CM1", "CI1"),
           ("N2", "850–1038.7", "38.3–230", "E8", "E1", "CM3", "CM2", "CI2"),
           ("N3", "850–1038.7", "241.3–429", "E1", "dessous M2", "CM3", "CM2", "CI3"),
-          ("N4", "450–638.7", "665.3–879", "E2", "dessous M4", "J5-J6", "CM4", "CI4")]
+          ("N4", "450–638.7", "665.3–879", "E2", "dessous M4", "J6", "CM4", "CI4")]
 # Ancrage unique de chaque astérisque de vigilance : code explicite Doc:Chapitre (v15)
 ANCRES = {"V5": "A:1.1", "V8": "A:1.1", "V14": "A:1.1", "V24": "A:2.1", "V10": "C:1.1", "V12": "C:1.4", "V13": "C:1.4",
           "V3": "C:2.1", "V6": "C:2.1", "V9": "C:2.1", "V11": "C:2.1", "V21": "C:2.1", "V25": "A:3.1",

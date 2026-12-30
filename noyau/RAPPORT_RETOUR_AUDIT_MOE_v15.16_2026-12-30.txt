@@ -1,0 +1,392 @@
+RAPPORT DE RETOUR AUDIT MOE — ESCALIER TINY, PLAN A850, v15.16
+Date : 30/12/2026
+Destinataire : Superviseur / Maîtrise d'œuvre
+Référence audit : noyau/AUDIT_MOE_v15.16_2026-12-30.txt
+Révision documentaire : v15.16 (REVISION = 16 inchangée)
+Livraison actuelle : 4 PDF (A 20 p., B 32 p., C 19 p., D 3 p. = 74 pages),
+                     0 chevauchement / 0 erreur, tools/check.py : Tous les contrôles passent,
+                     astérisques V1–V26 uniques, aperçus PNG B/C et manifestes régénérés,
+                     compilation + lint TypeScript réussis, serveur redémarré.
+
+Légende des statuts :
+  [RÉSOLU]    : intégré au modèle / aux PDF / aux contrôles et vérifié.
+  [PARTIEL]   : correction principale intégrée ; complément précisé ci-dessous.
+  [NON TRAITÉ]: non modifié à ce stade (hors périmètre immédiat ou plan à créer).
+  [ARBITRAGE] : dépend d'une décision d'Henri, d'un relevé chantier ou d'une notice externe.
+
+
+====================================================================================================
+0. BILAN SYNTHÉTIQUE DES 8 POINTS DE LA SYNTHÈSE D'AUDIT
+====================================================================================================
+  1. Vis PT et pieds cuisine trop courtes pour Tv4 (45 mm) ....... [RÉSOLU] (plan X/Y fin à ajouter)
+  2. Essai 120 kg sur M8 avant fixation platines dans S1 ......... [RÉSOLU] (avis Ø4×30 à valider)
+  3. Pitons de la corde à 8 mm du bord de M4 et M5 ............... [RÉSOLU] (réf. piton à préciser)
+  4. Aucune fixation au sol des parois verticales ................ [RÉSOLU] (tracé C:1.4 à ajouter)
+  5. Cotes de coupe fausses B:1.1 / B:4.7 ; traits rouges B:3.1 .. [RÉSOLU] (guillotine complète opt.)
+  6. Étiquette « M8 (4×25) » ..................................... [RÉSOLU]
+  7. CP peuplier : calepinage vs achat 2440×1220 + chute ......... [RÉSOLU] (stock réel à mesurer)
+  8. Main courante sans section, longueur ni ligne d'achat ....... [PARTIEL] (supports/profil rest.)
+
+
+====================================================================================================
+1. PRIORITÉ 0 — BLOQUANTS
+====================================================================================================
+
+P0-1  VIS PT ← Tv4 TROP COURTES (45 mm)                              [RÉSOLU — détail plan à venir]
+  Solution apportée :
+    - Dans model/model.py (ASSEMBLAGES), la liaison PT a été scindée en deux lignes distinctes :
+      * PT-cad : 8× 4×40 (tasseaux plats L7 / Tv5 / Tv6, ép. 27 mm).
+      * PT-Tv4 : 4× 4×40 avec lamage Ø10 prof. 20 mm (alternative 4×60 sans fraisure profonde).
+    - Répercuté en C:2.1, C:2.2 et C:3.2 (étape 5.1) + vérifié dans tools/check.py (Audit P0/P1).
+  Reste à faire :
+    - Coter la position X/Y exacte des 12 vis PT-cad / PT-Tv4 sur un schéma dédié.
+
+P0-2  LIAISON HAUTE AP1–AP3 SOUS Tv4 IMPOSSIBLE                      [RÉSOLU]
+  Solution apportée :
+    - AP1–AP3 passent sur 1 équerre acier L 25×20×2 cachée par pied (4× 4×20 à plat).
+    - AP2-haut (FIXATIONS) mis à jour : 2× 4×40 → 1× équerre L 25×20×2.
+    - AP-cuis-eq (ASSEMBLAGES) : 2× équerre L 25×20×2 (pour AP1 et AP3 — zéro double compte avec AP2).
+      Total vérifié dans le modèle et B:2.3 : 7 équerres L 25×20×2 (4 EQ1–EQ4 + 1 AP2 + 2 AP1/AP3).
+    - AP-cuis-vis : 12× 4×20. AP4-haut (sous L7, 27 mm) : 2× 4×40 (inchangé).
+    - Total FIXATIONS vérifié par check.py : 4×40 = 3, équerre L 25×20×2 = 5.
+
+P0-3  ESSAI 120 kg SUR M8 AVANT FIXATION DES PLATINES                [RÉSOLU — validation métal à faire]
+  Solution apportée :
+    - Nouvel ordre gravé en C:3.4 (étape 10.1) : montage à blanc → perçage/fixation PL1/PL2 dans S1
+      (4× 4×30, Z 1955/1980) → collage D3 + 3× 4×30 Ta25 → séchage 24 h → dépose étai CL2 →
+      ESSAI 120 kg (avec 2e personne conseillée).
+    - Étai CL2 conservé jusqu'après 10.1 (C:3.3 étape 9.2 + note ATTENTION).
+    - Fiche B:4.7 (carte C8 ET note INFO de bas de page p. 32) alignée sur cet ordre (contradiction
+      « essai charge 120 kg avant collage définitif » supprimée).
+  Reste à faire :
+    - Faire valider par le soudeur / bureau structurel le cisaillement des 4 vis 4×30 dans S1
+      (ou passer à Ø5–6 avec adaptation des perçages avant soudure).
+
+P0-4  PITONS DE LA CORDE À 8 mm DU BORD DE M4 ET M5                  [RÉSOLU — réf. produit à préciser]
+  Solution apportée :
+    - model/model.py (GARDE_CORPS & garde_corps_path) :
+      * M5 : cordes_y = 821 mm (axe Tv3, pitons longs pris dans M5 + Tv3, marge bord 29 mm).
+      * M4 : marches_m4_y = 825 mm (œils à tige traversante + rondelle large + écrou, marge 25 mm).
+    - Répercuté en A:1.x, C:1.7 (p. 8, texte ATTENTION recadré sur 2 lignes propres) et C:3.4 (13.1).
+    - Vérifié automatiquement dans tools/check.py (P1.3a : marges ≥ 20 mm, hors Fen-S/J5).
+  Reste à faire :
+    - Spécifier la référence commerciale exacte des pitons (Ø, longueur de tige, charge admissible).
+
+P0-5  ANCRAGE HAUT DE LA CORDE NON IDENTIFIÉ                         [PARTIEL / ARBITRAGE SITE]
+  Solution apportée :
+    - C:1.7, C:3.4 (13.1), B:2.3 et V15 précisent désormais : localisation des chevrons, pose d'une
+      lisse d'ancrage toit reprise sur chevrons + bande/patchs Tescon + essai en traction en 13.1.
+  Reste à faire :
+    - Relevé de l'ossature/chevrons réels sur site.
+    - Coupe de détail d'étanchéité de la traversée de membrane et mode opératoire chiffré de
+      l'essai d'arrachement.
+
+P0-6  PROTECTION CONTRE LA CHUTE INCOMPLÈTE                          [NON TRAITÉ / ARBITRAGE HENRI]
+  Reste à arbitrer avant débit :
+    - Absence de lisse haute rigide (corde seule vs appui rigide).
+    - Volée 1 (Z 0 → 900 mm) non protégée.
+    - Côté est de la volée 2 (X 450, au-dessus de la cuisine) non protégé.
+    - Main courante limitée à la volée 2.
+    - Conformité normative non vérifiée (hors périmètre actuel).
+
+P0-7  PAROIS VERTICALES SANS FIXATION AU SOL                         [RÉSOLU — tracé C:1.4 à ajouter]
+  Solution apportée :
+    - Ajout de Sol-parois dans model/model.py (ASSEMBLAGES) : 24× 3,5×25 sur tasseaux 18×18 de pied
+      (côtés cachés de CM1–CM3, J3, J5+J6, CL2 ; colle + vis horizontale dans paroi + verticale lisse).
+    - Répercuté en C:2.1, C:3.3 (étapes 6.1 et 7.2) et marge +1 barre 18×18 en B:2.2.
+    - Vérifié dans tools/check.py (Audit P0/P1).
+  Reste à faire :
+    - Dessiner l'emplacement exact de chaque tasseau de pied sur C:1.4.
+
+P0-8  COTES DE COUPE FAUSSES (B:1.1 & B:4.7)                         [RÉSOLU]
+  Solution apportée :
+    - B:1.1 : pour les pièces obliques (M8, E3, E4, E5), affichage du brut de coupe L × l × ép
+      avec mention « (min ...) » du petit côté :
+      * M8 : brut 450 × 184,5 × 21
+      * E3 : brut 430 × 359,3 × 11,3
+      * E4 : brut 430 × 360,0 × 11,3
+      * E5 : brut 430 × 183,8 × 11,3
+    - B:4.7 (gen/fiches.py) : M1–M4 corrigées en 200 × 550 mm, M6–M7 en 187,5 × 450 mm,
+      M8 en brut 450 × 184,5 mm.
+    - Vérifié visuellement sur B/page-11, page-31 et page-32.
+  Note : les cotes de fiches.py ont été corrigées en dur ; une génération dynamique directe depuis
+         model.PIECES reste une amélioration souhaitable.
+
+P0-9  TRAITS DE SCIE QUI TRAVERSENT LES PIÈCES (B:3.1)               [PARTIEL]
+  Solution apportée :
+    - Suppression des traits de coupe rouges pleine largeur traversant les pièces.
+    - Ajout d'une mention explicite sous chaque panneau (repositionnée sous le cadre pour zéro
+      collision avec la flèche sens du fil) : « Tracer toutes les pièces avant coupe (calepinage
+      non guillotine) — mesurer le stock et dresser la rive de référence ».
+    - Vérifié visuellement sur B/page-11 (bouleau 21) et B/page-21 (okoumé 18).
+  Reste à faire :
+    - Recalculer un vrai calepinage guillotine (coupes traversant uniquement les chutes) avec
+      étiquettes de pièces découpables, et ajouter une coupe de dressage de rive chiffrée.
+
+P0-10 ÉTIQUETTE « M8 (4×25) »                                        [RÉSOLU]
+  Solution apportée :
+    - Remplacée par « M8 (4×20) » en B:4.4 p.1 (vérifié visuellement sur B/page-27).
+    - Vérification faite dans noyau/NOYAU.md (pas de mention 4×25 résiduelle sur M8).
+
+P0-11 CP PEUPLIER 15 : ACHAT ET CALEPINAGE CONTRADICTOIRES           [RÉSOLU — stock à mesurer]
+  Constat vérifié dans le code actuel :
+    - B:3.1 (STOCK_SHEETS / _pack_cp15) place déjà le CP peuplier 15 sur les 2 formats Articonnex
+      achetés en B:2.1 : 2440×1220 (réf. 6020) + 1530×590 (réf. 10991), avec T3 dans l'encoche
+      de J5+J6 (marge minimale 9 mm sur CL2).
+  Reste à faire :
+    - Mesurer les cotes réelles de la chute Articonnex 10991 à la réception avant tout trait de scie
+      (marge serrée de 9 mm sur CL2).
+
+P0-12 FOURNISSEUR ET FORMAT DU PLAN DE TRAVAIL                       [RÉSOLU — DoP à vérifier]
+  Solution apportée :
+    - Référence unique alignée partout (B:2.1, B:2.3, B:3.1, V23, noyau/NOYAU.md) :
+      CP Twin Okoumé CTBX 18 — Articonnex réf. 13058 WBP, format 2440×1220 (120 €, 1 feuille).
+    - Calepinage B:3.1 p. 21 vérifié visuellement : PT+PTa (0,0, 1220×600) + Plan rés.1 (1224,0,
+      760×500) + Plan rés.2 (0,604, 1000×450) tiennent sur 1 seule feuille (chute 48 %).
+  Reste à faire :
+    - Contrôler épaisseur réelle (18 mm nominal) et DoP à réception (V23).
+
+
+====================================================================================================
+2. PRIORITÉ 1 — AVANT FABRICATION
+====================================================================================================
+
+P1-1  MAIN COURANTE                                                  [PARTIEL]
+  Solution apportée :
+    - Section, essence et longueur ajoutées en B:2.3, C:1.7 et C:3.4 (13.1) :
+      Ø40 hêtre/frêne (ou Ø32 acier), barre L 800 mm + 2 supports + 3 tirefonds inox 6×70.
+  Reste à faire :
+    - Préciser la référence exacte des 2 supports muraux et le profil/finition des extrémités.
+
+P1-2  VIS DANS DES CHANTS DE 11,3 mm (CT-fl, CT-av, CT-fd)           [RÉSOLU]
+  Solution apportée :
+    - Exception documentée explicitement dans C:2.1 / C:2.2 : avant-trou Ø2 mm obligatoire,
+      serrage latéral des chants au montage et collage D3 (note rappelée en B:4.4 p. 2).
+
+P1-3  VIS PlEv-Ta QUI DÉBOUCHE                                       [RÉSOLU]
+  Solution apportée :
+    - Liaison PlEv-Ta passée de 3,5×25 à 3,5×20 (C:2.1, C:3.4 12.1, vérifié par check.py).
+
+P1-4  PRISE À 1 mm DE MARGE (Ta-J)                                   [RÉSOLU]
+  Solution apportée :
+    - Butée de profondeur 1 mm max imposée sur la fraise dans C:2.1 / C:2.2 (vérifié dans check.py).
+
+P1-5  TÊTES DE VIS DANS LES SURFACES DE MARCHE                       [RÉSOLU — mineur à vérifier]
+  Solution apportée :
+    - M5-Tv3 et M6-Tm6 mis à jour (lamage + bouchons bouleau + retouche vitrificateur R10).
+    - Bouchons bouleau Ø10 ajoutés aux fournitures B:2.3.
+    - Rappelé en C:3.3 (étapes 8.1 et 9.2).
+  Reste à vérifier :
+    - Vérifier s'il faut détailler séparément M5-FM1 (actuellement regroupé avec M5-Tv3 en ASSEMBLAGES).
+
+P1-6  VISSERIE ET QUINCAILLERIE MANQUANTES (B:2.3)                   [PARTIEL]
+  Solution apportée :
+    - Lignes ajoutées/complétées en B:2.3 : paumelles PP (vis 4×25 incl.), charnières Ø35 PEv
+      (+ vis 4×25), poubelle coulissante + rails, siphon/bonde/pattes évier, kit route (5 push-locks,
+      butée frigo, EQ-L7, rebords E3–E5), pitons garde-corps + lisse toit, main courante, bouchons
+      bouleau, EPI, détecteur de fumée & ventilation.
+  Reste à faire :
+    - Références exactes : pitons corde, charnières Ø35, poubelle, siphon déporté, poignées/loquets.
+    - Matière, section et ID modèle des rebords amovibles E3–E5 (+ crochets/fixations).
+    - Dessin coté de la butée frigo démontable.
+
+P1-7  FINITIONS DES AUTRES FACES                                     [PARTIEL]
+  Solution apportée :
+    - Ligne ajoutée en B:2.3 : « Finition plan & faces autres » (époxy/PU + sous-couche/vernis,
+      rouleaux/pinceaux) ; ponceuse/abrasifs 80–240/rouleaux inscrits en B:2.4.
+  Reste à faire :
+    - Calculer les surfaces réelles (m²) à peindre/vernir, préciser le temps de séchage et
+      expliciter l'étape avant collage des zones masquées.
+
+P1-8  BANDE DE CHANT INSUFFISANTE                                    [RÉSOLU]
+  Solution apportée :
+    - Quantité portée de 10 m à 25 m (en deux largeurs : 19 et 23 mm) en B:2.3.
+
+P1-9  FRIGO : JEU LATÉRAL NUL CÔTÉ CL2                               [NON TRAITÉ / ARBITRAGE NOTICE]
+  Reste à faire :
+    - Vérifier sur la notice officielle du frigo Beldeko le jeu latéral autorisé (0 mm côté CL2,
+      5 mm côté AP1), la condensation et la sortie pour entretien, ainsi que la ventilation haute
+      (19 mm sous Tv4 masqué par BTv).
+
+P1-10 CHUTES DE BARRES TROP JUSTES (B:3.2)                           [RÉSOLU]
+  Solution apportée :
+    - Marge d'achat recommandée ajoutée en B:2.2 : +1 barre 27×45 et +1 barre 18×18.
+  Reste à faire :
+    - Choix visuel des barres les plus droites (Tv4, L7) lors de l'achat.
+
+P1-11 USINAGES DE REFENTE NON OUTILLÉS                               [RÉSOLU]
+  Solution apportée :
+    - FM1 (27×95 → H 89 mm) : refente scie sur table / rail documentée en B:2.2 et B:2.4.
+    - Variante FM2 sur chute 27×95 signalée en B:2.2.
+    - Précision pour le superviseur : Ta23 n'est plus à refendre de 18 à 15 mm depuis la suppression
+      de N5 (Ta23 est désormais un tasseau 18×18 standard).
+
+
+====================================================================================================
+3. PRIORITÉ 2 — LOGIQUE ET ORDRE DU PAS À PAS
+====================================================================================================
+
+P2-1  COULISSES : ORDRE IMPOSSIBLE ET CONTRADICTOIRE                 [RÉSOLU]
+  Solution apportée :
+    - Règle unique alignée entre B:4.4 p. 2, B:4.7 (C2/C3) et C:3.1–C:3.3 : demi-coulisses côté CM3
+      posées à plat à l'atelier (2.2), côté J5+J6 avant pose (2.2/6.1).
+
+P2-2  CUISINE : HABILLAGE POSÉ APRÈS FRIGO ET ÉVIER                  [RÉSOLU]
+  Solution apportée :
+    - Phase 12 scindée en 4 étapes (27 étapes au total dans C:3.1–C:3.4, vérifié par check.py) :
+      * 12.1 : habillage sous évier (JEv, Ta27/Ta28, PlEv, rails poubelle, FTk à blanc).
+      * 12.2 : évier, robinet, siphon déporté et test d'étanchéité.
+      * 12.3 : fermeture FTk, Plth, PEv, BTv, FAP2.
+      * 12.4 : FRIGO en dernier + déprotection du plan de travail + butée route.
+
+P2-3  ESSAIS 120 kg SUR ASSEMBLAGE NON COLLÉ                         [RÉSOLU]
+  Solution apportée :
+    - C:3.3 étape 7.1 : géométrie seule (0 essai 120 kg avant collage).
+    - C:3.4 étape 10.1 : essai 120 kg après fixation S1 + collage + séchage 24 h.
+    - Grille d'essai formalisée en C:3.4 (charge au centre du nez, réglet/comparateur, lecture
+      flèche ≤ 2,0 mm et résiduelle ≤ 0,5 mm, 0 craquement, 2e personne conseillée).
+    - B:4.7 p. 32 corrigé en cohérence.
+
+P2-4  MONTAGE À BLANC « COMPLET » EN 7.1                             [PARTIEL]
+  Solution apportée :
+    - 7.1 précise désormais « GÉOMÉTRIE SEULE, 0 essai 120 kg avant collage ! ».
+  Reste à faire :
+    - Reformuler « volées 1 et 2 à sec » en « volée 1 à blanc + gabarit volée 2 » (ou lister les
+      appuis provisoires nécessaires pour présenter M5–M8 avant 8.1/9.x/10.1).
+
+P2-5  PLAN DE TRAVAIL EXPOSÉ PENDANT TOUT LE CHANTIER                [RÉSOLU]
+  Solution apportée :
+    - Protection carton + adhésif du plan PT prescrite en C:3.2 (5.1) jusqu'à la déprotection en
+      C:3.4 (12.4). Ruban de masquage / carton prévus en B:2.3.
+
+P2-6  ORDRE 4.2 (PIEDS AP SOUS Tv4)                                  [RÉSOLU]
+  Solution apportée :
+    - C:3.2 étape 4.2 réécrite : présenter AP1–AP3 → poser Tv4 sur chant à Z 882 → fixer équerres
+      L 25×20×2 (4× 4×20) sous Tv4.
+
+P2-7  L7 (POSITIONS VIS & ENTAILLE CLOISON SDB)                      [PARTIEL]
+  Solution apportée :
+    - Réservations câbles et pose de L7/Ta26/EQ-L7 avant plan et frigo rappelées en C:3.2 (4.1).
+  Reste à faire :
+    - Coter les positions X/Y exactes des 4 vis 5×80 et dessiner l'entaille cloison SDB sur un plan
+      avant l'étape 4.1.
+
+P2-8  ACCÈS INTERDIT DE 9.2 À 13.1                                   [PARTIEL]
+  Solution apportée :
+    - 9.2 impose explicitement d'interdire la montée ou de poser une barrière provisoire jusqu'à
+      la fin de 13.1.
+  Reste à faire :
+    - Étudier l'avancement de la pose définitive corde + main courante juste après 10.1 (avant 11–12).
+
+
+====================================================================================================
+4. POIDS (W-1 À W-4)
+====================================================================================================
+W-1  Écarts de poids A:1.1 vs B:2.1                                  [RÉSOLU]
+  - B:2.1 affiche désormais exactement « 60,0 / 70,2 kg » (panneaux / total incl. sapin + acier),
+    vérifié visuellement sur B/page-04.
+W-2  Densité réelle CP 12 et CP 5 (450 vs 600 kg/m³)                 [NON TRAITÉ / CHANTIER]
+  - Peser une chute de chaque stock à réception.
+W-3  Bilan « poids roulant » complet (avec répartition G/D)          [NON TRAITÉ]
+  - À établir (bois + acier + frigo + évier + eau + poubelle + contenu tiroirs).
+W-4  Allègements possibles                                           [NON TRAITÉ / ARBITRAGE]
+  - Hors priorité (priorité à la pesée réelle et à l'équilibrage sur essieu).
+
+
+====================================================================================================
+5. PLANS, SCHÉMAS ET LISIBILITÉ
+====================================================================================================
+
+Défauts de lisibilité corrigés :
+  - A:1.2 / A:1.3 : conflit d'abréviation « MC » levé (main courante renommée « M-Cr ») ... [RÉSOLU]
+  - C:1.5 / libellés : « J5+J6 (zone J7/J8/J9 : repère contrôle) » ...................... [RÉSOLU]
+  - A:1.1 (V5) : mention « capots PL1/PL2 différés après chantier (P4, V5) » ............. [RÉSOLU]
+  - B:4.5 : note soudeur complète ajoutée (Ø4,5, entraxes X 100/190/280/350, Z 1955/1980,
+            bridage, cordon gorge 3 mm continu L 40 mm, équerrage ±0,5°, antirouille) ..... [RÉSOLU]
+  - B:3.1 (p. 11–21) : note non guillotine déplacée sous le panneau (0 chevauchement) .... [RÉSOLU]
+  - C:1.7 (p. 8) : encadré ATTENTION passé sur 2 lignes (0 débordement à droite) ......... [RÉSOLU]
+
+Points restants de la section 5 (ajouts & lisibilité non repris à ce tour) :
+  - Défauts de lisibilité encore à contrôler / corriger :
+    * A:3.2 (débordement éventuel à droite), A:4.3 (renvoi « A p.19 »), C:1.2 et C:1.9 (encadrés).
+                                                                     [NON TRAITÉ]
+  - Enrichissements sur schémas existants :
+    * C:1.4 (vis L7, taquets de pied, pions AP, cotes au bord).      [NON TRAITÉ]
+    * C:1.7 (cotes graphiques pitons–bord, sens/départ de laçage).   [NON TRAITÉ]
+    * B:4.4 p. 1–2 (lamage Tv4, détail paumelles PP, cotes vis coulisses sur CM3/J5–J7). [NON TRAITÉ]
+    * A:4.5 (siphon réel, évacuation, arrivées d'eau, rails).        [NON TRAITÉ]
+    * A:2.x (diagonales de contrôle par caisson).                    [NON TRAITÉ]
+  - Nouveaux plans autonomes proposés (1 à 10) :
+    * Éclatés axonométriques 4 sous-ensembles, vignettes étape par étape, coupe cotée AP/Tv4/PT/L7,
+      plan des pieds au sol, calepinage guillotine + étiquettes découpables, plan soudeur autonome
+      en feuille isolée, détail ancrages corde/main courante, gabarits 1:1 imprimables (7,68°, Ø35,
+      pitons), vraie grille d'essais imprimable pleine page, planning finitions/séchage.
+                                                                     [NON TRAITÉ]
+
+
+====================================================================================================
+6. OUBLIS PAR SECTION & 7. ALLÈGEMENTS (RESTE À TRAITER)
+====================================================================================================
+  Traité :
+    - B:2.4 : outils manquants ajoutés (fraise à lamer Ø10, boîte/scie onglets, fer à chants,
+      détecteur montants, réglet/comparateur, étau/pointeau, pistolet cartouche, charge 120 kg, EPI).
+    - B:1.1 : brut de coupe obliques ajouté.
+    - B:2.3 : main courante, équerres AP, bande de chant 25 m, finitions, bouchons, EPI ajoutés.
+  Non traité (prochaine passe éditoriale éventuelle) :
+    - B:2.3 regroupement par magasin avec case « acheté » ; suppression des codes internes P5/P6/§7
+      en B/C ; fusion B:2.5 avec A:4.3/B:4.3 ; regroupement B:3.2 p. 2 ; tableau C:3.x en 5 colonnes ;
+      page 1 de C « 8 interdits et points d'arrêt » ; fiche « à relever avant achat » ; contrôle
+      après 100 km en C:1.9 ; périodicité d'entretien en D:1.1 ; goutte d'eau chant PT & jeu haut PEv.
+
+
+====================================================================================================
+8. OUTILLAGE DE CONTRÔLE (tools/check.py)
+====================================================================================================
+  Ajouté / mis à jour :
+    - Vérification P1.3a (marge vis–bord pitons M5 Y 821 / M4 Y 825, ≥ 20 mm, hors Fen-S/J5).
+    - Contrôle « Audit P0/P1 » : PT-Tv4 lamage, AP1–AP3 équerres L 25×20×2, Sol-parois, PlEv-Ta 3,5×20.
+    - Comptes FIXATIONS mis à jour (4×40 = 3, équerre L 25×20×2 = 5).
+    - Pas à pas vérifié à 27 étapes (dont 12.4 FRIGO en dernier).
+  Reste à automatiser de façon générique :
+    - Vérification systématique longueur de vis vs épaisseur traversée et prise minimale pour
+      l'intégralité de FIXATIONS + ASSEMBLAGES.
+    - Vérification générique que toute paroi posée au sol possède au moins une fixation Sol-parois.
+
+
+====================================================================================================
+9. DÉCISIONS ENCORE OUVERTES & PRÉCISION SUR L'AUDIT
+====================================================================================================
+  Précision factuelle sur la section 9 de l'audit :
+    - La joue de fond de penderie contre le pare-vapeur (FPb / FPh en CP marine 5, X 0, cordon MS,
+      0 vis pare-vapeur) EST déjà intégrée dans model/model.py et vérifiée par tools/check.py.
+    - La niche N5 est supprimée (J5+J6 continue unique, Ta23 standard 18×18).
+
+  Points encore ouverts / différés :
+    - Décisions Henri :
+      * P0-6 : protection chute volée 1 (Z 0–900), côté est volée 2 (X 450), lisse rigide vs corde.
+      * V22 : finition du plan de travail (A époxy+PU / B stratifié compact / C vernis marine).
+      * Différés après chantier (validés par Henri) : P3 a/b, garde-corps mezzanine, P4 (capots
+        PL1/PL2, V5), P14 (KC6 Option A).
+    - Données fournisseurs / notices à fournir avant découpe :
+      * Notices frigo Beldeko (P1-9), évier + languette + pattes, robinet, siphon déporté,
+        poubelle coulissante, charnières Ø35 grand recouvrement 28 mm, références pitons corde.
+    - Relevés chantier à faire avant débit/perçage :
+      * Formats réels des panneaux en stock (P23, notamment chute Articonnex 10991 et okoumé V23).
+      * Emplacement réel des chevrons/ossature toit (P0-5), des réseaux sous plancher et de la
+        remorque avant les vis 5×70.
+      * Validation soudeur sur cisaillement des 4× 4×30 dans S1 (P0-3) et relevé exact de S1.
+
+
+====================================================================================================
+10. VÉRIFICATIONS EXÉCUTÉES (30/12/2026)
+====================================================================================================
+  - python3 tools/check.py ...................... OK (Tous les contrôles passent)
+  - python3 gen/build.py -d public/pdfs ......... OK (A 20 p. / B 32 p. / C 19 p. / D 3 p. = 74 p.)
+                                                     Chevauchements/erreurs : 0
+                                                     Astérisques : OK (V1 à V26 une fois chacune)
+  - Aperçus PNG (B, C à 130 dpi) + manifest ..... OK (A 519 Ko, B 285 Ko, C 387 Ko, D 98 Ko)
+  - Contrôle visuel direct des pages modifiées .. OK (B:2.1, B:3.1 p.11/21, B:4.4 p.1, B:4.5,
+                                                     B:4.7 p.1/2, C:1.7, C:3.4)
+  - Index & export plan interactif .............. OK (55 chap., 120 pièces, 26 vigilances)
+  - Compilation applet + lint TypeScript ........ OK (tsc --noEmit sans erreur)
+  - Redémarrage serveur de développement ........ OK

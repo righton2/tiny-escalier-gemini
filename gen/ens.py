@@ -5,8 +5,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "model"))
 import model as M
 
 # ---- pièces particulières ------------------------------------------------------------------------------
-ZONES = ("J7", "J8", "J9")                    # boîtes de contrôle : zones basse, haute et intermédiaire de J6
-JOUE = ("J6",) + ZONES                        # une seule pièce, J6 : J7/J8/J9 ne sont que ses zones
+ZONES = ("J5", "J7", "J8", "J9")              # boîtes de contrôle : zones de la joue unique J5+J6
+JOUE = ("J6",) + ZONES                        # une seule pièce, J6 : J5/J7/J8/J9 ne sont que ses zones
 REELLES = {"TQ1": (393, 40, 40), "PL1": (250, 40, 3), "PL2": (250, 40, 3)}      # dimensions réelles (TQ1 = cornière 40×40×3)
 
 def joue_emprise():
@@ -22,10 +22,10 @@ def dims3(k):
 TIROIRS = {k: (mat, desc, d) for k, mat, desc, d in M.tiroirs()}          # pièces de caisse, indicatives
 ENSEMBLES = [
     ("Marches", "marches, contremarches et joues",
-     [f"M{i}" for i in range(1, 9)] + [f"CM{i}" for i in range(1, 5)] + ["J3", "J5", "J6"]),
-    ("Penderie", "plancher, porte et traverse haute", ["PS", "PSb", "PP", "Tv3"]),
-    ("Niches", "N1 à N5 : planchers, cloisons et fonds", ["E7", "E8", "E1", "E2", "CI1", "CI2", "CI3", "CI4", "CM6", "FN4", "FN5"]),
-    ("Tiroirs", "façades, traverses, éclisses et caisses", ["T1", "T2", "T3", "Tv1", "Tv2", "Ecl1", "Ecl2", "Ecl3", "CT1", "CT2", "CT3"] + list(TIROIRS)),
+     [f"M{i}" for i in range(1, 9)] + [f"CM{i}" for i in range(1, 5)] + ["J3", "J6"]),
+    ("Penderie", "plancher, fond pare-vapeur, porte et traverse", ["PS", "PSb", "FPb", "FPh", "PP", "Tv3"]),
+    ("Niches", "N1 à N4 : planchers, cloisons et fond", ["E7", "E8", "E1", "E2", "CI1", "CI2", "CI3", "CI4", "CM6", "FN4"]),
+    ("Tiroirs", "façades, traverses et caisses", ["T1", "T2", "T3", "Tv1", "Tv2", "CT1", "CT2", "CT3"] + list(TIROIRS)),
     ("C7-C8", "caissons autoporteurs", ["CL2", "J10b", "J10", "J10h", "CM7", "CM8", "E3", "E4", "E5"]),
     ("Renforts et fixations", "lisses, tasseaux, taquets et platines",
      ["L1", "L2", "L3", "L4", "L5", "L6", "LM", "Tm6"] + [k for k, p in M.PIECES.items() if p.grp == "Ta" and k != "Ta14"] + ["FM1", "FM2", "FM3", "TQ1", "PL1", "PL2"]),
@@ -57,15 +57,12 @@ def _poly(k):
     return [(x0, M.pi(x0, lo)), (x1, M.pi(x1, lo)), (x1, M.pi(x1, o[2])), (x0, M.pi(x0, o[2]))]
 
 def volume(k):
-    """volume (mm³) : boîte du modèle ; forme réelle pour les pièces obliques ; J6 = somme de ses quatre boîtes moins N5 ;
+    """volume (mm³) : boîte du modèle ; forme réelle pour les pièces obliques ; J6 = somme de ses 5 boîtes (pleine, sans N5) ;
     CL2 déduite des 2 fenêtres 360 mm et de l'entaille FM2"""
     if k in TIROIRS: a, b, c = TIROIRS[k][2]; return a * b * c
     if k in ZONES: return 0.0
     if k == "J6":
-        v = sum((b[1] - b[0]) * (b[3] - b[2]) * (b[5] - b[4]) for b in (M.PIECES[j].box for j in JOUE))
-        ny0, ny1 = M.FENETRE_N5["y"]; nz0, nz1 = M.FENETRE_N5["z"]
-        ep = M.PIECES["J6"].box[1] - M.PIECES["J6"].box[0]
-        return v - (ny1 - ny0) * (nz1 - nz0) * ep
+        return sum((b[1] - b[0]) * (b[3] - b[2]) * (b[5] - b[4]) for b in (M.PIECES[j].box for j in JOUE))
     if k == "CL2":
         b = M.PIECES["CL2"].box; ep = b[3] - b[2]
         v = (b[1] - b[0]) * ep * (b[5] - b[4])

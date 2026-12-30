@@ -2,7 +2,7 @@
 ESCALIER TINY (PLAN A850) — v15.16
 INVENTAIRE EXHAUSTIF DES DÉCISIONS VALIDÉES, EN ATTENTE ET DIFFÉRÉES
 ================================================================================
-Date : 29/12/2026
+Date : 30/12/2026
 Objectif : consigner dans un document unique et à jour :
   (1) les décisions définitivement VALIDÉES et répercutées dans model.py et les 4 PDF,
   (2) les points explicitement DIFFÉRÉS (« à décider une fois le chantier terminé »),
@@ -17,9 +17,9 @@ Légende :
   [DÉCISION] = choix / validation / mesure de Henri restant à prendre
 
 --------------------------------------------------------------------------------
-SYNTHÈSE RAPIDE DES STATUTS (29/12/2026)
+SYNTHÈSE RAPIDE DES STATUTS (30/12/2026)
 --------------------------------------------------------------------------------
-1. Points RÉGLÉS et intégrés dans les 4 PDF régénérés (v15.16) :
+1. Points RÉGLÉS et intégrés dans les 4 PDF régénérés (v15.16 — 73 pages) :
    - P1  : [RÉGLÉ] Option B M4+M5 — 1 corde continue Ø10–12 mm tissée en V
            (14 brins, 15 pitons, ~17,4 m nets, prévoir 19–20 m)
    - P2  : [RÉGLÉ] Potelet acier GC-P (A-GC1/A-GC2) SUPPRIMÉ
@@ -31,8 +31,9 @@ SYNTHÈSE RAPIDE DES STATUTS (29/12/2026)
    - P6  : [RÉGLÉ] Option B — 3 avants pleins de caisse CP 12 (11,3 mm) stock
            (2× 340,1×170 + 1× 340,1×140, façades T1–T3 vissées 3,5×20 int.)
            + fiche tiroir complète éclatée ajoutée en B:4.4 p.2
-   - P7  : [RÉGLÉ] Option A — 3 éclisses CP 12 (11,3 mm) 500×60 mm (Ecl1–Ecl3)
-           côté penderie sur J5/J6/J7 ; coulisses posées sur place après 6.1
+   - P7  : [RÉGLÉ / SIMPLIFIÉ] Joue unique pleine **J5+J6** (CP peuplier 15,
+           1752×772 mm) : **3 éclisses Ecl1–Ecl3 supprimées** — coulisses 500 mm
+           45 kg vissées directement à plat sur la face est continue (en 2.2)
    - P8  : [RÉGLÉ] Option A — FM1 en sapin 27×95 recoupé H 89 mm (Z 1015–1104),
            F1–F5 à Z 1033 (18 mm bas FM1 / centré TR2), cotes vis–bord tracées
            sur C:1.2 et C:1.3
@@ -40,8 +41,9 @@ SYNTHÈSE RAPIDE DES STATUTS (29/12/2026)
            26 vis avec L6). Laine de bois seule sous le plancher : dépassement
            19 mm sans risque, meilleure tenue route que 5×50.
    - P10 : [RÉGLÉ] Lisse centrale L6 ajoutée sous CI1/CI2 (V1 RÉGLÉ)
-           + fenêtre N5 réduite de 10 mm en haut (Z 1140–1304) → linteau J6
-           de **25×15 mm** sous M6 (Z 1304–1329, V7 RÉGLÉ). (Tm6 : F14–F15 à contrôler.)
+           + **N5 et FN5 supprimées**, **J5+J6 fusionnée en 1 pièce pleine**
+           (Choix A : M5 entaillée 15×199,5), **CM7 entière** (volume ex-N5
+           fermé), **Ta23 `18×18` standard** (V7 RÉGLÉ).
    - P11 : [RÉGLÉ / PRÉCO INTÉGRÉE]
            * 5a : E3/E4 gardées TRAVERSANTES dans CL2 (+10 cm prof.) — RÉGLÉ
            * 5b : W1/W2 vis 4×50 en biais 17° + colle PU RETENU (meilleure tenue
@@ -53,13 +55,17 @@ SYNTHÈSE RAPIDE DES STATUTS (29/12/2026)
    - P12 : [RÉGLÉ] Option A — seuils d'essai de charge fixés dans C:3.4/C:1.9 :
            **120 kg, flèche max ≤ 2,0 mm, résiduelle ≤ 0,5 mm, 0 craquement**,
            et **marge vis–bord ≥ 15 mm pour Ø5** (contrôle auto dans check.py).
+   - FP  : [RÉGLÉ 30/12] Joue de fond de penderie contre le pare-vapeur (X = 0)
+           en 2 pièces **CP marine 5** (stock perso) : **FPb** (540×550×5 mm,
+           Chute 590×550) + **FPh** (540×386,7×5 mm, Plaque 2504×458 A). Pose
+           MS périphérique, **0 vis dans le pare-vapeur**, jeu 40 mm sous FM1.
    - P24 : [RÉGLÉ pour les PDF] Format A4 paysage strict, recadrage serré,
-           A:1.2 et A:1.3 enrichis (A-GC5, MC, Butée, TQ1, S1 + N5 recalé Z 1222),
-           4 PDF + PNG + manifestes régénérés.
+           calepinage CP 15 mis à jour (**T3 nichée dans l'encoche haute de
+           J5+J6 → 0 € de hausse**), 4 PDF (73 p.) + PNG + manifestes régénérés.
 
-2. POINT NOUVEAU / QUESTION D'HENRI :
-   - [NON INTÉGRÉE — DÉCISION] Joue de fond de penderie contre le pare-vapeur (X = 0).
-     Voir l'encadré dédié ci-dessous (zone libre 540×977 mm ; stock CP 12 OK).
+2. POINT NOUVEAU / RÉGLÉ (30/12) :
+   - [RÉGLÉ] Fond de penderie pare-vapeur **FPb + FPh** + suppression **N5**
+     + fusion **J5+J6** unique pleine (Choix A) + **CM7 fermée**.
 
 3. Section « À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ » (aucun impact sur la structure escalier) :
    - P3 a) : Filet / cordes côté droit / cuisine (au-dessus de J6/CL2, M6–M8)
@@ -86,36 +92,21 @@ SYNTHÈSE RAPIDE DES STATUTS (29/12/2026)
 
 
 ================================================================================
-QUESTION DIRECTE — JOUE DE FOND DE PENDERIE CONTRE LE PARE-VAPEUR (X = 0)
+FOND DE PENDERIE PARE-VAPEUR (FPb + FPh) & FUSION J5+J6 SANS N5 — [RÉGLÉ 30/12]
 ================================================================================
-Références : model.py (J10b, J10, J10h, FM1, FM3, LM, PS, CL2), B:2.1, B:3.1
-Statut     : [NON INTÉGRÉE — EN ATTENTE DE TON CHOIX ÉPAISSEUR / PLAN]
+Références : model.py (FPb, FPh, J5, J6, CM7, Ta23), A:3.1, B:2.1, B:3.1, B:4.1, B:4.4 p.2
+Statut     : [RÉGLÉ ET INTÉGRÉ — 117 BOÎTES (115 SANS PL1/PL2)]
 
-Réponse vérifiée sur le modèle v15.16 : **NON, elle n'est pas intégrée.**
-- Les joues murales modélisées (J10b, J10, J10h) couvrent UNIQUEMENT la zone
-  au-dessus du plan de travail : Y 6–250, Z 900–1779.
-- Le fond de la penderie (Y 265–850, Z 27–1104) donne actuellement directement
-  sur la membrane pare-vapeur (X = 0), avec trois tasseaux plaqués au mur :
-  * FM1 : Y 400–800, Z 1015–1104 (X 0–27)
-  * FM3 : Y 805–850, Z 0–1104    (X 0–27)
-  * LM  : Y 250–850, Z 0–27      (X 0–72, au sol)
-- Zone murale libre entre CL2 (Y 265) et FM3 (Y 805), de PS (Z 38,3) à FM1 (Z 1015) :
-  **540 mm (Y) × 976,7 mm (Z)** (largeur brute 540 × hauteur sous M5 1065,7 mm).
-
-Stock disponible vérifié :
-- CP marine 5 restant (2504×458 B et 590×550) : trop étroit pour une seule pièce
-  de 540×977 mm (458 < 540 ; 590×550 trop court en hauteur) → il faudrait 2 morceaux
-  raboutés ou un rachat.
-- CP 12 (11,3 mm) en stock : 3 plaques intactes 2200×1220 mm → faisable SANS achat.
-
-2 options propres avant de modifier model.py et le débit :
-- Option A (recommandée) : fond en **CP 12 (11,3 mm) stock** plaqué à **X 0–11,3**
-  entre CL2 et FM3 (encoché autour de FM1/LM, vissé dans FM1/FM3/LM ou collé MS sans
-  percer le pare-vapeur). Préserve quasi tout le volume de penderie (−11,3 mm en X),
-  zéro achat, mais pose à prévoir AVANT Ta13 / M5 (ou en 3.3 après LM/FM1/FM3).
-- Option B : fond posé devant les tasseaux à **X 27–38,3** (sans encoche FM1/FM3),
-  mais décale l'appui/la largeur utile de penderie (−27 mm en X) et impose de
-  recouper/ajuster PS, Tv3 et Ta13.
+1. Joue de fond de penderie contre le pare-vapeur (X = 0) en **2 pièces CP marine 5 (stock)** :
+   - **FPb** : (0, 5, 265, 805, 38.3, 588.3) → **540×550×5 mm** (Chute 590×550)
+   - **FPh** : (0, 5, 265, 805, 588.3, 975)  → **540×386,7×5 mm** (Plaque 2504×458 A, jeu 40 mm sous FM1)
+   - Pose : cordon MS-polymère périphérique + appui PS, coincé CL2/FM3, **0 vis pare-vapeur**.
+2. Suppression **N5** + fusion **J5+J6** en **1 seule pièce pleine** (CP peuplier 15, Y 63–835 × Z 27–1779, 1752×772 mm) — **Choix A** :
+   - M5 entaillée 15×199,5 mm coiffe la zone J5 à Z 1104.
+   - **FN5** et **Ecl1–Ecl3** supprimées ; coulisses 500 mm posées à plat directement sur J5+J6 (2.2).
+   - **Ta23** redevient `Sapin 18×18` standard (Y 533,2–551,2, plus de refente −3 mm).
+   - **T3** nichée dans l'encoche haute de J5+J6 sur le panneau CP 15 (1) → **0 € de hausse**.
+3. Ancien volume N5 sous M6 : **FERMÉ** (`CM7` entière Y 363,7–375 × Z 1125–1554).
 
 
 ================================================================================
@@ -221,11 +212,11 @@ Statut     : [RÉGLÉ 29/12 — OPTION B VALIDÉE & FICHE ÉCLATÉE B:4.4 p.2]
 - 3 faces avant pleines CP 12 (11,3 mm) stock : 2× 340,1×170 + 1× 340,1×140.
 - Façades T1–T3 vissées 3,5×20 depuis l'intérieur (prise 8,7 mm, 0 débouchage).
 
-P7 — ÉCLISSES COULISSES SUR J5 / J6 / J7 (OPTION A)
+P7 — COULISSES DIRECTES SUR J5+J6 CONTINUE (EX-ÉCLISSES Ecl1–Ecl3)
 --------------------------------------------------------------------------------
-Statut     : [RÉGLÉ 29/12 — OPTION A VALIDÉE & INTÉGRÉE]
-- 3 éclisses Ecl1–Ecl3 CP 12 (11,3 mm) 500×60 mm côté penderie ; coulisses posées
-  sur place après 6.1.
+Statut     : [RÉGLÉ 30/12 — ÉCLISSES SUPPRIMÉES]
+- Grâce à la joue unique pleine **J5+J6**, les 3 éclisses `Ecl1–Ecl3` sont
+  supprimées : coulisses 500 mm 45 kg vissées directement à plat en atelier 2.2.
 
 P8 — FM1 (27×95 RECOUPÉ H 89 MM) & COTES VIS–BORD C:1.2 / C:1.3 (OPTION A)
 --------------------------------------------------------------------------------
@@ -238,16 +229,15 @@ Statut     : [RÉGLÉ 29/12 — 5×70 CONSERVÉES (26 vis avec L6)]
 - Laine de bois seule sous le plancher : dépassement 19 mm sans incidence,
   meilleure tenue cisaillement / arrachement en mode route que du 5×50.
 
-P10 — RENFORT L6 SOUS CI1/CI2 & LINTEAU J6 25 MM (FENÊTRE N5)
+P10 — RENFORT L6 SOUS CI1/CI2 & SUPPRESSION N5 (J5+J6 PLEINE)
 --------------------------------------------------------------------------------
 Références : V1, V7, V10 (A:3.2, B:4.1, C:1.2, C:1.4, C:1.8, C:3.2, C:3.3)
-Statut     : [RÉGLÉ 29/12]
+Statut     : [RÉGLÉ 30/12]
 - **L6 AJOUTÉE** : sapin 27×45 (X 850–1238,7, Y 549–594, Z 0–27, 3× 5×70 + MS)
   → V1 passée en RÉGLÉ.
-- **N5 RÉDUITE DE 10 MM EN HAUT** : `FENETRE_N5["z"]` = **1140–1304** (au lieu de
-  1140–1314) → **linteau J6 de 25×15 mm** sous M6 (Z 1304–1329, recommandé route)
-  → V7 passée en RÉGLÉ. (Les cotes 1314 de CL2/Ta3/Ta4/Ta16/Ta18 restent intactes,
-  elles s'alignent sur E4.)
+- **N5 & FN5 SUPPRIMÉES** : **J5+J6** fusionnée en 1 pièce pleine CP peuplier 15
+  (Choix A : M5 entaillée 15×199,5), **CM7 entière** (volume ex-N5 fermé),
+  **Ta23 `18×18` standard** → V7 passée en RÉGLÉ.
 - Note chantier : **Tm6 (V10)** — 2 vis 5×80 (F14/F15) dans V1 + D3 (contrôle aplomb 3.2).
 
 P11 — SIMPLIFICATIONS D'ATELIER (5a, 5b, 5c, 5d)
@@ -362,16 +352,15 @@ Statut     : [DÉCISION — AVANT ACHAT / DÉBIT]
 P24 — ÉTAT DES 4 PDF & CALEPINAGE FINAL CP PEUPLIER 15
 --------------------------------------------------------------------------------
 Références : 0.1, 7.1
-Statut     : [PDF RÉGÉNÉRÉS 29/12] — Reste calepinage final CP 15 après P23 / joue penderie
-- Modèle `model.py` : 119 boîtes (117 sans PL1/PL2), N5 `Z 1140–1304` (linteau
-  25 mm, V7 RÉGLÉ), `W1/W2` biais 17° + PU retenu, `FM3` 45 mm + `EQ1–EQ4` (préco
-  5c), critères essais `P12` Option A gravés en `C:3.4` / `C:1.9` + contrôle auto
-  marge `Ø5 ≥ 15 mm` dans `check.py`.
-- Plans **`A:1.2` (SE)** et **`A:1.3` (NE)** enrichis sans surcharge : ajout des
-  repères **`A-GC5`** (corde tissée), **`MC`** (main courante `+50°`),
-  **`Butée`** (baguette chêne P5), **`TQ1`** (cornière acier), **`S1`** (solive
-  nez mezzanine) et **`N5`** recalé à `Z 1222`.
+Statut     : [PDF RÉGÉNÉRÉS 30/12 — 73 pages, 0 chevauchement]
+- Modèle `model.py` : **117 boîtes (115 sans PL1/PL2)**, `FPb/FPh` intégrées
+  (CP marine 5 stock 4/4), **N5/FN5/Ecl1–Ecl3 supprimées**, **J5+J6 unique pleine**
+  (`1752×772 mm`), `CM7` entière, `Ta23` `18×18` standard, `V7` RÉGLÉ.
+- Calepinage `CP peuplier 15` (`B:3.1`) : `T3` nichée dans l'encoche haute de
+  `J5+J6` → **mêmes 2 panneaux Articonnex (`0 €` de hausse)**.
+- Poids estimé (`ens.py`) : `60,0 kg` panneaux + `9,0 kg` sapin + `1,2 kg` acier
+  = **`70,2 kg` total**.
 
 ================================================================================
-FIN DU DOCUMENT — v15.16 (29/12/2026)
+FIN DU DOCUMENT — v15.16 (30/12/2026)
 ================================================================================
