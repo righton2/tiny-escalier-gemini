@@ -762,7 +762,7 @@ def _c1_page(z, n):
         pg.triad(a2, (-88, -800), [(1, 0, "X"), (0, -1, "Y")], 10)
     lib.legend(pg, (0.725, 0.255, 0.265, 0.635), ent, ref, n, note="orange : ossature ; gris : EQ1–EQ4", xn=0.19)
     vis_lignes = [
-        [("5×80", "11 vis ici (FM1: 5, FM2: 4, Tm6: 2) + 4 sur L7 — C:2.1"),
+        [("5×80", "11 vis ici (FM1: 5, FM2: 4, Tm6: 2) + 2 sur L7 (MC1, V21) — C:2.1"),
          ("4×30", "16 vis : 4 par équerre L EQ1–EQ4 (F10–F13) — C:2.1")],
         [("5×80", "11 vis ici (FM1: 5, FM2: 4, Tm6: 2) — détail C:2.1")],
         [("4×30", "16 vis : 4 par équerre L EQ1–EQ4 (2 FM3 + 2 V3) — C:2.1"),

@@ -1,7 +1,7 @@
 {
-  "edition": "15.24",
+  "edition": "15.26",
   "version": 15,
-  "totalPages": 79,
+  "totalPages": 80,
   "boxesTotal": 129,
   "boxesNoPlatines": 127,
   "chapters": [
@@ -488,16 +488,16 @@
       "docId": "D",
       "docName": "Suivi",
       "page": 2,
-      "endPage": 2,
-      "pageCount": 1
+      "endPage": 3,
+      "pageCount": 2
     },
     {
       "ref": "D:2.1",
       "title": "Points de vigilance ouverts",
       "docId": "D",
       "docName": "Suivi",
-      "page": 3,
-      "endPage": 3,
+      "page": 4,
+      "endPage": 4,
       "pageCount": 1
     }
   ],
@@ -7134,7 +7134,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7149,7 +7149,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7164,7 +7164,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7203,7 +7203,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7230,7 +7230,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7245,7 +7245,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7284,7 +7284,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7299,7 +7299,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7314,7 +7314,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7329,7 +7329,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7344,7 +7344,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7359,7 +7359,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7374,23 +7374,20 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
       "code": "V21",
-      "titre": "fixation de L7 dans l'ossature (POINT D'ARRÊT MC2)",
-      "statut": "OUVERT",
-      "texte": "POINT D'ARRÊT MC2 : MC2 ne dépasse que de 5 mm de la cloison SDB (Y −920) — les 2 vis prévues tombent dans la cloison. Opt. a (rec.) : MC1 + AP4 sans vis MC2. Opt. b : trappe cloison SDB. Positions X/Y et encoche à relever avant 4.1.",
+      "titre": "fixation de L7 dans l'ossature (opt. a RÉGLÉ : MC1 + AP4)",
+      "statut": "RÉGLÉ",
+      "texte": "RÉGLÉ (opt. a) : MC2 (5 mm visibles) non vissée (0 trappe SDB). L7 fixée dans MC1 (2× 5×80 + Tescon) + pied AP4 côté SDB (2× 4×40 + MS). Tracer X/Y sur MC1 avant 4.1.",
       "astRef": {
         "docId": "C",
         "page": 13,
         "ref": "C:2.1"
       },
-      "ch7Page": {
-        "docId": "D",
-        "page": 3
-      }
+      "ch7Page": null
     },
     {
       "code": "V22",
@@ -7404,7 +7401,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7419,7 +7416,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7434,7 +7431,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7449,7 +7446,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     },
     {
@@ -7464,7 +7461,7 @@
       },
       "ch7Page": {
         "docId": "D",
-        "page": 3
+        "page": 4
       }
     }
   ]

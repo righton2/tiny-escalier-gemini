@@ -161,11 +161,11 @@
  },
  {
   "code": "V21",
-  "titre": "fixation de L7 dans l'ossature (POINT D'ARRÊT MC2)",
-  "probleme": "L7 (Y −950→205) ne rencontre que **MC1** (Y −195 → −160) et **MC2** (Y −950→−915), qui ne dépasse que de **5 mm** de la cloison SDB (Y −920) : les 2 vis prévues dans MC2 tombent vers Y −932, DANS la cloison (inaccessibles sans trappe ; vis en rive exclue). Positions X/Y des 4 vis et encoche SDB non relevées.",
-  "solution": "**POINT D'ARRÊT avant pose de L7 :** vérifier sur place. Option a (recommandée) : **MC1 + appui vertical AP4** déjà prévu, sans vis dans MC2. Option b : ouvrir une trappe dans la cloison SDB, visser, refermer. Relever les positions exactes X/Y avant perçage ; poser L7 + Tv6 avant frigo et plan.",
-  "texte": "**POINT D'ARRÊT MC2 :** MC2 ne dépasse que de 5 mm de la cloison SDB (Y −920) — les 2 vis prévues tombent dans la cloison. **Opt. a (rec.) :** MC1 + AP4 sans vis MC2. **Opt. b :** trappe cloison SDB. Positions X/Y et encoche à relever avant 4.1.",
-  "statut": "OUVERT"
+  "titre": "fixation de L7 dans l'ossature (opt. a RÉGLÉ : MC1 + AP4)",
+  "probleme": "L7 (Y −950→205) ne rencontre que **MC1** (Y −195 → −160) et **MC2** (Y −950→−915), qui ne dépasse que de **5 mm** de la cloison SDB (Y −920) : les 2 vis prévues dans MC2 tombaient dans la cloison.",
+  "solution": "**RÉGLÉ (Option a, validée par Henri) :** **2 vis 5×80 dans MC1** (patchs Tescon) + **appui vertical AP4** déjà prévu côté SDB (2× 4×40 sous L7 + mastic MS au sol), **0 vis dans MC2** et **0 trappe SDB**. Tracer les positions X/Y exactes sur MC1 avant perçage en 4.1 ; poser L7 + Tv6 avant frigo et plan.",
+  "texte": "**RÉGLÉ (opt. a) :** MC2 (5 mm visibles) non vissée (0 trappe SDB). **L7 fixée dans MC1 (2× 5×80 + Tescon) + pied AP4** côté SDB (2× 4×40 + MS). Tracer X/Y sur MC1 avant 4.1.",
+  "statut": "RÉGLÉ"
  },
  {
   "code": "V22",

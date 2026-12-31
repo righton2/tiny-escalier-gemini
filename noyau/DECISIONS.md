@@ -1,4 +1,4 @@
-# Décisions et suivi — Escalier Tiny (v15.24)
+# Décisions et suivi — Escalier Tiny (v15.26)
 *Une ligne = une décision ou action. Chaque résultat validé est écrit dans `model/model.py` et `noyau/NOYAU.md`, contrôlé par `check.py`. Les renvois suivent la nouvelle numérotation unique **`Fichier:Chapitre`** (ex. `A:3.2`, `B:4.1`, `C:1.4`, `D:2.1`). Cotes : `model/model.py` prévaut. Importance : ●●● bloque la structure ou la sécurité · ●● bloque une découpe ou un achat · ● confort, forme.*
 
 ## Suivi
@@ -28,15 +28,15 @@
 | D17 | Crédence (KC6) | D15, D06 | ● | D:1.1 | À TRANCHER avant 4.1 (ne pas faire traverser KC6 par L7 ; rec. : au-dessus de PT) |
 | D18 | Position d'AP1 (KC5) | D05, D16 | ●●● | A:4.2, C:3.3 | FAIT (3:A) : AP1 à Y −377→−350 (niche frigo 600 mm) |
 | D19 | Géométriser meuble, AP1, AP3, AP4, Tv5 (V16) | D07, D15–D18 | ●●● | A:4.1–A:4.2, C:3.3 | FAIT (3:A) ; essai charge plan (protocole dédié C:3.4) |
-| D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.2, D:2.1 | POINT D'ARRÊT MC2 (5 mm visibles : opt. a rec. = MC1+AP4 sans vis MC2 ; opt. b = trappe SDB) ; pos. X/Y avant 4.1 |
+| D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.2, D:2.1 | FAIT (v15.25, opt. a) : 2× 5×80 dans MC1 (+ Tescon) + pied AP4 sous L7 (0 vis MC2 / 0 trappe SDB) ; pos. X/Y avant 4.1 |
 | | **D. Finalisation** | | | | |
-| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (v15.24) : 79 p. (A 20, B 32, C 24, D 3), `C:1.9` 2 p. (SE/NE + BFr1/BFr2 + évier + vue NORD M5/M8/E3–E5), 0 chevauchement |
-| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (v15.24) : 716 € chiffrés (336 € panneaux + 380 € Beldeko BUT/CDiscount ; reste B:2.2–2.3 non chiffré), poids 70,2 kg théor. (+ 32 kg frigo) |
+| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (v15.26) : 80 p. (A 20, B 32, C 24, D 4), `D:1.1` 2 p. (mémo après fabrication), `C:1.9` 2 p., 0 chevauchement |
+| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (v15.26) : 716 € chiffrés (336 € panneaux + 380 € Beldeko BUT/CDiscount ; reste B:2.2–2.3 non chiffré), poids 70,2 kg théor. (+ 32 kg frigo) |
 | D23 | Relecture croisée chantier | D22 | ●● | tout | À FAIRE |
 | D24 | Jalon v15 | D21–D22 | ● | tout | FAIT (v15, 21/12/2026) |
-| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.24 régénérés, 79 p. : A 20, B 32, C 24, D 3 ; lot mode route validé C:1.9 ; protection est & charnières/KC6/V22 ouverts) |
+| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.26 régénérés, 80 p. : A 20, B 32, C 24, D 4 ; V21 réglé, mode route RÉGLÉ, mémo D:1.1 p.2 ; protection est & charnières/KC6/V22 ouverts) |
 | D27 | Découpage en 4 documents (`gen/reg.py`) | — | ● | tout | FAIT (17/12, numérotation v15) |
-| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (v15.24) : 30 étapes (`0.1→13.2`) sur 8 p. (`~7 pt`, `12.2` évier `4× 3,5×16`, `12.4` `BFr1/BFr2`, `13.2` `E3–E5` vidées) |
+| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (v15.25) : 30 étapes (`0.1→13.2`) sur 8 p. (`~7 pt`, `4.1` L7 opt. a, `12.2` évier `4× 3,5×16`, `12.4` `BFr1/BFr2`, `13.2` `E3–E5` vidées) |
 | | **E. Reporté (après fin du chantier)** | | | | |
 | D26 | Garde-corps corde continue tissée en V M4+M5 → toit (V15) | — | ●●● | 0c, A:1.2–1.6, C:1.7, D:2.1 | POINT D'ARRÊT avant perçage (chevrons, lisse haute, réf. pitons, tension/arrêt corde ; volée 1 & est ouverts) |
 
@@ -88,7 +88,7 @@ Bloc B : sans dépendance sauf D07, D10, D11 ; à prendre si un relevé n'est pa
 
 **D19 — Géométriser le meuble, AP1 et Tv5.** *(Part évier faite le 20/12 : voir D15 ; restent meuble, AP1, AP3, Tv5.)* Contexte : J8/J9 et E3-E5 posent sur le plan au-dessus du frigo (≈ 150 kg avec une personne sur M7/M8, effet dynamique). Travail : à partir de KC1-KC7, ajouter meuble cuisine, AP1 et Tv5 dans `model.py`, calculer la descente de charges, vérifier la flèche de Tv4 ; `check.py` à 0 collision (comptes de boîtes à mettre à jour). Enjeu : sécurité de la volée 2. Conséquence : peut rouvrir D07, D18.
 
-**D20 — L7.** Contexte : lisse arrière, ancrée dans MC1 et MC2 seulement, avant frigo et plan. Problème : entraxes et position des vis ; MC2 : 5 visibles seulement hors cloison SDB (relevé 17/12) ; pare-vapeur percé (patchs). Enjeu : seul ancrage mural du plan. Conséquence : non démontable une fois le frigo en place.
+**D20 — L7 (FAIT v15.25 : Option a).** MC2 ne dépassant que de 5 mm de la cloison SDB (Y −920), **Option a validée par Henri** : 2 vis `5×80` uniquement dans **MC1** (patchs Tescon) + extrémité SDB appuyée sur **AP4** (2× `4×40` sous L7 + mastic MS au sol), **0 vis dans MC2** et **0 trappe SDB**. Total `5×80` net : 15 → 13 (15 à acheter +10 %). Positions X/Y exactes sur MC1 à tracer avant 4.1.
 
 **D21 — Mise en page.** Contexte : demandes graphiques d'Henri dans `noyau/MAQUETTE.md`. Méthode : un chat par lot (A charte, B repère et lecture, C cotes et vis, D contenu) ; les lots n'attendent pas D01-D20. Relecture finale une fois la géométrie figée : chapitre par chapitre (1.4 à 1.7, perspectives, coupes, couverture, 2.2 avec la photo du nez à joindre par Henri), planches de 4 pages. Lot C (15/12) : cotes par élément et report des positions sur les axes (1.4-1.7, 2.1, 2.2, 3.1 en 3 pages, 3.2, 3.3, 4.1-4.3, 4.6), vis par type (3.1, 3.2) ; hypothèse à confirmer : vis 4×40 de M5 à X 13,5mm (axe de FM1) ; reste à positionner : 4×30 et 4×25 (platines), L7 (V21), Tv2-Tv1. Enjeu : lisibilité au montage.
 

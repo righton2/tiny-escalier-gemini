@@ -935,20 +935,20 @@ def c11d(n):
 
     # Bas : points ouverts à trancher / acheter
     ouverts = [
-        ["MC2 / L7 (V21)", "POINT D'ARRÊT", "MC2 dépasse de 5 mm de la cloison SDB : opter pour MC1+AP4 (rec.) ou trappe SDB avant pose L7 (4.1)"],
+        ["MC2 / L7 (V21)", "RÉGLÉ (opt. a)", "2× 5×80 dans MC1 (+ Tescon) + pied AP4 sous L7 (0 vis MC2, 0 trappe SDB) ; pos. X/Y sur MC1 avant 4.1"],
         ["KC6 crédence", "À trancher", "À décider avant 4.1 : rec. = posée après chantier AU-DESSUS du plan (hors L7, remplaçable)"],
         ["Charnières Ø35 (×2)", "POINT D'ARRÊT", "Recouv. 28 mm rare (std ≤ 20) : acheter & tester AVANT perçage 2.1 (sinon tasseau-support) ; jeu haut PEv 3–4 mm"],
         ["Robinet (Ø35 / H max)", "À acheter", "Évier inox 0,6 déjà acheté (4 languettes tranche PT 3,5×16, 0 rainure U) ; robinet h ≤ 302+0,84·x (Fen-C 50°)"],
         ["Poubelle + siphon", "À acheter", "Poubelle ≤ 450×425×470mm + siphon déporté + bonde (115mm libres au-dessus poubelle, A:4.5)"],
         ["Finition plan (V22)", "À trancher", "Option A (primaire époxy + PU bi-composant rec.), B (stratifié compact) ou C (vernis marine)"],
         ["Garde-corps (V15)", "POINT D'ARRÊT", "Relevé chevrons, coupe/section lisse haute, réf. pitons, tension/arrêt corde ; volée 1 & est ouverts à trancher"],
-        ["Mode route (13.2)", "Lot défini C:1.9", "5 push-locks + 2 butées BFr1/BFr2 (18×18×120, 4× 4×40) + vider E3–E5 (opt. c) : roulage interdit sans eux"],
-        ["Points chantier (5)", "À prévoir", "Éclairage, détecteur de fumée, ventilation, prise frigo accessible (hors arrière frigo), accès entretien 5 / 0 mm"],
+        ["Mode route (13.2)", "RÉGLÉ (lot C:1.9)", "Conception bouclée : 5 push-locks + BFr1/BFr2 + E3–E5 vidées (opt. c) ; contrôle obligatoire avant roulage"],
+        ["Après fabrication", "Mémo D:1.1 (2/2)", "Finition PT, crédence, robinet, mode route, détecteur, éclairage/VMC, prise frigo (en place) & sortie frigo"],
     ]
     a2 = pg.fig.add_axes((0.04, 0.115, 0.92, 0.45)); a2.set_xlim(0, 1); a2.set_ylim(0, 1); a2.axis("off")
     pg.sec(a2, 0, 0.95, "Points d'arrêt et ouverts à trancher / acheter (meuble évier X 600 en A:4.2–A:4.5)", fs=8.2)
     cols2 = ["Point ouvert", "Action", "Détail / critère de validation"]
-    w2 = [0.20, 0.13, 0.67]; xs2 = [sum(w2[:i]) for i in range(len(w2))]
+    w2 = [0.20, 0.14, 0.66]; xs2 = [sum(w2[:i]) for i in range(len(w2))]
     hh2 = 0.085; rh2 = (0.86 - hh2) / len(ouverts)
     a2.add_patch(Rectangle((0, 0.86 - hh2), 1, hh2, fc="#222", ec="none"))
     for x, c in zip(xs2, cols2): pg.text(a2, x + 0.006, 0.86 - hh2 / 2, c, color="white", fontsize=6.8, va="center", weight="bold")
@@ -959,8 +959,42 @@ def c11d(n):
         for idx_c, (x, c) in enumerate(zip(xs2, r)):
             pg.text(a2, x + 0.006, y + rh2 / 2, c, fontsize=6.0, weight="bold" if idx_c == 0 else "normal", va="center")
     pg.ast("D:1.1")
-    pg.note("ATTENTION", "7 points d'arrêt : ☐ MC2/L7 résolu  ☐ Charnières/évier/frigo/coulisses en main  ☐ Montage à blanc validé sans colle  ☐ S1 + 24h avant charge\n☐ Ancrage haut validé avant corde  ☐ Protection provisoire dès montée  ☐ Pas de roulage sans verrouillages, BFr1/BFr2 et E3–E5 vidées.")
-    return [pg]
+    pg.note("ATTENTION", "6 points d'arrêt : ☐ Charnières/évier/frigo/coulisses en main  ☐ Montage à blanc validé sans colle  ☐ S1 + 24h avant charge\n☐ Ancrage haut validé avant corde  ☐ Protection provisoire dès montée  ☐ Pas de roulage sans verrouillages, BFr1/BFr2 et E3–E5 vidées.")
+
+    # Page 2 : Mémo décisions & tâches après fabrication
+    pg2 = Page("Mémo après fabrication : finitions, équipements et rappels", "D:1.1 (2/2)", n + 1,
+               sub="Récapitulatif unique de tout ce qui reste à choisir, acheter, poser ou vérifier une fois la structure montée")
+    memo = [
+        ["☐ Finition PT (V22)", "À choisir & appliquer", "Option A (primaire époxy + PU bi-composant rec.), B (stratifié compact) ou C (vernis marine). Imprégner à cœur découpe bac, perçage robinet et chants sensibles."],
+        ["☐ Crédence (KC6)", "Différé après montage", "Recommandé : posée AU-DESSUS du plan de travail (ne pas faire traverser par L7), démontable/remplaçable, joint silicone continu au mur et sous Fen-C."],
+        ["☐ Installation robinet", "À acheter & poser", "Évier inox 0,6 déjà en main (4× 3,5×16 tranche PT, 0 rainure U). Percer Ø35 à X 75, Y −661,5 ; choisir modèle h ≤ 302 + 0,84·x (≤ 365 mm à X 75, Fen-C 50°)."],
+        ["☐ Mode route (13.2)", "Conception RÉGLÉE", "Avant tout roulage : poser 5 push-locks à acheter (T1–T3, PP, PEv), vérifier serrage BFr1/BFr2 (18×18×120, 4× 4×40), VIDER E3, E4 et E5 (opt. c), pesée réelle par roue."],
+        ["☐ Détecteur de fumée", "À acheter & poser", "À installer près de la mezzanine (hors structure escalier, B:2.3)."],
+        ["☐ Éclairage & VMC", "À prévoir / raccorder", "Éclairage escalier (va-et-vient haut/bas) + ventilation VMC / aération contre la condensation derrière les caissons fermés. Réserver les gaines avant fermeture en 4.1."],
+        ["☐ Prise frigo", "DÉJÀ EN PLACE", "Rien à créer. À l'étape 12.4, vérifier uniquement que la prise reste accessible à tout moment (pas coincée derrière le frigo, notice Beldeko)."],
+        ["☐ Accès entretien frigo", "Info / contrainte", "Permet de TIRER le frigo Beldeko (595 mm) hors de sa niche (600 mm) pour nettoyage ou panne : seulement 5 mm de jeu côté évier (AP1) et 0 mm côté escalier (CL2). Garder BFr1/BFr2 démontables et le jeu haut 19 mm sous Tv4."],
+        ["☐ Capots platines (V5)", "Différé après chantier", "P4 : décider en fin de chantier s'il faut capoter le dépassement haut de PL1/PL2 au-dessus de M8 (accès vis S1 Z 1955/1980 libre)."],
+        ["☐ Entretien périodique", "Après 100 km / annuel", "100 km : resserrage général (incl. BFr1/BFr2) et contrôle équilibre. Régulier : tension corde GC, joint silicone évier, vitrificateur antidérapant R10 sur les nez."],
+    ]
+    am = pg2.fig.add_axes((0.04, 0.145, 0.92, 0.73)); am.set_xlim(0, 1); am.set_ylim(0, 1); am.axis("off")
+    pg2.sec(am, 0, 0.96, "Checklist « après fabrication » (à garder sous la main en fin de chantier)", fs=8.3)
+    cm = ["Point", "Statut", "Détail pratique / règle à retenir"]
+    wm = [0.22, 0.17, 0.61]; xm = [sum(wm[:i]) for i in range(len(wm))]
+    hhm = 0.068; rhm = (0.89 - hhm) / len(memo)
+    am.add_patch(Rectangle((0, 0.89 - hhm), 1, hhm, fc="#222", ec="none"))
+    for x, c in zip(xm, cm):
+        pg2.text(am, x + 0.006, 0.89 - hhm / 2, c, color="white", fontsize=6.8, va="center", weight="bold")
+    cwm = [int(w * 0.92 * lib.W / (6.0 * 0.0092)) for w in wm]
+    for i, r in enumerate(memo):
+        y = 0.89 - hhm - rhm * (i + 1)
+        if i % 2 == 0:
+            am.add_patch(Rectangle((0, y), 1, rhm, fc=lib.ALT, ec="none"))
+        am.plot([0, 1], [y, y], color="#b9b9b4", lw=0.4, solid_capstyle="butt")
+        for idx_c, (x, c, kw) in enumerate(zip(xm, r, cwm)):
+            wrapped = "\n".join(lib.textwrap.wrap(c, max(8, kw)))
+            pg2.text(am, x + 0.006, y + rhm / 2, wrapped, fontsize=5.9, weight="bold" if idx_c == 0 else "normal", va="center", linespacing=1.18)
+    pg2.note("INFO", "Les points de structure/découpe (escalier, cuisine, V21 opt. a, lot mode route C:1.9, évier sans rainure U) sont arrêtés ; cette page regroupe uniquement la suite après montage.")
+    return [pg, pg2]
 
 # ------------------------------------------------------------------ chapitre 5 : débit et calepinage
 KERF = 4
@@ -1313,7 +1347,7 @@ def c23b(n):
         ["Vis 4×16 tête fraisée (PP)", "12", "15", "3 paumelles côté PP 15 mm — à contrôler si fournies avec ferrures (hors lot C:2.1)"],
         ["Vis ≤ 16 mm (cuvettes PEv)", "8", "10", "2 charnières Ø35 côté PEv 15 mm — à contrôler si fournies avec ferrures (hors lot C:2.1)"],
         ["Vis 4×25 (embases FM3 & AP1)", "18", "20", "paumelles FM3 + embases PEv sur AP1 — à contrôler si fournies avec ferrures (hors lot C:2.1)"],
-        ["Détecteur de fumée & ventilation", "1 lot", "1 lot", "équipements sécurité chantier/usage (hors structure, D:1.1)"]]
+        ["Détecteur de fumée, éclairage & VMC", "1 lot", "1 lot", "après montage (prise frigo déjà en place — mémo D:1.1 p.2)"]]
     return table_pages("B:2.3", "Fournitures et quincaillerie complètes", n, ["Fourniture", "Qté nette", "À acheter / Prix", "Remarque / usage / fournisseur"], rows3, [.31, .11, .155, .425], fs=5.85, maxrows=17, sub="Visserie (+10 %), équipements, références fournisseurs/prix connus (achetés ou à acheter), consommables",
                        note=("CONSEIL", "Chiffré connu : 716,00 € (336,00 € panneaux B:2.1 + 380,00 € Beldeko BUT/CDiscount ; évier & stocks CP 5/12 déjà en main). Sapin, acier, visserie, ferrures et finitions restent non chiffrés.\nPlan retenu : Articonnex 13058 WBP (V23). Une boîte étiquetée par longueur (+10 % arrondi)."))
 
@@ -2019,7 +2053,7 @@ def _step_page(ref, titre, sub, n, steps, ast=None, note=None, fs=7.0, maxrows=5
 @chap("C:3.1", "Pas à pas : décisions, achats et atelier")
 def c31c(n):
     steps = [
-        ("0.1", "JALON PRÉ-DÉBIT BLOQUANT (avant 1.1) — lever les points d'arrêt D:1.1 :\n• MC2/L7 (opt. a rec. = MC1+AP4 sans vis MC2) · KC6 (avant 4.1) · finition PT (V22).\n• Relever chevrons toit, lisse haute, pitons et arrêt corde ; évier/robinet/frigo/coulisses 500 mm 45 kg + charnières Ø35 (recouv. 28 mm) EN MAIN.\n• Mesurer au pied à coulisse l'épaisseur réelle de TOUS les stocks : CP 12 stock (11,3mm), CP 15, CP marine 5, CP bouleau 21 ET CP 18 (V23) + peser échantillon ; gabarit 3 marches.",
+        ("0.1", "JALON PRÉ-DÉBIT BLOQUANT (avant 1.1) — lever les points d'arrêt D:1.1 :\n• MC2/L7 réglé (opt. a : MC1 + AP4) · KC6 (avant 4.1) · finition PT (V22).\n• Relever chevrons toit, lisse haute, pitons et arrêt corde ; évier/robinet/frigo/coulisses 500 mm 45 kg + charnières Ø35 (recouv. 28 mm) EN MAIN.\n• Mesurer au pied à coulisse l'épaisseur réelle de TOUS les stocks : CP 12 stock (11,3mm), CP 15, CP marine 5, CP bouleau 21 ET CP 18 (V23) + peser échantillon ; gabarit 3 marches.",
          "Stocks CP 5 & 12 [11,3mm]\nCP 15/18/21, sapin 2400mm\nPied à coulisse, balance\nFerrures réelles, gabarit",
          "B:2.1–B:2.4\nD:1.1, D:2.1\nV15, V21–V23, V25, V26"),
         ("1.1", "Atelier — débit CP 15 / CP 12 (11,3mm stock) / CP 21 (+ étiquetage) :\n• J3, joue unique pleine J5+J6 (zones J5, J7, J8, J9), CL2 (2 fenêtres 360mm + entaille FM2), PS, PSb.\n• CM1–CM4, CM6–CM8 (CM7 entière), E1–E5, E7, E8, M1–M8 (M5 entaille 15×199,5 ; M8, E3–E5 pente 7,68°).\n• PP, T1–T3, caisses CT1–CT3 (5 faces, avants pleins) + lot cuisine (BTv, FAP2, PlEv pour phase 12).",
@@ -2052,7 +2086,7 @@ def c31c(n):
     ]
     return _step_page("C:3.1", "Fiche pas à pas 1/4 : décisions, achats et atelier (Phases 0–2)", "Points d'arrêt, mesures CP 12/18 (0.1), essai chant CP 12 (2.2), escalier à sec (sans colle avant 7.1), chants (2.4) et vernis (2.5)", n, steps, ast="C:3.1",
                       fs=6.7, maxrows=5, widths=[.07, .50, .23, .20],
-                      note=("ATTENTION", "POINTS D'ARRÊT : ☐ MC2/L7  ☐ Charnières/évier/frigo/coulisses en main avant perçage  ☐ Escalier (6.1–7.1) monté à blanc sans colle (hors 2.2 & 3.2–5.1)\n☐ S1 + 24h avant charge  ☐ Ancrage haut validé avant corde  ☐ Protection provisoire dès montée  ☐ Pas de roulage sans verrouillages, butée et rebords."))
+                      note=("ATTENTION", "POINTS D'ARRÊT : ☐ Charnières/évier/frigo/coulisses en main avant perçage  ☐ Escalier (6.1–7.1) monté à blanc sans colle (hors 2.2 & 3.2–5.1)\n☐ S1 + 24h avant charge  ☐ Ancrage haut validé avant corde  ☐ Protection provisoire dès montée  ☐ Pas de roulage sans verrouillages, BFr1/BFr2 et E3–E5 vidées."))
 
 @chap("C:3.2", "Pas à pas : mur, sol, CL2, cuisine et plan")
 def c32c(n):
@@ -2066,8 +2100,8 @@ def c32c(n):
         ("3.3", "Lisses de sol, plancher & fond penderie :\n• Présenter à sec LM, L1, L2 (X 836–1238,7), L3, L4, L5 et L6 (X 850–1238,7, Y 549–594 sous CI1/CI2).\n• Cordon MS-polymère + 26× 5×70 (bout L1/L2 reculées à X 1200mm) ; poser PS et PSb (échancrure FM3).\n• Plaquer FPb (Z 38,3–588,3) et FPh (Z 588,3–975) contre X 0 au cordon MS avec CALES DE MAINTIEN provisoires (0 vis X 0).",
          "LM, L1–L6, PS, PSb\nFPb, FPh, cales maintien\nMastic MS, 26 vis 5×70",
          "B:4.3, C:1.4\nC:1.8, C:2.1 · V1, V13"),
-        ("4.1", "CL2, Tv6 & lisse L7 (+ réservations câbles) :\n• Réserver passages câbles (éclairage, prise frigo). Présenter à blanc puis coller D3 et emboîter CL2 sur FM2 : CONTRÔLER aplomb (X/Y) et équerrage AVANT prise de la colle, puis ÉTAYER CL2 au sol jusqu'après 10.1.\n• KC6 : à trancher AVANT 4.1. POINT D'ARRÊT MC2/L7 : Tescon + visser L7 (opt. a rec. = MC1+AP4 ; opt. b = trappe SDB).\n• Poser Tv6 sur CL2 (D3 + vis) AVANT Ta26 et EQ-L7 (40×40×3, 6× 4×30) sous bout L7/Tv6.",
-         "CL2, étai, Tv6, L7, Ta26, EQ-L7\nD3, 4× 5×80, 6× 4×30, Tescon\nNiveau, équerre, gaines",
+        ("4.1", "CL2, Tv6 & lisse L7 (+ réservations câbles) :\n• Réserver passages éclairage/VMC (prise frigo déjà en place — vérif. accès 12.4). Présenter à blanc puis coller D3 et emboîter CL2 sur FM2 : CONTRÔLER aplomb (X/Y) et équerrage AVANT prise de la colle, puis ÉTAYER CL2 au sol jusqu'après 10.1.\n• KC6 : à trancher AVANT 4.1. L7 (V21 opt. a RÉGLÉ) : Tescon + 2× 5×80 dans MC1 (0 vis MC2) + appui AP4.\n• Poser Tv6 sur CL2 (D3 + vis) AVANT Ta26 et EQ-L7 (40×40×3, 6× 4×30) sous bout L7/Tv6.",
+         "CL2, étai, Tv6, L7, Ta26, EQ-L7\nD3, 2× 5×80, 6× 4×30, Tescon\nNiveau, équerre, gaines",
          "A:1.5, A:4.2, B:4.3\nC:1.8, C:1.9 · V11, V21"),
         ("4.2", "Cadre cuisine autoportant (retrait 15mm, avant X 585 ; Tv6 posée en 4.1) :\n• Présenter AP1, AP2, AP3 (pion Ø8 + MS au sol), poser Tv4 SUR CHANT (Z 837–882) à niveau Z 882, puis 1 équerre L 25×20×2 + 4× 4×20 par pied.\n• Poser AP4 (MS sol + 2× 4×40 sous L7, 0 vis X 0) et Tv5 (raidisseur seul — 0 appui sol). Contrôler niche frigo (600, H 837mm).",
          "AP1–AP4, Tv4, Tv5\n3 éq. L 25×20×2, 12× 4×20\n2× 4×40, pions Ø8, MS",
@@ -2163,7 +2197,7 @@ ACTION_D21 = {
     "V18": "Beldeko 121 L (380 €, 32 kg) : 0 plinthe fermée (>200 cm²), prise libre, BFr1/BFr2 en 12.4.",
     "V19": "Imprégner découpe bac, robinet, chants PT et PlEv ; silicone + 4× 3,5×16 tranche PT (0 rainure U).",
     "V20": "Respecter avant-trous C:2.2 et visser 4×40 sous tasseaux (0 vis chant PT hors 4× 3,5×16).",
-    "V21": "POINT D'ARRÊT MC2 (5 mm visibles) : opter pour MC1+AP4 (rec.) ou trappe SDB avant pose L7 + Tv6 (4.1).",
+    "V21": "RÉGLÉ (opt. a) : L7 vissée dans MC1 (2× 5×80 + Tescon) + pied AP4 (0 vis MC2) ; tracer X/Y avant 4.1.",
     "V22": "Trancher finition plan avant débit : A (époxy+PU rec.), B (stratifié compact) ou C (vernis marine).",
     "V23": "Contrôler au pied à coulisse l'épaisseur réelle de TOUS panneaux/stocks (CP 12 [11,3], CP 15, CP 5, CP 21, CP 18) + densité avant débit.",
     "V24": "Trous tests Ø2mm avant toute vis murale ; trancher crédence KC6 avant 4.1 (rec. : au-dessus du plan).",

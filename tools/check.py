@@ -158,7 +158,7 @@ for k_, p_ in m.PIECES.items():
             mat_errs.append((k_, p_.mat, dims_))
         elif "27×95 recoupé H 89" in p_.mat and dims_[:2] != [27.0, 89.0]:
             mat_errs.append((k_, p_.mat, dims_))
-chk("Propagation v15.24 : 100 % des boîtes respectent l'épaisseur/section de leur matériau", not mat_errs, str(mat_errs))
+chk("Propagation v15.26 : 100 % des boîtes respectent l'épaisseur/section de leur matériau", not mat_errs, str(mat_errs))
 
 # Continuité d'appuis verticaux et latéraux des parois (CM/CI), taquets (Ta1–Ta28) et tasseaux (Tp1a–Tp6b)
 part_errs = []
@@ -171,7 +171,7 @@ for k_, p_ in m.PIECES.items():
         if tb[4] != 0 or not top: part_errs.append((k_, tb[4], top))
     elif not bot or not top:
         part_errs.append((k_, bot, top))
-chk("Continuité v15.24 : parois CM*/CI* en contact 0 mm bas ET haut", not part_errs, str(part_errs))
+chk("Continuité v15.26 : parois CM*/CI* en contact 0 mm bas ET haut", not part_errs, str(part_errs))
 
 ta_errs, tp_errs = [], []
 for k_, p_ in m.PIECES.items():
@@ -191,7 +191,7 @@ for k_, p_ in m.PIECES.items():
         top = [ok for ok, ob in B.items() if ok != k_ and abs(ob[4] - tb[5]) < 0.05 and inter(tb, ob)[0] > 0 and inter(tb, ob)[1] > 0]
         if not top or not side:
             ta_errs.append((k_, top, side))
-chk("Continuité v15.24 : taquets Ta1–Ta28 appuyés côté ET dessus, tasseaux Tp1a–Tp6b au sol ET côté", not ta_errs and not tp_errs, str(ta_errs + tp_errs))
+chk("Continuité v15.26 : taquets Ta1–Ta28 appuyés côté ET dessus, tasseaux Tp1a–Tp6b au sol ET côté", not ta_errs and not tp_errs, str(ta_errs + tp_errs))
 
 # §10.6 : plus aucune cote N5 résiduelle dans les dessins
 n5_hard = []
@@ -264,7 +264,7 @@ chk("ossature : sections cohérentes (y0<y1, z0<z1)", all(v[1] < v[2] and v[3] <
 # vis
 tot = collections.Counter()
 for f in m.FIXATIONS: tot[f[1]] += f[2]
-att = {"5×80": 15, "5×70": 26, "4×50": 3, "4×40": 3, "4×20": 4, "4×30": 4, "équerre L 25×20×2": 5, "soudure": 2, "paumelle de surface": 3}
+att = {"5×80": 13, "5×70": 26, "4×50": 3, "4×40": 3, "4×20": 4, "4×30": 4, "équerre L 25×20×2": 5, "soudure": 2, "paumelle de surface": 3}
 chk("vis et fixations conformes aux comptes validés (v15.17 + L6 + équerre AP2)", dict(tot) == att, f"{dict(tot)}")
 
 # vigilances
@@ -463,10 +463,10 @@ chk("Audit v15.18 : SOL_TASSEAUX_DETAIL décalage ≥ 12 mm, lamage prof. 6 mm, 
     and "prof. 6 mm" in asm_map.get("M6-Tm6", ("", 0, ""))[2]
     and "fraisée à fleur" in fix_map.get("L1", ("", ""))[1]
     and "fraisée à fleur" in m.PIECES["Tp4a"].role
-    and m.VERSION == 15 and m.REVISION == 24
+    and m.VERSION == 15 and m.REVISION == 26
     and "Tp1a/Tp1b" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
     and "AVANT de poser M1 et E1" in pas[pas.find('("7.2"'):pas.find('("8.1"')])
-chk("Audit MOE v15.18–v15.24 : Tv6 4.1, CL2/étai 4.1/6.1, M4=PTa 7.1, route BFr1/BFr2 + 4× 3,5×16 + E3–E5 vidées, Beldeko 380 €",
+chk("Audit MOE v15.18–v15.26 : Tv6 4.1, CL2/étai 4.1/6.1, M4=PTa 7.1, route BFr1/BFr2 + 4× 3,5×16 + E3–E5 vidées, Beldeko 380 €, V21 opt. a, mémo D:1.1",
     "Tv6" in pas[pas.find('("4.1"'):pas.find('("4.2"')]
     and "aplomb (X/Y) et équerrage AVANT prise" in pas[pas.find('("4.1"'):pas.find('("4.2"')]
     and "SANS COLLE" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
@@ -489,8 +489,11 @@ chk("Audit MOE v15.18–v15.24 : Tv6 4.1, CL2/étai 4.1/6.1, M4=PTa 7.1, route B
     and "CL2 & J5+J6" in cb_txt
     and "3 PROTOCOLES DISTINCTS" in pas[pas.find('("Essais"'):]
     and "12.3" in asm_map.get("Cuis.", ("", 0, ""))[2] and "12.4" in asm_map.get("Cuis.", ("", 0, ""))[2]
-    and "POINT D'ARRÊT MC2" in fix_map.get("L7", ("", ""))[1]
-    and "v15.24" in open("README.md", encoding="utf-8").read()
+    and "Opt. a (V21 RÉGLÉ)" in fix_map.get("L7", ("", ""))[1]
+    and "butée et rebords" not in pas
+    and "RÉGLÉ (lot C:1.9)" in cb_txt
+    and "Mémo après fabrication" in cb_txt
+    and "v15.26" in open("README.md", encoding="utf-8").read()
     and "115 boîtes" not in open("README.md", encoding="utf-8").read()
     and "129 boîtes" in open("noyau/DECISIONS.md", encoding="utf-8").read().split("**D09 — Convention de comptage.**")[1][:220]
     and "115 boîtes" not in open("noyau/DECISIONS.md", encoding="utf-8").read().split("**D09 — Convention de comptage.**")[1][:220])
@@ -514,7 +517,7 @@ if os.path.exists("gen/reg.py") and os.path.exists("gen/fiches.py"):
         chk("§8 : B:3.1 (pos X/Y + traits de scie + sens du fil + ☐), B:4.1 (axo J6/M5), B:4.4 (coupe tiroir), légendes compactes",
             "Sens du fil" in cb_txt and "Pos (X, Y mm)" in cb_txt and "Axonométrie J6 / M5" in cb_txt
             and "Coupe Y–Z tiroir" in cb_txt and "len(entries) > 22" in lib_txt)
-        chk("Lisibilité v15.24 : table_pages + lot mode route C:1.9 (2 p., BFr1/BFr2, vue NORD M5/M8/E3–E5)",
+        chk("Lisibilité v15.26 : table_pages + lot mode route C:1.9 (2 p., BFr1/BFr2, vue NORD M5/M8/E3–E5)",
             "_wrap_cell" in lib_txt and "maxrows=3" in pas and "maxrows=5" in pas and "\\n• " in repr(pas)
             and "BFr1" in fi_txt and "BFr2" in fi_txt and "3,5×16" in fi_txt and "à détailler" not in fi_txt)
 
@@ -561,7 +564,7 @@ if os.path.isdir("public/pdfs"):
     cur_pdfs = [f for f in pdfs if f"{ed_tag}.pdf" in f]
     sync_ok = sync_ok and not stale_pdfs and len(cur_pdfs) == 4
     page_detail += f", PDFs={len(cur_pdfs)}/4" + (f", anciens={stale_pdfs}" if stale_pdfs else "")
-chk("Sync v15.24 : README, NOYAU, DECISIONS, pdf-manifest.json et public/pdfs alignés", sync_ok, page_detail)
+chk("Sync v15.26 : README, NOYAU, DECISIONS, pdf-manifest.json et public/pdfs alignés", sync_ok, page_detail)
 
 print(f"\n{len(fails)} échec(s)" if fails else "\nTous les contrôles passent.")
 print("LIMITES : ce script vérifie géométrie numérique, matériaux, appuis théoriques, jeux et synchro docs.")
