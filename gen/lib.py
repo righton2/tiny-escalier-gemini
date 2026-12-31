@@ -277,16 +277,17 @@ def joue_poly(vue):
     return [(x0, -y1), (x1, -y1), (x1, -y0), (x0, -y0)]
 
 def draw_evier(a, vue, zorder=5.2, show_robinet=True, alpha=0.9, dashed=False):
-    """Dessine l'évier (rebord, bac, rainure U et robinet) depuis M.EVIER."""
+    """Dessine l'évier (rebord, bac et robinet) depuis M.EVIER."""
     E = M.EVIER; R = E["robinet"]
     kx0, kx1, ky0, ky1 = E["contour"]; cx0, cx1, cy0, cy1 = E["decoupe"]
-    bz0, bz1 = E["bac_z"]; rb = E["rainure"]
+    bz0, bz1 = E["bac_z"]; rb = E.get("rainure")
     ec_b = "#246680"; fc_b = "#d9edf5"; ls = "--" if dashed else "-"
     if vue == "DESSUS":
         a.add_patch(Rectangle((kx0, -ky1), kx1 - kx0, ky1 - ky0, fc="#eef6f9", ec=ec_b, lw=0.7, ls=ls, alpha=alpha, zorder=zorder))
         a.add_patch(Rectangle((cx0, -cy1), cx1 - cx0, cy1 - cy0, fc=fc_b, ec=ec_b, lw=0.8, ls=ls, alpha=alpha, zorder=zorder + 0.05))
-        a.plot([rb["x"][0], rb["x"][0], rb["x"][1], rb["x"][1]], [-rb["y"][0], -rb["y"][1], -rb["y"][1], -rb["y"][0]],
-               color=ec_b, lw=0.55, ls=":", zorder=zorder + 0.06)
+        if rb:
+            a.plot([rb["x"][0], rb["x"][0], rb["x"][1], rb["x"][1]], [-rb["y"][0], -rb["y"][1], -rb["y"][1], -rb["y"][0]],
+                   color=ec_b, lw=0.55, ls=":", zorder=zorder + 0.06)
         if show_robinet:
             from matplotlib.patches import Circle
             a.add_patch(Circle((R["x"], -R["y"]), R["percage"] / 2, fc="white", ec=ec_b, lw=0.7, zorder=zorder + 0.08))

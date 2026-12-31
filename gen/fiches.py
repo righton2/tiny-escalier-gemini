@@ -231,61 +231,211 @@ def c18_tracage(n):
     return [pg]
 
 
-# ------------------------------------------------------------------ Document C, chap. 1.9 : Descentes de charges & Mode route
+# ------------------------------------------------------------------ Document C, chap. 1.9 : Descentes de charges & Lot mode route
 @chap("C:1.9", "Descentes de charges et mode route")
 def c19_charges_route(n):
-    pg = Page("Descentes de charges et schéma « mode route »", "C:1.9", n,
-              sub="Chemin des efforts C7–C8 → plan → appuis → sol et verrouillages obligatoires avant roulage")
+    # ---- Page 1 : Descentes de charges (EST) + Perspectives SE (salon) & NE (cuisine / escalier haut)
+    pg1 = Page("Descentes de charges et repérage « mode route » (SE / NE)", "C:1.9", n,
+               sub="Chemin des efforts C7–C8 → plan → sol et vues 3D des points verrouillés (salon et cuisine)")
 
-    # Gauche : vue EST descentes de charges P1.4
-    ac = pg.fig.add_axes((0.055, 0.14, 0.43, 0.73)); ac.set_aspect("equal", adjustable="box")
+    ac = pg1.fig.add_axes((0.055, 0.145, 0.43, 0.72)); ac.set_aspect("equal", adjustable="box")
     keys_dc = ["M8", "TQ1", "PL1", "M7", "M6", "M5", "J5", "J6", "J7", "J8", "J9", "J10b", "J10", "J10h",
                "CL2", "E3", "E4", "E5", "PT", "L7", "Tv6", "Ta26", "Tv4", "Tv5", "AP1", "AP2", "AP3", "AP4", "FRIGO"]
-    lib.draw_vue(pg, ac, "EST", pieces=set(keys_dc))
-    # Flèches de descente de charges (rouge = chemin porteur)
-    for x0, z0, x1, z1, txt in [
-        (-100, 1980, -100, 1810, "120 kg M8\n→ TQ1+PL1/2 (S1)"),
-        (-280, 1620, -280, 1140, "C7–C8 → J8/J9 + CL2\n(+ J10h sur FM2/CL2)"),
-        (-200, 1080, -200, 905, "→ PT (Z 882–900)"),
-        (228, 860, 228, 690, "Tv6 + Ta26 + EQ-L7\n(reprise L7 365mm)"),
-        (-275, 830, -275, 45, "AP2 (sous Tv4)\npion Ø8 + MS → sol"),
-        (890, 830, 890, 45, "AP3/AP4 → sol\n(AP4 : 0 vis mur)"),
+    lib.draw_vue(pg1, ac, "EST", pieces=set(keys_dc))
+    for x0, z0, x1, z1 in [
+        (-100, 1980, -100, 1810),
+        (-280, 1620, -280, 1140),
+        (-200, 1080, -200, 905),
+        (228, 860, 228, 690),
+        (-275, 830, -275, 45),
+        (890, 830, 890, 45),
     ]:
         ac.annotate("", xy=(x1, z1), xytext=(x0, z0), zorder=8,
                     arrowprops=dict(arrowstyle="-|>,head_length=0.45,head_width=0.25", color="#c0504d", lw=1.4))
-    pg.text(ac, -100, 2005, "M8 (120 kg) → TQ1+PL1/2\n+ Ta25 (CM8→E5)", fontsize=5.2, ha="center", va="bottom", weight="bold", color="#900", bbox=dict(fc="#fff8f8", ec="#c0504d", lw=0.5, pad=0.8), zorder=9)
-    pg.text(ac, -350, 1320, "Descente C7–C8\nsur PT via J8/J9 + CL2", fontsize=5.2, ha="center", va="center", weight="bold", color="#900", bbox=dict(fc="#fff8f8", ec="#c0504d", lw=0.5, pad=0.8), zorder=9)
-    pg.text(ac, 260, 745, "L7 (365mm) → Tv6\n+ Ta26 + EQ-L7\n(+19mm sur FRIGO)", fontsize=5.0, ha="left", va="top", weight="bold", color="#1a5e2a", bbox=dict(fc="#f5fbf6", ec="#1a5e2a", lw=0.5, pad=0.8), zorder=9)
-    pg.text(ac, -220, 520, "Tv5 : RAIDISSEUR SEUL\n(0 appui au sol !)", fontsize=5.0, ha="center", va="center", weight="bold", color="#7a4e00", bbox=dict(fc="#fff7e6", ec="#b58900", lw=0.5, pad=0.8), zorder=9)
-    pg.text(ac, 905, 450, "AP3 / AP4\npions Ø8 + MS\n(sol)", fontsize=5.0, ha="center", va="center", weight="bold", color="#1f4fd8", bbox=dict(fc="#f3f6fc", ec="#1f4fd8", lw=0.5, pad=0.8), zorder=9)
+    pg1.text(ac, -100, 2065, "M8 (120 kg) → TQ1+PL1/2\n+ Ta25 (CM8→E5)", fontsize=5.1, ha="center", va="bottom", weight="bold", color="#900", bbox=dict(fc="#fff8f8", ec="#c0504d", lw=0.5, pad=0.8), zorder=9)
+    pg1.text(ac, -350, 1320, "Descente C7–C8\nsur PT via J8/J9 + CL2", fontsize=5.1, ha="center", va="center", weight="bold", color="#900", bbox=dict(fc="#fff8f8", ec="#c0504d", lw=0.5, pad=0.8), zorder=9)
+    pg1.text(ac, 260, 745, "L7 (365mm) → Tv6\n+ Ta26 + EQ-L7\n(+19mm sur FRIGO)", fontsize=4.9, ha="left", va="top", weight="bold", color="#1a5e2a", bbox=dict(fc="#f5fbf6", ec="#1a5e2a", lw=0.5, pad=0.8), zorder=9)
+    pg1.text(ac, -220, 520, "Tv5 : RAIDISSEUR SEUL\n(0 appui au sol !)", fontsize=4.9, ha="center", va="center", weight="bold", color="#7a4e00", bbox=dict(fc="#fff7e6", ec="#b58900", lw=0.5, pad=0.8), zorder=9)
+    pg1.text(ac, 905, 450, "AP3 / AP4\npions Ø8 + MS\n(sol)", fontsize=4.9, ha="center", va="center", weight="bold", color="#1f4fd8", bbox=dict(fc="#f3f6fc", ec="#1f4fd8", lw=0.5, pad=0.8), zorder=9)
     ticks(ac, [-400, 0, 345, 920], [0, 818, 900, 1554, 1800, 2030], "Y (mm)", "Z (mm)", xfmt=lambda v: f"{-v:g}")
-    ac.set_xlim(-580, 1080); ac.set_ylim(-60, 2180)
-    pg.text(ac, 0.5, 1.02, "DESCENTES DE CHARGES : C7–C8 → PT → APPUIS → SOL", transform=ac.transAxes, ha="center", fontsize=6.5, weight="bold")
-    pg.triad(ac, None, [(-1, 0, "Y"), (0, 1, "Z")], 0, cote="gauche")
+    ac.set_xlim(-580, 1080); ac.set_ylim(-60, 2260)
+    pg1.text(ac, 0.5, 1.02, "DESCENTES DE CHARGES : C7–C8 → PT → APPUIS → SOL", transform=ac.transAxes, ha="center", fontsize=6.4, weight="bold")
+    pg1.triad(ac, None, [(-1, 0, "Y"), (0, 1, "Z")], 0, cote="gauche")
 
-    # Droite : perspective SE « mode route » P1.1
-    ar = pg.fig.add_axes((0.50, 0.22, 0.47, 0.65))
-    iso.draw_iso(pg, ar, "SE", keys=[k for k in M.PIECES if k not in ("PL1", "PL2")], color_mode="gris", ossature=False, fenetres=False, evier=True)
-    xl = ar.get_xlim(); ar.set_xlim(xl[0] - 180, xl[1] + 80); ar.axis("off")
-    iso.triad_iso(pg, ar, "SE")
-    pts_route = [
-        ("Push-lock T1", (644, 850, 137), (-1.4, -0.5), "#c0504d"),
-        ("Push-lock T2", (644, 850, 355), (-1.5, -0.2), "#c0504d"),
-        ("Push-lock T3", (644, 850, 558), (-1.5, 0.3), "#c0504d"),
-        ("Push-lock PP", (239, 850, 565), (-1.2, -0.9), "#c0504d"),
-        ("Push-lock PEv", (600, -636, 475), (1.3, 0.2), "#c0504d"),
-        ("Butée frigo (X 600)", (595, -260, 120), (1.4, -0.7), "#1f4fd8"),
-        ("Rebords E3–E5 (12–15mm)", (220, 160, 1345), (-1.5, 0.55), "#1a5e2a"),
-        ("Évier silicone+pattes", (320, -650, 912), (1.3, 0.75), "#1f4fd8"),
-    ]
-    for lbl, xyz, off, col in pts_route:
+    # Haut droite : vue SE (salon : T1–T3, PP, M5)
+    ar_se = pg1.fig.add_axes((0.505, 0.515, 0.455, 0.365))
+    iso.draw_iso(pg1, ar_se, "SE", keys=[k for k in M.PIECES if k not in ("PL1", "PL2")], color_mode="gris", ossature=False, fenetres=False, evier=True, garde_corps=False)
+    xl = ar_se.get_xlim(); yl = ar_se.get_ylim()
+    ar_se.set_xlim(xl[0] - 120, xl[1] + 90); ar_se.set_ylim(yl[0] - 40, yl[1] + 40); ar_se.axis("off")
+    iso.triad_iso(pg1, ar_se, "SE")
+    for lbl, xyz, off, col in [
+        ("Push-lock T1", (644, 850, 137), (-1.45, -0.75), "#c0504d"),
+        ("Push-lock T2", (644, 850, 355), (-1.55, -0.25), "#c0504d"),
+        ("Push-lock T3", (644, 850, 558), (-1.10, 0.72), "#c0504d"),
+        ("Push-lock PP", (239, 850, 565), (-1.20, -0.20), "#c0504d"),
+        ("M5 (marche Z 1125)", (225, 620, 1125), (1.35, 0.75), "#7a4e00"),
+    ]:
         px, py = iso.proj("SE", *xyz)
-        ar.plot([px], [py], marker="o", ms=3.5, mfc="white", mec=col, mew=1.1, zorder=8)
-        ar.annotate(lbl, xy=(px, py), xytext=(px + off[0] * 180, py + off[1] * 180), fontsize=5.1, weight="bold", color=col,
-                    bbox=dict(fc="white", ec=col, lw=0.45, pad=0.7),
-                    arrowprops=dict(arrowstyle="-", color=col, lw=0.6), ha="center", va="center", zorder=9)
-    pg.text(ar, 0.5, 1.02, "MODE ROUTE : 5 loquets, butée frigo, rebords & pieds", transform=ar.transAxes, ha="center", fontsize=6.5, weight="bold")
+        ar_se.plot([px], [py], marker="o", ms=3.2, mfc="white", mec=col, mew=1.0, zorder=8)
+        ar_se.annotate(lbl, xy=(px, py), xytext=(px + off[0] * 170, py + off[1] * 150), fontsize=4.8, weight="bold", color=col,
+                       bbox=dict(fc="white", ec=col, lw=0.45, pad=0.6),
+                       arrowprops=dict(arrowstyle="-", color=col, lw=0.55), ha="center", va="center", zorder=9)
+    pg1.text(ar_se, 0.5, 1.01, "VUE SE (côté salon) : 4 push-locks T1–T3 / PP", transform=ar_se.transAxes, ha="center", fontsize=6.1, weight="bold")
 
-    # Bandeau récapitulatif mode route
-    pg.note("ATTENTION", f"3 protocoles d'essai (C:3.4) : marches 120 kg (≤ 2,0 / ≤ 0,5 mm) · plan PT/Tv4 (charge d'usage à fixer) · corde (traction horiz.).\nROULAGE INTERDIT sans (13.2) : 5 push-locks ({', '.join(M.MODE_ROUTE['loquets'])}), butée frigo, rebords E3–E5 (à détailler), pions Ø8/MS, évier bridé, équilibre G/D.")
-    return [pg]
+    # Bas droite : vue NE (cuisine : BFr1/BFr2, PEv, Évier, M8 vs E3–E5)
+    ar_ne = pg1.fig.add_axes((0.505, 0.135, 0.455, 0.355))
+    iso.draw_iso(pg1, ar_ne, "NE", keys=[k for k in M.PIECES if k not in ("PL1", "PL2")], color_mode="gris", ossature=False, fenetres=False, evier=True, garde_corps=False)
+    xl2 = ar_ne.get_xlim(); yl2 = ar_ne.get_ylim()
+    ar_ne.set_xlim(xl2[0] - 120, xl2[1] + 120); ar_ne.set_ylim(yl2[0] - 40, yl2[1] + 40); ar_ne.axis("off")
+    iso.triad_iso(pg1, ar_ne, "NE")
+    for lbl, xyz, off, col in [
+        ("Push-lock PEv", (600, -636, 475), (-1.45, -0.35), "#c0504d"),
+        ("Évier 4× 3,5×16 + silic.", (335, -660, 906), (-1.45, 0.7), "#1f4fd8"),
+        ("BFr1/2 retrait socle", (530, -45, 10), (-1.55, -0.75), "#1f4fd8"),
+        ("E3–E5 vidées (opt. c)", (220, 140, 1345), (1.45, 0.15), "#1a5e2a"),
+        ("M8 (8e marche Z 1800)", (225, 110, 1800), (1.35, 0.65), "#7a4e00"),
+    ]:
+        px, py = iso.proj("NE", *xyz)
+        ar_ne.plot([px], [py], marker="o", ms=3.2, mfc="white", mec=col, mew=1.0, zorder=8)
+        ar_ne.annotate(lbl, xy=(px, py), xytext=(px + off[0] * 170, py + off[1] * 150), fontsize=4.8, weight="bold", color=col,
+                       bbox=dict(fc="white", ec=col, lw=0.45, pad=0.6),
+                       arrowprops=dict(arrowstyle="-", color=col, lw=0.55), ha="center", va="center", zorder=9)
+    pg1.text(ar_ne, 0.5, 1.01, "VUE NE (côté cuisine) : BFr1/2, évier, PEv, M8 & E3–E5", transform=ar_ne.transAxes, ha="center", fontsize=6.1, weight="bold")
+
+    pg1.note("ATTENTION", f"3 protocoles d'essai (C:3.4) : marches 120 kg (≤ 2,0 / ≤ 0,5 mm) · plan PT/Tv4 · corde.\nROULAGE INTERDIT sans (13.2) : 5 push-locks ({', '.join(M.MODE_ROUTE['loquets'])}), butées frigo BFr1/BFr2 (détail p.2), E3–E5 vidées (opt. c), évier 4× 3,5×16 + silicone, pions Ø8/MS, pesée essieu.")
+
+    # ---- Page 2 : Lot mode route coté & vue NORD M5/M8 vs E3–E5
+    pg2 = Page("Lot mode route : cotes, visserie et repère M5 / M8 / E3–E5", "C:1.9 (2/2)", n + 1,
+               sub="Butées frigo BFr1/BFr2 (opt. a), fixation évier tranche PT (0 rainure U) et vue NORD fléchée")
+
+    # 1a. Haut gauche-gauche : Butées frigo BFr1 / BFr2 — Vue DESSUS au sol (Z = 0)
+    bf = M.MODE_ROUTE["butee_frigo"]; ff = M.FRIGO_FICHE
+    ab_top = pg2.fig.add_axes((0.055, 0.545, 0.215, 0.32)); ab_top.set_aspect("equal", adjustable="box")
+    ab_top.set_xlim(405, 635); ab_top.set_ylim(-325, 415)
+    # Sol & pièces encadrantes (repère DESSUS : horiz = X, vert = -Y)
+    for k, fc in [("CL2", "#d6d6d6"), ("FAP2", "#d6d6d6"), ("AP2", "#cfa968"),
+                  ("AP1", "#cfa968"), ("JEv", "#e6e6e6")]:
+        b = M.PIECES[k].box
+        ab_top.add_patch(Rectangle((b[0], -b[3]), b[1] - b[0], b[3] - b[2], fc=fc, ec="#222", lw=0.6, alpha=0.85, zorder=2))
+    # Emprise frigo (Y -345..250 -> -Y -250..345) et zone retrait socle 80–100 (X 500–520 devant avant X 600)
+    fb = M.PIECES["FRIGO"].box
+    ab_top.add_patch(Rectangle((fb[0], -fb[3]), fb[1] - fb[0], fb[3] - fb[2], fc="#f2f6fa", ec="#246680", lw=0.7, ls="--", alpha=0.7, zorder=1.5))
+    ab_top.add_patch(Rectangle((500, -250), 20, 595, fc="#dce8f5", ec="#1f4fd8", lw=0.5, ls=":", alpha=0.6, zorder=1.8))
+    # Butées BFr1 (Y -330..-210 -> -Y 210..330) et BFr2 (Y 120..240 -> -Y -240..-120) à X 520..538 (retrait socle Beldeko)
+    for zinfo, yf_lbl in zip(bf["zones"], (-270, 180)):
+        y0b, y1b = zinfo["y"]
+        ab_top.add_patch(Rectangle((520, -y1b), 18, y1b - y0b, fc="#cfa968", ec="#000", lw=0.8, zorder=4))
+        for vy in (y0b + 25, y1b - 25):
+            lib.vis(ab_top, 529, -vy, "4×40", ms=5.0)
+        pg2.text(ab_top, 513, -yf_lbl, zinfo["id"], fontsize=5.0, weight="bold", color="#7b1fa2", ha="right", va="center", bbox=dict(fc="white", ec="none", pad=0.35, alpha=0.92), zorder=8)
+    # Cotes clés : 330 libre au centre (-Y -120..210), 120 longueur (-Y -240..-120), X 600
+    dim(pg2, ab_top, (538, -120), (538, 210), 26, "330 libre", fs=4.6, horiz=False)
+    dim(pg2, ab_top, (538, 210), (538, 330), 26, "120", fs=4.5, horiz=False)
+    ab_top.axvline(600, color="#c0504d", lw=0.8, ls="--", zorder=2.5)
+    pg2.text(ab_top, 603, -180, "X 600\nfaçade", fontsize=4.2, color="#c0504d", weight="bold", ha="left", va="center")
+    pg2.text(ab_top, 466, 45, "FRIGO\n595×545", fontsize=4.5, color="#246680", weight="bold", ha="center", va="center", bbox=dict(fc="white", ec="none", pad=0.45, alpha=0.92), zorder=7)
+    pg2.text(ab_top, 562, 396, "AP1 / JEv", fontsize=4.4, weight="bold", color="#333", ha="center", va="center")
+    pg2.text(ab_top, 462, -280, "CL2 / AP2", fontsize=4.4, weight="bold", color="#333", ha="center", va="center")
+    ticks(ab_top, [435, 520, 600], [-250, -120, 0, 210, 350], "X (mm)", "Y (mm)", yfmt=lambda v: f"{-v:g}")
+    pg2.text(ab_top, 0.5, 1.03, "BFr1/BFr2 DESSUS (Z=0)", transform=ab_top.transAxes, ha="center", fontsize=5.8, weight="bold")
+
+    # 1b. Haut gauche-droite : Coupe S–N / X–Z retrait socle Beldeko & 4×40 dans plancher 24
+    ab_cut = pg2.fig.add_axes((0.315, 0.545, 0.17, 0.32)); ab_cut.set_aspect("equal", adjustable="box")
+    ab_cut.set_xlim(445, 625); ab_cut.set_ylim(-35, 220)
+    ab_cut.add_patch(Rectangle((445, -24), 180, 24, fc="#e8dfd0", ec="#333", lw=0.6, hatch="////", zorder=1))
+    # Porte + grille + socle retrait Beldeko (notice : socle 100 mm à H=818, bas porte 164, retrait 80–100 -> X 500–520)
+    ab_cut.add_patch(Rectangle((500, 0), 20, 100, fc="#d8dce2", ec="#333", lw=0.6, zorder=2))
+    ab_cut.add_patch(Rectangle((500, 100), 100, 64, fc="#eef6f9", ec="#246680", lw=0.7, hatch="xxxx", zorder=2))
+    ab_cut.add_patch(Rectangle((520, 164), 80, 52, fc="#f8f8f8", ec="#222", lw=0.7, zorder=2))
+    # Tasseau BFr 18×18 + vis 4×40 prise 22 mm dans plancher 24
+    ab_cut.add_patch(Rectangle((520, 0), 18, 18, fc="#cfa968", ec="#000", lw=0.8, zorder=4))
+    ab_cut.plot([529, 529], [18, -22], color="#7b1fa2", lw=1.4, zorder=5)
+    ab_cut.plot([525, 533], [18, 18], color="#7b1fa2", lw=1.6, zorder=5)
+    dim(pg2, ab_cut, (520, 10), (600, 10), 62, "retrait\n80–100", fs=4.4)
+    pg2.text(ab_cut, 529, 25, "BFr\n18×18", fontsize=4.4, weight="bold", color="#7a4e00", ha="center", va="bottom", bbox=dict(fc="white", ec="none", pad=0.35, alpha=0.92), zorder=9)
+    pg2.text(ab_cut, 540, -12, "4×40 (22mm)", fontsize=4.2, weight="bold", color="#7b1fa2", ha="left", va="center", bbox=dict(fc="white", ec="none", pad=0.35, alpha=0.92), zorder=9)
+    pg2.text(ab_cut, 560, 132, "grille\n>200 cm²", fontsize=4.4, weight="bold", color="#1a5e2a", ha="center", va="center", bbox=dict(fc="white", ec="#1a5e2a", lw=0.35, pad=0.5, alpha=0.95), zorder=9)
+    pg2.text(ab_cut, 560, 190, "porte ≥164", fontsize=4.4, weight="bold", color="#222", ha="center", va="center")
+    ticks(ab_cut, [450, 520, 600], [-24, 0, 100, 164], "X (mm)", "Z (mm)")
+    pg2.text(ab_cut, 0.5, 1.03, "COUPE RETRAIT SOCLE", transform=ab_cut.transAxes, ha="center", fontsize=5.8, weight="bold")
+
+    # 2. Bas gauche : Coupe tranche PT 18 mm (évier inox 0,6 mm, 4 languettes 20×2 mm + 4× 3,5×16, 0 rainure U)
+    ae = pg2.fig.add_axes((0.055, 0.145, 0.43, 0.315)); ae.set_aspect("equal", adjustable="box")
+    ae.set_xlim(500, 622); ae.set_ylim(826, 926)
+    # PT découpé à X 548, chant avant X 600
+    ae.add_patch(Rectangle((548, 882), 52, 18, fc="#8d9096", ec="#000", lw=0.75, hatch="////", zorder=2))
+    # Tv4 (X 558..585) et BTv (X 585..600)
+    ae.add_patch(Rectangle((558, 837), 27, 45, fc="#cfa968", ec="#000", lw=0.7, zorder=2))
+    ae.add_patch(Rectangle((585, 837), 15, 45, fc="#d6d6d6", ec="#000", lw=0.7, zorder=2))
+    # Évier inox 0,6 mm : rebord 12 mm sur PT (X 548..560) + descente bac à X 548
+    ae.add_patch(Rectangle((546.5, 836), 1.5, 65, fc="#eef6f9", ec="#246680", lw=0.65, zorder=4))
+    ae.add_patch(Rectangle((546.5, 900.8), 13.5, 1.8, fc="#eef6f9", ec="#246680", lw=0.65, zorder=4))
+    # Silicone continu sous appui 12 mm
+    ae.add_patch(Rectangle((548.5, 900), 11, 0.8, fc="#4f9d5d", ec="#1a5e2a", lw=0.4, zorder=4.5))
+    # Languette 20×2 mm + vis 3,5×16 horizontale dans tranche PT 18 mm
+    ae.add_patch(Rectangle((546, 880), 2, 20, fc="#7d838a", ec="#111", lw=0.6, zorder=5))
+    ae.plot([546, 564], [891, 891], color="#d62728", lw=1.6, zorder=6)
+    ae.plot([545.5, 545.5], [888.5, 893.5], color="#d62728", lw=1.8, zorder=6)
+    dim(pg2, ae, (548, 900), (558, 900), 12, "10 avant Tv4", fs=4.6)
+    dim(pg2, ae, (560, 900), (600, 900), 12, "40 chant avant", fs=4.6)
+    pg2.text(ae, 581, 891, "PT 18 (tranche)", fontsize=4.6, weight="bold", color="#222", ha="center", va="center", bbox=dict(fc="#f7f7f7", ec="#333", lw=0.35, pad=0.45, alpha=0.95), zorder=7)
+    pg2.text(ae, 571.5, 859, "Tv4", fontsize=5.0, weight="bold", color="#222", ha="center", va="center", zorder=7)
+    pg2.text(ae, 592.5, 859, "BTv", fontsize=4.8, weight="bold", color="#222", ha="center", va="center", zorder=7)
+    pg2.text(ae, 523, 893, "Languette 20×2\n+ 4× 3,5×16 horiz.\n(avant-trou Ø2,0)", fontsize=4.7, weight="bold", color="#c0504d", ha="center", va="center")
+    pg2.text(ae, 523, 862, "Inox 0,6 mm\nsilicone continu\n(0 rainure U)", fontsize=4.7, weight="bold", color="#1a5e2a", ha="center", va="center")
+    ae.annotate("", xy=(546, 891), xytext=(538, 893), arrowprops=dict(arrowstyle="->", color="#c0504d", lw=0.7), zorder=8)
+    ticks(ae, [520, 548, 560, 585, 600], [837, 882, 900], "X (mm)", "Z (mm)")
+    pg2.text(ae, 0.5, 1.03, "COUPE TRANCHE PT 18 (ÉVIER : 4 LANGUETTES 3,5×16 SANS RAINURE U)", transform=ae.transAxes, ha="center", fontsize=5.7, weight="bold")
+
+    # 3. Haut droite : Vue NORD fléchée — lever toute ambiguïté M5 / M8 vs E3–E5 (depuis la cuisine)
+    an = pg2.fig.add_axes((0.525, 0.455, 0.435, 0.415)); an.set_aspect("equal", adjustable="box")
+    an.set_xlim(-670, 260); an.set_ylim(950, 1900)
+    # J10/J10h (mur) & J6/J8/J9 (est)
+    for k, fc in [("J10b", "#d6d6d6"), ("J10", "#d6d6d6"), ("J10h", "#d6d6d6"), ("J6", "#d6d6d6"), ("J8", "#d6d6d6"), ("J9", "#d6d6d6")]:
+        h0, h1, z0, z1 = lib.box_rect("NORD", M.PIECES[k].box)
+        an.add_patch(Rectangle((h0, max(950, z0)), h1 - h0, z1 - max(950, z0), fc=fc, ec="#222", lw=0.5, zorder=2))
+    # M5 derrière (Y 363–850) en hachuré discret + M8 devant en haut (Z 1779–1800)
+    m5r = lib.box_rect("NORD", M.PIECES["M5"].box)
+    an.add_patch(Rectangle((m5r[0], m5r[2]), m5r[1] - m5r[0], m5r[3] - m5r[2], fc="#e9d1a3", ec="#7a4e00", lw=0.9, ls="--", alpha=0.55, zorder=2.5))
+    for k, fc, ec in [("CM6", "#e6e6e6", "#444"), ("CM7", "#e6e6e6", "#444"), ("CM8", "#e6e6e6", "#444"),
+                      ("E3", "#f6f0dc", "#1a5e2a"), ("E4", "#f6f0dc", "#1a5e2a"), ("E5", "#f6f0dc", "#1a5e2a"),
+                      ("M8", "#e9d1a3", "#7a4e00"), ("TQ1", "#909090", "#222")]:
+        h0, h1, z0, z1 = lib.box_rect("NORD", M.PIECES[k].box)
+        an.add_patch(Rectangle((h0, z0), h1 - h0, z1 - z0, fc=fc, ec=ec, lw=0.75, zorder=3.5 if k in ("E3", "E4", "E5", "M8") else 3))
+    for k in ("Ta1", "Ta2", "Ta3", "Ta4", "Ta5", "Ta6", "Ta17", "Ta18"):
+        h0, h1, z0, z1 = lib.box_rect("NORD", M.PIECES[k].box)
+        an.add_patch(Rectangle((h0, z0), h1 - h0, z1 - z0, fc="#cfa968", ec="#333", lw=0.4, zorder=4))
+    # Étiquettes fléchées nettes : MARCHES à droite (côté mur X 0), ÉTAGÈRES à gauche (côté J8/J6)
+    for lbl, xy, xyt, col in [
+        ("M8 (8e MARCHE, Z 1800)", (-160, 1790), (20, 1845), "#7a4e00"),
+        ("M5 (5e MARCHE derrière,\nY 363–850, Z 1125)", (-140, 1114), (20, 1020), "#7a4e00"),
+        ("E5 (étagère Z 1554)", (-310, 1560), (-480, 1615), "#1a5e2a"),
+        ("E4 (étagère Z 1332)", (-310, 1338), (-480, 1385), "#1a5e2a"),
+        ("E3 (étagère Z 1110)", (-310, 1116), (-480, 1175), "#1a5e2a"),
+    ]:
+        an.annotate(lbl, xy=xy, xytext=xyt, fontsize=4.6, weight="bold", color=col,
+                    bbox=dict(fc="#fffdf7", ec=col, lw=0.5, pad=0.5),
+                    arrowprops=dict(arrowstyle="-|>,head_length=0.35,head_width=0.2", color=col, lw=0.75),
+                    ha="left" if xyt[0] > -225 else "right", va="center", zorder=9)
+    pg2.text(an, -225, 1705, "OPT. c : VIDER E3, E4, E5\navant roulage (0 rebord, 0 vis)", fontsize=4.8, weight="bold", color="#1a5e2a",
+             ha="center", va="center", bbox=dict(fc="#f5fbf6", ec="#1a5e2a", lw=0.6, pad=0.8), zorder=9)
+    ticks(an, [-450, -225, 0], [1000, 1110, 1332, 1554, 1779], "−X (mur X=0 à droite)", "Z (mm)", xfmt=lambda v: f"{-v:g}")
+    pg2.text(an, 0.5, 1.03, "VUE NORD FLÉCHÉE : MARCHES (M5, M8) ≠ ÉTAGÈRES (E3–E5)", transform=an.transAxes, ha="center", fontsize=5.8, weight="bold")
+
+    # 4. Bas droite : Tableau récapitulatif quincaillerie route & règles notice Beldeko
+    at = pg2.fig.add_axes((0.525, 0.135, 0.435, 0.255))
+    lib.table(pg2, at,
+              ["Lot mode route", "Solution retenue", "Cotes / Vis / Règle notice"],
+              [
+                  ["BFr1, BFr2 (frigo)", "Opt. a : 2× Sapin 18×18×120", "4× 4×40 (Ø2,5) · retrait 80–100 · centre 330 libre"],
+                  ["Beldeko 121 L (32 kg)", f"{ff['fournisseur']} · {ff['prix_eur']:.0f} € (à ach.)", "0 plinthe fermée · grille >200 cm² · prise libre"],
+                  ["Étagères E3–E5", "Opt. c : vidées avant route", "0 rebord bois · 0 vis · ≠ M5 (Z1125) / M8 (Z1800)"],
+                  ["Évier inox 0,6 mm", "4 languettes 20×2 + silicone", "4× 3,5×16 tranche PT 18 (Ø2,0) · 0 rainure U"],
+                  ["5 Push-locks", "T1, T2, T3, PP, PEv", "Verrouillage mécanique positif (0 aimant seul)"],
+                  ["AP1–AP4 & Essieu", "Pions Ø8 + MS + équerres L", "Équilibre G/D + pesée réelle avec 32 kg Beldeko"],
+              ],
+              [0.27, 0.34, 0.39], y0=0.98, rh=0.135, fs=5.2)
+
+    pg2.note("INFO", f"Beldeko 121 L ({ff['dim_mm'][0]}×{ff['dim_mm'][1]}×{ff['dim_mm'][2]} mm, pieds au mini) : jeu 19 mm sous Tv4 et 64 mm sous PT ; retrait socle 80–100 mm (BFr1/2 sans saillie X ≤ 600). Languette paillasse évier : repliée ou découpée à plat au silicone.")
+    return [pg1, pg2]
+

@@ -1,7 +1,7 @@
 {
-  "edition": "15.23",
+  "edition": "15.24",
   "version": 15,
-  "totalPages": 78,
+  "totalPages": 79,
   "boxesTotal": 129,
   "boxesNoPlatines": 127,
   "chapters": [
@@ -416,16 +416,16 @@
       "docId": "C",
       "docName": "Fabrication et pose",
       "page": 11,
-      "endPage": 11,
-      "pageCount": 1
+      "endPage": 12,
+      "pageCount": 2
     },
     {
       "ref": "C:2.1",
       "title": "Tableau des fixations et assemblages",
       "docId": "C",
       "docName": "Fabrication et pose",
-      "page": 12,
-      "endPage": 14,
+      "page": 13,
+      "endPage": 15,
       "pageCount": 3
     },
     {
@@ -433,8 +433,8 @@
       "title": "Avant-trous et contrôles",
       "docId": "C",
       "docName": "Fabrication et pose",
-      "page": 15,
-      "endPage": 15,
+      "page": 16,
+      "endPage": 16,
       "pageCount": 1
     },
     {
@@ -442,8 +442,8 @@
       "title": "Pas à pas : décisions, achats et atelier",
       "docId": "C",
       "docName": "Fabrication et pose",
-      "page": 16,
-      "endPage": 17,
+      "page": 17,
+      "endPage": 18,
       "pageCount": 2
     },
     {
@@ -451,8 +451,8 @@
       "title": "Pas à pas : mur, sol, CL2, cuisine et plan",
       "docId": "C",
       "docName": "Fabrication et pose",
-      "page": 18,
-      "endPage": 19,
+      "page": 19,
+      "endPage": 20,
       "pageCount": 2
     },
     {
@@ -460,8 +460,8 @@
       "title": "Pas à pas : J5+J6 tôt, volée 1, M5 et volée 2",
       "docId": "C",
       "docName": "Fabrication et pose",
-      "page": 20,
-      "endPage": 21,
+      "page": 21,
+      "endPage": 22,
       "pageCount": 2
     },
     {
@@ -469,8 +469,8 @@
       "title": "Pas à pas : nez acier, aménagements et réception",
       "docId": "C",
       "docName": "Fabrication et pose",
-      "page": 22,
-      "endPage": 23,
+      "page": 23,
+      "endPage": 24,
       "pageCount": 2
     },
     {
@@ -1000,17 +1000,17 @@
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -1067,7 +1067,7 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         }
       ]
@@ -1124,7 +1124,7 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -1233,12 +1233,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         }
       ]
@@ -1290,12 +1290,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         }
       ]
@@ -1342,17 +1342,17 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 15,
+          "page": 16,
           "ref": "C:2.2"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -1404,12 +1404,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         }
       ]
@@ -1461,12 +1461,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         }
       ]
@@ -1503,27 +1503,27 @@
         },
         {
           "docId": "C",
-          "page": 12,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
           "page": 13,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 14,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 17,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 18,
+          "page": 19,
           "ref": "C:3.2"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -1560,17 +1560,17 @@
         },
         {
           "docId": "C",
-          "page": 12,
+          "page": 13,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 18,
+          "page": 19,
           "ref": "C:3.2"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -1607,7 +1607,7 @@
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -1644,17 +1644,17 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -1701,17 +1701,17 @@
         },
         {
           "docId": "B",
+          "page": 8,
+          "ref": "B:2.3"
+        },
+        {
+          "docId": "B",
           "page": 13,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
           "page": 14,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 15,
           "ref": "B:3.1"
         }
       ]
@@ -1820,12 +1820,12 @@
         },
         {
           "docId": "B",
-          "page": 12,
-          "ref": "B:3.1"
+          "page": 8,
+          "ref": "B:2.3"
         },
         {
           "docId": "B",
-          "page": 14,
+          "page": 12,
           "ref": "B:3.1"
         }
       ]
@@ -1960,12 +1960,12 @@
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -2079,7 +2079,7 @@
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         }
       ]
@@ -2126,17 +2126,17 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -2188,12 +2188,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         }
       ]
@@ -2581,12 +2581,12 @@
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -2700,7 +2700,7 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         }
       ]
@@ -2747,7 +2747,7 @@
         },
         {
           "docId": "B",
-          "page": 7,
+          "page": 8,
           "ref": "B:2.3"
         },
         {
@@ -2856,7 +2856,7 @@
         },
         {
           "docId": "B",
-          "page": 7,
+          "page": 8,
           "ref": "B:2.3"
         },
         {
@@ -3037,12 +3037,12 @@
         },
         {
           "docId": "C",
-          "page": 12,
+          "page": 13,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         }
       ]
@@ -3099,7 +3099,7 @@
         },
         {
           "docId": "C",
-          "page": 12,
+          "page": 13,
           "ref": "C:2.1"
         }
       ]
@@ -3213,7 +3213,7 @@
         },
         {
           "docId": "C",
-          "page": 12,
+          "page": 13,
           "ref": "C:2.1"
         }
       ]
@@ -3260,17 +3260,17 @@
         },
         {
           "docId": "C",
-          "page": 12,
+          "page": 13,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 15,
+          "page": 16,
           "ref": "C:2.2"
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         }
       ]
@@ -3374,17 +3374,17 @@
         },
         {
           "docId": "C",
-          "page": 12,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
           "page": 13,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 15,
+          "page": 14,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 16,
           "ref": "C:2.2"
         }
       ]
@@ -3426,22 +3426,22 @@
         },
         {
           "docId": "C",
-          "page": 12,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
           "page": 13,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 15,
+          "page": 14,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 16,
           "ref": "C:2.2"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -3592,17 +3592,17 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -3634,7 +3634,7 @@
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -3676,7 +3676,7 @@
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -3713,7 +3713,7 @@
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -3745,12 +3745,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -3787,17 +3787,17 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -3834,12 +3834,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -3871,12 +3871,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -3908,7 +3908,7 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -3940,17 +3940,17 @@
         },
         {
           "docId": "C",
-          "page": 12,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
           "page": 13,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 14,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -3982,7 +3982,7 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4014,12 +4014,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4051,7 +4051,7 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4093,12 +4093,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -4135,17 +4135,17 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -4182,12 +4182,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -4244,7 +4244,7 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         }
       ]
@@ -4301,7 +4301,7 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         }
       ]
@@ -4353,12 +4353,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -4400,17 +4400,17 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 15,
+          "page": 16,
           "ref": "C:2.2"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4452,12 +4452,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4489,17 +4489,17 @@
         },
         {
           "docId": "C",
-          "page": 12,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
           "page": 13,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 14,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4531,7 +4531,7 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4563,12 +4563,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4600,7 +4600,7 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4637,12 +4637,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4674,12 +4674,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4711,7 +4711,7 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4758,17 +4758,17 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -4810,17 +4810,17 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 21,
+          "page": 22,
           "ref": "C:3.3"
         }
       ]
@@ -4872,12 +4872,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         }
       ]
@@ -4904,12 +4904,12 @@
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 19,
+          "page": 20,
           "ref": "C:3.2"
         }
       ]
@@ -4946,12 +4946,12 @@
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 22,
+          "page": 23,
           "ref": "C:3.4"
         }
       ]
@@ -4988,17 +4988,17 @@
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 22,
+          "page": 23,
           "ref": "C:3.4"
         }
       ]
@@ -5035,17 +5035,17 @@
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5077,12 +5077,12 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5114,12 +5114,12 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5151,12 +5151,12 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5188,12 +5188,12 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5225,12 +5225,12 @@
         },
         {
           "docId": "C",
-          "page": 17,
+          "page": 18,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5262,17 +5262,17 @@
         },
         {
           "docId": "C",
-          "page": 12,
+          "page": 13,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5304,12 +5304,12 @@
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5341,7 +5341,7 @@
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5378,7 +5378,7 @@
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5415,7 +5415,7 @@
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5452,12 +5452,12 @@
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 20,
+          "page": 21,
           "ref": "C:3.3"
         }
       ]
@@ -5694,8 +5694,8 @@
       "id": "FRIGO",
       "grp": "ENV",
       "mat": "—",
-      "desc": "Frigo Beldeko 595×545×818",
-      "role": "Environnement cuisine",
+      "desc": "Frigo Beldeko 121 L (595×545×818, 32 kg)",
+      "role": "BUT/CDiscount 380 € ; retrait socle 80–100, grille >200 cm², prise accessible",
       "dims": "818 × 595 × 545 mm",
       "x": "55–600",
       "y": "-345–250",
@@ -5799,7 +5799,7 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         }
       ]
@@ -5841,7 +5841,7 @@
         },
         {
           "docId": "C",
-          "page": 22,
+          "page": 23,
           "ref": "C:3.4"
         }
       ]
@@ -5893,12 +5893,12 @@
         },
         {
           "docId": "C",
-          "page": 13,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 15,
+          "page": 16,
           "ref": "C:2.2"
         }
       ]
@@ -5940,12 +5940,12 @@
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         },
         {
           "docId": "C",
-          "page": 18,
+          "page": 19,
           "ref": "C:3.2"
         }
       ]
@@ -6743,8 +6743,8 @@
         },
         {
           "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
+          "page": 12,
+          "ref": "C:1.9"
         }
       ]
     },
@@ -6795,12 +6795,12 @@
         },
         {
           "docId": "C",
-          "page": 14,
+          "page": 15,
           "ref": "C:2.1"
         },
         {
           "docId": "C",
-          "page": 15,
+          "page": 16,
           "ref": "C:2.2"
         }
       ]
@@ -6857,8 +6857,8 @@
         },
         {
           "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
+          "page": 12,
+          "ref": "C:1.9"
         }
       ]
     },
@@ -6914,7 +6914,7 @@
         },
         {
           "docId": "C",
-          "page": 16,
+          "page": 17,
           "ref": "C:3.1"
         }
       ]
@@ -7129,7 +7129,7 @@
       "texte": "Retenu (P11-5b / D04) : W1 (X 500) et W2 (X 560) = 1 vis 4×50 chacune en biais ≈ 17° depuis PTa (Y ≈ 280), tête noyée, + PU (meilleure tenue route que tourillons Ø8 dans 18 mm ; pas de dominos). Marge sous M4 : 6,4 mm. À faire : essai 17° sur chute CP 21.",
       "astRef": {
         "docId": "C",
-        "page": 12,
+        "page": 13,
         "ref": "C:2.1"
       },
       "ch7Page": {
@@ -7174,7 +7174,7 @@
       "texte": "Décision définitive (soudeur pro) : PL1/PL2 alignées à l’intérieur de TQ1 (X 35–75 et 375–415, 0 mm débord) et soudées sur la cornière acier 40×40×3 ; fixation haute inchangée (4×30 dans S1 à Z 1955 et 1980).",
       "astRef": {
         "docId": "C",
-        "page": 12,
+        "page": 13,
         "ref": "C:2.1"
       },
       "ch7Page": null
@@ -7213,7 +7213,7 @@
       "texte": "Décisions 18:A et équerres d'angle appliquées (préco P11-5c). Porte PP réduite à X 30–448 (418 mm, jeu 3 mm côté FM3) avec 3 paumelles de surface (Z 180, 565, 950). FM3 45 mm (27 mm devant V3) fixée par 4 équerres L 25×20×2 (4 vis 4×30/équerre) à Z 220, 445, 670 et 890 — zéro débord côté salon.",
       "astRef": {
         "docId": "C",
-        "page": 12,
+        "page": 13,
         "ref": "C:2.1"
       },
       "ch7Page": null
@@ -7240,7 +7240,7 @@
       "texte": "Problème : seul CL2 touche FM2 (Lc2 prévoyait 4 vis à Y 40–340, sans panneau à ces Y) ; Lc3 relie un « montant de porte » qui n'existe pas. Proposition (à vérifier) : Lc2 = colle D3 sur les 3 faces de l'entaille, sans vis ; Lc3 supprimée.",
       "astRef": {
         "docId": "C",
-        "page": 12,
+        "page": 13,
         "ref": "C:2.1"
       },
       "ch7Page": {
@@ -7294,7 +7294,7 @@
       "texte": "POINT D'ARRÊT avant perçage : corde Ø10–12 tissée en V (14 brins, 15 pitons, C:1.7) + main courante volée 2. Manquent : relevé chevrons, coupe/section/vis lisse haute, réf./charge pitons, système de tension/arrêt. Volée 1 et côté est ouverts : à trancher avant fermeture caissons.",
       "astRef": {
         "docId": "C",
-        "page": 22,
+        "page": 23,
         "ref": "C:3.4"
       },
       "ch7Page": {
@@ -7334,9 +7334,9 @@
     },
     {
       "code": "V18",
-      "titre": "jeu et ventilation du frigo",
+      "titre": "jeu, ventilation et butée route du frigo Beldeko",
       "statut": "À VÉRIFIER",
-      "texte": "Problème : frigo Beldeko encastrable sous plan 595 × 545 × 818 (notice reçue) : niche de 600 de large, ≥ 550 de profondeur et 820-900 de haut (ici 600 × 600 × 882), ventilation frontale par le socle > 200 cm². Jeu de 64 sous le plan, 19 sous Tv4 (sur chant) et 37 sous L7, Tv5 et Tv6 (27 de haut), pieds au plus bas. À vérifier : socle dégagé (aucune plinthe devant), prise de courant accessible en permanence (pas derrière le frigo), charnière à droite (côté évier) ou porte réversible ; dégagement exigé par la notice au-dessus du frigo. Solution provisoire : avant du frigo à X 600 (arrière à X 55), pieds au plus bas ; AP1 à Y −350 (niche de 600) ; Tv4 sur chant (jeu 19), L7, Tv5, Tv6 plats (27).",
+      "texte": "Notice Beldeko 121 L intégrée (BUT/CDiscount, 380 €, 32 kg) : 595×545×818, niche 600×≥550×820–900, retrait socle 80–100 mm, grille frontale > 200 cm² (0 plinthe fermée), prise accessible. Butées sol démontables BFr1/BFr2 (18×18×120, 4× 4×40) dans le retrait socle (330 mm libres au centre, C:1.9). À contrôler en 12.4 : prise accessible, jeu 19 mm sous Tv4 et serrage BFr1/BFr2.",
       "astRef": {
         "docId": "A",
         "page": 17,
@@ -7349,9 +7349,9 @@
     },
     {
       "code": "V19",
-      "titre": "étanchéité de la découpe d'évier et des chants",
+      "titre": "étanchéité de la découpe d'évier, languettes tranche PT et chants",
       "statut": "À VÉRIFIER",
-      "texte": "Problème : le noyau de peuplier craint l'eau ; la découpe du bac, la rainure de la paillasse, le perçage du robinet et tous les chants sont à imprégner à cœur avant la pose, avec silicone sanitaire au mur et à l'évier. Solution provisoire : primaire époxy puis finition polyuréthane (option A, V22).",
+      "texte": "Rainure U supprimée : paillasse collée à plat au silicone continu (languette repliée/découpée) + 4 languettes 20×2 mm vissées dans la tranche verticale PT 18 mm (4× 3,5×16, Ø2,0, hors Tv4). À faire : imprégner à cœur découpe bac, perçage robinet et tous chants avant pose (V22) + silicone sanitaire.",
       "astRef": {
         "docId": "A",
         "page": 17,
@@ -7384,7 +7384,7 @@
       "texte": "POINT D'ARRÊT MC2 : MC2 ne dépasse que de 5 mm de la cloison SDB (Y −920) — les 2 vis prévues tombent dans la cloison. Opt. a (rec.) : MC1 + AP4 sans vis MC2. Opt. b : trappe cloison SDB. Positions X/Y et encoche à relever avant 4.1.",
       "astRef": {
         "docId": "C",
-        "page": 12,
+        "page": 13,
         "ref": "C:2.1"
       },
       "ch7Page": {
@@ -7399,7 +7399,7 @@
       "texte": "Problème : décision de Henri attendue entre A (primaire époxy + polyuréthane bi-composant, recommandée), B (stratifié compact collé) et C (vernis marine).",
       "astRef": {
         "docId": "C",
-        "page": 16,
+        "page": 17,
         "ref": "C:3.1"
       },
       "ch7Page": {
@@ -7456,7 +7456,7 @@
       "code": "V26",
       "titre": "meuble cuisine : points ouverts, charnières & KC6",
       "statut": "OUVERT",
-      "texte": "POINT D'ARRÊT : acheter/tester charnières Ø35 (recouv. 28 mm rare : sinon tasseau-support) AVANT perçage 2.1 ; jeu haut PEv 2 → viser 3–4 mm. Ouverts : languette évier, robinet, poubelle, KC6 (à trancher avant 4.1 ; rec. : au-dessus de PT, hors L7).",
+      "texte": "POINT D'ARRÊT : acheter/tester charnières Ø35 (recouv. 28 mm rare : sinon tasseau-support) AVANT perçage 2.1 ; jeu haut PEv 2 → viser 3–4 mm. Ouverts : robinet, poubelle, KC6 (à trancher avant 4.1 ; rec. : au-dessus de PT, hors L7). *(Évier inox 0,6 mm : 4 languettes 20×2 tranche PT, sans rainure U.)*",
       "astRef": {
         "docId": "D",
         "page": 2,

@@ -502,7 +502,7 @@ def c17(n):
     items = [("PTa", (525, -275)), ("PT", (300, 40))]
     if not lib.inline_label(pg, a, "EVIER", *ev_pt, fs=5.8, fc=lib.PALE, pad=0.6):
         items.append(("EVIER", ev_pt))
-    etiquetes(pg, a, items, xw, "A:1.7", n, xl=False, xr=True, note="bleu pâle : évier, bac, rainure U et robinet", fs=5.8, leg_ids=mar + ["PTa", "PT", "EVIER"])
+    etiquetes(pg, a, items, xw, "A:1.7", n, xl=False, xr=True, note="bleu pâle : évier, bac et robinet", fs=5.8, leg_ids=mar + ["PTa", "PT", "EVIER"])
     return [pg]
 
 # ------------------------------------------------------------------ chapitre 2

@@ -8,7 +8,7 @@ Une décision n'existe que si elle est dans ce fichier. Modifier ici, puis lance
 """
 from collections import namedtuple
 VERSION = 15                      # version majeure du modèle (jalon)
-REVISION = 23                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
+REVISION = 24                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
 K = 0.1348
 def pi(x, off=0): return K * x + off
 P = namedtuple("P", "grp mat desc box role")   # groupe, matériau, désignation, boîte, rôle
@@ -128,7 +128,7 @@ PIECES = {
     'FM2': P('FM', 'Sapin 27×70', 'Tasseau de fixation murale', (0,27,0,400,975,1045), "27×70 ; vissé dans l'ossature (F6-F9)"),
     'FM3': P('FM', 'Sapin 27×45', 'Tasseau de fixation murale', (0,27,805,850,0,1104), "Retenu (préco 5c) : 4 équerres L 25×20×2 (chant sud FM3 / V3, Z 220/445/670/890 ; zéro débord salon)"),
     'TQ1': P('TQ', 'Acier cornière 40×40×3', 'Cornière sous M8 (soudée PL1/PL2)', (30,420,pi(30,3),pi(420,40),1739,1779), '390mm en X / 393,5mm réel (pente 7,68°) ; soudée PL1/PL2 ; 4× 4×20 dans M8'),
-    'FRIGO': P('ENV', '—', 'Frigo Beldeko 595×545×818', (55,600,-345,250,0,818), 'Environnement cuisine'),
+    'FRIGO': P('ENV', '—', 'Frigo Beldeko 121 L (595×545×818, 32 kg)', (55,600,-345,250,0,818), 'BUT/CDiscount 380 € ; retrait socle 80–100, grille >200 cm², prise accessible'),
     'CT1': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463,825.7,335,835,40,215), 'Largeur 362,7mm, jeu 13,0mm/côté (coulisse 45kg ép. 12,7mm)'),
     'CT2': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463,825.7,335,835,258,433), 'Largeur 362,7mm, jeu 13,0mm/côté (coulisse 45kg ép. 12,7mm)'),
     'CT3': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463,825.7,335,835,476,621), 'Largeur 362,7mm, jeu 13,0mm/côté (coulisse 45kg ép. 12,7mm)'),
@@ -217,17 +217,49 @@ def garde_corps_path(include_m4=True):
 # Sécurité transport sur route (P1.1 — tiny house sur remorque)
 MODE_ROUTE = dict(
     loquets=("T1", "T2", "T3", "PP", "PEv"),  # 5 push-locks / loquets à pêne (aimants insuffisants)
-    frigo="équerre / butée avant démontable sur AP1 + FAP2 (retient FRIGO au freinage)",
-    evier="silicone élastique continu + pattes de serrage sous PT",
-    etageres="rebords anti-glisse 12–15 mm sur E3, E4, E5",
+    frigo="2 butées sol démontables BFr1/BFr2 (Sapin 18×18 × 120 mm, 4× 4×40 dans plancher 24mm) dans le retrait socle 80–100mm (Y −330..−210 & 120..240 : centre 330mm libre > 200 cm², 0 plinthe fermée, prise accessible)",
+    butee_frigo=dict(
+        option="a",
+        section="Sapin 18×18",
+        longueur_mm=120,
+        qte=2,
+        zones=(dict(id="BFr1", y=(-330, -210), z=(0, 18)), dict(id="BFr2", y=(120, 240), z=(0, 18))),
+        retrait_socle_mm=(80, 100),
+        x_zone="retrait socle (~520–538 mm, zéro saillie X ≤ 600 ; tracé exact contre pieds/socle en 12.4)",
+        espace_central_mm=330,
+        vis="4×40",
+        vis_qte=4,
+        prise_sol_mm=22,
+        bois_source="barre marge +1 Sapin 18×18 (B:2.2)",
+    ),
+    evier="inox 0,6mm : 4 languettes pré-percées (20×2mm) vissées dans la tranche verticale PT 18mm (4× 3,5×16, avant-trou Ø2,0) + silicone élastique continu (sans rainure U)",
+    etageres="Option c : vider E3, E4, E5 avant roulage (0 rebord bois, 0 vis)",
     pieds=dict(
         AP1="pion Ø8 + mastic MS au sol + 1 équerre L 25×20×2 (4× 4×20) sous Tv4",
         AP2="pion Ø8 + mastic MS au sol + 1 équerre L 25×20×2 (4× 4×20) sous Tv4",
         AP3="pion Ø8 + mastic MS au sol + 1 équerre L 25×20×2 (4× 4×20) sous Tv4",
         AP4="2 vis 4×40 sous L7 + mastic MS au sol (0 vis pare-vapeur X 0)",
     ),
-    essieu="intégrer poids total complet (bois + plan + frigo + évier + poubelle + quincaillerie) au bilan par essieu",
+    essieu="intégrer poids total complet (bois + plan + Beldeko 32 kg + évier + poubelle + quincaillerie) au bilan par essieu",
     equilibre_gd="vérifier la répartition gauche / droite sur la remorque (bloc escalier + frigo + évier concentrés côté mur X = 0 : compenser à l'opposé et peser par roue avant roulage)",
+)
+# Fiche matériel & fournitures connues (achetées ou à acheter — B:2.1 / B:2.3)
+FRIGO_FICHE = dict(
+    modele="Beldeko Réfrigérateur Encastrable Sous Plan 121 L (Marque Française)",
+    fournisseur="BUT / CDiscount",
+    prix_eur=380.0,
+    statut="à acheter",
+    poids_kg=32.0,
+    volume_l="121 L (104 L réfrig. + 17 L congél. 4★)",
+    classe="E (148 kWh/an · 38 dBA · R600)",
+    dim_mm=(595, 545, 818),
+    h_pieds_mm=(818, 898),
+    niche_mm="600 × ≥550 × 820–900",
+    socle_mm=(100, 180),
+    bas_porte_mm=(164, 244),
+    retrait_socle_mm=(80, 100),
+    ventilation="frontale par grille en bas > 200 cm² (0 plinthe fermée devant)",
+    fixation="montage pantographe (kit inclus) ; prise accessible à tout moment",
 )
 # Sécurité chutes et accrochages escalier (P1.3b, P1.3c, P1.3d — v15.9)
 SECURITE_ESCALIER = dict(
@@ -255,18 +287,22 @@ CRITERES_ESSAIS = dict(
 )
 # Meuble cuisine affleurant (27/12) : porte PEv + poubelle coulissante modélisés ; ouverts : charnières Ø35, crédence KC6
 
-# Évier (D15 reliquat + D19, relevé de Henri 19-20/12, VALIDÉ 20/12) : hors PIECES (le plan PT reste une boîte ; découpe et rainure = données)
-# Évier 757 × 450 posé sur le plan ; bac 437 côté cloison SDB, égouttoir (paillasse) 320 côté frigo ; profondeur du bac 250, paillasse sans profondeur.
+# Évier (D15 + D19, relevé Henri — inox 0,6 mm, déjà acheté ; sans rainure U sous paillasse) : hors PIECES (le plan PT reste une boîte ; découpe = données)
+# Évier 757 × 450 posé sur le plan ; bac 437 côté cloison SDB, égouttoir (paillasse) 320 côté frigo ; profondeur du bac 250, paillasse à plat au silicone (sans rainure U).
 # Jeu de 40 contre la cloison SDB (= jeu avant de 40 au chant du plan, X 560 → 600). Appui du rebord : 12 mm tout autour (découpe = contour − 12 par côté).
-# Découpe traversante sous le bac seulement ; sous la paillasse : rainure en U (languette), fermée sur 3 côtés, bord extérieur = ligne de découpe.
+# Découpe traversante sous le bac seulement ; 4 languettes pré-percées (20×2 mm) vissées dans la tranche verticale PT 18mm (3,5×16) + silicone continu.
 EVIER = dict(
+    statut="déjà acheté",
+    matiere="Inox",
+    inox_ep_mm=0.6,
     contour=(110, 560, -880, -123),            # X, Y du rebord (757 en Y × 450 en X)
     appui=12,                                  # bande d'appui du rebord sur le plan
     bac_y=(-880, -443), egouttoir_y=(-443, -123),   # bac 437 / égouttoir 320
     decoupe=(122, 548, -868, -455),            # traverse le plan : 426 en X × 413 en Y
     bac_profondeur=250, bac_z=(650, 882),      # dessous du bac ≈ Z 650 (rebord et paroi négligés) ; 232 sous le dessous du plan
-    rainure=dict(x=(122, 548), y=(-455, -135), forme="U fermé sur 3 côtés",
-                 largeur="épaisseur de la languette + 1,5 (à relever)", profondeur="hauteur de la languette + 1 (à relever)"),
+    rainure=None,                              # supprimée : languette paillasse repliée/coupée et collée au silicone à plat
+    paillasse_fix="à plat sur PT au silicone sanitaire (languette repliée ou découpée, sans rainure U)",
+    languettes_serrage=dict(qte=4, hauteur=20, epaisseur=2, vis="3,5×16", pose="tranche verticale découpe PT 18mm, avant-trou Ø2,0 (10mm de marge devant Tv4 à X 558)"),
     robinet=dict(x=75, y=-661.5, percage=35, hauteur=300, socle_max=60, dessous_max=56),   # y = axe du bac ; socle et dessous = enveloppes admissibles
 )
 
@@ -362,6 +398,8 @@ ASSEMBLAGES = [
  ("Sol-parois-ps", "4×50", 14, "Tp1–Tp3, Tp5–Tp6 (18×18)", "E7/E8/PS (11,3) + L1/L2/L4/L5", "vert. (embout long léger biais ; Tp1–3 avant pose M1/E1 ; 29,3mm trav. → 20,7mm prise)"),
  ("EQ-L7", "4×30", 6, "Ta26 + équerre EQ-L7", "L7/Tv6 → CL2", "reprise porte-à-faux 365mm de L7 sur CL2 (P1.4, +19mm sur FRIGO)"),
  ("PlEv-Ta", "3,5×20", 10, "Ta27, Ta28", "PlEv + AP3/JEv", "support plancher sous évier + colle D4/PU + 2 cales sol Z 0–37 (0 dépassement côté frigo)"),
+ ("BFr-sol", "4×40", 4, "BFr1, BFr2 (butées frigo)", "plancher peuplier 24mm", "mode route opt. a : 2× Sapin 18×18×120 dans retrait socle 80–100mm (Y −330..−210 & 120..240), démontables"),
+ ("Evier-lang", "3,5×16", 4, "4 languettes évier (20×2mm)", "tranche PT 18mm", "inox 0,6mm, pose tranche verticale (avant-trou Ø2,0 ; paillasse à plat au silicone, 0 rainure U)"),
 ]
 
 # Pièces obliques (vue de dessus) : bord bas = Π + off0 ; bord haut = constante y1 de la boîte ('const')

@@ -158,7 +158,7 @@ for k_, p_ in m.PIECES.items():
             mat_errs.append((k_, p_.mat, dims_))
         elif "27×95 recoupé H 89" in p_.mat and dims_[:2] != [27.0, 89.0]:
             mat_errs.append((k_, p_.mat, dims_))
-chk("Propagation v15.23 : 100 % des boîtes respectent l'épaisseur/section de leur matériau", not mat_errs, str(mat_errs))
+chk("Propagation v15.24 : 100 % des boîtes respectent l'épaisseur/section de leur matériau", not mat_errs, str(mat_errs))
 
 # Continuité d'appuis verticaux et latéraux des parois (CM/CI), taquets (Ta1–Ta28) et tasseaux (Tp1a–Tp6b)
 part_errs = []
@@ -171,7 +171,7 @@ for k_, p_ in m.PIECES.items():
         if tb[4] != 0 or not top: part_errs.append((k_, tb[4], top))
     elif not bot or not top:
         part_errs.append((k_, bot, top))
-chk("Continuité v15.23 : parois CM*/CI* en contact 0 mm bas ET haut", not part_errs, str(part_errs))
+chk("Continuité v15.24 : parois CM*/CI* en contact 0 mm bas ET haut", not part_errs, str(part_errs))
 
 ta_errs, tp_errs = [], []
 for k_, p_ in m.PIECES.items():
@@ -191,7 +191,7 @@ for k_, p_ in m.PIECES.items():
         top = [ok for ok, ob in B.items() if ok != k_ and abs(ob[4] - tb[5]) < 0.05 and inter(tb, ob)[0] > 0 and inter(tb, ob)[1] > 0]
         if not top or not side:
             ta_errs.append((k_, top, side))
-chk("Continuité v15.23 : taquets Ta1–Ta28 appuyés côté ET dessus, tasseaux Tp1a–Tp6b au sol ET côté", not ta_errs and not tp_errs, str(ta_errs + tp_errs))
+chk("Continuité v15.24 : taquets Ta1–Ta28 appuyés côté ET dessus, tasseaux Tp1a–Tp6b au sol ET côté", not ta_errs and not tp_errs, str(ta_errs + tp_errs))
 
 # §10.6 : plus aucune cote N5 résiduelle dans les dessins
 n5_hard = []
@@ -243,7 +243,11 @@ chk("évier : bac entièrement hors de l'emprise du frigo (dessous Z 650 < 818)"
 chk("évier : dessous du bac = Z 900 − 250", E["bac_z"][0] == 900 - E["bac_profondeur"])
 chk("évier : pieds AP1/AP3 hors du bac (en Y)", B["AP1"][2] > cy1 and B["AP3"][3] < cy0, f"AP3≤{B['AP3'][3]} < {cy0} ; {cy1} < {B['AP1'][2]}≤AP1")
 chk("évier : fin à plus de 100 de J8/J9 (Y 63)", B["J8"][2] - ky1 > 100, str(B["J8"][2] - ky1))
-rb = E["rainure"]; chk("évier : rainure sur la paillasse, de la découpe à la ligne −12 du bout", (rb["y"][0], rb["y"][1]) == (cy1, ky1 - a) and rb["x"] == (cx0, cx1))
+lg = E["languettes_serrage"]
+chk("évier : inox 0,6 mm sans rainure U, 4 languettes 20×2 mm en tranche PT 18 (4× 3,5×16)",
+    E["rainure"] is None and E["inox_ep_mm"] == 0.6
+    and lg["qte"] == 4 and lg["hauteur"] == 20 and lg["epaisseur"] == 2 and lg["vis"] == "3,5×16"
+    and PT[1] - cx1 >= 50 and B["Tv4"][0] - cx1 >= 10)
 chk("robinet : perçage ø35 hors L7, socle ≤ ø60 hors évier (jeu ≥ 5), fixation ≤ ø56 hors L7",
     R["x"] - R["percage"]/2 >= L7[1] and R["x"] + R["socle_max"]/2 <= kx0 - 5 and R["x"] - R["dessous_max"]/2 >= L7[1] + 2)
 chk("robinet : sous l'ouvrant de Fen-C à 50° (h ≤ 302 + 0,84·x)", R["hauteur"] <= 302 + 0.84 * R["x"], f"{302 + 0.84 * R['x']:.0f}")
@@ -369,8 +373,13 @@ chk("§10.2 (P1.4) : toutes marches, étagères et planchers reposent sur un app
 chk("P1.4 : Ta26 sous Tv6/L7 contre CL2 (+19mm sur FRIGO) et Ta27/Ta28 sous PlEv",
     B["Ta26"][5] == B["Tv6"][4] and B["Ta26"][3] == B["CL2"][2] and B["Ta26"][4] - B["FRIGO"][5] >= 19
     and B["Ta27"][5] == B["PlEv"][4] and B["Ta28"][5] == B["PlEv"][4])
-chk("P1.1 : MODE_ROUTE défini (5 loquets, 4 pieds AP1–AP4, butée frigo)",
-    len(m.MODE_ROUTE["loquets"]) == 5 and set(m.MODE_ROUTE["pieds"]) == {"AP1", "AP2", "AP3", "AP4"})
+bf = m.MODE_ROUTE["butee_frigo"]; ff = m.FRIGO_FICHE
+chk("P1.1 : MODE_ROUTE complet (5 loquets, AP1–AP4, BFr1/BFr2 opt. a 18×18×120 + 4×40, E3–E5 opt. c) & Beldeko 380 €",
+    len(m.MODE_ROUTE["loquets"]) == 5 and set(m.MODE_ROUTE["pieds"]) == {"AP1", "AP2", "AP3", "AP4"}
+    and bf["option"] == "a" and bf["qte"] == 2 and bf["section"] == "Sapin 18×18"
+    and bf["longueur_mm"] == 120 and bf["espace_central_mm"] == 330
+    and bf["vis"] == "4×40" and bf["vis_qte"] == 4 and bf["retrait_socle_mm"] == (80, 100)
+    and ff["prix_eur"] == 380.0 and ff["poids_kg"] == 32.0 and ff["statut"] == "à acheter")
 
 # P1.3b/c/d : capotage obligatoire PL1/PL2 (V5), antidérapant M1–M8, arête/butée M4–PTa
 sec = m.SECURITE_ESCALIER
@@ -454,10 +463,10 @@ chk("Audit v15.18 : SOL_TASSEAUX_DETAIL décalage ≥ 12 mm, lamage prof. 6 mm, 
     and "prof. 6 mm" in asm_map.get("M6-Tm6", ("", 0, ""))[2]
     and "fraisée à fleur" in fix_map.get("L1", ("", ""))[1]
     and "fraisée à fleur" in m.PIECES["Tp4a"].role
-    and m.VERSION == 15 and m.REVISION == 23
+    and m.VERSION == 15 and m.REVISION == 24
     and "Tp1a/Tp1b" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
     and "AVANT de poser M1 et E1" in pas[pas.find('("7.2"'):pas.find('("8.1"')])
-chk("Audit MOE v15.18–v15.23 : Tv6 4.1, CL2 aplomb/équerrage 4.1, étai J5+J6 axe X (X < 435) 6.1, niveau M4=PTa 7.1, chute CP 12 2.2, 336 € panneaux seuls, pesée, README/D09",
+chk("Audit MOE v15.18–v15.24 : Tv6 4.1, CL2/étai 4.1/6.1, M4=PTa 7.1, route BFr1/BFr2 + 4× 3,5×16 + E3–E5 vidées, Beldeko 380 €",
     "Tv6" in pas[pas.find('("4.1"'):pas.find('("4.2"')]
     and "aplomb (X/Y) et équerrage AVANT prise" in pas[pas.find('("4.1"'):pas.find('("4.2"')]
     and "SANS COLLE" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
@@ -472,12 +481,16 @@ chk("Audit MOE v15.18–v15.23 : Tv6 4.1, CL2 aplomb/équerrage 4.1, étai J5+J6
     and "CP 12 stock (11,3mm)" in pas[pas.find('("0.1"'):pas.find('("1.1"')]
     and "TESTER SUR CHUTE CP 12" in pas[pas.find('("2.2"'):pas.find('("2.3"')]
     and "Total panneaux seuls" in cb_txt and "Total global achats" in cb_txt and "Non chiffré" in cb_txt
-    and "densités théoriques" in cb_txt and "pesée réelle" in pas[pas.find('("13.2"'):]
+    and "380,00" in cb_txt and "716,00" in cb_txt
+    and "BFr1" in pas[pas.find('("12.4"'):pas.find('("13.1"')]
+    and "3,5×16" in pas[pas.find('("12.2"'):pas.find('("12.3"')]
+    and "VIDER les étagères E3, E4, E5" in pas[pas.find('("13.2"'):]
+    and "densités théor" in cb_txt and "pesée réelle" in pas[pas.find('("13.2"'):]
     and "CL2 & J5+J6" in cb_txt
     and "3 PROTOCOLES DISTINCTS" in pas[pas.find('("Essais"'):]
     and "12.3" in asm_map.get("Cuis.", ("", 0, ""))[2] and "12.4" in asm_map.get("Cuis.", ("", 0, ""))[2]
     and "POINT D'ARRÊT MC2" in fix_map.get("L7", ("", ""))[1]
-    and "v15.23" in open("README.md", encoding="utf-8").read()
+    and "v15.24" in open("README.md", encoding="utf-8").read()
     and "115 boîtes" not in open("README.md", encoding="utf-8").read()
     and "129 boîtes" in open("noyau/DECISIONS.md", encoding="utf-8").read().split("**D09 — Convention de comptage.**")[1][:220]
     and "115 boîtes" not in open("noyau/DECISIONS.md", encoding="utf-8").read().split("**D09 — Convention de comptage.**")[1][:220])
@@ -501,8 +514,9 @@ if os.path.exists("gen/reg.py") and os.path.exists("gen/fiches.py"):
         chk("§8 : B:3.1 (pos X/Y + traits de scie + sens du fil + ☐), B:4.1 (axo J6/M5), B:4.4 (coupe tiroir), légendes compactes",
             "Sens du fil" in cb_txt and "Pos (X, Y mm)" in cb_txt and "Axonométrie J6 / M5" in cb_txt
             and "Coupe Y–Z tiroir" in cb_txt and "len(entries) > 22" in lib_txt)
-        chk("Lisibilité v15.23 : table_pages préserve les puces \\n (_wrap_cell) et pas à pas C:3.1–C:3.4 en >= 6,7 pt paginés",
-            "_wrap_cell" in lib_txt and "maxrows=3" in pas and "maxrows=5" in pas and "\\n• " in repr(pas))
+        chk("Lisibilité v15.24 : table_pages + lot mode route C:1.9 (2 p., BFr1/BFr2, vue NORD M5/M8/E3–E5)",
+            "_wrap_cell" in lib_txt and "maxrows=3" in pas and "maxrows=5" in pas and "\\n• " in repr(pas)
+            and "BFr1" in fi_txt and "BFr2" in fi_txt and "3,5×16" in fi_txt and "à détailler" not in fi_txt)
 
     # §9 : suppression/condensation, zéro code atelier résiduel dans gen/*.py, nettoyage dépôt
     suppr = ("0s", "0l", "A:4.4", "C:2.3", "C:3.5", "D:1.2")
@@ -547,10 +561,10 @@ if os.path.isdir("public/pdfs"):
     cur_pdfs = [f for f in pdfs if f"{ed_tag}.pdf" in f]
     sync_ok = sync_ok and not stale_pdfs and len(cur_pdfs) == 4
     page_detail += f", PDFs={len(cur_pdfs)}/4" + (f", anciens={stale_pdfs}" if stale_pdfs else "")
-chk("Sync v15.23 : README, NOYAU, DECISIONS, pdf-manifest.json et public/pdfs alignés", sync_ok, page_detail)
+chk("Sync v15.24 : README, NOYAU, DECISIONS, pdf-manifest.json et public/pdfs alignés", sync_ok, page_detail)
 
 print(f"\n{len(fails)} échec(s)" if fails else "\nTous les contrôles passent.")
 print("LIMITES : ce script vérifie géométrie numérique, matériaux, appuis théoriques, jeux et synchro docs.")
 print("          Il NE vérifie PAS : épaisseur réelle des stocks au pied à coulisse (0.1), densités/pesée (0.1/13.2),")
-print("          aplomb mur/sol sur place (3.1), ferrures réelles en main, ni les lots encore OUVERTS (V15 est, mode route, KC6/charnières/V22).")
+print("          aplomb mur/sol sur place (3.1), ferrures réelles en main, ni les lots encore OUVERTS (V15 est, KC6/charnières/V22).")
 sys.exit(1 if fails else 0)

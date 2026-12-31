@@ -137,18 +137,18 @@
  },
  {
   "code": "V18",
-  "titre": "jeu et ventilation du frigo",
-  "probleme": "frigo Beldeko encastrable sous plan 595 × 545 × 818 (notice reçue) : niche de 600 de large, ≥ 550 de profondeur et 820-900 de haut (ici 600 × 600 × 882), ventilation frontale par le socle > 200 cm². Jeu de 64 sous le plan, 19 sous Tv4 (sur chant) et 37 sous L7, Tv5 et Tv6 (27 de haut), pieds au plus bas. **À vérifier :** socle dégagé (aucune plinthe devant), prise de courant accessible en permanence (pas derrière le frigo), charnière à droite (côté évier) ou porte réversible ; dégagement exigé par la notice au-dessus du frigo.",
-  "solution": "avant du frigo à X 600 (arrière à X 55), pieds au plus bas ; AP1 à Y −350 (niche de 600) ; Tv4 sur chant (jeu 19), L7, Tv5, Tv6 plats (27).",
-  "texte": "**Problème :** frigo Beldeko encastrable sous plan 595 × 545 × 818 (notice reçue) : niche de 600 de large, ≥ 550 de profondeur et 820-900 de haut (ici 600 × 600 × 882), ventilation frontale par le socle > 200 cm². Jeu de 64 sous le plan, 19 sous Tv4 (sur chant) et 37 sous L7, Tv5 et Tv6 (27 de haut), pieds au plus bas. **À vérifier :** socle dégagé (aucune plinthe devant), prise de courant accessible en permanence (pas derrière le frigo), charnière à droite (côté évier) ou porte réversible ; dégagement exigé par la notice au-dessus du frigo. **Solution provisoire :** avant du frigo à X 600 (arrière à X 55), pieds au plus bas ; AP1 à Y −350 (niche de 600) ; Tv4 sur chant (jeu 19), L7, Tv5, Tv6 plats (27).",
+  "titre": "jeu, ventilation et butée route du frigo Beldeko",
+  "probleme": "frigo Beldeko encastrable sous plan 121 L (BUT/CDiscount, 380 €, 32 kg ; 595 × 545 × 818~898 mm ; notice reçue) : niche 600 × min 550 × 820–900 (ici 600 × 600 × 882), retrait socle 80–100 mm, plinthe 100–180 mm, bas porte 164–244 mm, ventilation frontale > 200 cm². Jeu 64 sous PT, 19 sous Tv4, 37 sous L7/Tv5/Tv6, pieds au min. **À vérifier :** 0 plinthe fermée devant, prise accessible en permanence (pas derrière le frigo), montage pantographe (kit inclus) et position exacte X des butées BFr1/BFr2.",
+  "solution": "avant du frigo à X 600 (arrière X 55), pieds au min (H 818) ; AP1 à Y −350 ; 2 butées sol démontables BFr1/BFr2 (Sapin 18×18×120, 4× 4×40 dans plancher 24 mm) dans le retrait socle 80–100 mm (Y −330..−210 & 120..240 : centre 330 mm libre > 200 cm², C:1.9 p.2).",
+  "texte": "**Notice Beldeko 121 L intégrée (BUT/CDiscount, 380 €, 32 kg) :** 595×545×818, niche 600×≥550×820–900, retrait socle 80–100 mm, grille frontale > 200 cm² (0 plinthe fermée), prise accessible. Butées sol démontables **BFr1/BFr2** (18×18×120, 4× 4×40) dans le retrait socle (330 mm libres au centre, C:1.9). **À contrôler en 12.4 :** prise accessible, jeu 19 mm sous Tv4 et serrage BFr1/BFr2.",
   "statut": "À VÉRIFIER"
  },
  {
   "code": "V19",
-  "titre": "étanchéité de la découpe d'évier et des chants",
-  "probleme": "le noyau de peuplier craint l'eau ; la découpe du bac, la rainure de la paillasse, le perçage du robinet et tous les chants sont à imprégner à cœur avant la pose, avec silicone sanitaire au mur et à l'évier.",
-  "solution": "primaire époxy puis finition polyuréthane (option A, V22).",
-  "texte": "**Problème :** le noyau de peuplier craint l'eau ; la découpe du bac, la rainure de la paillasse, le perçage du robinet et tous les chants sont à imprégner à cœur avant la pose, avec silicone sanitaire au mur et à l'évier. **Solution provisoire :** primaire époxy puis finition polyuréthane (option A, V22).",
+  "titre": "étanchéité de la découpe d'évier, languettes tranche PT et chants",
+  "probleme": "le noyau de peuplier craint l'eau ; la découpe du bac (426×413), le perçage du robinet et tous les chants sont à imprégner à cœur avant la pose, avec silicone sanitaire continu au mur, sous le rebord (12 mm) et sous l'égouttoir posé à plat (rainure en U supprimée : languette paillasse repliée ou découpée). Fixation par 4 languettes inox pré-percées (20×2 mm) vissées dans la tranche verticale PT 18 mm (4× 3,5×16, avant-trou Ø2,0, marge 10 mm avant Tv4 à X 558).",
+  "solution": "primaire époxy puis finition polyuréthane (option A, V22) sur chants découpe ; évier inox 0,6 mm collé au silicone continu + 4× 3,5×16 dans la tranche PT (sans rainure U).",
+  "texte": "**Rainure U supprimée :** paillasse collée à plat au silicone continu (languette repliée/découpée) + 4 languettes 20×2 mm vissées dans la tranche verticale PT 18 mm (4× 3,5×16, Ø2,0, hors Tv4). **À faire :** imprégner à cœur découpe bac, perçage robinet et tous chants avant pose (V22) + silicone sanitaire.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -202,9 +202,9 @@
  {
   "code": "V26",
   "titre": "meuble cuisine : points ouverts, charnières & KC6",
-  "probleme": "Meuble évier affleurant X 600 modélisé. Restent : languette d'évier, référence robinet, poubelle coulissante, **charnière Ø35 recouvrement 28 mm** (standard ≤ 20 mm : à acheter et tester AVANT perçage Ø35 en 2.1 ; sinon tasseau-support ; jeu haut PEv 2 mm → viser 3–4 mm) et **crédence KC6** (à trancher avant 4.1).",
-  "solution": "Acheter charnières, évier, frigo et coulisses AVANT perçages/découpes. Pour KC6, option recommandée : posée après chantier AU-DESSUS du plan (hors L7, remplaçable).",
-  "texte": "**POINT D'ARRÊT :** acheter/tester charnières Ø35 (recouv. 28 mm rare : sinon tasseau-support) AVANT perçage 2.1 ; jeu haut PEv 2 → viser 3–4 mm. **Ouverts :** languette évier, robinet, poubelle, **KC6** (à trancher avant 4.1 ; rec. : au-dessus de PT, hors L7).",
+  "probleme": "Meuble évier affleurant X 600 et fixation évier (inox 0,6 mm, 4 languettes 20×2 mm + 4× 3,5×16 tranche PT, sans rainure U) définis. Restent : référence robinet, poubelle coulissante, **charnière Ø35 recouvrement 28 mm** (standard ≤ 20 mm : à acheter et tester AVANT perçage Ø35 en 2.1 ; sinon tasseau-support ; jeu haut PEv 2 mm → viser 3–4 mm) et **crédence KC6** (à trancher avant 4.1).",
+  "solution": "Acheter charnières, robinet, poubelle, frigo Beldeko et coulisses AVANT perçages/découpes. Pour KC6, option recommandée : posée après chantier AU-DESSUS du plan (hors L7, remplaçable).",
+  "texte": "**POINT D'ARRÊT :** acheter/tester charnières Ø35 (recouv. 28 mm rare : sinon tasseau-support) AVANT perçage 2.1 ; jeu haut PEv 2 → viser 3–4 mm. **Ouverts :** robinet, poubelle, **KC6** (à trancher avant 4.1 ; rec. : au-dessus de PT, hors L7). *(Évier inox 0,6 mm : 4 languettes 20×2 tranche PT, sans rainure U.)*",
   "statut": "OUVERT"
  }
 ]
