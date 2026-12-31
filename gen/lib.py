@@ -573,13 +573,19 @@ def table_pages(ref, titre, n, cols, rows, widths, fs=6.2, maxrows=99, ast=None,
     page remplie ; grp(ligne) -> clé de groupe : saut de page seulement au changement de groupe (sauf groupe plus long qu'une page)"""
     rows = [[u(str(c)) for c in r] for r in rows]
     cw = [int(w * ratio * W / (fs * 0.0088)) for w in widths]       # caractères par ligne et colonne (calibré DejaVu Sans)
-    lh = fs / 72 / H * 1.32
+    lh = fs / 72 / H * 1.34
     ent = lambda r: str(r[0]).startswith("§ ")                           # ligne d'ensemble : bandeau sur toute la largeur
-    def nl(r): return 1 if ent(r) else max(len(textwrap.wrap(str(c), max(4, k))) or 1 for c, k in zip(r, cw))
+    def _wrap_cell(c, k):
+        out = []
+        for para in str(c).split("\n"):
+            lines = textwrap.wrap(para, max(4, k))
+            out.extend(lines if lines else [""])
+        return out or [""]
+    def nl(r): return 1 if ent(r) else max(len(_wrap_cell(c, k)) for c, k in zip(r, cw))
     pages, cur, h = [], [], 0.0
     avail = 0.77 - 0.034
     for r in rows:
-        hr = nl(r) * lh + 0.012 + (0.006 if ent(r) else 0)
+        hr = nl(r) * lh + 0.013 + (0.006 if ent(r) else 0)
         if cur and (h + hr > avail or len(cur) >= maxrows):
             carry, keep = [], cur
             if grp:                                   # ne pas couper un groupe : il passe en entier à la page suivante
@@ -609,8 +615,10 @@ def table_pages(ref, titre, n, cols, rows, widths, fs=6.2, maxrows=99, ast=None,
             if alt % 2 == 0: a.add_patch(Rectangle((0, y), 1, hr, fc=ALT, ec="none"))
             alt += 1
             a.plot([0, 1], [y, y], color="#b9b9b4", lw=0.4, solid_capstyle="butt")      # filet sous chaque ligne
-            for x, w, c, k in zip(xs, widths, r, cw):
-                pg.text(a, x + 0.004, y + hr - 0.006, "\n".join(textwrap.wrap(str(c), max(4, k))), fontsize=fs, va="top")
+            for idx_col, (x, w, c, k) in enumerate(zip(xs, widths, r, cw)):
+                is_step_col = idx_col == 0 and str(c).startswith("☐ ")
+                pg.text(a, x + 0.004, y + hr - 0.0065, "\n".join(_wrap_cell(c, k)), fontsize=fs, va="top",
+                        weight="bold" if is_step_col else "normal", linespacing=1.22)
         if i == 0 and ast: pg.ast(ast)
         if note and i == len(pages) - 1: pg.note(*note)
         out.append(pg)

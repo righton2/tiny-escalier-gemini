@@ -1,5 +1,4 @@
-import express, { type Response } from 'express';
-import fs from 'fs';
+import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -21,50 +20,6 @@ function resolvePort(): number {
 const PORT = resolvePort();
 
 const app = express();
-
-function sendFileAttachment(
-  res: Response,
-  fileName: string,
-  filePath: string,
-  contentType: string
-): void {
-  if (!fs.existsSync(filePath)) {
-    res.status(404).type('text/plain; charset=utf-8').send('Fichier introuvable.');
-    return;
-  }
-  const encoded = encodeURIComponent(fileName);
-  res.setHeader('Content-Type', contentType);
-  res.setHeader(
-    'Content-Disposition',
-    `attachment; filename="${fileName}"; filename*=UTF-8''${encoded}`
-  );
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Cache-Control', 'no-store');
-  res.sendFile(filePath);
-}
-
-function resolvePublicFile(fileName: string): string {
-  const distPath = path.resolve(__dirname, 'dist', fileName);
-  const publicPath = path.resolve(__dirname, 'public', fileName);
-  return isProduction && fs.existsSync(distPath) ? distPath : publicPath;
-}
-
-// Serve audit CSV and pending-decisions TXT as forced downloads so mobile browsers prompt to save them
-app.get(['/AUDIT_SUIVI_v15.16.csv', '/download/AUDIT_SUIVI_v15.16.csv'], (_req, res) => {
-  const fileName = 'AUDIT_SUIVI_v15.16.csv';
-  sendFileAttachment(res, fileName, resolvePublicFile(fileName), 'text/csv; charset=utf-8');
-});
-
-app.get(
-  [
-    '/DECISIONS_VISUELLES_EN_SUSPENS_v15.16.txt',
-    '/download/DECISIONS_VISUELLES_EN_SUSPENS_v15.16.txt',
-  ],
-  (_req, res) => {
-    const fileName = 'DECISIONS_VISUELLES_EN_SUSPENS_v15.16.txt';
-    sendFileAttachment(res, fileName, resolvePublicFile(fileName), 'text/plain; charset=utf-8');
-  }
-);
 
 async function startServer(): Promise<void> {
   if (isProduction) {
