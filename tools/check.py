@@ -396,10 +396,10 @@ chk("Audit v15.18 : SOL_TASSEAUX_DETAIL décalage ≥ 12 mm, lamage prof. 6 mm, 
     and "prof. 6 mm" in asm_map.get("M6-Tm6", ("", 0, ""))[2]
     and "fraisée à fleur" in fix_map.get("L1", ("", ""))[1]
     and "fraisée à fleur" in m.PIECES["Tp4a"].role
-    and m.VERSION == 15 and m.REVISION == 20
+    and m.VERSION == 15 and m.REVISION == 21
     and "Tp1a/Tp1b" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
     and "AVANT de poser M1 et E1" in pas[pas.find('("7.2"'):pas.find('("8.1"')])
-chk("Audit MOE v15.18–v15.20 : Tv6 en 4.1, escalier SANS colle avant 7.1 (3.2/4.1/5.1 collés), étai J5+J6 6.1, 2.4/2.5/13.2, 3 protocoles Essais, Cuis. 12.3/12.4, MC2 arrêt",
+chk("Audit MOE v15.18–v15.21 : Tv6 4.1, escalier SANS colle avant 7.1, étai J5+J6 6.1, mesures CP 12 [11,3] 0.1, essai chute CP 12 2.2, 336 € panneaux seuls, pesée réelle, README/D09",
     "Tv6" in pas[pas.find('("4.1"'):pas.find('("4.2"')]
     and "SANS COLLE" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
     and "colle D3" in pas[pas.find('("3.2"'):pas.find('("3.3"')]
@@ -407,10 +407,18 @@ chk("Audit MOE v15.18–v15.20 : Tv6 en 4.1, escalier SANS colle avant 7.1 (3.2/
     and "coller D3" in pas[pas.find('("5.1"'):pas.find('("6.1"')]
     and "SANS COLLE" in pas[pas.find('("6.1"'):pas.find('("7.1"')]
     and "ÉTAI PROVISOIRE" in pas[pas.find('("6.1"'):pas.find('("7.1"')]
+    and "CP 12 stock (11,3mm)" in pas[pas.find('("0.1"'):pas.find('("1.1"')]
+    and "TESTER SUR CHUTE CP 12" in pas[pas.find('("2.2"'):pas.find('("2.3"')]
+    and "Total panneaux seuls" in cb_txt and "Total global achats" in cb_txt and "Non chiffré" in cb_txt
+    and "densités théoriques" in cb_txt and "pesée réelle" in pas[pas.find('("13.2"'):]
     and "CL2 & J5+J6" in cb_txt
     and "3 PROTOCOLES DISTINCTS" in pas[pas.find('("Essais"'):]
     and "12.3" in asm_map.get("Cuis.", ("", 0, ""))[2] and "12.4" in asm_map.get("Cuis.", ("", 0, ""))[2]
-    and "POINT D'ARRÊT MC2" in fix_map.get("L7", ("", ""))[1])
+    and "POINT D'ARRÊT MC2" in fix_map.get("L7", ("", ""))[1]
+    and "v15.21" in open("README.md", encoding="utf-8").read()
+    and "115 boîtes" not in open("README.md", encoding="utf-8").read()
+    and "129 boîtes" in open("noyau/DECISIONS.md", encoding="utf-8").read().split("**D09 — Convention de comptage.**")[1][:220]
+    and "115 boîtes" not in open("noyau/DECISIONS.md", encoding="utf-8").read().split("**D09 — Convention de comptage.**")[1][:220])
 chk("§7f : LOT_FINITIONS_CUISINE (6 pièces habillage) défini et posé en phase 12",
     tuple(m.LOT_FINITIONS_CUISINE) == ("BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth")
     and os.path.exists("gen/chapters_b.py")

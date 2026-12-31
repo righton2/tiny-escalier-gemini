@@ -172,8 +172,8 @@ def c11(n):
         pg.kv(a, 0, y, f"{nom} ({desc})" + (" : indicatif" if nom == "Tiroirs" else ""), f"{kg:.0f}kg", xv=0.82, fs=7, fil=0.0185); y -= 0.039
     pg.kv(a, 0, y, "Total de l'ouvrage (frigo exclu)", f"{total:.0f}kg", xv=0.82, fs=7.5, fil=0.0185, bold=True); y -= 0.045
     for l in lib.textwrap.wrap(f"Poids = volume des pièces du modèle (échancrures et entailles non déduites) × densité supposée : {ens.texte_densites()}. "
-                               "Hypothèses à confirmer avec les fiches du fournisseur (V23).", 125):
-        pg.text(a, 0, y, l, fontsize=6.2, va="center", color="#555"); y -= 0.028
+                               "Estimation théorique (hors finitions, ferrures, cuisine) — à vérifier avec les fiches fournisseur (V23) et par pesée réelle (0.1 & 13.2).", 125):
+        pg.text(a, 0, y, l, fontsize=6.1, va="center", color="#555"); y -= 0.028
     b = pg.fig.add_axes((0.58, 0.13, 0.38, 0.77)); b.set_xlim(0, 1); b.set_ylim(0, 1); b.axis("off")
     pb = lambda k: M.PIECES[k].box
     cles = [("Marches", "8 de 225mm"), ("Dernière contremarche", "230mm"), ("Largeur de l'escalier", "850mm"), ("Profondeur", "1250mm"),

@@ -1,4 +1,4 @@
-# Décisions et suivi — Escalier Tiny (v15.20)
+# Décisions et suivi — Escalier Tiny (v15.21)
 *Une ligne = une décision ou action. Chaque résultat validé est écrit dans `model/model.py` et `noyau/NOYAU.md`, contrôlé par `check.py`. Les renvois suivent la nouvelle numérotation unique **`Fichier:Chapitre`** (ex. `A:3.2`, `B:4.1`, `C:1.4`, `D:2.1`). Cotes : `model/model.py` prévaut. Importance : ●●● bloque la structure ou la sécurité · ●● bloque une découpe ou un achat · ● confort, forme.*
 
 ## Suivi
@@ -20,7 +20,7 @@
 | D12 | Planchers des niches N1/N2 (V1) | — | ●● | A:3.2, C:1.4, D:2.1 | FAIT (29/12) : L6 ajoutée sous CI1/CI2 (Sapin 27×45, 3× 5×70 + MS) |
 | D13 | Joue unique pleine J5+J6 & suppression N5 (V7) | — | ●● | B:4.1, B:3.1, D:2.1 | FAIT (30/12) : Choix A — J5+J6 pleine (`1752×772`), M5 entaillée, N5/FN5/Ecl1–3 supprimées, CM7 entière, Ta23 18×18, V7 RÉGLÉ (confirmation formelle D-B) |
 | D14 | Porte PP et fixation FM3 (V9) | — | ●● | C:1.3, C:2.1, C:3.4 | FAIT (préco 5c) : PP 418 mm (jeu 3 mm, 3 paumelles), FM3 45 mm + 4 équerres L 25×20×2 (zéro débord salon) |
-| D29 | Erreurs et incohérences corrigées (incl. Audit MOE v15.18 + v15.20) | — | ●●● | tout | FAIT (v15.20) : 14/14 + J5+J6 + FPb/FPh + Tp1a–Tp6b + Tv6 4.1, escalier seul SANS colle avant 7.1 (3.2/4.1/5.1 collés), étai J5+J6 6.1, 2.4/2.5/13.2, Cuis. 12.3/12.4, EQ-L7 B:2.2, 3 protocoles Essais |
+| D29 | Erreurs et incohérences corrigées (incl. Audit MOE v15.18–v15.21) | — | ●●● | tout | FAIT (v15.21) : escalier seul SANS colle avant 7.1 (3.2/4.1/5.1 collés), étai J5+J6 6.1→7.2, mesures CP 12 [11,3]+stocks 0.1, essai vis chant CP 12 en 2.2, 336 € = panneaux seuls, poids 70,2 kg théor. à peser, D09/README |
 | D30 | CL2 ajourée, E3/E4 prolongées à Y 363, Ta15/Ta16 | D08 | ●●● | A:1.6, A:3.1–A:3.2, B:4.2–B:4.3, C:3.4 | FAIT (21/12) : 2 fenêtres 360mm (Z 1110–1314, 1332–1524) ; E3 encoches 15mm ; E4 360mm Y 250–363 |
 | | **C. Meuble cuisine, AP1, Tv5** | | | | |
 | D15 | Évier, Fen-C, réseaux (KC1, KC2, KC7) | D02 | ●●● | A:4.3, B:2.5, D:1.1 | FAIT (17–20/12) ; restent languette d'évier et référence du robinet |
@@ -31,12 +31,12 @@
 | D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.2, D:2.1 | POINT D'ARRÊT MC2 (5 mm visibles : opt. a rec. = MC1+AP4 sans vis MC2 ; opt. b = trappe SDB) ; pos. X/Y avant 4.1 |
 | | **D. Finalisation** | | | | |
 | D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (v15.19) : 74 p. (A 20, B 32, C 19, D 3), recadrage serré, 0 chevauchement |
-| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (30/12) : T3 dans encoche J5+J6 (0 € hausse), FPb/FPh dans stock CP marine 5 (4/4), poids 70,2 kg |
+| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (v15.21) : 336 € = panneaux seuls (global B:2.2–2.3 non chiffré), poids 70,2 kg estimé (densités théor., à peser 0.1/13.2) |
 | D23 | Relecture croisée chantier | D22 | ●● | tout | À FAIRE |
 | D24 | Jalon v15 | D21–D22 | ● | tout | FAIT (v15, 21/12/2026) |
-| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.20 régénérés, 74 p. ; 7 points d'arrêt + D-A/D-B/D-C ouverts) |
+| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.21 régénérés, 74 p. ; protection est, route E3–E5/butée/pattes & charnières/KC6/V22 ouverts) |
 | D27 | Découpage en 4 documents (`gen/reg.py`) | — | ● | tout | FAIT (17/12, numérotation v15) |
-| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (v15.20) : 30 étapes (`0.1→13.2`, escalier seul SANS colle avant 7.1, 3.2/4.1/5.1 collés en place, étai J5+J6 6.1→7.2, 2.4/2.5/13.2, 3 protocoles Essais) |
+| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (v15.21) : 30 étapes (`0.1→13.2`, mesures CP 12 [11,3]+stocks 0.1, essai chute CP 12 2.2, escalier SANS colle avant 7.1, étai J5+J6 6.1→7.2, pesée 13.2) |
 | | **E. Reporté (après fin du chantier)** | | | | |
 | D26 | Garde-corps corde continue tissée en V M4+M5 → toit (V15) | — | ●●● | 0c, A:1.2–1.6, C:1.7, D:2.1 | POINT D'ARRÊT avant perçage (chevrons, lisse haute, réf. pitons, tension/arrêt corde ; volée 1 & est ouverts) |
 
@@ -60,7 +60,7 @@ Bloc B : sans dépendance sauf D07, D10, D11 ; à prendre si un relevé n'est pa
 
 **D08 — CL2 (FAIT 17/12 : étai de montage ; ajourée 21/12 : D30 ; J10 26/12 ; CP 5mm 27/12).** Contexte : au sol, posée en premier (phase 4), porte Tv6. Décision d'Henri : étai de montage jusqu'en phase 4d ; puis (21/12) CL2 pleine Z 27–1110 (penderie fermée) et ajourée au-dessus par 2 fenêtres `360 mm` (`X 45–405`, `Z 1110–1314` et `1332–1524` ; montants `45`/`30`, linteaux `18`/`30`) pour prolonger **E3** (encoches `40×15` / `30×15` avec J10 en **CP 5**, sur `Ta15` 430 mm) et **E4** (rétrécie `360 mm` sur `Y 250–363` sur `Ta16`) jusqu'à `Y 363`.
 
-**D09 — Convention de comptage.** « 115 boîtes (113 sans PL1/PL2) » (`tools/check.py`, `model/model.py`) incluant les pièces de finitions cuisine, les taquets de nez (`Ta19a–Ta25`), `Ta26–Ta28`, `FN4` et `J10/J10b/J10h`.
+**D09 — Convention de comptage.** « 129 boîtes (127 sans PL1/PL2) » (`tools/check.py`, `model/model.py`) incluant les 6 pièces de finitions cuisine (`BTv`, `FAP2`, `JEv`, `FTk`, `PlEv`, `Plth`), les taquets de nez (`Ta19a–Ta25`), `Ta26–Ta28`, `FN4`, `FPb/FPh`, `J10/J10b/J10h` et les 12 tasseaux de sol `Tp1a–Tp6b` (sans `FN5` ni éclisses `Ecl1–Ecl3` supprimées).
 
 **D10 — Platines.** Contexte : PL1/PL2 droites dans le canal, vis basses dans TQ1. Problème : V6 demande encore confirmation de la vis basse (4×25, déjà dans le modèle) ; dépassement au-dessus de M8 signalé, non bloquant. Enjeu : attache haute de l'escalier. Conséquence : clore V6, garder ou rouvrir le coffrage (V5).
 

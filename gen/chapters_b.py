@@ -1212,7 +1212,8 @@ def c21b(n):
         ["CP Twin Okoumé 18", "Articonnex réf. 13058 WBP", "244×122 × 1 (chute 48 %)", "120,00 €", "6,5 kg ut.", "13 plis Marine cl. 3 · sceller chants"],
         ["CP bouleau 21", "Bricomarché Malvaux 25151132", "250×122 × 1 (chute 70 %)", "125,00 €", "12,8 kg ut.", "680 kg/m³ · marches M1–M8"],
         ["CP marine 5", "Stock perso Castorama (marine)", "4/4 stock (16 pcs, FPb/FPh)", "0,00 €", "5,0 kg ut.", "Chute 590×550→FPb · 2504×458 B quasi libre"],
-        ["Total", "Trio retenu + stock CP 5 & 12", "5 épaisseurs (stock CP 5 & 12)", "336,00 €", "60,0 / 70,2 kg", "Panneaux / tot. incl. sapin+acier · 0 € hausse"],
+        ["Total panneaux seuls", "Trio retenu + stock CP 5 & 12", "5 épaisseurs (stock CP 5 & 12)", "336,00 €", "60,0 / 70,2 kg*", "Panneaux seuls · *estim. densités théor. (+sapin/acier)"],
+        ["Total global achats", "Sapin, acier, vis, quinc., finitions, cuisine", "Hors panneaux (B:2.2–B:2.3)", "Non chiffré", "Hors poids est.", "Chiffrer selon devis/réf. ouverts (D:1.1) · peser en 13.2"],
     ]
 
     pg = Page("Débit et liste d'achat panneaux (trait de scie 4mm, rotation 90°)", "B:2.1", n,
@@ -1241,7 +1242,7 @@ def c21b(n):
     for x, c in zip(xs2, c2): pg.text(a2, x + 0.005, 0.83 - hh2 / 2, c, color="white", fontsize=6.5, va="center", weight="bold")
     for i, r in enumerate(achat):
         y = 0.83 - hh2 - rh2 * (i + 1)
-        is_tot = (i == len(achat) - 1)
+        is_tot = (i >= len(achat) - 2)
         if is_tot:
             a2.add_patch(Rectangle((0, y), 1, rh2, fc="#efe6cc", ec="none"))
             a2.plot([0, 1], [y, y], color=lib.GOLD, lw=0.8, solid_capstyle="butt")
@@ -1249,8 +1250,8 @@ def c21b(n):
             if i % 2 == 0: a2.add_patch(Rectangle((0, y), 1, rh2, fc=lib.ALT, ec="none"))
             a2.plot([0, 1], [y, y], color="#b9b9b4", lw=0.4, solid_capstyle="butt")
         for x, c in zip(xs2, r):
-            pg.text(a2, x + 0.005, y + rh2 / 2, c, fontsize=6.2, weight="bold" if is_tot else "normal", va="center")
-    pg.note("ATTENTION", "Stock intact en réserve : CP marine 5 (~2300×458 sur plaque B) et CP 12 [11,3] (2200×1040, 3×2200×1220, 1220×100 = 10,46 m²).\nCP 12 = qualité intérieure basique NON marine : VERNIR/HYDROFUGER PlEv (toutes faces + chants) avant pose 12.1 !")
+            pg.text(a2, x + 0.005, y + rh2 / 2, c, fontsize=5.95, weight="bold" if is_tot else "normal", va="center")
+    pg.note("ATTENTION", "336,00 € = panneaux seuls (total global B:2.2–B:2.3 non chiffré hors devis/réf. ouverts). *60,0 / 70,2 kg = estimation sur densités théoriques : à vérifier par pesée (0.1 & 13.2).\nStock en réserve : CP marine 5 (~2300×458 B) et CP 12 [11,3] (10,46 m², NON marine : vernir/hydrofuger PlEv toutes faces + chants avant 12.1).")
     return [pg]
 
 @chap("B:2.2", "Débit : tasseaux et acier")
@@ -1312,7 +1313,7 @@ def c23b(n):
         ["Vis 4×25 (embases FM3 & AP1)", "18", "20", "paumelles FM3 + embases PEv sur AP1 — à contrôler si fournies avec ferrures (hors lot C:2.1)"],
         ["Détecteur de fumée & ventilation", "1 lot", "1 lot", "équipements sécurité chantier/usage (hors structure, D:1.1)"]]
     return table_pages("B:2.3", "Fournitures et quincaillerie complètes", n, ["Fourniture", "Qté nette", "Qté à acheter", "Remarque / usage"], rows3, [.31, .11, .14, .44], fs=5.95, maxrows=17, sub="Visserie (+10 %), quincaillerie, consommables, étanchéité et finitions",
-                       note=("CONSEIL", "Plan retenu : Articonnex 13058 WBP (2440×1220, B:2.1/B:3.1 ; vérifier DoP V23). Vis : qté nette et qté à acheter (+10 % arrondi).\nUne boîte étiquetée par longueur (simplification éventuelle 4×25 et 3,5×16 à étudier avant achat)."))
+                       note=("CONSEIL", "Hors 336 € panneaux seuls (B:2.1) : sapin, acier, visserie, quincaillerie, finitions et équipements restent non chiffrés (selon devis/réf. ouverts D:1.1).\nPlan retenu : Articonnex 13058 WBP (V23). Une boîte étiquetée par longueur (+10 % arrondi ; simplification éventuelle 4×25 et 3,5×16 à étudier avant achat)."))
 
 @chap("B:2.4", "Outillage requis")
 def c24b(n):
@@ -1801,7 +1802,7 @@ def c44b(n):
         ("CT3 (Z 476–621, jeu Tv1 = 6mm)", "fl. 500×145 · arr. 340,1×145 · av. 340,1×140 · fd 500×362,7"),
         ("Éclisses (supprimées)", "J5+J6 unique CP 15 continue : vissage direct sans éclisse"),
         ("Visserie / tiroir (colle D3)", "fl.-arr./av. 8× 3,5×25 · fd 6× 3,5×20 · faç. 4× 3,5×20 · coul. 12× 3,5×10"),
-        ("Séquence simplifiée", "2.2 caisses (avant-trou Ø2) + coulisses à plat sur J6 et CM3 → 6.1 → 11.1"),
+        ("Séquence simplifiée", "2.2 essai chute CP 12 [11,3] + caisses (avant-trou Ø2) + coulisses à plat → 6.1 → 11.1"),
     ]
     yy = 0.80
     for k_, v_ in trows:
@@ -2015,19 +2016,19 @@ def _step_page(ref, titre, sub, n, steps, ast=None, note=None, fs=6.45, widths=N
 @chap("C:3.1", "Pas à pas : décisions, achats et atelier")
 def c31c(n):
     steps = [
-        ("0.1", "JALON PRÉ-DÉBIT BLOQUANT (avant 1.1) : lever les points d'arrêt D:1.1 :\n• MC2/L7 (opt. a rec. = MC1+AP4 sans vis MC2) · KC6 (à trancher avant 4.1) · finition PT (V22).\n• Relever chevrons toit, définir lisse haute, réf. pitons et arrêt corde.\n• Charnières Ø35 (recouv. 28 mm rare), évier/languette, robinet, frigo, coulisses 500 mm 45 kg EN MAIN avant perçage/débit.\n• Mesurer épaisseur réelle CP 18 (V23) ; construire un gabarit 3 marches (225 / 187,5–200 mm) ; prévoir éclairage, détecteur, ventilation, stockage.", "Panneaux CP (stock CP 5 & 12), sapin 2400mm, pied à coulisse, ferrures réelles, gabarit 3 marches", "B:2.1–B:2.4 · D:1.1, D:2.1 V15, V21, V22, V23, V25, V26"),
+        ("0.1", "JALON PRÉ-DÉBIT BLOQUANT (avant 1.1) : lever les points d'arrêt D:1.1 :\n• MC2/L7 (opt. a rec. = MC1+AP4 sans vis MC2) · KC6 (à trancher avant 4.1) · finition PT (V22).\n• Relever chevrons toit, définir lisse haute, réf. pitons et arrêt corde.\n• Charnières Ø35 (recouv. 28 mm rare), évier/languette, robinet, frigo, coulisses 500 mm 45 kg EN MAIN avant perçage/débit.\n• Mesurer au pied à coulisse l'épaisseur réelle de TOUS les panneaux/stocks : CP 12 stock (11,3mm), CP 15, CP marine 5, CP bouleau 21 ET CP 18 (V23) + peser échantillon ; gabarit 3 marches.", "Panneaux CP (stock CP 5 & 12 [11,3mm]), sapin 2400mm, pied à coulisse, balance, ferrures réelles, gabarit 3 marches", "B:2.1–B:2.4 · D:1.1, D:2.1 V15, V21, V22, V23, V25, V26"),
         ("1.1", "Atelier — débit CP 15 / CP 12 (11,3mm stock) / CP bouleau 21 et étiquetage (ID + sens haut/nord) :\n• J3, joue unique pleine J5+J6 (zones J5, J7, J8, J9 ; B:3.1), CL2 (+ 2 fenêtres 360mm + entaille FM2), PS, PSb.\n• CM1–CM4, CM6–CM8 (CM7 entière), E1–E5, E7, E8, M1–M8 (M5 entaille 15×199,5mm ; M8, E3–E5 pente 7,68° + encoches).\n• PP, T1–T3, caisses CT1–CT3 (5 faces, avants pleins 340,1×170–140mm) + lot cuisine (BTv, FAP2, PlEv pour phase 12).", "Scie circulaire + rail, scie sauteuse, crayon", "B:1.1, B:3.1, B:4.1–B:4.4 · V7, V25"),
         ("1.2", "Atelier — débit CP marine 5mm (stock, 16 pcs) : fond penderie FPb (550×540) et FPh (540×386,7), J10b (244×75), J10 et J10h (brut 244×734 puis coupe 62,5×225), CI1–CI4, FN4 (188,7×195,7mm), fonds CT1–CT3 (500×362,7mm) + lot cuisine (JEv, FTk, Plth pour phase 12).", "Scie + rail, scie sauteuse, crayon, étiquettes", "B:3.1, B:4.6"),
         ("1.3", "Atelier — débit sapin (4 sections) & acier : 27×45 (LM, L1–L6, L7, FM3, Tm6, Tv1–Tv6, AP1–AP4), 27×70 (FM2), 27×95 recoupé H 89mm (FM1), 18×18 (Ta1–Ta28). Couper TQ1 (40×40×3, 390mm X / 393,5mm réel) et PL1, PL2 (40×3) ; aligner, souder définitivement (soudeur pro), meuler et peindre antirouille. Préciser longueur/perçages d'EQ-L7 (40×40×3).", "4 sections sapin 2400mm, TQ1, PL1, PL2, EQ-L7, poste à souder", "B:2.2, B:3.2, B:4.4, B:4.5"),
         ("1.4", "Atelier — plan de travail PT et avancée PTa (1 pièce en L, 600×1220mm) : découpe bac (426×413mm), rainure en U paillasse, perçage robinet Ø35mm (X 75, Y −661,5). Imprégner à cœur tous les chants sensibles et appliquer la finition étanche (V19, V22) ; vernir/hydrofuger PlEv (CP 12 non marine) sur toutes faces et chants.", "PT, PTa, PlEv, défonceuse, scie cloche Ø35mm, finition V22", "A:4.3, B:2.5 · D:2.1 V19, V22"),
         ("2.1", "Atelier — perçages & prémontages escalier À PLAT SANS COLLE (taquets et Tp1–Tp3 vissés à sec jusqu'après 7.1) :\n• Ta17, Ta18, Ta6 sur J10 (3,5×20 par l'arrière ; B:4.6) ; Ta7, Ta8a, Ta8b, Ta12 sur J6 (4×30) ; Ta9a, Ta9b, Ta10a, Ta10b, Ta19a, Ta19b, Ta20a, Ta20b, Ta21, Ta22a, Ta22b et Ta23–Ta25 sur CM1–CM4/CM6–CM8 (3,5×25).\n• Prémonter À SEC Tp1a/Tp1b (CM1), Tp2a/Tp2b (CM2), Tp3a/Tp3b (CM3 est) par 3,5×25 décalées ≥12mm (tester 1 tasseau à blanc).\n• Percer à l'établi les lamages Ø10 prof. 20 dans Tv4 (à plat après traçage). Tester la charnière Ø35 réelle sur chute AVANT perçage des 2 cuvettes PEv (K = 5mm, Z 190/760) ; tracer 3 paumelles PP.", "J5, J6, J10, PP, CM1–CM4, CM6–CM8, Tp1a–Tp3b, Tv4, PEv, Forstner Ø35mm, fraise Ø10, vis", "A:4.5, B:4.4, B:4.6, C:1.4 p.2, C:2.1, C:2.2"),
-        ("2.2", "Atelier — caisses tiroirs 5 faces & demi-coulisses : assembler à sec (diagonales égales) puis coller D3 CT1, CT2, CT3 (chant CP 12 : avant-trou Ø2 oblig. + serrage latéral ; avants 340,1×170/140mm, fonds CP 5 500×362,7mm, jeu 13,0/13,0mm). Visser à plat (3,5×10) les 3 demi-coulisses 45kg sur J6 continue ET sur CM3 (sans déboucher).", "CT1–CT3 (15 pcs), coulisses 45kg, foret Ø2, vis 3,5×25/3,5×20/3,5×10, D3", "A:3.1, B:4.4 p.2 · V25"),
+        ("2.2", "Atelier — caisses tiroirs 5 faces & demi-coulisses : TESTER SUR CHUTE CP 12 (11,3mm) avant-trou Ø2 + vis 3,5×25 dans le chant (0 éclatement) ; assembler à sec (diagonales) puis coller D3 CT1–CT3 (serrage latéral ; avants 340,1×170/140mm, fonds CP 5 500×362,7mm, jeu 13,0/13,0mm). Visser à plat (3,5×10) les 3 demi-coulisses 45kg sur J6 continue ET CM3 (sans déboucher).", "Chute CP 12 [11,3], CT1–CT3 (15 pcs), coulisses 45kg, foret Ø2, vis 3,5×25/3,5×20/3,5×10, D3", "A:3.1, B:4.4 p.2 · V25"),
         ("2.3", "Atelier — ponçage, finition marches & baguette chêne : poncer (180–240), chanfrein R 2mm sur nez de marche, masquer toutes zones de collage au ruban, appliquer vitrificateur antidérapant R10 (2–3 couches, ~0,5 L) sur M1–M8, préparer la baguette chêne 12×15mm arrondie (150mm, Y 300). Stocker FRIGO, évier et lot cuisine jusqu'en phase 12.", "Ruban de masquage, abrasif 180–240, vitrificateur R10, baguette chêne 12×15", "B:2.3, B:4.4"),
         ("2.4", "Atelier — bande de chant thermocollante (25 m) : poser et araser la bande de chant sur tous chants visibles CP (marches, étagères, façades T1–T3, porte PP, bord PEv) AVANT application du vernis.", "Bande de chant 25 m (19 & 23mm), fer à chants, cale/cutter", "B:2.3"),
         ("2.5", "Atelier — vernis / protection des autres faces : masquer impérativement toutes les zones de collage au ruban de peintre, puis appliquer sous-couche + vernis sur joues, contremarches, porte PP, façades T1–T3 et habillages cuisine. Respecter le temps de séchage avant manipulation.", "Sous-couche/vernis, ruban de masquage, rouleaux/pinceaux", "B:2.3"),
     ]
-    return _step_page("C:3.1", "Fiche pas à pas 1/4 : décisions, achats et atelier (Phases 0–2)", "Points d'arrêt, escalier à sec (sans colle avant 7.1, hors caisses 2.2), chants (2.4) et vernis (2.5)", n, steps, ast="C:3.1",
-                      fs=5.75, widths=[.065, .515, .225, .195],
+    return _step_page("C:3.1", "Fiche pas à pas 1/4 : décisions, achats et atelier (Phases 0–2)", "Points d'arrêt, mesures CP 12/18 (0.1), essai chant CP 12 (2.2), escalier à sec (sans colle avant 7.1), chants (2.4) et vernis (2.5)", n, steps, ast="C:3.1",
+                      fs=5.55, widths=[.065, .515, .225, .195],
                       note=("ATTENTION", "POINTS D'ARRÊT : ☐ MC2/L7  ☐ Charnières/évier/frigo/coulisses en main avant perçage  ☐ Escalier (6.1–7.1) monté à blanc sans colle (hors 2.2 & 3.2–5.1)\n☐ S1 + 24h avant charge  ☐ Ancrage haut validé avant corde  ☐ Protection provisoire dès montée  ☐ Pas de roulage sans verrouillages, butée et rebords."))
 
 @chap("C:3.2", "Pas à pas : mur, sol, CL2, cuisine et plan")
@@ -2066,7 +2067,7 @@ def c34c(n):
         ("12.3", "Finitions cuisine (2/2 — façades avant frigo) : fermer FTk démontable (X 145–150, Z 0–650), poser Plth (retrait 10mm), porte PEv (2 charnières Ø35 testées en 2.1, embases X 548 dans AP1 via 4×25 ; jeu haut 2mm → viser 3–4mm), puis fixer BTv (cache Tv4) et FAP2 (cache AP2) affleurants X 600.", "FTk, Plth, PEv, 2 charnières Ø35, BTv, FAP2, vis 4×30/4×25", "A:4.1, A:4.2, A:4.5 · D:1.1"),
         ("12.4", "FRIGO en dernier & déprotection PT : retirer le carton de protection (posé en 5.1). Glisser FRIGO Beldeko (pieds bas H 818mm, avant X 600, arrière X 55) ; vérifier jeu latéral 5 / 0 mm dans la notice et prévoir extraction entretien. Poser butée route démontable, contrôler jeu 19mm sous Tv4, ventilation > 200 cm² et prise accessible.", "FRIGO Beldeko, butée frigo démontable, niveau", "A:4.1, A:4.2 · D:1.1, D:2.1 V18"),
         ("13.1", "Garde-corps sud (C:1.7 — POINT D'ARRÊT) : NE PAS PERCER avant validation chevrons, coupe/section/vis lisse haute, réf./charge pitons et système tension/arrêt corde !\n• Poser lisse d'ancrage + Tescon, 8 pitons toit (Y 850, Z 2138–2476), 5 pitons longs M5+Tv3 (Y 821), 2 traversants M4 (Y 825 + rondelle/écrou).\n• Lacer corde Ø10–12 (14 brins, entraxe ≤ 100mm), tester en traction horizontale. Vérifier vitrificateur R10 et baguette chêne Y 300.", "Corde Ø10–12 (19–20 m), 15 pitons, lisse toit validée, Tescon", "A:1.1, C:1.7, D:1.1 · V5, V15"),
-        ("13.2", "Mode route, pesée & entretien 100 km (ROULAGE INTERDIT sans ce lot) :\n• Poser 5 push-locks (T1–T3, PP, PEv), butée frigo démontable et rebords anti-glisse E3–E5 (matière/dessin/visserie à détailler).\n• Réaliser bilan d'essieu ET pesée par roue (équilibre G/D).\n• Planifier contrôle après 100 km (resserrage vis/boulons, tension corde, joint évier).", "5 push-locks, butée frigo, rebords E3–E5, balances essieux/roues", "C:1.9, D:1.1"),
+        ("13.2", "Mode route, pesée & entretien 100 km (ROULAGE INTERDIT sans ce lot) :\n• Poser 5 push-locks (T1–T3, PP, PEv), butée frigo démontable et rebords anti-glisse E3–E5 (matière/dessin/visserie à détailler).\n• Réaliser bilan d'essieu ET pesée réelle par roue (équilibre G/D ; vérifier estimation théorique 70,2 kg hors finitions/ferrures/cuisine).\n• Planifier contrôle après 100 km (resserrage vis/boulons, tension corde, joint évier).", "5 push-locks, butée frigo, rebords E3–E5, balances essieux/roues", "C:1.9, D:1.1"),
         ("Essais", "3 PROTOCOLES DISTINCTS (après collage + 24h, 2e pers. conseillée) :\n• Marches M1–M8 & E7/E8 : 120 kg au nez, flèche ≤ 2,0mm, résid. ≤ 0,5mm, 0 craquement, marge Ø5 ≥ 15mm.\n• Plan PT/Tv4 : charge d'usage à fixer (Tv4 seul portée 613mm fléchit ≈ 2,5mm sous 120 kg au centre : ne pas juger un défaut à 2mm).\n• Corde A-GC5 : traction horizontale (charge et déplacement admis à fixer avec pitons/lisse).\nColonnes : Point | Protocole/charge | Mesure/résid. | Craq. | OK/NOK | Date & sign.", "Poids 120 kg, réglet/comparateur, fiche imprimée", "C:1.7, C:1.9, C:3.3 · V1, V4, V15–V17"),
     ]
     return _step_page("C:3.4", "Fiche pas à pas 4/4 : nez acier, aménagements et réception (Phases 10–13)", "Main courante après 10.1, point d'arrêt GC (13.1), mode route (13.2), 3 protocoles d'essai", n, steps, ast="C:3.4",
@@ -2096,9 +2097,9 @@ ACTION_D21 = {
     "V20": "Respecter avant-trous C:2.2 et visser 4×40 par dessous depuis tasseaux (0 vis dans chant PT).",
     "V21": "POINT D'ARRÊT MC2 (5 mm visibles) : opter pour MC1+AP4 (rec.) ou trappe SDB avant pose L7 + Tv6 (4.1).",
     "V22": "Trancher finition plan avant débit : A (époxy+PU rec.), B (stratifié compact) ou C (vernis marine).",
-    "V23": "Contrôler épaisseur réelle (18mm nom.) au pied à coulisse à réception du panneau PT.",
+    "V23": "Contrôler au pied à coulisse l'épaisseur réelle de TOUS panneaux/stocks (CP 12 [11,3], CP 15, CP 5, CP 21, CP 18) + densité avant débit.",
     "V24": "Trous tests Ø2mm avant toute vis murale ; trancher crédence KC6 avant 4.1 (rec. : au-dessus du plan).",
-    "V25": "Contrôler fiche coulisses (12,7mm / jeu 13,0mm) ; caisses 5 faces directes sur J5+J6 continue (B:4.4 p.2).",
+    "V25": "Contrôler fiche coulisses (12,7mm / jeu 13,0mm) et faire essai vis 3,5×25 dans chant chute CP 12 (11,3) en 2.2 ; caisses sur J5+J6 (B:4.4 p.2).",
     "V26": "POINT D'ARRÊT charnières Ø35 (recouv. 28 mm rare) avant 2.1 ; trancher KC6 avant 4.1 ; languette/robinet/poubelle.",
 }
 

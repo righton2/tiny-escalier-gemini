@@ -1,5 +1,5 @@
 {
-  "edition": "15.20",
+  "edition": "15.21",
   "version": 15,
   "totalPages": 74,
   "boxesTotal": 129,
@@ -5833,11 +5833,6 @@
           "docId": "C",
           "page": 7,
           "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 16,
-          "ref": "C:3.1"
         },
         {
           "docId": "C",
