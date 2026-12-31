@@ -8,7 +8,7 @@ Une décision n'existe que si elle est dans ce fichier. Modifier ici, puis lance
 """
 from collections import namedtuple
 VERSION = 15                      # version majeure du modèle (jalon)
-REVISION = 19                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
+REVISION = 20                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
 K = 0.1348
 def pi(x, off=0): return K * x + off
 P = namedtuple("P", "grp mat desc box role")   # groupe, matériau, désignation, boîte, rôle

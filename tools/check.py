@@ -396,13 +396,18 @@ chk("Audit v15.18 : SOL_TASSEAUX_DETAIL décalage ≥ 12 mm, lamage prof. 6 mm, 
     and "prof. 6 mm" in asm_map.get("M6-Tm6", ("", 0, ""))[2]
     and "fraisée à fleur" in fix_map.get("L1", ("", ""))[1]
     and "fraisée à fleur" in m.PIECES["Tp4a"].role
-    and m.VERSION == 15 and m.REVISION == 19
+    and m.VERSION == 15 and m.REVISION == 20
     and "Tp1a/Tp1b" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
     and "AVANT de poser M1 et E1" in pas[pas.find('("7.2"'):pas.find('("8.1"')])
-chk("Audit MOE v15.18 : Tv6 en 4.1, SANS colle avant 7.1, 2.4/2.5/13.2, 3 protocoles Essais, Cuis. 12.3/12.4, MC2 arrêt",
+chk("Audit MOE v15.18–v15.20 : Tv6 en 4.1, escalier SANS colle avant 7.1 (3.2/4.1/5.1 collés), étai J5+J6 6.1, 2.4/2.5/13.2, 3 protocoles Essais, Cuis. 12.3/12.4, MC2 arrêt",
     "Tv6" in pas[pas.find('("4.1"'):pas.find('("4.2"')]
     and "SANS COLLE" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
+    and "colle D3" in pas[pas.find('("3.2"'):pas.find('("3.3"')]
+    and "coller D3" in pas[pas.find('("4.1"'):pas.find('("4.2"')]
+    and "coller D3" in pas[pas.find('("5.1"'):pas.find('("6.1"')]
     and "SANS COLLE" in pas[pas.find('("6.1"'):pas.find('("7.1"')]
+    and "ÉTAI PROVISOIRE" in pas[pas.find('("6.1"'):pas.find('("7.1"')]
+    and "CL2 & J5+J6" in cb_txt
     and "3 PROTOCOLES DISTINCTS" in pas[pas.find('("Essais"'):]
     and "12.3" in asm_map.get("Cuis.", ("", 0, ""))[2] and "12.4" in asm_map.get("Cuis.", ("", 0, ""))[2]
     and "POINT D'ARRÊT MC2" in fix_map.get("L7", ("", ""))[1])
