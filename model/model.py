@@ -8,7 +8,7 @@ Une décision n'existe que si elle est dans ce fichier. Modifier ici, puis lance
 """
 from collections import namedtuple
 VERSION = 15                      # version majeure du modèle (jalon)
-REVISION = 26                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
+REVISION = 30                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
 K = 0.1348
 def pi(x, off=0): return K * x + off
 P = namedtuple("P", "grp mat desc box role")   # groupe, matériau, désignation, boîte, rôle
@@ -339,7 +339,7 @@ FIXATIONS = [
  ("F1", "5×80", 1, "FM1", "V1", "Y 417, Z 1033 (18 mm du bas FM1 et TR2)"),
  ("F2-F5", "5×80", 4, "FM1", "TR2", "Y 500, 600, 700, 790 ; Z 1033 (centré TR2 Z 1015–1051)"),
  ("F6-F9", "5×80", 4, "FM2", "TR3", "Y 60, 160, 260, 360 ; Z 997"),
- ("F10-F13", "équerre L 25×20×2", 4, "FM3", "V3 (plat)", "Z 220, 445, 670, 890 : aile 25 FM3 + aile 20 V3 (4×30/éq. ; var. §7b 68mm)"),
+ ("F10-F13", "équerre L 25×20×2", 4, "FM3", "V3 (plat)", "Z 220, 445, 670, 890 : aile 25 FM3 + aile 20 V3 (4× 4×30 par éq. ; var. §7b 68 mm)"),
  ("F14-F15", "5×80", 2, "Tm6", "V1", "Y 417 ; Z 1295, 1318 ; + colle D3"),
  ("L7", "5×80", 2, "L7", "MC1", "Opt. a (V21 RÉGLÉ) : 2 vis 5×80 dans MC1 (Y −195→−160) + Tescon ; bout SDB sur AP4 (0 vis MC2 / 0 trappe SDB) ; pos. X/Y avant 4.1"),
  ("M5-FM1", "4×40", 3, "M5", "FM1", "Y 600, 700, 790 ; par dessus + lamage Ø10 prof. 6 mm / bouchon bouleau + retouche R10 + D3"),
@@ -398,7 +398,7 @@ ASSEMBLAGES = [
  ("Sol-parois-ps", "4×50", 14, "Tp1–Tp3, Tp5–Tp6 (18×18)", "E7/E8/PS (11,3) + L1/L2/L4/L5", "vert. (embout long léger biais ; Tp1–3 avant pose M1/E1 ; 29,3mm trav. → 20,7mm prise)"),
  ("EQ-L7", "4×30", 6, "Ta26 + équerre EQ-L7", "L7/Tv6 → CL2", "reprise porte-à-faux 365mm de L7 sur CL2 (P1.4, +19mm sur FRIGO)"),
  ("PlEv-Ta", "3,5×20", 10, "Ta27, Ta28", "PlEv + AP3/JEv", "support plancher sous évier + colle D4/PU + 2 cales sol Z 0–37 (0 dépassement côté frigo)"),
- ("BFr-sol", "4×40", 4, "BFr1, BFr2 (butées frigo)", "plancher peuplier 24mm", "mode route opt. a : 2× Sapin 18×18×120 dans retrait socle 80–100mm (Y −330..−210 & 120..240), démontables"),
+ ("BFr-sol", "4×40", 4, "BFr1, BFr2 (butées frigo)", "plancher peuplier 24mm", "mode route opt. a : 2× Sapin 18×18×120 dans retrait socle 80–100mm (Y −330 à −210 & 120 à 240), démontables"),
  ("Evier-lang", "3,5×16", 4, "4 languettes évier (20×2mm)", "tranche PT 18mm", "inox 0,6mm, pose tranche verticale (avant-trou Ø2,0 ; paillasse à plat au silicone, 0 rainure U)"),
 ]
 

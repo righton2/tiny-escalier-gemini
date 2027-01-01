@@ -672,6 +672,7 @@ def legend(pg, rect, entries, ref, page, note="", xn=0.20):
             ("CT1–CT3", "Enveloppes de caisses (362,7mm)", lambda k: k in ("CT1", "CT2", "CT3"), 2),
             ("T1–T3", "Façades de tiroir (CP 15)", lambda k: k in ("T1", "T2", "T3"), 2),
             ("N1–N4", "Niches sous marches (A:3.2)", lambda k: k in ("N1", "N2", "N3", "N4"), 3),
+            ("E*", "Étagères et planchers (CP 12 [11,3])", lambda k: k in M.PIECES and M.PIECES[k].grp == "E", 3),
             ("Ta*", "Taquets de maintien (détail C:2.1)", lambda k: k in M.PIECES and M.PIECES[k].grp == "Ta", 2),
         ]
         used_idx, rep = set(), {}

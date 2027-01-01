@@ -1,4 +1,4 @@
-# Décisions et suivi — Escalier Tiny (v15.26)
+# Décisions et suivi — Escalier Tiny (v15.30)
 *Une ligne = une décision ou action. Chaque résultat validé est écrit dans `model/model.py` et `noyau/NOYAU.md`, contrôlé par `check.py`. Les renvois suivent la nouvelle numérotation unique **`Fichier:Chapitre`** (ex. `A:3.2`, `B:4.1`, `C:1.4`, `D:2.1`). Cotes : `model/model.py` prévaut. Importance : ●●● bloque la structure ou la sécurité · ●● bloque une découpe ou un achat · ● confort, forme.*
 
 ## Suivi
@@ -30,13 +30,13 @@
 | D19 | Géométriser meuble, AP1, AP3, AP4, Tv5 (V16) | D07, D15–D18 | ●●● | A:4.1–A:4.2, C:3.3 | FAIT (3:A) ; essai charge plan (protocole dédié C:3.4) |
 | D20 | Fixation de L7 (V21) | D02, D19 | ●●● | A:4.2, C:3.2, D:2.1 | FAIT (v15.25, opt. a) : 2× 5×80 dans MC1 (+ Tescon) + pied AP4 sous L7 (0 vis MC2 / 0 trappe SDB) ; pos. X/Y avant 4.1 |
 | | **D. Finalisation** | | | | |
-| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (v15.26) : 80 p. (A 20, B 32, C 24, D 4), `D:1.1` 2 p. (mémo après fabrication), `C:1.9` 2 p., 0 chevauchement |
-| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (v15.26) : 716 € chiffrés (336 € panneaux + 380 € Beldeko BUT/CDiscount ; reste B:2.2–2.3 non chiffré), poids 70,2 kg théor. (+ 32 kg frigo) |
+| D21 | Mise en page, A4 strict, recadrage serré, flèches restaurées | D01–D20 | ●● | tout | FAIT (v15.30) : 81 p. (A 20, B 32, C 25, D 4), audits MOE Doc A + B + C complets, `0` chevauchement |
+| D22 | Débit réel, fournitures, outillage, ateliers | D21 | ●● | B:2.1–B:4.7 | FAIT (v15.29) : audit MOE Doc B complet (`B:1.1`–`B:4.7`), 716 € chiffrés (336 € + 380 € Beldeko), 70,2 kg théor. (+ 32 kg frigo) |
 | D23 | Relecture croisée chantier | D22 | ●● | tout | À FAIRE |
 | D24 | Jalon v15 | D21–D22 | ● | tout | FAIT (v15, 21/12/2026) |
-| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.26 régénérés, 80 p. : A 20, B 32, C 24, D 4 ; V21 réglé, mode route RÉGLÉ, mémo D:1.1 p.2 ; protection est & charnières/KC6/V22 ouverts) |
+| D25 | PDF final (feu vert) | D23 | ●●● | tout | EN COURS (4 PDF v15.30 régénérés, 81 p. : A 20, B 32, C 25, D 4 ; audits MOE Doc A + B + C complets) |
 | D27 | Découpage en 4 documents (`gen/reg.py`) | — | ● | tout | FAIT (17/12, numérotation v15) |
-| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (v15.25) : 30 étapes (`0.1→13.2`) sur 8 p. (`~7 pt`, `4.1` L7 opt. a, `12.2` évier `4× 3,5×16`, `12.4` `BFr1/BFr2`, `13.2` `E3–E5` vidées) |
+| D28 | Document C : fiches pas à pas détaillées | D01–D20, D27 | ●●● | C:3.1–C:3.4 | FAIT (v15.30) : audit MOE Doc C complet (`C:1.1`–`C:3.4`, 25 p.) ; 30 étapes (`0.1→13.2`) sur 8 p. |
 | | **E. Reporté (après fin du chantier)** | | | | |
 | D26 | Garde-corps corde continue tissée en V M4+M5 → toit (V15) | — | ●●● | 0c, A:1.2–1.6, C:1.7, D:2.1 | POINT D'ARRÊT avant perçage (chevrons, lisse haute, réf. pitons, tension/arrêt corde ; volée 1 & est ouverts) |
 

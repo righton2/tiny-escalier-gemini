@@ -113,13 +113,27 @@ def _draw_caisson_card(pg, rect, spec):
         if k.startswith(("M", "CM", "E", "J", "C", "T", "P", "F", "L")) and len(k) <= 4:
             items.append((k, (cx, cz)))
     seen = set()
+    labeled_keys = set()
     for k, (px, pz) in items:
         if k in seen:
             continue
         seen.add(k)
-        if k.startswith(("M", "CT", "CL", "TQ", "PL")) or k in ("J3", "J5", "J6", "E1", "E2", "E3", "E4", "E5", "E7", "E8", "CM1", "CM2", "CM3", "CM4", "CM6", "CM7", "CM8", "PP"):
-            offs = [(-1.0, 0.0)] if k == "PL2" else ([(1.0, 0.0)] if k == "PL1" else [(0.0, 0.0), (0.0, 0.7), (0.8, 0.0), (-0.8, 0.0), (0.0, -0.7)])
-            auto_label(pg, ad, k, (px, pz), fs=4.7, offs=offs)
+        if (k.startswith(("M", "CT", "CL", "TQ", "PL"))
+            or k in ("J3", "J5", "J6", "J10", "J10h", "E1", "E2", "E3", "E4", "E5", "E7", "E8",
+                     "CM1", "CM2", "CM3", "CM4", "CM6", "CM7", "CM8", "PP", "PTa", "PS",
+                     "Tv1", "Tv2", "Tv3", "FM1", "FM3", "Tm6", "FN4")):
+            offs = ([(-1.0, 0.0)] if k == "PL2" else
+                    [(1.0, 0.0)] if k == "PL1" else
+                    [(-1.1, 0.0), (-0.8, 0.7)] if k == "PTa" else
+                    [(0.9, 0.0), (0.0, 0.7)] if k == "M4" else
+                    [(0.0, 0.0), (0.0, 0.7), (0.8, 0.0), (-0.8, 0.0), (0.0, -0.7)])
+            if auto_label(pg, ad, k, (px, pz), fs=4.4, offs=offs):
+                labeled_keys.add(k)
+    # Mention compacte des pièces dessinées sans étiquette (taquets 18×18, lisses/fonds)
+    unlbl = [k for k in keys if k not in labeled_keys]
+    if unlbl:
+        ul_txt = "Non étiqu. : " + ", ".join(unlbl)
+        pg.text(ax_bg, 0.025, 0.022, ul_txt[:62] + ("…" if len(ul_txt) > 62 else ""), fontsize=3.9, color="#666", va="bottom")
 
     # Détails texte structurés à droite (59 % largeur carte)
     tx = 0.415
@@ -158,10 +172,10 @@ def b47_caissons(n):
     for pi, chunk in enumerate((CAISSON_SPECS[:4], CAISSON_SPECS[4:])):
         lot = "C1 à C4 (volée 1)" if pi == 0 else "C5 à C8 (penderie & volée 2)"
         pg = Page(f"Atelier B:4.7 : Fiches par caisson — {lot}", "B:4.7", n + pi,
-                  sub="Éclaté / coupe, cotes de coupe, recouvrements , vis/colle par joint et ordre de montage")
+                  sub="Éclaté / coupe, cotes de coupe, recouvrements, vis/colle par joint et ordre de montage")
         for rect, spec in zip(rects, chunk):
             _draw_caisson_card(pg, rect, spec)
-        pg.note("INFO", "Méthode unique : colle D3 + tasseau vissé à plat — jamais de vis dans un chant de 5 ou 11,3 mm. Contrôler équerrage à blanc (7.1 / 9.1) ; essai charge 120 kg après S1 + collage + 24 h (10.1).")
+        pg.note("INFO", "Couleurs : beige clair = bouleau 21 · ocre = sapin · sable = CP 5/12/15 · gris = acier (TQ1/PL) · gris bleuté = Okoumé 18.\nColle D3 + tasseau vissé à plat (0 vis chant 5/11,3mm). Essai 120 kg après S1 + collage + 24h (10.1).")
         pages.append(pg)
     return pages
 
@@ -179,16 +193,29 @@ def c18_tracage(n):
             continue
         am.add_patch(Rectangle((-y1, z0), y1 - y0, min(z1, 2320) - z0, fc=lib.ORANGE, ec="#a55a00", lw=0.5, alpha=0.45, zorder=1))
         if k not in ("TR2", "TR3"):
-            pg.text(am, -(y0 + y1) / 2, min(2260, (z0 + min(z1, 2320)) / 2), k, fontsize=4.8, ha="center", va="center", weight="bold", color="#7a3e00", zorder=2)
+            ly_t = 1152 if k == "V3" else min(2260, (z0 + min(z1, 2320)) / 2)
+            pg.text(am, -(y0 + y1) / 2, ly_t, k, fontsize=4.8, ha="center", va="center", weight="bold", color="#7a3e00",
+                    bbox=dict(fc="white", ec="none", alpha=0.78, pad=0.2) if k == "V3" else None, zorder=2.5)
     for fk, (fy0, fy1, fz0, fz1) in M.FENETRES.items():
         am.add_patch(Rectangle((-fy1, fz0), fy1 - fy0, fz1 - fz0, fc=lib.BLEU, ec="#3b8aa3", lw=0.7, alpha=0.5, zorder=1.5))
         pg.text(am, -(fy0 + fy1) / 2, (fz0 + fz1) / 2, fk, fontsize=5.5, ha="center", va="center", color="#1a5e75", weight="bold", zorder=2.5)
     for tk in ("FM1", "FM2", "FM3", "Tm6", "L7"):
         b = M.PIECES[tk].box
         am.add_patch(Rectangle((-b[3], b[4]), b[3] - b[2], b[5] - b[4], fc="#333", ec="#000", lw=0.7, alpha=0.82, zorder=3))
-        pg.text(am, -(b[2] + b[3]) / 2, (b[4] + b[5]) / 2, tk, fontsize=5.0, ha="center", va="center", color="white", weight="bold", zorder=4)
+        if tk == "Tm6":
+            pg.text(am, -b[3] - 20, (b[4] + b[5]) / 2, tk, fontsize=4.7, ha="right", va="center", color="#222", weight="bold", zorder=4.5)
+        elif tk == "FM3":
+            pg.text(am, -b[3] - 18, 520, tk, fontsize=4.7, ha="right", va="center", color="#222", weight="bold", zorder=4.5)
+        else:
+            pg.text(am, -(b[2] + b[3]) / 2, (b[4] + b[5]) / 2, tk, fontsize=5.0, ha="center", va="center", color="white", weight="bold", zorder=4)
+    # Repères discrets TR2 (derrière FM1) & TR3 (derrière FM2)
+    pg.text(am, -600, 1135, "TR2", fontsize=4.1, color="#7a3e00", ha="center", va="bottom", weight="bold", zorder=4)
+    pg.text(am, -210, 945, "TR3", fontsize=4.1, color="#7a3e00", ha="center", va="top", weight="bold", zorder=4)
     for _, fy, fz, _, _ in M.FPOINTS:
         am.plot([-fy], [fz], marker="o", ms=3.0, mfc="white", mec="#d62728", mew=0.9, zorder=5)
+    # 2 vis 5×80 de L7 dans MC1 (V21 opt. a RÉGLÉ : Y −195..−160, Z 855..882)
+    for fy_l7, fz_l7 in ((-184, 868.5), (-171, 868.5)):
+        am.plot([-fy_l7], [fz_l7], marker="o", ms=3.0, mfc="#fff3f3", mec="#d62728", mew=0.95, zorder=5.2)
     am.plot([-M.DECROCHE_TOIT["y"]], [M.DECROCHE_TOIT["z_mur"]], marker="v", ms=3.5, mfc="#2a6f97", mec="white", mew=0.5, zorder=5)
     for zc in M.GARDE_CORPS["ancrages"]["A-GC3"]["z"]:
         am.plot([-M.GARDE_CORPS["ancrages"]["A-GC3"]["y"]], [zc], marker="s", ms=3.0, mfc="#1a9641", mec="white", mew=0.5, zorder=5)
@@ -208,26 +235,38 @@ def c18_tracage(n):
         b = M.PIECES[k].box
         fc = "#cfa968" if M.PIECES[k].mat.startswith("Sapin") else "#d9d9d9"
         as_.add_patch(Rectangle((b[0], -b[3]), b[1] - b[0], b[3] - b[2], fc=fc, ec="#222", lw=0.7, alpha=0.88, zorder=2))
-        auto_label(pg, as_, k, ((b[0] + b[1]) / 2, -(b[2] + b[3]) / 2), fs=4.9, offs=[(0, 0), (1.1, 0.4), (-1.1, 0.4), (0, -0.9), (0, 0.9)])
+        offs_k = ([(0, -0.85), (1.0, 0)] if k == "CL2" else
+                  [(1.0, 0), (0, -0.85)] if k == "AP4" else
+                  [(0, 0), (1.1, 0.4), (-1.1, 0.4), (0, -0.9), (0, 0.9)])
+        auto_label(pg, as_, k, ((b[0] + b[1]) / 2, -(b[2] + b[3]) / 2), fs=4.9, offs=offs_k)
+    # Butées frigo démontables BFr1/BFr2 (retrait socle 80–100, X 520–538, centre 330 libre)
+    for bid, by0, by1, lbl_dy in (("BFr1", -330, -210, 0), ("BFr2", 120, 240, 0)):
+        as_.add_patch(Rectangle((520, -by1), 18, by1 - by0, fc="#b58900", ec="#4a3700", lw=0.8, alpha=0.95, zorder=3.5))
+        for vy_b in (by0 + 25, by1 - 25):
+            as_.plot([529], [-vy_b], marker="o", ms=2.1, mfc="white", mec="#7b1fa2", mew=0.65, zorder=4.5)
+        as_.annotate(bid, xy=(538, -(by0 + by1) / 2), xytext=(690, -(by0 + by1) / 2 + lbl_dy),
+                     fontsize=4.6, weight="bold", color="#7a4e00", va="center", ha="left",
+                     bbox=dict(fc="#fff8e1", ec="#b58900", lw=0.35, pad=0.45),
+                     arrowprops=dict(arrowstyle="-", color="#b58900", lw=0.5), zorder=5)
     for vx, vy in M.SOLVIS:
         as_.plot([vx], [-vy], marker="o", ms=2.6, mfc="white", mec="#1f4fd8", mew=0.8, zorder=4)
     as_.axvline(0, color="#c0504d", lw=0.9, ls="--", zorder=1.5)
     as_.axhline(0, color="#c0504d", lw=0.8, ls=":", zorder=1.5)
     dim(pg, as_, (1200, -850), (1240, -850), -95, "marge 40", fs=5.2)
-    pg.text(as_, 0.5, 1.02, "PLANCHER (Z = 0) : lisses LM/L1–L6, pieds AP1–AP4, J5/J6/CL2", transform=as_.transAxes, ha="center", fontsize=6.6, weight="bold")
+    pg.text(as_, 0.5, 1.02, "PLANCHER (Z = 0) : lisses LM/L1–L6, pieds AP1–AP4, BFr1/BFr2, J5/J6/CL2", transform=as_.transAxes, ha="center", fontsize=6.2, weight="bold")
     ticks(as_, [0, 45, 450, 585, 836, 1240], [-850, -562.5, -250, 0, 350, 920], "X depuis mur (mm)", "Y cumulé (mm)", yfmt=lambda v: f"{-v:g}")
     lib.positions(as_, [0, 45, 450, 585, 836, 1240], [-850, -562.5, -250, 0, 350, 920], fy=lambda v: f"{-v:g}", tol=125, tolx=140, rot=0)
     pg.triad(as_, None, [(1, 0, "X"), (0, 1, "−Y")], 0)
 
-    # Droite bas : cartouche traçage nez oblique & checklist
-    ab = pg.fig.add_axes((0.545, 0.13, 0.425, 0.165)); ab.set_xlim(0, 1); ab.set_ylim(0, 1); ab.axis("off")
+    # Droite bas : cartouche traçage nez oblique & légende symboles
+    ab = pg.fig.add_axes((0.545, 0.125, 0.425, 0.175)); ab.set_xlim(0, 1); ab.set_ylim(0, 1); ab.axis("off")
     ab.add_patch(Rectangle((0, 0), 1, 1, fc="#f7f7f7", ec="#444", lw=0.7))
-    pg.text(ab, 0.022, 0.91, "TRACÉ NEZ OBLIQUE (7,68° — Y = 0,1348·X) & PROTOCOLE PERÇAGE", fontsize=6.0, weight="bold", color="#222", va="top")
-    pg.text(ab, 0.022, 0.72, "• Cotes Y du nez depuis le mur (X=0) : X 45 → Y 6,1 · X 225 → Y 30,3 · X 405 → Y 54,6 · X 450 → Y 60,7mm", fontsize=5.0, color="#222", va="top")
-    pg.text(ab, 0.022, 0.54, "• Avant toute vis murale : trous tests Ø2mm sur axes MC2 (−950), MC1 (−195), V1 (417), V3 (855),", fontsize=5.0, color="#222", va="top")
-    pg.text(ab, 0.042, 0.40, "TR2 (1033 — FM1 H 89), TR3 (997)", fontsize=5.0, color="#222", va="top")
-    pg.text(ab, 0.022, 0.24, "• Pare-vapeur X=0 : bande Tescon sous FM1/FM2/FM3/L7 + patch sous chaque vis", fontsize=4.8, color="#c0504d", weight="bold", va="top")
-    pg.text(ab, 0.042, 0.11, "Vis bout L1/L2 à X 1200mm · 26 vis 5×70 (avec L6) · Réservations câbles avant 4.1", fontsize=4.8, color="#c0504d", weight="bold", va="top")
+    pg.text(ab, 0.022, 0.92, "TRACÉ NEZ OBLIQUE (7,68° — Y = 0,1348·X) & PROTOCOLE PERÇAGE", fontsize=5.8, weight="bold", color="#222", va="top")
+    pg.text(ab, 0.022, 0.74, "• Nez depuis mur (X=0) : X 45 → Y 6,1 · X 225 → Y 30,3 · X 405 → Y 54,6 · X 450 → Y 60,7 mm", fontsize=4.85, color="#222", va="top")
+    pg.text(ab, 0.022, 0.58, "• Trous tests Ø2 mm avant vis mur : MC2 (−950), MC1 (−195), V1 (417), V3 (855), TR2 (1033), TR3 (997)", fontsize=4.8, color="#222", va="top")
+    pg.text(ab, 0.022, 0.41, "• Symboles : ○ rouge = 5×80 (F1–F15 + 2 L7/MC1) · ○ bleu = 5×70 sol (26) · ○ violet = 4×40 BFr1/BFr2 (4)", fontsize=4.65, color="#1d2d44", weight="bold", va="top")
+    pg.text(ab, 0.022, 0.25, "• Ancrages : ■ vert = A-GC3 (TR1) · ■ violet = A-GC4 (V1) · ▼ bleu = décroché toit (Y 850)", fontsize=4.65, color="#333", va="top")
+    pg.text(ab, 0.022, 0.10, "• Pare-vapeur X=0 : bande Tescon sous FM1/FM2/FM3/L7 + patch sous chaque vis · Câbles avant 4.1", fontsize=4.65, color="#c0504d", weight="bold", va="top")
     return [pg]
 
 
@@ -311,7 +350,7 @@ def c19_charges_route(n):
     # 1a. Haut gauche-gauche : Butées frigo BFr1 / BFr2 — Vue DESSUS au sol (Z = 0)
     bf = M.MODE_ROUTE["butee_frigo"]; ff = M.FRIGO_FICHE
     ab_top = pg2.fig.add_axes((0.055, 0.545, 0.215, 0.32)); ab_top.set_aspect("equal", adjustable="box")
-    ab_top.set_xlim(405, 635); ab_top.set_ylim(-325, 415)
+    ab_top.set_xlim(405, 655); ab_top.set_ylim(-325, 415)
     # Sol & pièces encadrantes (repère DESSUS : horiz = X, vert = -Y)
     for k, fc in [("CL2", "#d6d6d6"), ("FAP2", "#d6d6d6"), ("AP2", "#cfa968"),
                   ("AP1", "#cfa968"), ("JEv", "#e6e6e6")]:
@@ -332,7 +371,8 @@ def c19_charges_route(n):
     dim(pg2, ab_top, (538, -120), (538, 210), 26, "330 libre", fs=4.6, horiz=False)
     dim(pg2, ab_top, (538, 210), (538, 330), 26, "120", fs=4.5, horiz=False)
     ab_top.axvline(600, color="#c0504d", lw=0.8, ls="--", zorder=2.5)
-    pg2.text(ab_top, 603, -180, "X 600\nfaçade", fontsize=4.2, color="#c0504d", weight="bold", ha="left", va="center")
+    pg2.text(ab_top, 604, -180, "X 600\nfaçade", fontsize=4.2, color="#c0504d", weight="bold", ha="left", va="center",
+             bbox=dict(fc="white", ec="none", alpha=0.88, pad=0.25), zorder=8)
     pg2.text(ab_top, 466, 45, "FRIGO\n595×545", fontsize=4.5, color="#246680", weight="bold", ha="center", va="center", bbox=dict(fc="white", ec="none", pad=0.45, alpha=0.92), zorder=7)
     pg2.text(ab_top, 562, 396, "AP1 / JEv", fontsize=4.4, weight="bold", color="#333", ha="center", va="center")
     pg2.text(ab_top, 462, -280, "CL2 / AP2", fontsize=4.4, weight="bold", color="#333", ha="center", va="center")
@@ -376,8 +416,8 @@ def c19_charges_route(n):
     ae.add_patch(Rectangle((546, 880), 2, 20, fc="#7d838a", ec="#111", lw=0.6, zorder=5))
     ae.plot([546, 564], [891, 891], color="#d62728", lw=1.6, zorder=6)
     ae.plot([545.5, 545.5], [888.5, 893.5], color="#d62728", lw=1.8, zorder=6)
-    dim(pg2, ae, (548, 900), (558, 900), 12, "10 avant Tv4", fs=4.6)
-    dim(pg2, ae, (560, 900), (600, 900), 12, "40 chant avant", fs=4.6)
+    dim(pg2, ae, (548, 900), (558, 900), 17, "10 avant Tv4", fs=4.5)
+    dim(pg2, ae, (560, 900), (600, 900), 9, "40 chant avant", fs=4.5)
     pg2.text(ae, 581, 891, "PT 18 (tranche)", fontsize=4.6, weight="bold", color="#222", ha="center", va="center", bbox=dict(fc="#f7f7f7", ec="#333", lw=0.35, pad=0.45, alpha=0.95), zorder=7)
     pg2.text(ae, 571.5, 859, "Tv4", fontsize=5.0, weight="bold", color="#222", ha="center", va="center", zorder=7)
     pg2.text(ae, 592.5, 859, "BTv", fontsize=4.8, weight="bold", color="#222", ha="center", va="center", zorder=7)

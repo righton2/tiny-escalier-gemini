@@ -54,8 +54,14 @@ def small_cut(pg, rect, axis, val, mode, xw, yw, xt, yt, xl, yl, xf, title, mz=N
     return items
 
 def legende_coupes(pg, listes, ref, n, note=""):
-    """légende commune à plusieurs coupes : chaque ID une fois, dans l'ordre du modèle"""
-    ids = [k for k in list(M.PIECES) + list(M.OSSATURE) + list(M.FENETRES) + ["Mezz."] if any(k == i for lst in listes for i, _ in lst)]
+    """légende commune à plusieurs coupes : chaque ID une fois, dans l'ordre du modèle (extras inclus)"""
+    base = list(M.PIECES) + list(M.OSSATURE) + list(M.FENETRES) + ["Mezz."]
+    extras = []
+    for lst in listes:
+        for i, _ in lst:
+            if i not in base and i not in extras:
+                extras.append(i)
+    ids = [k for k in base + extras if any(k == i for lst in listes for i, _ in lst)]
     lib.legend(pg, RL, [(k, nom_oss(k)) for k in ids], ref, n, note=note)
 
 @chap("C:1.5", "Coupes A et B (Y 200 et Y 700)", late=True)
@@ -114,10 +120,12 @@ def c17(n):
     for mk, col in (("M4", "#b4b4b4"), ("M5", "#9c9c9c")):
         b = M.PIECES[mk].box
         a1.add_patch(Rectangle((b[0], b[4]), b[1] - b[0], b[5] - b[4], fc=col, ec="#222", lw=0.7, zorder=2))
-        pg.text(a1, (b[0] + b[1]) / 2, (b[4] + b[5]) / 2, mk, fontsize=5.6, ha="center", va="center", weight="bold", zorder=4)
+        pg.text(a1, (b[0] + b[1]) / 2, b[4] - 18 if mk == "M5" else (b[4] + b[5]) / 2, mk, fontsize=5.5, ha="center", va="top" if mk == "M5" else "center", weight="bold",
+                bbox=dict(fc="white", ec="none", alpha=0.88, pad=0.35), zorder=7)
     b_j5 = M.PIECES["J5"].box
     a1.add_patch(Rectangle((b_j5[0], b_j5[4]), b_j5[1] - b_j5[0], b_j5[5] - b_j5[4], fc="#d6d6d6", ec="#222", lw=0.6, zorder=1.8))
-    pg.text(a1, 442.5, 520, "J5", fontsize=5.0, ha="center", va="center", rotation=90, color="#333", zorder=4)
+    pg.text(a1, 442.5, 520, "J5", fontsize=5.0, ha="center", va="center", rotation=90, color="#333",
+            bbox=dict(fc="#d6d6d6", ec="none", alpha=0.92, pad=0.25), zorder=4)
     b_tv3 = M.PIECES["Tv3"].box
     a1.add_patch(Rectangle((b_tv3[0], b_tv3[4]), b_tv3[1] - b_tv3[0], b_tv3[5] - b_tv3[4], fc="#a6a6a6", ec="#222", lw=0.5, hatch="xxxx", zorder=1.8))
     pg.text(a1, 230, 1020, "Tv3", fontsize=4.8, ha="center", va="top", color="#222", zorder=4)
@@ -152,7 +160,8 @@ def c17(n):
         _, y0, y1, z0, z1, _, _ = M.OSSATURE[ok]
         a2.add_patch(Rectangle((y0, z0), y1 - y0, min(z1, 2775) - z0, fc=lib.ORANGE, ec="#a55a00", lw=0.45, alpha=0.48, zorder=1.5))
     pg.text(a2, 417, 2670, "V1", fontsize=4.9, ha="center", va="center", color="#6d3a00", weight="bold")
-    pg.text(a2, 855, 1980, "V3", fontsize=4.9, ha="center", va="center", color="#6d3a00", weight="bold")
+    pg.text(a2, 855, 620, "V3", fontsize=4.9, ha="center", va="center", color="#6d3a00", weight="bold",
+            bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.3), zorder=6)
     pg.text(a2, 650, 2080, "TR1", fontsize=4.6, ha="center", va="top", color="#6d3a00", weight="bold")
     pg.text(a2, 120, 2020, "R1", fontsize=4.9, ha="center", va="center", color="#6d3a00", weight="bold")
     # Fenêtres
@@ -259,7 +268,7 @@ def c31a(n):
     legende_coupes(pg, (i1, i2), "A:3.1", n)
     pg.triad(pg.fig.axes[0], None, [(-1, 0, "Y"), (0, 1, "Z")], 0, cote="gauche")
     pg.triad(pg.fig.axes[1], None, [(-1, 0, "Y"), (0, 1, "Z")], 0)
-    pg.ast("A:3.1"); pg.note("ATTENTION", f"Tringle Ø{M.TRINGLE['diam']}mm à Y {M.TRINGLE['y']}mm, Z {M.TRINGLE['z']}mm (285mm de PP et CL2, 58,5mm sous Ta12/Ta13, 965,5mm sous tringle). Fond pare-vapeur FPb/FPh (CP marine 5, cordon MS, 0 vis X 0).\nJoue murale J10/J10b/J10h (CP marine 5) ; E3–E5 CP 12 [11,3] (430mm). Tiroirs (P6, B:4.4 p.2) : caisse 362,7mm 5 faces (+avants CP 12), coulisses posées directement sur J5+J6 continue (0 éclisse), jeu 13,0/13,0mm.")
+    pg.ast("A:3.1"); pg.note("ATTENTION", f"Tringle Ø{M.TRINGLE['diam']}mm à Y {M.TRINGLE['y']}mm, Z {M.TRINGLE['z']}mm (285mm de PP et CL2, 58,5mm sous Ta12/Ta13, 965,5mm sous tringle). Fond pare-vapeur FPb/FPh (CP marine 5, X 0–5, cordon MS, 0 vis).\nJoue murale J10/J10b/J10h (CP marine 5) ; CL2 ajourée (2× 360mm) ; E3–E5 à 430mm (CP 12 [11,3]). Tiroirs (B:4.4) : caisse 362,7mm 5 faces, coulisses sur J5+J6 continue, jeu 13,0/13,0mm.")
     return [pg]
 
 @chap("A:3.2", "Niches et étagères", late=True)
@@ -279,16 +288,23 @@ def c32a(n):
         a.add_patch(Rectangle((x0, z0), x1 - x0, z1 - z0, fc="none", ec="#7e57a8", lw=1.0, ls="--", zorder=7))
         items.append((nm, ((x0 + x1) / 2, (z0 + z1) / 2))); ent.append((nm, f"Niche {nm} (contour violet en tirets)", n))
     for nm in ("N1", "N2", "N3", "N4"): lib.CTX["elem"][nm] = n
+    # Fond FN4 en pointillés derrière N4
+    fn4 = M.PIECES["FN4"].box
+    a.add_patch(Rectangle((fn4[0], fn4[4]), fn4[1] - fn4[0], fn4[5] - fn4[4], fc="none", ec="#246680", lw=0.65, ls=":", zorder=6.2))
     for k, p in M.PIECES.items():
-        if p.grp != "E" and k not in ("M1", "M2", "M4", "CM1", "CM2", "CM3", "CM4"): continue
+        if p.grp != "E" and k not in ("M1", "M2", "M3", "M4", "CM1", "CM2", "CM3", "CM4", "CI1", "CI2", "CI3", "CI4", "J6", "FN4"): continue
         v = lib.visible("SUD", k)
         if k.startswith("CM"):
             b = M.PIECES[k].box; v = ((b[0] + b[1]) / 2, {"CM1": 102, "CM2": 320, "CM3": 550, "CM4": 770}[k])
+        elif k == "FN4":
+            v = ((fn4[0] + fn4[1]) / 2, fn4[4] + 30)
+        elif k == "J6":
+            v = (442.5, 450)
         if v and xw[0] < v[0] < xw[1] and yw[0] < v[1] < yw[1]: items.append((k, v)); ent.append((k, p.desc))
     mg = lib.marge(rect, (940, 1020)); lib.clip(a, xw, yw, (mg, mg))
     placed = {nm for nm, pos in items if nm in ("N1", "N2", "N3", "N4") and lib.inline_label(pg, a, nm, *pos, fs=6.0, fc=None)}
-    lib.side_labels(pg, a, [i for i in items if i[0] not in placed], xl=xw[0] - 45, xr=xw[1] + 45, fs=5.7)
-    lib.legend(pg, (0.725, 0.41, 0.265, 0.49), ent, "A:3.2", n)
+    lib.side_labels(pg, a, [i for i in items if i[0] not in placed], xl=xw[0] - 45, xr=xw[1] + 45, fs=5.4)
+    lib.legend(pg, (0.725, 0.41, 0.265, 0.49), ent, "A:3.2", n, note="CI1–CI4 : cloisons médianes CP 5 ; FN4 pointillés derrière N4")
     rows = [[nm, x, z, bas, haut, g, d, ci] for nm, x, z, bas, haut, g, d, ci in M.NICHES]
     t = pg.fig.add_axes((0.04, 0.13, 0.92, 0.22)); t.set_xlim(0, 1); t.set_ylim(0, 1); t.axis("off")
     cols = ["Niche", "X", "Z intérieur", "Bas", "Haut", "Gauche", "Droite", "Cloison"]; xs = [0, .08, .22, .36, .50, .64, .78, .90]
@@ -300,8 +316,8 @@ def c32a(n):
         t.plot([0, 1], [y, y], color="#b9b9b4", lw=0.4, solid_capstyle="butt")                 # filet sous chaque ligne
         r = [r[0], f"{r[1]}mm", f"{r[2]}mm"] + list(r[3:])
         for x, v in zip(xs, r): pg.text(t, x + .005, y + .065, v, fontsize=7, va="center")
-    pg.text(t, 0, 0.115, lib.u("Ancienne niche N5 supprimée : joue unique J5+J6 pleine (Y 63–835 × Z 27–1779, B:4.1) et cloison CM7 entière (volume ex-N5 fermé sous M6)."), fontsize=6.8, va="center")
-    pg.text(t, 0, 0.04, lib.u("N4 : fermée côté cuisine (nord, Y 300–305) par FN4 en CP marine 5 (188,7 × 195,7 × 5mm, collé D3 sous Ta14 contre CM4 11,3mm). Étagères C7–C8 (CP 12 [11,3], 430mm, X 5–435) : E3 Y 363 / E4 Y 363,7 sur Ta15/Ta16 ; CL2 ajourée (B:4.3)."), fontsize=6.5, va="center")
+    pg.text(t, 0, 0.17, lib.u("Ancienne niche N5 supprimée : joue unique J5+J6 pleine (Y 63–835 × Z 27–1779, B:4.1) et cloison CM7 entière (volume ex-N5 fermé sous M6)."), fontsize=6.6, va="center")
+    pg.text(t, 0, 0.055, lib.u("N4 : fermée côté cuisine (nord, Y 300–305) par FN4 en CP marine 5 (188,7 × 195,7 × 5mm, collé D3 sous Ta14 contre CM4 11,3mm).\nÉtagères C7–C8 (CP 12 [11,3], 430mm, X 5–435) : E3 Y 363 / E4 Y 363,7 sur Ta15/Ta16 ; CL2 ajourée (B:4.3)."), fontsize=6.35, va="center", linespacing=1.22)
     pg.ast("A:3.2"); pg.note("ATTENTION", "Fonds de N1/N2 sur planchers E7/E8 (V1) ; stabilité de la volée 1 sans J1, J2, J4 : à contrôler avant collage (V4, C:3.3).")
     return [pg]
 
@@ -318,8 +334,13 @@ def c33a(n):
         a.add_patch(Polygon([(x, -y) for x, y in poly], fc="#555" if dark else "#eeeeee", ec="#222" if dark else "#aaa", lw=0.4, alpha=1.0 if dark else 0.55, zorder=3 if dark else 1))
     a.add_patch(Rectangle((-45, -950), 45, 1900, fc=lib.ORANGE, ec="#a55a00", lw=0.4, alpha=0.45, zorder=1))
     a.plot([x for x, y in M.MEZZANINE["plancher_poly"] + M.MEZZANINE["plancher_poly"][:1]], [-y for x, y in M.MEZZANINE["plancher_poly"] + M.MEZZANINE["plancher_poly"][:1]], color="#555", lw=0.6, ls=":")
-    # Emprise discrète de l'évier pour situer le cadre cuisine
+    # Emprise discrète de l'évier, PT/PTa et butées sol frigo BFr1/BFr2
     lib.draw_evier(a, "DESSUS", zorder=4.2, show_robinet=True, alpha=0.38, dashed=True)
+    for k_pt in ("PT", "PTa"):
+        bp = M.PIECES[k_pt].box
+        a.add_patch(Rectangle((bp[0], -bp[3]), bp[1] - bp[0], bp[3] - bp[2], fc="none", ec="#444", lw=0.55, ls=":", zorder=4.0))
+    for y0_b, y1_b in ((-330, -210), (120, 240)):
+        a.add_patch(Rectangle((520, -y1_b), 18, y1_b - y0_b, fc="#7b1fa2", ec="#3b0764", lw=0.55, alpha=0.85, zorder=5.0))
     xw, yw = (-120, 1500), (-950, 950)
     ticks(a, list(range(0, 1500, 250)), list(range(-750, 751, 250)), "X (mm)", "Y (mm)", yfmt=FMT_Y)
     pg.triad(a, (1300, 120), [(1, 0, "X"), (0, 1, "−Y")], 120)
@@ -327,14 +348,17 @@ def c33a(n):
     for k in ("L1", "L2", "L3", "L4", "L5", "L6", "LM", "Tm6", "FM1", "FM2", "FM3", "TQ1", "Tv1", "Tv2", "Tv3", "L7", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4"):
         b = M.PIECES[k].box; d = dims3(k)
         items.append((k, ((b[0] + b[1]) / 2, -(b[2] + b[3]) / 2))); ent.append((k, f"{d[2]:g}×{d[1]:g}, L {d[0]:g}mm : {M.PIECES[k].desc}"))
-    Rs = lib.rects("DESSUS", [k for k, _ in items])
+    E = M.EVIER; R_ev = E["robinet"]
+    items += [("BFr1", (529, 270)), ("BFr2", (529, -180)), ("EVIER", ((E["decoupe"][0] + E["decoupe"][1]) / 2, -(E["decoupe"][2] + E["decoupe"][3]) / 2)), ("ROBINET", (R_ev["x"], -R_ev["y"]))]
+    ent += [("BFr1", nom_oss("BFr1")), ("BFr2", nom_oss("BFr2")), ("EVIER", nom_oss("EVIER")), ("ROBINET", nom_oss("ROBINET"))]
+    Rs = lib.rects("DESSUS", [k for k, _ in items if k in M.PIECES])
     lib.cotes(pg, a, [(r[0], r[1], r[2]) for r in Rs.values()], -880, -40, minlen=100, maxrows=2, fs=5.4)
     lib.cotes(pg, a, [(r[2], r[3], r[1]) for r in Rs.values()], 1290, 40, horiz=False, minlen=100, maxrows=2, fs=5.4)
     lib.positions(a, [v for r in Rs.values() for v in r[:2]], [v for r in Rs.values() for v in r[2:]], fy=FMT_Y, tol=28, tolx=34)
     mg = lib.marge(lib.PLAN, (1620, 1900)); lib.clip(a, xw, yw, (mg, mg))
     a.set_position([0.045, 0.165, 0.66, 0.715])
-    lib.side_labels(pg, a, items, xl=xw[0] - 45, xr=xw[1] + 45)
-    lib.legend(pg, lib.LEG, ent, "A:3.3", n, note="orange : ossature du mur ; bleu pâle : évier")
+    lib.side_labels(pg, a, items, xl=xw[0] - 45, xr=xw[1] + 45, fs=5.3)
+    lib.legend(pg, lib.LEG, ent, "A:3.3", n, note="orange : ossature ; pointillés : PT/PTa ; bleu pâle : évier/robinet ; violet : BFr1/BFr2")
     return [pg]
 
 @chap("A:3.4", "Renforts : perspective depuis le sud-est", late=True)
@@ -342,9 +366,19 @@ def c34a(n):
     pg = Page("Renforts : perspective depuis le sud-est (sapin et platines)", "A:3.4", n, sub="Position des renforts, cornière TQ1 (L réel), PL1/PL2 soudées et taquets"); a = pg.ax(lib.PLAN)
     keys = [k for k in sapin_keys() if k not in M.ENVIRONNEMENT]
     iso.draw_iso(pg, a, "SE", keys=keys + ["M8"], ossature=True, fenetres=False, mezzanine=False, zmax=2200, alpha_keys={"M8": 0.45})
+    # Repères BFr1/BFr2 au sol (violet) + ligne solive S1 (pointillés orange)
+    for y0_b, y1_b in ((-330, -210), (120, 240)):
+        iso.solid(a, "SE", [(520, y0_b), (538, y0_b), (538, y1_b), (520, y1_b)], 0, 18, "#7b1fa2", ec="#3b0764", lw=0.6, z=3.2, alpha=0.85)
+    sp = M.MEZZANINE["S1_poly"]; sz = sum(M.MEZZANINE["S1_z"]) / 2
+    a.plot([iso.proj("SE", x, y, sz)[0] for x, y in sp[:2]], [iso.proj("SE", x, y, sz)[1] for x, y in sp[:2]], color="#a55a00", lw=1.0, ls="--", zorder=2.8)
     iso.triad_iso(pg, a, "SE")
-    ids = iso.label_ids(pg, a, "SE", ["FM1", "FM2", "FM3", "Tm6", "TQ1", "PL1", "PL2", "L7", "Tv3", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4", "LM", "L1", "L2", "L3", "L4", "L5", "Ta14", "Ta15", "Ta16"], fs=5.8)
-    lib.legend(pg, lib.LEG, [(k, M.PIECES[k].desc) for k in ids], "A:3.4", n, note="orange : ossature ; M8 transparente (TQ1 en L réel, détail B:4.5)")
+    ids = iso.label_ids(pg, a, "SE", ["FM1", "FM2", "FM3", "Tm6", "TQ1", "PL1", "PL2", "L7", "Tv3", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4", "LM", "L1", "L2", "L3", "L4", "L5", "Ta14", "Ta15", "Ta16", "M8"], fs=5.6)
+    extras = []
+    for nm, pt3, of in (("BFr1", (529, -270, 9), [(1.4, -0.6), (1.8, -0.1)]), ("BFr2", (529, 180, 9), [(1.4, -0.7), (1.0, -1.2)]), ("S1", (950, M.pi(950, -17.5), sz), [(1.2, 0.9), (0.4, 1.3)])):
+        if auto_label(pg, a, nm, iso.proj("SE", *pt3), fs=5.3, offs=of):
+            extras.append((nm, nom_oss(nm)))
+    lib.legend(pg, lib.LEG, [(k, M.PIECES[k].desc) for k in ids] + extras, "A:3.4", n,
+               note="orange : ossature ; M8 transparente ; violet : BFr1/BFr2 ; Ta* : taquets (C:2.1) ; EQ1–EQ4 (FM3/V3) & EQ-L7 (L7/AP4)")
     return [pg]
 
 # ------------------------------------------------------------------ Document B, chap. 1 : Nomenclature (synthèse 2 pages §9)
@@ -376,7 +410,7 @@ def c11b(n):
                     if k in TIROIRS or k in ("CT1", "CT2", "CT3"):
                         continue
                     out_r.append(_row_piece(k))
-                out_r.append(["T1–T3 (×3)", "Caisses 500×362,7×175 (flancs/arr. CP 12 [11,3], fonds CP5)", "CP 12 (11,3) + CP 5", "12 pièces (3×4)", None])
+                out_r.append(["T1–T3 (×3)", "Caisses 500×362,7×175 (CP 12 [11,3] + fond CP 5)", "CP 12 (11,3) + CP 5", "12 pièces (3×4)", None])
             else:
                 for k in ids:
                     if k == "FRIGO":
@@ -440,7 +474,7 @@ def c11b(n):
                 lib.CTX["elem"][k_ct] = n
         if has_note:
             lib.CTX["elem"]["FRIGO"] = n + pi
-            pg.note("INFO", f"Lot finitions sous évier : {', '.join(M.LOT_FINITIONS_CUISINE)} (6 pièces d'habillage posées en phase 12). Les 12 pièces de caisses tiroirs (CT1–CT3) sont résumées sur 1 ligne (détail coupe B:4.4).")
+            pg.note("INFO", f"Lot finitions sous évier : {', '.join(M.LOT_FINITIONS_CUISINE)} (6 pièces d'habillage, phase 12). BFr1/BFr2 (2× sapin 18×18×120 sur marge B:2.2) hors 129 boîtes. Caisses CT1–CT3 (12 pcs) résumées sur 1 ligne (détail B:4.4 p.2).")
         pages.append(pg)
     return pages
 
@@ -490,10 +524,16 @@ def evier_page(n):
     b.plot([0, 420], [zf, zf + 0.84 * 420], color="#3b8aa3", lw=1.0, ls=(0, (4, 2)), zorder=4)
     b.plot([0, 420], [900 + 302, 900 + 302 + 0.84 * 420], color="#444", lw=0.7, ls=":", zorder=4)
     b.add_patch(Rectangle((-110, zf), 110, M.FENETRES["Fen-C"][3] - zf, fc=lib.BLEU, ec="#3b8aa3", lw=0.6, zorder=2))
+    # Axe bonde/vidage indicatif au centre du bac
+    bx_m = (cx0 + cx1) / 2
+    b.plot([bx_m, bx_m], [540, z0], color="#246680", lw=0.7, ls="-.", zorder=4)
+    pg.label(b, "axe bonde /\nsiphon déporté", (bx_m, 640), (45, 675), fs=4.7)
+    pg.label(b, "L7 (45)", (22, 859.5), (140, 815), fs=5.5)
+    pg.label(b, "Tv4 (27×45)", (571.5, 859.5), (470, 815), fs=5.5)
     pg.label(b, "ouvrant de Fen-C à 50°", (330, zf + 0.84 * 330), (470, 1540), fs=6.2)
     pg.label(b, "limite du robinet : h ≤ 302 + 0,84·x", (250, 900 + 302 + 0.84 * 250), (470, 1400), fs=6.2)
     pg.label(b, "robinet (enveloppe 300, bec non dessiné)", (R["x"], 1100), (330, 1190), fs=6.2)
-    pg.label(b, "bac : dessous ≈ Z 650", ((cx0 + cx1) / 2, z0 + 40), (335, 715), fs=6.2)
+    pg.label(b, "bac : dessous ≈ Z 650", ((cx0 + cx1) / 2, z0 + 40), (365, 760), fs=5.9)
     pg.label(b, "mur (X = 0)", (0, 1650), (90, 1660), fs=6.2)
     for i, sg in enumerate(sorted([(0, R["x"], 882), (kx1, 600, 882), (cx0, cx1, 882), (kx0, kx1, 882)], key=lambda q: q[1] - q[0])): lib.cotes(pg, b, [sg], 622 - 22 * i, 1, minlen=10, fs=5.4)
     dim(pg, b, (640, z0), (640, 900), 0, f"{E['bac_profondeur']}", fs=5.8, horiz=False)
@@ -506,8 +546,8 @@ def evier_page(n):
     pg.triad(b, None, [(1, 0, "X"), (0, 1, "Z")], 0)
     ent = [("PT", M.PIECES["PT"].desc), ("L7", M.PIECES["L7"].desc), ("Tv4", M.PIECES["Tv4"].desc), ("FRIGO", "Frigo Beldeko 595 × 545 × 818mm"),
            ("EVIER", "Évier 757 × 450mm, bac 437 / paillasse 320"), ("ROBINET", "Robinet, 300mm de haut")]
-    lib.legend(pg, (0.80, 0.34, 0.19, 0.54), ent, "A:4.3", n, note="sans rainure U : 4 languettes tranche PT (3,5×16)", xn=0.34)
-    pg.note("INFO", f"Évier inox 0,6 mm (déjà acheté) à 40mm cloison SDB et chant avant. Fen-C ép. {M.FENETRES_OUVRANT_EP['Fen-C']}mm OK. Découpe bac −12mm/côté : 4 languettes 20×2 dans tranche PT (4× 3,5×16) + silicone (C:1.9 p.2).")
+    lib.legend(pg, (0.80, 0.34, 0.19, 0.54), ent, "A:4.3", n, note="sans rainure U : 4 languettes 20×2 tranche PT (3,5×16)", xn=0.34)
+    pg.note("INFO", f"Évier inox 0,6 mm à 40mm cloison SDB et chant avant (appuis sous Tv4 : AP1–AP3). Fen-C ép. {M.FENETRES_OUVRANT_EP['Fen-C']}mm OK. 4 languettes 20×2 dans tranche PT (4× 3,5×16) + silicone (C:1.9 p.2).")
     return [pg]
 
 @chap("A:4.2", "Cadre autoportant cuisine", late=True)
@@ -526,6 +566,8 @@ def cadre_cuisine_page(n):
         b = M.PIECES[k_].box
         a.add_patch(Rectangle((-b[3], b[4]), b[3] - b[2], b[5] - b[4], fc=fc_, ec=ec_, lw=0.8 if ec_ == "#1f4fd8" else 0.75, ls=ls_, alpha=0.55 if k_ == "FRIGO" else 1.0, zorder=1.9 if ec_ == "#1f4fd8" else 1.8))
     fr = M.PIECES["FRIGO"].box
+    for y0_b, y1_b in ((-330, -210), (120, 240)):
+        a.add_patch(Rectangle((-y1_b, 0), y1_b - y0_b, 18, fc="#7b1fa2", ec="#3b0764", lw=0.5, alpha=0.85, zorder=3.2))
     pg.text(a, -(fr[2] + fr[3]) / 2, 420, "FRIGO\n595×818\n(niche 600)", fontsize=5.3, ha="center", va="center", color="#444", zorder=3)
     dim(pg, a, (-250, 120), (350, 120), 0, "600", fs=5.8)
     dim(pg, a, (-300, -65), (920, -65), 0, "1220", fs=5.8)
@@ -538,17 +580,22 @@ def cadre_cuisine_page(n):
     items_e = []
     for k in cadre:
         b = M.PIECES[k].box; items_e.append((k, (-(b[2] + b[3]) / 2, (b[4] + b[5]) / 2)))
-    for k, pt_ in (("PEv", (636, 475)), ("BTv", (50, 860)), ("FAP2", (-275, 440)), ("PlEv", (636, 61)), ("Plth", (636, 35)), ("FTk", (636, 330))):
+    for k, pt_ in (("BTv", (50, 860)), ("FAP2", (-275, 440)), ("PlEv", (636, 61)), ("Plth", (636, 35)), ("FTk", (636, 330)), ("BFr1/BFr2", (270, 9))):
         items_e.append((k, pt_))
-    E = M.EVIER; ev_pt = (-(E["contour"][2] + E["contour"][3]) / 2, 906)
+    E = M.EVIER; R_ev = E["robinet"]; ev_pt = (-(E["contour"][2] + E["contour"][3]) / 2, 906)
+    items_e.append(("ROBINET", (-R_ev["y"], 900 + R_ev["hauteur"] - 40)))
+    if not lib.inline_label(pg, a, "PEv", 636, 475, fs=5.8, fc="white", pad=0.45):
+        items_e.append(("PEv", (636, 475)))
     if not lib.inline_label(pg, a, "EVIER", 661, 766, fs=5.5, fc=None):
         items_e.append(("EVIER", ev_pt))
-    lib.side_labels(pg, a, items_e, xl=-460, xr=1080, mid=250, fs=5.2)
+    lib.side_labels(pg, a, items_e, xl=-460, xr=1080, mid=250, fs=5.1)
     pg.text(a, 0.5, 1.02, "vue EST (cadre reculé 15mm, façades affleurantes en bleu)", transform=a.transAxes, ha="center", fontsize=6.6, weight="bold")
     pg.triad(a, None, [(-1, 0, "Y"), (0, 1, "Z")], 0, cote="gauche")
     # ---- droite : perspective NE du cadre + meuble évier (PEv en contour semi-transparent pour voir FTk/PlEv/JEv)
     b_ax = pg.fig.add_axes((0.475, 0.16, 0.30, 0.70)); b_ax.set_aspect("equal", adjustable="box"); b_ax.axis("off")
     iso.draw_iso(pg, b_ax, "NE", keys=cadre + ["JEv", "FTk", "PlEv", "Plth", "BTv", "FAP2"], color_mode="bois", ossature=True, fenetres=False, mezzanine=False, ylim=(-960, 360), zmax=1260, evier=True)
+    for y0_b, y1_b in ((-330, -210), (120, 240)):
+        iso.solid(b_ax, "NE", [(520, y0_b), (538, y0_b), (538, y1_b), (520, y1_b)], 0, 18, "#7b1fa2", ec="#3b0764", lw=0.5, z=2.3, alpha=0.85)
     pv = M.PIECES["PEv"].box
     iso.solid(b_ax, "NE", [(pv[0], pv[2]), (pv[1], pv[2]), (pv[1], pv[3]), (pv[0], pv[3])], pv[4], pv[5], "#d8d0c0", ec="#1f4fd8", lw=0.65, z=3.1, alpha=0.22)
     pt = M.PIECES["PT"].box
@@ -557,11 +604,12 @@ def cadre_cuisine_page(n):
     iso.solid(b_ax, "NE", [(fr[0], fr[2]), (fr[1], fr[2]), (fr[1], fr[3]), (fr[0], fr[3])], 0, fr[5], "#d8d8d8", ec="#555", lw=0.45, z=1.8, alpha=0.35)
     iso.triad_iso(pg, b_ax, "NE")
     iso.label_ids(pg, b_ax, "NE", cadre + ["BTv", "FAP2", "JEv", "FTk", "PlEv", "FRIGO"], fs=5.2)
-    auto_label(pg, b_ax, "EVIER", iso.proj("NE", (E["decoupe"][0] + E["decoupe"][1]) / 2, (E["decoupe"][2] + E["decoupe"][3]) / 2, 912), fs=5.5)
+    auto_label(pg, b_ax, "EVIER", iso.proj("NE", (E["decoupe"][0] + E["decoupe"][1]) / 2, (E["decoupe"][2] + E["decoupe"][3]) / 2, 912), fs=5.4)
+    auto_label(pg, b_ax, "ROBINET", iso.proj("NE", R_ev["x"], R_ev["y"], 1080), fs=5.0, offs=[(-1.3, 0.9), (0.8, 1.3)])
     pg.text(b_ax, 0.5, 1.02, "perspective NE (PEv translucide : intérieur visible)", transform=b_ax.transAxes, ha="center", fontsize=6.6, weight="bold")
     # ---- légende à droite
-    ent = [(k, M.PIECES[k].desc) for k in cadre + habillage] + [("FRIGO", "Frigo 595×545×818 (jeu 19mm)"), ("EVIER", "Évier 757×450 (bac Z 650–882)")]
-    lib.legend(pg, (0.785, 0.19, 0.205, 0.69), ent, "A:4.2", n, note="affleurant X 600 — CP marine 5 / CP 12 (11,3)", xn=0.28)
+    ent = [(k, M.PIECES[k].desc) for k in cadre + habillage] + [("BFr1/BFr2", nom_oss("BFr1/BFr2")), ("FRIGO", "Frigo 595×545×818 (jeu 19mm)"), ("EVIER", "Évier 757×450 (bac Z 650–882)"), ("ROBINET", nom_oss("ROBINET"))]
+    lib.legend(pg, (0.785, 0.17, 0.205, 0.71), ent, "A:4.2", n, note="affleurant X 600 ; violet : BFr1/BFr2", xn=0.28)
     pg.note("INFO", "Cadre reculé 15mm (Tv4 X 558–585, AP1–AP3 X 540–585) : PEv (charnières Ø35 côté frigo Y −354, jeu 4mm), BTv et FAP2 affleurants X 600. Poubelle coulissante utile : 511 × 435 × 583mm (FTk à 15 cm, Z 0–650) — plan rapproché porte ouverte en A:4.5.")
     return [pg]
 
@@ -582,7 +630,9 @@ def c41a(n):
             r = (x0, x1, max(-y1, -400), min(-y0, 1100)); pointilles(a, k, r)
             p = ((r[0] + r[1]) / 2, (r[2] + r[3]) / 2 if k in ("FTk", "JEv", "PlEv") else r[2] + (r[3] - r[2]) * 0.3)
         items.append((k, p)); seen.append(k)
-    E = M.EVIER; items.append(("EVIER", ((E["decoupe"][0] + E["decoupe"][1]) / 2, -(E["decoupe"][2] + E["decoupe"][3]) / 2)))
+    E = M.EVIER; R_ev = E["robinet"]
+    items.append(("EVIER", ((E["decoupe"][0] + E["decoupe"][1]) / 2, -(E["decoupe"][2] + E["decoupe"][3]) / 2)))
+    items += [("ROBINET", (R_ev["x"], -R_ev["y"])), ("BFr1/BFr2", (529, 270))]
     Rd = lib.rects("DESSUS", ("PT", "PTa", "L7", "Tv4", "Tv6"))
     lib.cotes(pg, a, [(r[0], r[1], r[2]) for r in Rd.values()], -330, -35, minlen=40, maxrows=3, fs=5.4)
     lib.cotes(pg, a, [(max(r[2], -400), min(r[3], 1100), r[1]) for r in Rd.values()], 650, 45, horiz=False, minlen=48, maxrows=3, fs=5.4)
@@ -592,7 +642,7 @@ def c41a(n):
     for k, pos in (("EVIER", (335, 661)), ("FRIGO", (270, -100)), ("PT", (260, 40))):
         if lib.inline_label(pg, a, k, *pos, fs=5.7, fc=lib.PALE if k == "EVIER" else None, pad=0.6):
             placed_d.add(k)
-    lib.side_labels(pg, a, [i for i in items if i[0] not in placed_d], xl=-160)
+    lib.side_labels(pg, a, [i for i in items if i[0] not in placed_d], xl=-160, fs=5.4)
     b = pg.fig.add_axes((0.365, 0.13, 0.385, 0.75)); b.set_aspect("equal", adjustable="box")
     lib.draw_vue(pg, b, "EST", pieces=set(M.PIECES) - {"CT1", "CT2", "CT3"}, evier=True)
     ticks(b, list(range(-400, 1001, 200)), list(range(0, 1501, 250)), "Y (mm)", "Z (mm)", xfmt=lambda v: f"{-v:g}")
@@ -602,7 +652,7 @@ def c41a(n):
         h0, h1, z0, z1 = lib.box_rect("EST", M.PIECES[k].box); h0, h1 = max(h0, -400), min(h1, 1000); p = lib.visible("EST", k)
         if p is None: pointilles(b, k, (h0, h1, z0, z1))
         items.append((k, ((h0 + h1) / 2, (z0 + z1) / 2) if p is None or not -400 < p[0] < 1000 else p)); seen.append(k)
-    items.append(("EVIER", (-(E["contour"][2] + E["contour"][3]) / 2, 906)))
+    items += [("EVIER", (-(E["contour"][2] + E["contour"][3]) / 2, 906)), ("ROBINET", (-R_ev["y"], 900 + R_ev["hauteur"] - 40)), ("BFr1/BFr2", (270, 9))]
     Re = lib.rects("EST", ("PT", "L7", "Tv4", "FRIGO", "CL2"))
     lib.cotes(pg, b, [(max(Re[k][0], -400), min(Re[k][1], 1000), 900) for k in ("PT", "L7", "Tv4", "FRIGO")], 1250, 45, minlen=40, maxrows=3, fs=5.4)
     lib.cotes(pg, b, [(Re[k][2], Re[k][3], Re[k][1]) for k in ("FRIGO", "CL2")], 420, 45, horiz=False, minlen=40, maxrows=2, fs=5.4)
@@ -612,17 +662,22 @@ def c41a(n):
     for k, pos in (("FRIGO", (80, 420)), ("PEv", (636, 475)), ("Plth", (636, 35)), ("BTv", (50, 859.5)), ("EVIER", (680, 766))):
         if lib.inline_label(pg, b, k, *pos, fs=5.2 if k == "BTv" else 5.7, fc="white" if k == "BTv" else None, pad=0.25):
             placed_e.add(k)
-    pg.texts.append(b.text(-275, 610, "FAP2", fontsize=5.1, ha="center", va="center", weight="bold", color="#111", rotation=90, zorder=9.2))
-    placed_e.add("FAP2")
-    lib.side_labels(pg, b, [i for i in items if i[0] not in placed_e], xr=1070)
-    ent = [(k, M.PIECES[k].desc) for k in M.PIECES if k in seen] + [("EVIER", "Évier 757×450 (bac + robinet)")]
-    lib.legend(pg, (0.765, 0.22, 0.22, 0.66), ent, "A:4.1", n, note="tirets : cachée ; bleu pâle : évier")
+    # Flèche explicite sur FAP2 (évite tout texte orphelin)
+    if auto_label(pg, b, "FAP2", (-275, 580), unit=80, fs=5.0, offs=[(-1.2, 0.2), (-0.8, 1.0)]):
+        placed_e.add("FAP2")
+    lib.side_labels(pg, b, [i for i in items if i[0] not in placed_e], xr=1070, fs=5.3)
+    ent = [(k, M.PIECES[k].desc) for k in M.PIECES if k in seen] + [("BFr1/BFr2", nom_oss("BFr1/BFr2")), ("EVIER", "Évier 757×450 (bac + robinet)"), ("ROBINET", nom_oss("ROBINET"))]
+    lib.legend(pg, (0.765, 0.18, 0.22, 0.70), ent, "A:4.1", n, note="tirets : cachée ; bleu pâle : évier/robinet ; violet : BFr1/BFr2")
     pg.triad(a, None, [(1, 0, "X"), (0, 1, "−Y")], 0, cote="gauche")
     pg.triad(b, None, [(-1, 0, "Y"), (0, 1, "Z")], 0)
+    # Butées sol frigo BFr1/BFr2 (violet) sur les deux vues
+    for y0_b, y1_b in ((-330, -210), (120, 240)):
+        a.add_patch(Rectangle((520, -y1_b), 18, y1_b - y0_b, fc="#7b1fa2", ec="#3b0764", lw=0.5, alpha=0.85, zorder=6.4))
+        b.add_patch(Rectangle((-y1_b, 0), y1_b - y0_b, 18, fc="#7b1fa2", ec="#3b0764", lw=0.5, alpha=0.85, zorder=6.4))
     # Baguette chêne 12×15 mm arrondie (P5) à l'arête M4–PTa (X 450–600, Y 288–300, Z 900–915)
     a.add_patch(Rectangle((450, -300), 150, 12, fc="#b8864b", ec="#3d270c", lw=0.6, zorder=6.5))
     b.add_patch(Rectangle((-300, 900), 12, 15, fc="#b8864b", ec="#3d270c", lw=0.6, zorder=6.5))
-    pg.ast("A:4.1"); pg.note("ATTENTION", "Jeu frigo : 64mm sous PT, 19mm sous Tv4 (masqué par BTv). Baguette chêne 12×15 mm arrondie (P5) à Y 300 / X 450–600 / Z 900 (hors W1/W2). Façade affleurante X 600 ; voir A:4.2–A:4.3.")
+    pg.ast("A:4.1"); pg.note("ATTENTION", "Jeu frigo : 64mm sous PT, 19mm sous Tv4 (masqué par BTv). Baguette chêne 12×15 mm arrondie (P5) à Y 300 / X 450–600 / Z 900 (hors W1/W2). BFr1/BFr2 au sol (C:1.8). Façade affleurante X 600 (A:4.2–A:4.3).")
     return [pg]
 
 @chap("A:4.5", "Détail porte PEv, charnières et poubelle", late=True)
@@ -761,7 +816,10 @@ def detail_pev_page(n):
     auto_label(pg, a2, "FTk", (147.5, 480), unit=55, fs=4.6, offs=[(-1.1, 0.2), (-0.8, 1.0)])
     auto_label(pg, a2, "PlEv", (265, 61), unit=55, fs=4.5, offs=[(-0.5, -1.0), (0.8, -1.0)])
     auto_label(pg, a2, "Plth", (587.5, 35), unit=45, fs=4.4, offs=[(-1.1, 0.3), (-0.6, -0.8)])
-    pg.text(a2, 72, 340, "zone\nsiphon\n15 cm", fontsize=4.2, ha="center", va="center", color="#665", zorder=3)
+    auto_label(pg, a2, "Tv4", (571.5, 859.5), unit=50, fs=4.5, offs=[(-1.0, -0.5), (-0.9, 0.7)])
+    # Schéma discret du siphon déporté dans la zone technique 15 cm
+    a2.plot([125, 82, 82, 50], [650, 620, 520, 520], color="#246680", lw=1.0, ls=":", zorder=3.2)
+    pg.text(a2, 72, 340, "zone\nsiphon\ndéporté\n15 cm", fontsize=4.0, ha="center", va="center", color="#665", zorder=3)
     ticks(a2, [0, 150, 300, 450, 600], [0, 70, 190, 537, 650, 760, 880], "X (mm)", "Z (mm)")
     a2.set_xlim(-35, 685); a2.set_ylim(-25, 960)
     pg.text(a2, 0.5, 1.03, "coupe verticale Y −640 (hauteurs)", transform=a2.transAxes, ha="center", fontsize=6.1, weight="bold")
@@ -786,7 +844,8 @@ def detail_pev_page(n):
     # Cotes précises
     dim(pg, a3, (548, 396), (585, 396), 0, "37", fs=4.9)
     dim(pg, a3, (609, 354), (609, 382), 0, "28", fs=4.9, horiz=False)
-    dim(pg, a3, (609, 350), (609, 354), 0, "4", fs=4.5, horiz=False)
+    dim(pg, a3, (609, 350), (609, 354), 0, "4", fs=4.2, horiz=False)
+    pg.text(a3, 563, 347.5, "jeu 5 mm", fontsize=3.9, ha="center", va="center", color="#b01818", weight="bold", zorder=3.6)
     dim(pg, a3, (531, 350), (531, 377), 0, "27", fs=4.5, horiz=False)
     dim(pg, a3, (531, 377), (531, 382), 0, "5", fs=4.2, horiz=False)
     # Repères texte
@@ -895,15 +954,16 @@ def detail_pev_page(n):
         ("Embases", "En ligne verticale (32 mm) à X 548 (37 mm du nu), vis 4×25 dans AP1"),
         ("Poubelle", "Modèle ≤ L 450 (Y) × P 425 (X) × H 470 (Z), utile 511×435×583"),
         ("Fixation", "2 rails au fond : 4 vis M5/M6 + rondelles/écrous sous PlEv (CP 12 [11,3])"),
-        ("Accès siphon", "Retirer FTk (X 145–150, Z 0–650) avant intervention plomberie"),
+        ("Ta27/Ta28", "Supports PlEv (18×18, Z 37–55) + 2 cales sol ; jeu 5 mm (frigo 595 / niche 600)"),
+        ("Accès siphon", "Retirer FTk (X 145–150, Z 0–650) avant intervention siphon déporté"),
     ]
-    yy = 0.80
+    yy = 0.83
     for k_, v_ in specs:
-        pg.text(bx, 0.035, yy, f"{k_} :", fontsize=4.8, weight="bold", va="top", color="#111")
+        pg.text(bx, 0.035, yy, f"{k_} :", fontsize=4.65, weight="bold", va="top", color="#111")
         import textwrap
-        w_ = "\n".join(textwrap.wrap(v_, 31))
-        pg.text(bx, 0.34, yy, w_, fontsize=4.6, va="top", color="#333", linespacing=1.18)
-        yy -= 0.125 if "\n" in w_ else 0.095
+        w_ = "\n".join(textwrap.wrap(v_, 36))
+        pg.text(bx, 0.33, yy, w_, fontsize=4.4, va="top", color="#333", linespacing=1.14)
+        yy -= 0.112 if "\n" in w_ else 0.082
     pg.note("ATTENTION", "Point clé quincaillerie : JEv (5 mm) + AP1 (27 mm) = 32 mm, recouvrement porte = 28 mm (Y −382 → −354).\nPrendre des charnières Ø35 grand recouvrement (25–28 mm) avec embases EN LIGNE à X 548 (vis 4×25 dans AP1, jamais uniquement dans JEv CP marine 5).")
     return [pg]
 
@@ -943,7 +1003,7 @@ def c11d(n):
         ["Finition plan (V22)", "À trancher", "Option A (primaire époxy + PU bi-composant rec.), B (stratifié compact) ou C (vernis marine)"],
         ["Garde-corps (V15)", "POINT D'ARRÊT", "Relevé chevrons, coupe/section lisse haute, réf. pitons, tension/arrêt corde ; volée 1 & est ouverts à trancher"],
         ["Mode route (13.2)", "RÉGLÉ (lot C:1.9)", "Conception bouclée : 5 push-locks + BFr1/BFr2 + E3–E5 vidées (opt. c) ; contrôle obligatoire avant roulage"],
-        ["Après fabrication", "Mémo D:1.1 (2/2)", "Finition PT, crédence, robinet, mode route, détecteur, éclairage/VMC, prise frigo (en place) & sortie frigo"],
+        ["Après fabrication", "Mémo D:1.1 (2/2)", "Finition PT, crédence, robinet, mode route, détecteur, éclairage/VMC & prise frigo (en place), sortie frigo"],
     ]
     a2 = pg.fig.add_axes((0.04, 0.115, 0.92, 0.45)); a2.set_xlim(0, 1); a2.set_ylim(0, 1); a2.axis("off")
     pg.sec(a2, 0, 0.95, "Points d'arrêt et ouverts à trancher / acheter (meuble évier X 600 en A:4.2–A:4.5)", fs=8.2)
@@ -970,7 +1030,7 @@ def c11d(n):
         ["☐ Installation robinet", "À acheter & poser", "Évier inox 0,6 déjà en main (4× 3,5×16 tranche PT, 0 rainure U). Percer Ø35 à X 75, Y −661,5 ; choisir modèle h ≤ 302 + 0,84·x (≤ 365 mm à X 75, Fen-C 50°)."],
         ["☐ Mode route (13.2)", "Conception RÉGLÉE", "Avant tout roulage : poser 5 push-locks à acheter (T1–T3, PP, PEv), vérifier serrage BFr1/BFr2 (18×18×120, 4× 4×40), VIDER E3, E4 et E5 (opt. c), pesée réelle par roue."],
         ["☐ Détecteur de fumée", "À acheter & poser", "À installer près de la mezzanine (hors structure escalier, B:2.3)."],
-        ["☐ Éclairage & VMC", "À prévoir / raccorder", "Éclairage escalier (va-et-vient haut/bas) + ventilation VMC / aération contre la condensation derrière les caissons fermés. Réserver les gaines avant fermeture en 4.1."],
+        ["☐ Éclairage & VMC", "DÉJÀ EN PLACE", "Rien à créer. En 4.1, vérifier uniquement que les passages et gaines existants ne sont pas écrasés ni obturés derrière les caissons fermés (CL2/J6)."],
         ["☐ Prise frigo", "DÉJÀ EN PLACE", "Rien à créer. À l'étape 12.4, vérifier uniquement que la prise reste accessible à tout moment (pas coincée derrière le frigo, notice Beldeko)."],
         ["☐ Accès entretien frigo", "Info / contrainte", "Permet de TIRER le frigo Beldeko (595 mm) hors de sa niche (600 mm) pour nettoyage ou panne : seulement 5 mm de jeu côté évier (AP1) et 0 mm côté escalier (CL2). Garder BFr1/BFr2 démontables et le jeu haut 19 mm sous Tv4."],
         ["☐ Capots platines (V5)", "Différé après chantier", "P4 : décider en fin de chantier s'il faut capoter le dépassement haut de PL1/PL2 au-dessus de M8 (accès vis S1 Z 1955/1980 libre)."],
@@ -1377,7 +1437,7 @@ def c25b(n):
     rows4 = [["Évier inox 0,6 mm (contour)", f"X {kx0:g} → {kx1:g} ; Y {ky0:g} → {ky1:g}", f"{kx1 - kx0:g} × {ky1 - ky0:g}mm", f"jeu {ky0 - pt[2]:g}mm cloison SDB (Y {pt[2]:g}), {pt[1] - kx1:g}mm chant avant (A:4.3)"],
              ["Découpe du bac (traversante)", f"X {cx0:g} → {cx1:g} ; Y {cy0:g} → {cy1:g}", f"{cx1 - cx0:g} × {cy1 - cy0:g}mm", f"contour −{E['appui']}mm/côté ; {pt[1] - cx1:g}mm chant avant (10mm marge avant Tv4 à X 558)"],
              ["Paillasse + 4 languettes (20×2)", f"Y {ey0:g} → {ey1:g} ; tranche PT 18", "320×450mm (0 prof.)", "Paillasse à plat au silicone continu (0 rainure U) + 4× 3,5×16 tranche verticale (Ø2,0)"],
-             ["Perçage du robinet", f"X {R['x']:g} ; Y {R['y']:g}", f"ø{R['percage']:g}mm", f"axe du bac ; socle ≤ ø{R['socle_max']:g}, fixation sous plan ≤ ø{R['dessous_max']:g} (L7 à X {M.PIECES['L7'].box[1]:g})"]]
+             ["Perçage du robinet", f"X {R['x']:g} ; Y {str(R['y']).replace('.', ',').replace('-', '−')}", f"ø{R['percage']:g}mm", f"axe du bac ; socle ≤ ø{R['socle_max']:g}, fixation sous plan ≤ ø{R['dessous_max']:g} (L7 à X {M.PIECES['L7'].box[1]:g})"]]
     return table_pages("B:2.5", f"Découpes dans le plan de travail ({M.PIECES['PT'].mat})", n, ["Découpe", "Position (repère du modèle)", "Dimensions", "Remarques"], rows4, [.22, .25, .14, .39], fs=6.9,
                        sub="Évier inox et robinet : à tracer depuis la face de la cloison SDB et le chant avant du plan (A:4.3, B:4.3)",
                        note=("ATTENTION", "Imprégner à cœur les chants de la découpe bac et du perçage robinet avant la pose de l'évier (D:2.1 V19) ; paillasse à plat au silicone continu (sans rainure U)."))
@@ -1447,15 +1507,26 @@ def c31b(n):
                 rx, ry = pt_xy(M.EVIER["robinet"]["x"], M.EVIER["robinet"]["y"])
                 from matplotlib.patches import Circle
                 a.add_patch(Circle((rx, ry), 17.5, fc="white", ec="#c0504d", lw=0.6))
-                pg.text(a, x + L / 2, y + W * 0.78, "PT+PTa (L)\n600×1220", fontsize=5.6, ha="center", va="center")
+                pg.text(a, x + L / 2, y + W * 0.78, "PT+PTa (L)\n600×1220\n(PTa 150×50)", fontsize=5.3, ha="center", va="center")
+                p_bac = [pt_xy(cx0, cy0), pt_xy(cx1, cy0), pt_xy(cx1, cy1), pt_xy(cx0, cy1)]
+                pg.text(a, sum(q[0] for q in p_bac) / 4, sum(q[1] for q in p_bac) / 4, f"bac\n{cx1 - cx0:g}×{cy1 - cy0:g}", fontsize=4.6, color="#c0504d", ha="center", va="center", weight="bold")
+                if rot:
+                    pg.text(a, rx, ry - 26, "Ø35 rob.", fontsize=3.9, color="#c0504d", ha="center", va="bottom", weight="bold")
+                else:
+                    pg.text(a, rx + 28, ry, "Ø35 rob.", fontsize=3.9, color="#c0504d", ha="left", va="center", weight="bold")
                 continue
             if k == "CL2":
                 cl = M.PIECES["CL2"].box; fm2 = M.PIECES["FM2"].box; horiz = (L >= W)
                 def cl_rect(x0, x1, z0, z1):
                     return (x + (z0 - cl[4]), y + x0, z1 - z0, x1 - x0) if horiz else (x + x0, y + (z0 - cl[4]), x1 - x0, z1 - z0)
                 a.add_patch(Rectangle((x, y), L, W, fc="#e6e6e6", ec="#333", lw=0.6))
-                for rx, ry, rw, rh in (cl_rect(fm2[0], fm2[1], fm2[4], fm2[5]), cl_rect(45, 405, 1110, 1314), cl_rect(45, 405, 1332, 1524)):
+                for (rx, ry, rw, rh), rlbl in (
+                    (cl_rect(fm2[0], fm2[1], fm2[4], fm2[5]), "FM2"),
+                    (cl_rect(45, 405, 1110, 1314), "360×204"),
+                    (cl_rect(45, 405, 1332, 1524), "360×192"),
+                ):
                     a.add_patch(Rectangle((rx, ry), rw, rh, fc="white", ec="#c0504d", lw=0.7))
+                    pg.text(a, rx + rw / 2, ry + rh / 2, rlbl, fontsize=3.9 if rlbl == "FM2" else 4.2, color="#c0504d", ha="center", va="center", weight="bold")
                 cx, cy = (x + 480, y + W / 2) if horiz else (x + L / 2, y + 480)
                 pg.text(a, cx, cy, f"CL2 + FM2\n{L:g}×{W:g}", fontsize=5.4, ha="center", va="center")
                 continue
@@ -1470,14 +1541,23 @@ def c31b(n):
                 continue
             if k == "M5":
                 a.add_patch(Rectangle((x, y), L, W, fc="#e6e6e6", ec="#333", lw=0.6))
-                if L >= W: a.add_patch(Rectangle((x, y + W - 15), 199.5, 15, fc="white", ec="#c0504d", lw=0.7))
-                else: a.add_patch(Rectangle((x + L - 15, y), 15, 199.5, fc="white", ec="#c0504d", lw=0.7))
+                if L >= W:
+                    a.add_patch(Rectangle((x, y + W - 15), 199.5, 15, fc="white", ec="#c0504d", lw=0.7))
+                    pg.text(a, x + 100, y + W - 26, "ent. 15×199,5", fontsize=3.9, color="#c0504d", ha="center", va="bottom", weight="bold")
+                else:
+                    a.add_patch(Rectangle((x + L - 15, y), 15, 199.5, fc="white", ec="#c0504d", lw=0.7))
+                    pg.text(a, x + L - 26, y + 100, "ent. 15×199,5", fontsize=3.9, color="#c0504d", ha="right", va="center", rotation=90, weight="bold")
                 pg.text(a, x + L / 2, y + W / 2, f"M5+ent.\n{L:.0f}×{W:.0f}", fontsize=5.2, ha="center", va="center")
                 continue
             fc = "#f7f3e4" if k.startswith("Plan rés.") else "#e6e6e6"
             a.add_patch(Rectangle((x, y), L, W, fc=fc, ec="#333", lw=0.55, hatch="//" if hyp else None))
+            lbl_bbox = dict(fc="white", ec="none", pad=0.45, alpha=0.88) if hyp else None
             if L > 120 and W > 85:
-                pg.text(a, x + L / 2, y + W / 2, f"{k}\n{L:.0f}×{W:.0f}", fontsize=4.3 if L < 170 else 5.2, ha="center", va="center")
+                pg.text(a, x + L / 2, y + W / 2, f"{k}\n{L:.0f}×{W:.0f}", fontsize=4.3 if L < 170 else 5.2, ha="center", va="center", bbox=lbl_bbox)
+            elif L > 120 and W >= 24:
+                pg.text(a, x + L / 2, y + W / 2, f"{k} ({L:.0f}×{W:.0f})", fontsize=3.8, ha="center", va="center", bbox=dict(fc="white", ec="none", pad=0.25, alpha=0.85) if hyp else None)
+            elif W > 120 and L >= 24:
+                pg.text(a, x + L / 2, y + W / 2, f"{k} ({L:.0f}×{W:.0f})", fontsize=3.8, ha="center", va="center", rotation=90, bbox=dict(fc="white", ec="none", pad=0.25, alpha=0.85) if hyp else None)
         # Tableau de débit complet sur la moitié basse (2 colonnes si > 12 pièces)
         sorted_items = sorted(pn["items"], key=lambda it: (round(it[2], 1), round(it[1], 1)))
         two_col = len(sorted_items) > 12
@@ -1514,15 +1594,26 @@ def c32b(n):
         for i, b in enumerate(ffd(items)): blocks.append((sect, i + 1, b))
     per = 9; pages = []
     for j in range(0, len(blocks), per):
+        last_pg = (j + per >= len(blocks))
         pg = Page("Calepinage des tasseaux (barres de 2400mm — 4 sections)", "B:3.2", n + j // per, sub="Découpe dans les 4 sections achetées : 27×45, 18×18 (Ta23 standard), 27×70 et 27×95→89 (résumé B:2.2)")
-        a = pg.fig.add_axes((0.04, 0.13, 0.92, 0.77)); a.set_xlim(-60, 2480); a.set_ylim(per + 0.5, -0.5); a.axis("off")
+        a = pg.fig.add_axes((0.04, 0.15 if last_pg else 0.13, 0.92, 0.74 if last_pg else 0.77)); a.set_xlim(-60, 2480); a.set_ylim(per + 0.5, -0.5); a.axis("off")
         for i, (sect, idx, b) in enumerate(blocks[j:j + per]):
             a.add_patch(Rectangle((0, i), 2400, 0.7, fc="white", ec="#222", lw=0.7)); x = 0
             for k, l in b["items"]:
                 a.add_patch(Rectangle((x, i), l, 0.7, fc="#d9d9d9", ec="#333", lw=0.5))
-                if l > 120: pg.text(a, x + l / 2, i + 0.35, f"{k} {l:g}", fontsize=5.5, ha="center", va="center")
+                if l > 120:
+                    pg.text(a, x + l / 2, i + 0.35, f"{k} {l:g}", fontsize=5.3, ha="center", va="center")
+                elif l >= 60:
+                    pg.text(a, x + l / 2, i + 0.35, f"{k}\n{l:g}", fontsize=3.9, ha="center", va="center", linespacing=0.95)
+                else:
+                    pg.text(a, x + l / 2, i + 0.35, f"{k} {l:g}", fontsize=3.6, ha="center", va="center", rotation=90)
                 x += l + KERF
-            pg.text(a, 0, i - 0.1, f"Sapin {sect} — barre {idx}", fontsize=6.5, va="bottom")
+            chute = max(0, 2400 - b["used"])
+            pg.text(a, 0, i - 0.1, f"Sapin {sect} — barre {idx}  (chute {chute:g} mm)", fontsize=6.4, va="bottom")
+            if chute >= 160:
+                pg.text(a, x + (2400 - x) / 2, i + 0.35, f"chute {chute:g} mm", fontsize=4.8, ha="center", va="center", color="#666", style="italic")
+        if last_pg:
+            pg.note("INFO", "Hors coupe automatique (marge +1 barre Sapin 18×18 achetée, B:2.2) : 2 butées frigo démontables BFr1/BFr2 (2× 18×18 × 120 mm, 4× 4×40 — C:1.9 p.2).\nTrait de scie 4 mm compté entre chaque pièce. Étiqueter au crayon chaque tronçon court (Tp1a–Tp6b, Ta26) dès la coupe.")
         pages.append(pg)
     return pages
 
@@ -1541,7 +1632,12 @@ def c41b(n):
     pe0 = iso.proj("SE", 220, 1020, 1180); pe1 = iso.proj("SE", 220, 680, 1140)
     ax_iso.annotate("", xy=pe1, xytext=pe0, zorder=9, arrowprops=dict(arrowstyle="-|>,head_length=0.5,head_width=0.3", color="#c0504d", lw=1.8))
     p1.text(ax_iso, pe0[0] + 55, pe0[1] + 95, "Sens d'engagement M5\ndepuis le salon (ph. 8.1)", fontsize=5.2, ha="center", va="bottom", color="#c0504d", weight="bold", bbox=dict(fc="white", ec="#c0504d", lw=0.45, pad=0.7), zorder=9.2)
+    # Surbrillance discrète de l'entaille 15×199,5 dans M5 autour de J6
+    p_ent = [iso.proj("SE", 435, 363, 1125), iso.proj("SE", 450, 363, 1125), iso.proj("SE", 450, 562.5, 1125), iso.proj("SE", 435, 562.5, 1125)]
+    ax_iso.add_patch(Polygon(p_ent, fc="#d6e4ff", ec="#1f4fd8", lw=0.8, ls="--", alpha=0.85, zorder=8.2))
     iso.label_ids(p1, ax_iso, "SE", ["J6", "M5", "Tv3", "FM1"], fs=5.2, targets={"J6": (450, 320, 1200), "M5": (220, 650, 1125), "Tv3": (220, 825, 1080), "FM1": (15, 600, 1070)})
+    auto_label(p1, ax_iso, "entaille\n15×199,5", iso.proj("SE", 442.5, 463, 1125), unit=110, fs=4.6, offs=[(1.1, 0.9), (0.8, 1.4)])
+    auto_label(p1, ax_iso, "mur X=0", iso.proj("SE", 0, 550, 1520), unit=120, fs=4.5, offs=[(-0.9, 0.4), (0.4, 0.8)])
     p1.text(ax_iso, 0.5, 1.02, "Axonométrie J6 / M5 (entaille 15×199,5)", transform=ax_iso.transAxes, ha="center", fontsize=6.4, weight="bold")
 
     # Centre : profil réel J5+J6 en gradins (plein, sans N5)
@@ -1558,6 +1654,11 @@ def c41b(n):
     a.plot([-835, -562.5], [1104, 1104], color="#1f4fd8", lw=0.8, ls="--", zorder=3)
     p1.text(a, -698, 560, "Zone J5\n(sous M5\nZ 1104)", fontsize=5.4, ha="center", va="center", color="#1f4fd8", weight="bold", zorder=4)
     p1.text(a, -405, 760, "J5 + J6\n(1 pièce pleine\nCP 15mm)", fontsize=6.0, ha="center", va="center", weight="bold", zorder=4)
+    # Repères des gradins J7/J8/J9 et appui PT (Z 900)
+    p1.text(a, -470, 1215, "J7\n(M6)", fontsize=4.6, ha="center", va="center", color="#555", zorder=4)
+    p1.text(a, -340, 1440, "J8\n(M7)", fontsize=4.6, ha="center", va="center", color="#555", zorder=4)
+    p1.text(a, -155, 1665, "J9\n(M8)", fontsize=4.6, ha="center", va="center", color="#555", zorder=4)
+    p1.text(a, -156, 928, "appui PT\nZ 900", fontsize=4.2, ha="center", va="bottom", color="#555", zorder=4)
     dim(p1, a, (-y1, z0), (-y0, z0), -110, f"Y tot {y1 - y0:g}", fs=5.8)
     dim(p1, a, (-y1, 900), (-562.5, 900), -50, "272,5", fs=5.2)
     dim(p1, a, (-562.5, 900), (-250, 900), -50, "312,5", fs=5.2)
@@ -1581,6 +1682,7 @@ def c41b(n):
 
 @chap("B:4.2", "Atelier : pièces obliques")
 def c42b(n):
+    from matplotlib.patches import Circle
     # ---- Pièces obliques (M8, E3, E4, E5, TQ1)
     p2 = Page("Atelier B:4.2 : Pièces obliques (M8, E3, E4, E5, TQ1)", "B:4.2", n, sub="Vrais polygones vus de dessus — angle 7,68° / 82,32° et canal +3mm")
     ang = f"{math.degrees(math.atan(M.K)):.2f}".replace(".", ",")
@@ -1599,16 +1701,21 @@ def c42b(n):
         xlo, xhi, ylo, yhi = min(xs), max(xs), min(ys), max(ys)
         y_n0 = -poly[0][1]; y_n1 = -poly[1][1]
         if k == "TQ1":
-            dim(p2, ax, (xlo, ylo), (xhi, ylo), -26, f"L {xhi - xlo:g}mm", fs=5.6)
+            dim(p2, ax, (xlo, ylo), (xhi, ylo), -26, f"L {xhi - xlo:g}mm (393,5 réel)", fs=5.3)
             d0 = poly[3][1] - poly[0][1]
             dim(p2, ax, (xlo, ylo), (xlo, yhi), -22, f"{d0:g}mm", fs=5.4, horiz=False)
-            p2.text(ax, (xlo + xhi) / 2, (ylo + yhi) / 2, f"TQ1 : {sub_}\nangle {ang}° / {angc}°\nY0={poly[0][1]:.1f} → Y1={poly[1][1]:.1f}mm\n(haut : {poly[3][1]:.1f} → {poly[2][1]:.1f}mm)".replace(".", ","), fontsize=5.3, ha="center", va="center", bbox=dict(fc="#fbf8ec", ec="none", pad=1.0))
+            for vx in M.TQ1_VIS_X:
+                y_mid = (poly[0][1] + poly[3][1]) / 2 + M.K * (vx - poly[0][0])
+                ax.add_patch(Circle((vx, -y_mid), 3.6, fc="#1f4fd8", ec="white", lw=0.4, zorder=5))
+            p2.text(ax, (xlo + xhi) / 2 + 55, yhi + 16, f"TQ1 : {sub_}\nangle {ang}° / {angc}° · 4× 4×20 (bleu)\nY0={poly[0][1]:.1f} → Y1={poly[1][1]:.1f}mm\n(haut : {poly[3][1]:.1f} → {poly[2][1]:.1f}mm)".replace(".", ","), fontsize=5.0, ha="center", va="bottom", bbox=dict(fc="#fbf8ec", ec="#d5ccb0", lw=0.4, pad=1.2))
         elif k == "E4":
             dim(p2, ax, (xlo, -250), (xhi, -250), -26, f"L {xhi - xlo:g} / 360mm arr.", fs=5.1)
             dim(p2, ax, (xlo, -250), (xlo, y_n0), -22, f"{250 - poly[0][1]:.1f}".replace(".", ","), fs=5.1, horiz=False)
             dim(p2, ax, (xhi, -250), (xhi, y_n1), 22, f"{250 - poly[1][1]:.1f}".replace(".", ","), fs=5.1, horiz=False)
             ax.add_patch(Rectangle((5, -363.7), 40, 113.7, fc="none", ec="#c0504d", lw=0.6, ls="--"))
             ax.add_patch(Rectangle((405, -363.7), 30, 113.7, fc="none", ec="#c0504d", lw=0.6, ls="--"))
+            p2.text(ax, 25, -307, "40×\n113,7", fontsize=3.8, ha="center", va="center", color="#c0504d")
+            p2.text(ax, 420, -307, "30×\n113,7", fontsize=3.6, ha="center", va="center", color="#c0504d")
             p2.text(ax, 220, -155, "E4 — CP 12 (11,3)\nbord nord Π+3 (X 5–435)\nlanguette 360mm\n(X 45–405, Y 250–363,7)", fontsize=4.9, ha="center", va="center", bbox=dict(fc="#fbf8ec", ec="none", pad=0.8))
         elif k == "E3":
             dim(p2, ax, (xlo, ylo), (xhi, ylo), -26, f"L {xhi - xlo:g}mm", fs=5.4)
@@ -1616,6 +1723,8 @@ def c42b(n):
             dim(p2, ax, (xhi, ylo), (xhi, y_n1), 22, f"{b[3] - poly[1][1]:.1f}".replace(".", ","), fs=5.1, horiz=False)
             ax.add_patch(Rectangle((5, -265), 40, 15, fc="white", ec="#c0504d", lw=0.6, ls="--"))
             ax.add_patch(Rectangle((405, -265), 30, 15, fc="white", ec="#c0504d", lw=0.6, ls="--"))
+            p2.text(ax, 25, -242, "40×15", fontsize=3.8, ha="center", va="bottom", color="#c0504d")
+            p2.text(ax, 418, -242, "30×15", fontsize=3.8, ha="center", va="bottom", color="#c0504d")
             p2.text(ax, 220, -155, "E3 — CP 12 (11,3)\nbord nord Π+3 (X 5–435)\nencoches CL2 15mm\n(40×15 g. / 30×15 d.)", fontsize=4.9, ha="center", va="center", bbox=dict(fc="#fbf8ec", ec="none", pad=0.8))
         else:
             dim(p2, ax, (xlo, ylo), (xhi, ylo), -26, f"L {xhi - xlo:g}mm", fs=5.6)
@@ -1623,8 +1732,10 @@ def c42b(n):
             dim(p2, ax, (xlo, ylo), (xlo, y_n0), -22, f"{d0:.1f}".replace(".", ","), fs=5.2, horiz=False)
             dim(p2, ax, (xhi, ylo), (xhi, y_n1), 22, f"{d1:.1f}".replace(".", ","), fs=5.2, horiz=False)
             p2.text(ax, (xlo + xhi) / 2, (ylo + yhi) / 2 - 8, f"{k} — {sub_}\nbord nord : nez + 3mm\nY={poly[0][1]:.1f} → {poly[1][1]:.1f}mm".replace(".", ","), fontsize=5.1, ha="center", va="center", bbox=dict(fc="#fbf8ec", ec="none", pad=0.9))
-        ax.set_xlim(xlo - 68, xhi + 68); ax.set_ylim(ylo - 58, yhi + 28)
-    p2.note("CONSEIL", f"Pente unique : {ang}° (complément {angc}°). E3–E5 en CP 12 (11,3) à X 5–435 (430mm, contre J10 en CP marine 5) : E3 encoches 40×15 g. / 30×15 d. à Y 250–265 ; E4 rétrécie à 360mm (X 45–405) sur Y 250–363,7 (détail B:4.3).")
+        # Repères d'orientation communs (évite coupe inversée à l'atelier)
+        p2.text(ax, xlo, yhi + 12, f"mur X=0 ← · bord nord oblique ({ang}°)", fontsize=4.0, ha="left", va="bottom", color="#7a4e00", weight="bold")
+        ax.set_xlim(xlo - 68, xhi + 68); ax.set_ylim(ylo - 58, yhi + (78 if k == "TQ1" else 36))
+    p2.note("CONSEIL", f"Pente unique : {ang}° (complément {angc}°), mur X=0 à gauche / bord nord en haut (oblique). E3–E5 en CP 12 (11,3) X 5–435 : E3 enc. 40×15 g. / 30×15 d. ; E4 languette 360mm (B:4.3). TQ1 : 390 X / 393,5mm réel.")
     return [p2]
 
 @chap("B:4.3", "Atelier : pièces entaillées")
@@ -1641,11 +1752,16 @@ def c43b(n):
     a1.add_patch(Circle((R["x"], -R["y"]), R["percage"] / 2, fc="white", ec="#c0504d", lw=0.8))
     p3.text(a1, (cx0 + cx1) / 2, -(cy0 + cy1) / 2, f"Bac\n{cx1 - cx0:g}×{cy1 - cy0:g}\n(4× 3,5×16 tranche)", fontsize=4.8, ha="center", va="center", color="#c0504d")
     p3.text(a1, (cx0 + cx1) / 2, -(ey0 + ey1) / 2, "Paillasse à plat\n(silicone, 0 rainure U)", fontsize=4.6, ha="center", va="center", color="#1f4fd8")
+    a1.annotate("Ø35 robinet\n(X 75, Y −661,5)", xy=(R["x"] + 16, -R["y"]), xytext=(190, 945), fontsize=4.3, color="#c0504d", weight="bold", ha="center",
+                arrowprops=dict(arrowstyle="->", lw=0.6, color="#c0504d"))
+    p3.text(a1, 525, -275, "PTa\n150×50", fontsize=4.4, ha="center", va="center", color="#222", weight="bold")
+    p3.text(a1, 300, 886, "cloison SDB (Y −920)", fontsize=4.1, ha="center", va="center", color="#555")
     p3.text(a1, 225, 0, "PT+PTa\nCP Okoumé 18\n600×1220", fontsize=5.2, ha="center", va="center")
-    dim(p3, a1, (0, 920), (600, 920), 60, "600", fs=5.3)
+    dim(p3, a1, (0, 920), (600, 920), 65, "600", fs=5.3)
     dim(p3, a1, (450, -300), (600, -300), -55, "150", fs=5.1)
     dim(p3, a1, (600, -300), (600, 920), 70, "1220", fs=5.3, horiz=False)
-    a1.set_xlim(-80, 740); a1.set_ylim(-410, 1040); a1.axis("off")
+    dim(p3, a1, (450, -300), (450, -250), -54, "50", fs=4.7, horiz=False)
+    a1.set_xlim(-80, 740); a1.set_ylim(-410, 1060); a1.axis("off")
     # Colonne centrale : CL2 ajourée verticale (435 × 1527)
     a3 = p3.fig.add_axes((0.35, 0.16, 0.27, 0.70)); a3.set_aspect("equal", adjustable="box"); a3.axis("off")
     cl = M.PIECES["CL2"].box; fm2 = M.PIECES["FM2"].box
@@ -1653,35 +1769,43 @@ def c43b(n):
     a3.add_patch(Rectangle((fm2[0], fm2[4]), fm2[1] - fm2[0], fm2[5] - fm2[4], fc="white", ec="#c0504d", lw=0.8, hatch="///"))
     a3.add_patch(Rectangle((45, 1110), 360, 204, fc="white", ec="#c0504d", lw=0.9, hatch="///"))
     a3.add_patch(Rectangle((45, 1332), 360, 192, fc="white", ec="#c0504d", lw=0.9, hatch="///"))
+    a3.annotate("FM2\n27×70", xy=(27, 1010), xytext=(110, 1010), fontsize=4.2, color="#c0504d", weight="bold", ha="left", va="center",
+                arrowprops=dict(arrowstyle="->", lw=0.55, color="#c0504d"))
     p3.text(a3, 225, 1212, "360 × 204\n(E3 en bas)", fontsize=4.8, ha="center", va="center", color="#c0504d", weight="bold", bbox=dict(fc="white", ec="none", pad=0.6))
     p3.text(a3, 225, 1428, "360 × 192\n(E4 en bas)", fontsize=4.8, ha="center", va="center", color="#c0504d", weight="bold", bbox=dict(fc="white", ec="none", pad=0.6))
-    p3.text(a3, 217.5, 530, f"CL2 — CP 15\n{cl[1] - cl[0]:g} × {cl[5] - cl[4]:g}\nPleine Z 27–1110\nEntaille FM2 :\n27 × {fm2[5] - fm2[4]:g}mm\n(Z {fm2[4]:g}–{fm2[5]:g})", fontsize=5.0, ha="center", va="center")
+    p3.text(a3, 217.5, 530, f"CL2 — CP 15\n{cl[1] - cl[0]:g} × {cl[5] - cl[4]:g}\nPleine Z 27–1110\nEntaille FM2 :\n27 × {fm2[5] - fm2[4]:g}mm\n(Z {fm2[4]:g}–{fm2[5]:g})\nØ10 aux 4 angles\ndes 2 fenêtres", fontsize=4.9, ha="center", va="center")
     p3.text(a3, 217.5, 1625, "45  |  360  |  30", fontsize=4.9, ha="center", va="bottom", color="#333", weight="bold")
+    p3.text(a3, -15, 1420, "mur X=0", fontsize=4.0, color="#666", ha="right", va="center", rotation=90)
     dim(p3, a3, (0, 27), (435, 27), -75, "435", fs=5.2)
     dim(p3, a3, (435, 27), (435, 1554), 75, f"{cl[5] - cl[4]:g}", fs=5.2, horiz=False)
     dim(p3, a3, (0, 27), (0, 1110), -65, "1083", fs=4.9, horiz=False)
     dim(p3, a3, (0, 1110), (0, 1314), -65, "204", fs=4.8, horiz=False)
     dim(p3, a3, (0, 1332), (0, 1524), -65, "192", fs=4.8, horiz=False)
-    a3.set_xlim(-145, 595); a3.set_ylim(-110, 1710)
+    a3.set_xlim(-155, 595); a3.set_ylim(-110, 1710)
     # Colonne droite haut : PS (plancher penderie/tiroirs)
     a2 = p3.fig.add_axes((0.65, 0.52, 0.31, 0.34)); a2.set_aspect("equal", adjustable="box"); a2.axis("off")
     ps = M.PIECES["PS"].box; a2.add_patch(Rectangle((ps[0], -ps[3]), ps[1] - ps[0], ps[3] - ps[2], fc="#e6e6e6", ec="#000", lw=0.9))
     a2.add_patch(Rectangle((0, -850), 27, 45, fc="white", ec="#c0504d", lw=0.7, ls="--"))
+    a2.annotate("FM3 (27×45\nsi Y 850)", xy=(27, -828), xytext=(125, -860), fontsize=4.2, color="#c0504d", weight="bold", ha="left", va="center",
+                arrowprops=dict(arrowstyle="->", lw=0.55, color="#c0504d"))
     p3.text(a2, 217.5, -535, f"PS — CP 12 (11,3)\n{ps[1] - ps[0]:g} × {ps[3] - ps[2]:g}mm\nÉchancrure FM3 :\n27 × 45mm (si Y 850)", fontsize=5.1, ha="center", va="center")
-    dim(p3, a2, (0, -805), (435, -805), -45, "435", fs=5.2)
+    dim(p3, a2, (0, -805), (435, -805), -85, "435", fs=5.2)
     dim(p3, a2, (435, -805), (435, -265), 65, "540", fs=5.2, horiz=False)
-    a2.set_xlim(-60, 565); a2.set_ylim(-900, -210)
+    a2.set_xlim(-60, 565); a2.set_ylim(-940, -210)
     # Colonne droite bas : E4 (languette 360mm arrière Y 250-363,7)
     a4 = p3.fig.add_axes((0.65, 0.16, 0.31, 0.32)); a4.set_aspect("equal", adjustable="box"); a4.axis("off")
     pts_e4 = [(x, -y) for x, y in lib.e_poly("E4")]
     a4.add_patch(Polygon(pts_e4, fc="#e6e6e6", ec="#000", lw=0.9))
     a4.add_patch(Rectangle((5, -363.7), 40, 113.7, fc="white", ec="#c0504d", lw=0.7, ls="--"))
     a4.add_patch(Rectangle((405, -363.7), 30, 113.7, fc="white", ec="#c0504d", lw=0.7, ls="--"))
+    p3.text(a4, 25, -307, "40", fontsize=4.2, ha="center", va="center", color="#c0504d", weight="bold")
+    p3.text(a4, 420, -307, "30", fontsize=4.2, ha="center", va="center", color="#c0504d", weight="bold")
     p3.text(a4, 220, -155, "E4 — CP 12 (11,3)\nAvant 430mm (X 5–435, Π+3)\nArrière 360mm (X 45–405)\nDécoupes 40×113,7 g. / 30×113,7 d.", fontsize=4.7, ha="center", va="center")
+    p3.text(a4, 5, 14, "mur X=0 ← · bord nord oblique (7,68°)", fontsize=4.0, ha="left", va="bottom", color="#7a4e00", weight="bold")
     dim(p3, a4, (45, -363.7), (405, -363.7), -42, "360", fs=5.1)
     dim(p3, a4, (5, -250), (5, -M.pi(5, 3)), -45, f"{250 - M.pi(5, 3):.0f}", fs=4.9, horiz=False)
     dim(p3, a4, (435, -363.7), (435, -250), 45, "113,7", fs=4.9, horiz=False)
-    a4.set_xlim(-95, 540); a4.set_ylim(-440, 25)
+    a4.set_xlim(-95, 540); a4.set_ylim(-440, 42)
     p3.note("INFO", "CL2 : Ø10mm aux angles des 2 fenêtres 360mm. E4 : découpes 40×113,7 g. / 30×113,7 d. ; E3 : encoches 40×15 g. / 30×15 d. (B:4.2).\nOption simplifiée : arrêter E3/E4 à CL2 (Y 250) supprime fenêtres CL2, encoches E3, languette E4 et Ta15/Ta16 (profondeur −10 cm).")
     return [p3]
 
@@ -1701,16 +1825,22 @@ def c44b(n):
     z1.add_patch(Rectangle((288, 900), 12, 15, fc="#b8864b", ec="#3d270c", lw=0.9, zorder=4))
     z1.plot([280, 327.8], [900, 885.4], color="#e0218a", lw=1.6, zorder=5)
     z1.plot([280], [900], marker="|", ms=5, color="#e0218a", zorder=5)
-    z1.text(269, 916, "PTa (18)", fontsize=5.8, ha="center")
-    z1.text(333, 916, "M4 (21)", fontsize=5.8, ha="center")
+    z1.text(269, 907, "PTa (18)", fontsize=5.8, ha="center", va="bottom")
+    z1.text(333, 907, "M4 (21)", fontsize=5.8, ha="center", va="bottom")
     z1.text(309, 870, "Ta14", fontsize=5.2, ha="center", va="center")
     z1.text(297, 847, "FN4", fontsize=4.8, ha="right", va="center")
     z1.annotate("Baguette chêne\n12×15 arrondie\n(Y 300, X 450–600)", xy=(294, 915), xytext=(255, 938),
                 fontsize=4.9, color="#5c3a12", weight="bold", ha="center",
                 arrowprops=dict(arrowstyle="->", lw=0.6, color="#5c3a12", shrinkA=1, shrinkB=0),
                 bbox=dict(fc="#fff8ee", ec="#b8864b", lw=0.45, pad=0.7), zorder=6)
+    z1.annotate("W1/W2 (17°)\n4×50 + PU", xy=(314, 889.6), xytext=(348, 862),
+                fontsize=4.6, color="#b0156a", weight="bold", ha="center",
+                arrowprops=dict(arrowstyle="->", lw=0.6, color="#e0218a", shrinkA=1, shrinkB=0),
+                bbox=dict(fc="#fff5fa", ec="#e0218a", lw=0.45, pad=0.6), zorder=6)
+    p4.text(z1, 260, 874, "← cuisine", fontsize=4.2, color="#666", ha="center")
+    p4.text(z1, 355, 874, "salon →", fontsize=4.2, color="#666", ha="center")
     p4.text(z1, 305, 825, "W1/W2 : 4×50 à ≈ 17° (de l'horiz.)\nY 280 → 328 ; pointe Z 885\nmarge 6,4mm sous M4 + colle PU (V3)", fontsize=5.2, ha="center", va="top")
-    z1.set_xlim(225, 380); z1.set_ylim(800, 960)
+    z1.set_xlim(225, 385); z1.set_ylim(800, 960)
     # Ensemble soudé définitif TQ1 + PL1/PL2
     z2 = p4.fig.add_axes((0.43, 0.20, 0.28, 0.64)); z2.set_aspect("equal", adjustable="box"); z2.axis("off")
     z2.add_patch(Rectangle((0, 0), 40, 250, fc="#c5c5c5", ec="#000", lw=0.9))
@@ -1720,11 +1850,17 @@ def c44b(n):
     z2.plot([0, 40], [2, 2], color="#d62728", lw=2.0, zorder=4)
     z2.plot([0, 40], [39, 39], color="#d62728", lw=1.2, ls="--", zorder=4)
     z2.plot([-15, 55], [60, 60], color="#333", lw=0.7, ls="--")
-    p4.text(z2, 20, 266, "PL1 / PL2 (40×3, L 250)\nSOUDÉES SUR TQ1\n(soudure définitive — pro)", fontsize=5.2, ha="center", va="bottom", color="#1a5e2a", weight="bold")
-    p4.text(z2, 50, 20, "Cornière TQ1\n40×40×3 (soudée)\n0 débord X", fontsize=4.8, ha="left", va="center")
-    p4.text(z2, 50, 50, "M8 (4×20)", fontsize=4.8, ha="left", va="center")
-    p4.text(z2, 50, 227, "S1\n(Z 1955/1980)", fontsize=4.8, ha="left", va="center")
-    z2.set_xlim(-35, 130); z2.set_ylim(-15, 305)
+    dim(p4, z2, (-18, 0), (-18, 250), 0, "250", fs=4.9, horiz=False)
+    dim(p4, z2, (0, 256), (40, 256), 0, "40", fs=4.8)
+    z2.annotate("2× Ø4,5\n(vis S1 4×30)", xy=(22, 227), xytext=(80, 227), fontsize=4.5, color="#c0504d", weight="bold", ha="left", va="center",
+                arrowprops=dict(arrowstyle="->", lw=0.55, color="#c0504d"))
+    z2.annotate("cordons soudure\ngorge 3 mm (B:4.5)", xy=(40, 2), xytext=(82, -8), fontsize=4.3, color="#b01515", weight="bold", ha="left", va="center",
+                arrowprops=dict(arrowstyle="->", lw=0.55, color="#d62728"))
+    p4.text(z2, 20, 270, "PL1 / PL2 (40×3, L 250)\nSOUDÉES SUR TQ1\n(soudure définitive — pro)", fontsize=5.1, ha="center", va="bottom", color="#1a5e2a", weight="bold")
+    p4.text(z2, 50, 22, "Cornière TQ1\n40×40×3 (soudée)\n0 débord X", fontsize=4.7, ha="left", va="center")
+    p4.text(z2, 58, 60, "haut M8 (Z 1800)", fontsize=4.5, ha="left", va="center", color="#333")
+    p4.text(z2, 50, 120, "S1 : Z 1934–2016\n(vis 1955 / 1980)", fontsize=4.4, ha="left", va="center", color="#555")
+    z2.set_xlim(-38, 150); z2.set_ylim(-24, 308)
     # Synthèse P5 / P11 / P4
     b_sum = p4.fig.add_axes((0.74, 0.24, 0.23, 0.56)); b_sum.set_xlim(0, 1); b_sum.set_ylim(0, 1); b_sum.axis("off")
     b_sum.add_patch(Rectangle((0, 0), 1, 1, fc="#f6f7f9", ec="#555", lw=0.7))
@@ -1786,12 +1922,12 @@ def c44b(n):
         ae.plot([a0[0], a1[0]], [a0[1], a1[1]], color=col_, lw=0.6, ls="--", zorder=1.2)
 
     lbls_e = [
-        ("Façade T1–T3 (CP 15)\n384,7 × 215 (T3: 185)", _pr(180, -205, 210), (-150, -320), "#111"),
-        ("Avant plein CP 12 (P6)\n340,1 × 170 (T3: 140)\n4× 3,5×20 → façade", _pr(180, -90, 180), (-20, -260), "#1f4fd8"),
+        ("Façade T1–T3 (CP 15)\n384,7 × 215 (T3: 185)", _pr(100, -205, 180), (-185, -315), "#111"),
+        ("Avant plein CP 12 (P6)\n340,1 × 170 (T3: 140)\n4× 3,5×20 → façade", _pr(180, -90, 180), (15, -265), "#1f4fd8"),
         ("Fond CP marine 5\n500 × 362,7 (6× 3,5×20)", _pr(220, 260, -105), (410, -255), "#8c5a2b"),
         ("Arrière CP 12\n340,1 × 175 (T3: 145)", _pr(180, 620, 180), (470, 385), "#333"),
         ("Flanc gauche CP 12\n500 × 175 (T3: 145)", _pr(-110, 380, 180), (-150, 330), "#333"),
-        ("Flanc droit CP 12\n+ 4× 3,5×25 / bout", _pr(470, 320, 180), (620, 120), "#333"),
+        ("Flanc droit CP 12\n+ 4× 3,5×25 / bout", _pr(470, 320, 180), (630, 125), "#333"),
         ("Coulisses 500mm 45kg\nép. 12,7 · H 45 · vis 3,5×10", _pr(560, 260, 85), (640, -110), "#444"),
         ("Coulisse gauche\ndirecte sur J5+J6 continue\n(0 éclisse, vis 3,5×10)", _pr(-200, 300, 100), (-370, 120), "#1a5e2a"),
     ]
@@ -1802,17 +1938,20 @@ def c44b(n):
     p42.text(ae, 0.5, 1.01, "Vue éclatée axonométrique — caisse 5 faces CT1–CT3 + coulisses directes sur J5+J6", transform=ae.transAxes, ha="center", fontsize=6.9, weight="bold")
     ae.set_xlim(-540, 800); ae.set_ylim(-390, 460)
 
-    # Droite haut : vue de face (jeux 13,0/13,0, face continue J5+J6)
+    # Droite haut : vue de face (jeux 13,0/13,0, face continue J5+J6 + CM3)
     z3 = p42.fig.add_axes((0.635, 0.62, 0.33, 0.25)); z3.set_aspect("equal", adjustable="box"); z3.axis("off")
     z3.add_patch(Rectangle((-15, 0), 15, 180, fc="#d6d6d6", ec="#222", lw=0.8))           # Joue unique J5+J6 (CP 15)
+    z3.add_patch(Rectangle((_open, 0), 11.3, 180, fc="#d6d6d6", ec="#222", lw=0.8))        # CM3 (CP 12 [11,3])
     z3.add_patch(Rectangle((0, 0), _open, 180, fc="#fafafa", ec="#666", lw=0.7, ls="--"))
     z3.add_patch(Rectangle((_gl, 5), _cw, 170, fc="#e6e6e6", ec="#000", lw=0.9))
     z3.add_patch(Rectangle((_gl, 0), _cw, 5, fc="#cfa968", ec="#000", lw=0.6))
     z3.add_patch(Rectangle((0, 62), 12.7, 45, fc="#bbb", ec="#333", lw=0.5))
     z3.add_patch(Rectangle((_open - 12.7, 62), 12.7, 45, fc="#bbb", ec="#333", lw=0.5))
-    p42.text(z3, _open / 2, 193, f"Face : J5+J6 → CM3 = {_open:g}mm (face gauche continue)", fontsize=5.1, ha="center", va="bottom", weight="bold")
+    p42.text(z3, -7.5, 90, "J5+J6 (15)", fontsize=3.9, ha="center", va="center", rotation=90, weight="bold")
+    p42.text(z3, _open + 5.65, 90, "CM3 (11,3)", fontsize=3.7, ha="center", va="center", rotation=90, weight="bold")
+    p42.text(z3, _open / 2, 193, f"Face : J5+J6 → CM3 = {_f(_open)}mm (face gauche continue)", fontsize=5.0, ha="center", va="bottom", weight="bold")
     p42.text(z3, _open / 2, 95, f"Caisse {_f(_cw)}mm · Jeu {_f(_gl)}/{_f(_gr)}mm\ncoulisse 45kg ép. 12,7mm", fontsize=4.8, ha="center", va="center")
-    z3.set_xlim(-40, 415); z3.set_ylim(-15, 222)
+    z3.set_xlim(-35, 420); z3.set_ylim(-15, 222)
 
     z4 = p42.fig.add_axes((0.635, 0.36, 0.33, 0.24)); z4.set_aspect("equal", adjustable="box"); z4.axis("off")
     z4.add_patch(Rectangle((0, 5), 500, 170, fc="#efefef", ec="#222", lw=0.8))
@@ -1825,11 +1964,13 @@ def c44b(n):
         z4.plot([xv, xv], [-2, 18], color="#c0504d", lw=1.2, zorder=5)
     for zv in (55, 130):
         z4.plot([488.7, 508.7], [zv, zv], color="#1f4fd8", lw=1.3, zorder=5)
-    p42.text(z4, 250, 198, "Coupe Y–Z tiroir", fontsize=5.3, ha="center", va="bottom", weight="bold")
+    p42.text(z4, 250, 198, "Coupe Y–Z tiroir (prof. caisse 500 mm)", fontsize=5.2, ha="center", va="bottom", weight="bold")
     p42.text(z4, 240, 128, "Coulisse 500mm 45kg (vis 3,5×10)", fontsize=4.5, ha="center", va="center")
     p42.text(z4, 240, -18, "Fond CP 5 : 6× 3,5×20 dessous + D3", fontsize=4.5, ha="center", va="top", color="#c0504d", weight="bold")
     p42.text(z4, 480, 155, "Avant plein\n4× 3,5×20\n(prise 8,7)", fontsize=4.3, ha="right", va="center", color="#1f4fd8", weight="bold")
-    z4.set_xlim(-25, 540); z4.set_ylim(-50, 228)
+    p42.text(z4, 18, 155, "Arr.\n11,3", fontsize=4.1, ha="left", va="center", color="#333", weight="bold")
+    p42.text(z4, 522, 95, "Faç.\n15", fontsize=4.1, ha="left", va="center", color="#333", weight="bold")
+    z4.set_xlim(-22, 558); z4.set_ylim(-50, 228)
 
     tb = p42.fig.add_axes((0.625, 0.13, 0.345, 0.21)); tb.set_xlim(0, 1); tb.set_ylim(0, 1); tb.axis("off")
     tb.add_patch(Rectangle((0, 0), 1, 1, fc="#f6f7f9", ec="#555", lw=0.6))
@@ -1902,13 +2043,20 @@ def c45b(n):
     p5.text(an, -225, 1759, "TQ1 : cornière acier 40×40×3", fontsize=5.5, ha="center", va="center", color="white", weight="bold", zorder=5)
     p5.text(an, -220, 1559, "E5 (étagère haut, CP 12 [11,3] — 430mm)", fontsize=5.1, ha="center", va="center", zorder=5)
     p5.text(an, -225, 1975, "S1 (nez mezz.)", fontsize=5.8, ha="center", va="center", weight="bold", zorder=5)
+    p5.text(an, -225, (pz0 + pz1) / 2, "plancher mezzanine", fontsize=4.3, ha="center", va="center", color="#444", zorder=3,
+            bbox=dict(fc="#f0f0f0", ec="none", alpha=0.88, pad=0.6))
+    p5.text(an, -(ta5[0] + ta5[1]) / 2, ta5[4] - 10, "Ta5", fontsize=4.3, ha="center", va="top", color="#5c3a12", weight="bold")
+    p5.text(an, -(ta6[0] + ta6[1]) / 2, ta6[4] - 10, "Ta6", fontsize=4.3, ha="center", va="top", color="#5c3a12", weight="bold")
     p5.text(an, -220, 1650, "CM8 (CP 12 [11,3])\n430mm, fond", fontsize=4.9, ha="center", va="center", color="#666", zorder=2)
-    p5.text(an, -2.5, 1650, "J10h", fontsize=4.4, ha="center", va="center", rotation=90, color="#222", weight="bold", zorder=3.6)
-    p5.text(an, 17, 1660, "mur\nX=0", fontsize=5.0, ha="center", va="center", rotation=90, color="#444")
+    an.annotate("J10h", xy=(-2.5, 1655), xytext=(-26, 1618), fontsize=4.4, color="#222", weight="bold", ha="right", va="center",
+                arrowprops=dict(arrowstyle="->", lw=0.5, color="#333"), zorder=5)
+    p5.text(an, 20, 1660, "mur\nX=0", fontsize=5.0, ha="center", va="center", rotation=90, color="#444")
     # Cotes de dégagement libre au-dessus d'E5 (le point clé pour Henri !)
-    dim(p5, an, (-458, e5[5]), (-458, tq1[4]), 0, f"{gap_tq:g} mm", fs=6.2, horiz=False)
-    dim(p5, an, (-515, e5[5]), (-515, m8[4]), 0, f"{gap_m8:g} mm", fs=5.9, horiz=False)
+    dim(p5, an, (-458, e5[5]), (-458, tq1[4]), 0, f"{gap_tq:g} mm".replace(".", ","), fs=6.2, horiz=False)
+    dim(p5, an, (-515, e5[5]), (-515, m8[4]), 0, f"{gap_m8:g} mm".replace(".", ","), fs=5.9, horiz=False)
     dim(p5, an, (-tq1[1], 1715), (-tq1[0], 1715), 0, "390", fs=5.3)
+    an.annotate("cordons soudure", xy=(-375, 1741), xytext=(-260, 1698), fontsize=4.2, color="#b01515", weight="bold", ha="center", va="center",
+                arrowprops=dict(arrowstyle="->", lw=0.5, color="#d62728"), zorder=6)
     ticks(an, [-450, -415, -375, -280, -190, -100, -75, -35, 0], [1536, 1565.3, 1739, 1779, 1800, 1934, 1990, 2030],
           "−X (mm) : mur à droite", "Z (mm)", xfmt=lambda v: f"{-v:g}")
     lib.positions(an, [-450, -415, -375, -75, -35, 0], [1554, 1565.3, 1739, 1779, 1800, 1934, 1990, 2016], fx=lambda v: f"{-v:g}", tol=18, tolx=24)
@@ -1941,36 +2089,42 @@ def c45b(n):
     ap.add_patch(Rectangle((-120, 1554), 117, 11.3, fc="#dfc596", ec="#222", lw=0.9, zorder=3.0))
     # Cotes verticales 40, 173,7 et 213,7
     dim(p5, ap, (-56, 1739), (-56, 1779), 0, "40", fs=5.2, horiz=False)
-    dim(p5, ap, (-86, 1565.3), (-86, 1739), 0, f"{gap_tq:g}", fs=5.8, horiz=False)
-    dim(p5, ap, (-110, 1565.3), (-110, 1779), 0, f"{gap_m8:g}", fs=5.4, horiz=False)
+    dim(p5, ap, (-86, 1565.3), (-86, 1739), 0, f"{gap_tq:g}".replace(".", ","), fs=5.8, horiz=False)
+    dim(p5, ap, (-110, 1565.3), (-110, 1779), 0, f"{gap_m8:g}".replace(".", ","), fs=5.4, horiz=False)
     p5.text(ap, -60, 1812, "M8 (21)", fontsize=5.2, ha="center", va="bottom", weight="bold")
+    p5.text(ap, -16.5, 1806, "4×20", fontsize=3.9, ha="center", va="bottom", color="#1f4fd8", weight="bold")
     p5.text(ap, -25, 1720, "TQ1\nL 40×40×3", fontsize=4.8, ha="center", va="top", color="#333", weight="bold")
     p5.text(ap, -22, 1890, "PL1/PL2\n(3mm)", fontsize=4.9, ha="right", va="center", weight="bold")
-    p5.text(ap, 18, 1975, "S1", fontsize=5.0, ha="center", va="center", weight="bold")
+    p5.text(ap, 18, 1945, "S1", fontsize=4.9, ha="center", va="center", weight="bold")
+    p5.text(ap, 39, 1968, "4×30", fontsize=3.9, ha="left", va="center", color="#c0504d", weight="bold")
+    p5.text(ap, 32, 2024, "plancher", fontsize=3.9, ha="center", va="bottom", color="#444",
+            bbox=dict(fc="white", ec="none", alpha=0.88, pad=0.4))
     p5.text(ap, -60, 1538, "E5 (11,3)", fontsize=5.2, ha="center", va="top", weight="bold")
     ap.set_xlim(-132, 72); ap.set_ylim(1460, 2080)
     ap.set_xticks([-43, 0, 35]); ap.set_xticklabels(["43", "0", "−35"], fontsize=5.0)
-    ap.set_yticks([1554, 1565.3, 1739, 1779, 1800, 1934, 2016]); ap.tick_params(axis="y", labelsize=5.0)
+    ap.set_yticks([1554, 1565.3, 1739, 1779, 1800, 1934, 2016]); ap.set_yticklabels(["1554", "1565,3", "1739", "1779", "1800", "1934", "2016"], fontsize=5.0)
     ap.set_xlabel("Y' (mm) : escalier ← | → cuisine", fontsize=5.5)
     p5.text(ap, 0.5, 1.02, "coupe de profil EST (L réel)", transform=ap.transAxes, ha="center", fontsize=6.7, weight="bold")
 
     # Encart synthèse à droite
     tp5 = p5.fig.add_axes((0.835, 0.16, 0.15, 0.70)); tp5.set_xlim(0, 1); tp5.set_ylim(0, 1); tp5.axis("off")
     p5.sec(tp5, 0, 0.96, "Cotes clés")
-    kvs = [("Sous TQ1", f"{gap_tq:g} mm libres"), ("Sous M8", f"{gap_m8:g} mm libres"),
-           ("Haut E5", f"Z {e5[5]:g} mm"), ("Bas TQ1", f"Z {tq1[4]:g} mm"),
-           ("Bas M8", f"Z {m8[4]:g} mm"), ("TQ1 L", "40×40×3 acier"),
+    _fc = lambda v: f"{v:g}".replace(".", ",")
+    kvs = [("Sous TQ1", f"{_fc(gap_tq)} mm libres"), ("Sous M8", f"{_fc(gap_m8)} mm libres"),
+           ("Haut E5", f"Z {_fc(e5[5])} mm"), ("Bas TQ1", f"Z {_fc(tq1[4])} mm"),
+           ("Bas M8", f"Z {_fc(m8[4])} mm"), ("TQ1 L", "40×40×3 acier"),
            ("Long. TQ1", "390 X / 393,5 mm"), ("PL1/PL2", "40×3, L 250 mm"),
            ("Vis M8", "4× 4×20 (bleu)"), ("Vis S1", "4× 4×30 (rouge)"),
            ("Prise M8", "17 mm (marge 4 mm)"), ("Soudures", "cordons rouges")]
     yy = 0.89
     for k_, v_ in kvs:
         p5.kv(tp5, 0, yy, k_, v_, xv=0.44, fs=5.8, fil=0.025); yy -= 0.068
-    p5.note("INFO", f"Hauteur libre E5 : {gap_tq:g}mm sous TQ1 / {gap_m8:g}mm sous M8. Note soudeur : trous Ø4,5 (entraxes X 100/190/280/350, Z 1955/1980), bridage serre-joint/pince, cordon gorge 3mm continu L 40mm (bas/haut), équerrage ±0,5°, antirouille. P4 capots différé (V5).")
+    p5.note("INFO", f"Hauteur libre E5 : {_fc(gap_tq)}mm sous TQ1 / {_fc(gap_m8)}mm sous M8. Note soudeur : trous Ø4,5 (entraxes X 100/190/280/350, Z 1955/1980), bridage serre-joint/pince, cordon gorge 3mm continu L 40mm (bas/haut), équerrage ±0,5°, antirouille. P4 capots différé (V5).")
     return [p5]
 
 @chap("B:4.6", "Atelier : joue murale J10b et J10+J10h")
 def c46b(n):
+    from matplotlib.patches import Circle
     """Plan d'atelier complet de la joue murale côté ossature (X 0–5, CP marine 5mm)."""
     p6 = Page("Atelier B:4.6 : Joue murale J10b et J10+J10h (CP marine 5mm)", "B:4.6", n, sub="Profil réel (X 0–5mm, vu de l'est) — passage FM2, découpe en L et tracé des taquets Ta17/Ta18/Ta6")
     a = p6.fig.add_axes((0.06, 0.16, 0.56, 0.70)); a.set_aspect("equal", adjustable="box")
@@ -1987,20 +2141,24 @@ def c46b(n):
     p6.text(a, -257.5, 1230, "CL2 (250–265)", fontsize=4.7, ha="center", va="center", rotation=90, color="#666", zorder=1.5)
     p6.text(a, -130, 891, "PT (dessus Z 900)", fontsize=4.7, ha="center", va="center", color="#555", zorder=1.5)
     p6.text(a, -97, 1789.5, "M8 (CP bouleau 21)", fontsize=4.7, ha="center", va="center", color="#555", zorder=1.5)
-    # Zone réservée FM2 (Z 975–1045) : ne pas recouvrir (vis F6–F9 accessibles)
+    # Zone réservée FM2 (Z 975–1045) : ne pas recouvrir (vis F6/F7 accessibles ; F8/F9 derrière CL2)
     a.add_patch(Rectangle((-250, fm2[4]), 250, fm2[5] - fm2[4], fc="#fff4d6", ec="#b58900", lw=0.9, hatch="///", zorder=1.8))
-    for vy in (60, 160):
-        a.plot([-vy], [996], marker="o", ms=3.5, mfc="white", mec="#c0504d", mew=1.0, zorder=4.5)
-    p6.text(a, -110, 1018, "FM2 libre (Z 975–1045)\nvis F6–F9 accessibles", fontsize=4.8, ha="center", va="center", color="#7a5a00", weight="bold",
-            bbox=dict(fc="#fff4d6", ec="none", pad=0.7), zorder=3.5)
+    for flbl, vy in (("F6", 60), ("F7", 160)):
+        a.plot([-vy], [997], marker="o", ms=3.5, mfc="white", mec="#c0504d", mew=1.0, zorder=4.5)
+        p6.text(a, -vy, 984, flbl, fontsize=4.2, ha="center", va="center", color="#b01515", weight="bold", zorder=4.6)
+    p6.text(a, -110, 1023, "FM2 libre (Z 975–1045)\nF6/F7 (F8/F9 derrière CL2)", fontsize=4.9, ha="center", va="center", color="#6d4f00", weight="bold",
+            bbox=dict(fc="#fff8dc", ec="#b58900", lw=0.35, pad=0.75, alpha=0.96), zorder=3.6)
     # J10b (bas, sous FM2)
     a.add_patch(Rectangle((-jb[3], jb[4]), jb[3] - jb[2], jb[5] - jb[4], fc="#dfc596", ec="#111", lw=1.0, zorder=2.2))
     p6.text(a, -128, 937.5, "J10b (244 × 75)", fontsize=5.1, ha="center", va="center", weight="bold", zorder=3.6)
     # J10+J10h (pièce unique en L au-dessus de FM2)
     l_pts = [(-250, 1045), (-6, 1045), (-6, 1779), (-187.5, 1779), (-187.5, 1554), (-250, 1554)]
     a.add_patch(Polygon(l_pts, fc="#dfc596", ec="#111", lw=1.0, zorder=2.2))
-    # Chute d'angle 62,5 × 225 (en pointillés rouge)
+    # Chute d'angle 62,5 × 225 (en pointillés rouge) + perçage Ø10 angle intérieur
     a.add_patch(Rectangle((-250, 1554), 62.5, 225, fc="white", ec="#c0504d", lw=0.8, ls="--", zorder=2.4))
+    a.add_patch(Circle((-187.5, 1554), 5, fc="white", ec="#c0504d", lw=0.8, zorder=4.2))
+    a.annotate("Ø10", xy=(-187.5, 1554), xytext=(-224, 1574), fontsize=4.2, color="#c0504d", weight="bold", ha="center",
+               arrowprops=dict(arrowstyle="->", lw=0.5, color="#c0504d"), zorder=4.5)
     p6.text(a, -218.75, 1666.5, "chute\n62,5\n×\n225", fontsize=4.7, ha="center", va="center", color="#c0504d", weight="bold", zorder=3.5)
     # Taquets Ta17, Ta18, Ta6 posés sur la face est (X = 5) + positions d'E3/E4/E5 en pointillés
     for tk, lbl, ez0 in (("Ta17", "Ta17 (E3)", 1110), ("Ta18", "Ta18 (E4)", 1332), ("Ta6", "Ta6 (E5)", 1554)):
@@ -2013,8 +2171,8 @@ def c46b(n):
     p6.text(a, -97, 1666.5, "J10h\n(181,5 × 225)", fontsize=5.3, ha="center", va="center", weight="bold", zorder=3.5)
     # Cotes principales
     dim(p6, a, (-250, 865), (-6, 865), 0, "244", fs=5.8)
-    dim(p6, a, (-187.5, 1820), (-6, 1820), 0, "181,5", fs=5.6)
-    dim(p6, a, (-250, 1796), (-187.5, 1796), 0, "62,5", fs=5.0)
+    dim(p6, a, (-187.5, 1825), (-6, 1825), 0, "181,5", fs=5.6)
+    dim(p6, a, (-250, 1825), (-187.5, 1825), 0, "62,5", fs=5.0)
     dim(p6, a, (28, 900), (28, 975), 0, "75", fs=5.2, horiz=False)
     dim(p6, a, (28, 975), (28, 1045), 0, "70", fs=5.2, horiz=False)
     dim(p6, a, (28, 1045), (28, 1554), 0, "509", fs=5.5, horiz=False)
@@ -2100,7 +2258,7 @@ def c32c(n):
         ("3.3", "Lisses de sol, plancher & fond penderie :\n• Présenter à sec LM, L1, L2 (X 836–1238,7), L3, L4, L5 et L6 (X 850–1238,7, Y 549–594 sous CI1/CI2).\n• Cordon MS-polymère + 26× 5×70 (bout L1/L2 reculées à X 1200mm) ; poser PS et PSb (échancrure FM3).\n• Plaquer FPb (Z 38,3–588,3) et FPh (Z 588,3–975) contre X 0 au cordon MS avec CALES DE MAINTIEN provisoires (0 vis X 0).",
          "LM, L1–L6, PS, PSb\nFPb, FPh, cales maintien\nMastic MS, 26 vis 5×70",
          "B:4.3, C:1.4\nC:1.8, C:2.1 · V1, V13"),
-        ("4.1", "CL2, Tv6 & lisse L7 (+ réservations câbles) :\n• Réserver passages éclairage/VMC (prise frigo déjà en place — vérif. accès 12.4). Présenter à blanc puis coller D3 et emboîter CL2 sur FM2 : CONTRÔLER aplomb (X/Y) et équerrage AVANT prise de la colle, puis ÉTAYER CL2 au sol jusqu'après 10.1.\n• KC6 : à trancher AVANT 4.1. L7 (V21 opt. a RÉGLÉ) : Tescon + 2× 5×80 dans MC1 (0 vis MC2) + appui AP4.\n• Poser Tv6 sur CL2 (D3 + vis) AVANT Ta26 et EQ-L7 (40×40×3, 6× 4×30) sous bout L7/Tv6.",
+        ("4.1", "CL2, Tv6 & lisse L7 (+ réservations câbles) :\n• Réserver passages éclairage/VMC (prise frigo déjà en place — vérif. accès 12.4). Présenter à blanc puis coller D3 et emboîter CL2 sur FM2 : CONTRÔLER aplomb (X/Y) et équerrage AVANT prise de la colle, puis ÉTAYER CL2 au sol jusqu'après 10.1.\n• Crédence KC6 (point ouvert) : à trancher AVANT 4.1 (rec. : au-dessus du plan, hors L7).\n• L7 (V21 opt. a RÉGLÉ) : Tescon + 2× 5×80 dans MC1 (0 vis MC2) + appui AP4.\n• Poser Tv6 sur CL2 (D3 + vis) AVANT Ta26 et EQ-L7 (40×40×3, 6× 4×30) sous bout L7/Tv6.",
          "CL2, étai, Tv6, L7, Ta26, EQ-L7\nD3, 2× 5×80, 6× 4×30, Tescon\nNiveau, équerre, gaines",
          "A:1.5, A:4.2, B:4.3\nC:1.8, C:1.9 · V11, V21"),
         ("4.2", "Cadre cuisine autoportant (retrait 15mm, avant X 585 ; Tv6 posée en 4.1) :\n• Présenter AP1, AP2, AP3 (pion Ø8 + MS au sol), poser Tv4 SUR CHANT (Z 837–882) à niveau Z 882, puis 1 équerre L 25×20×2 + 4× 4×20 par pied.\n• Poser AP4 (MS sol + 2× 4×40 sous L7, 0 vis X 0) et Tv5 (raidisseur seul — 0 appui sol). Contrôler niche frigo (600, H 837mm).",
@@ -2164,16 +2322,65 @@ def c34c(n):
         ("13.1", "Garde-corps sud (C:1.7 — POINT D'ARRÊT) :\n• NE PAS PERCER avant validation chevrons, coupe/section lisse haute, réf. pitons et système tension/arrêt corde !\n• Poser lisse + Tescon, 8 pitons toit (Y 850, Z 2138–2476), 5 pitons M5+Tv3 (Y 821), 2 traversants M4 (Y 825) ; lacer corde Ø10–12 (14 brins) + essai traction.",
          "Corde Ø10–12 (19–20 m)\n15 pitons, lisse toit validée\nTescon",
          "A:1.1, C:1.7, D:1.1\nV5, V15"),
-        ("13.2", "Mode route, pesée & entretien 100 km (ROULAGE INTERDIT sans ce lot) :\n• Poser 5 push-locks (T1–T3, PP, PEv), vérifier serrage BFr1/BFr2 (C:1.9 p.2) et VIDER les étagères E3, E4, E5 avant roulage (opt. c — 0 rebord).\n• Bilan d'essieu (incl. Beldeko 32 kg) + pesée réelle par roue (vérif. 70,2 kg) ; resserrage complet après 100 km.",
+        ("13.2", "Mode route, pesée & entretien 100 km (ROULAGE INTERDIT sans ce lot) :\n• Poser 5 push-locks (T1–T3, PP, PEv), vérifier serrage BFr1/BFr2 (C:1.9 p.2) et VIDER les étagères E3, E4, E5 avant roulage (opt. c — 0 rebord).\n• Bilan d'essieu + pesée réelle par roue (ouvrage ≈ 70 kg + Beldeko 32 kg = 102 kg ; panneaux seuls ≈ 70,2 kg théor.) ; resserrage complet après 100 km.",
          "5 push-locks, BFr1/BFr2\nE3–E5 vidées (opt. c)\nBalances essieux/roues",
          "C:1.9 (p.1–2), D:1.1"),
-        ("Essais", "3 PROTOCOLES DISTINCTS (après collage + 24h, 2e pers. conseillée) :\n• Marches M1–M8 & E7/E8 : 120 kg au nez, flèche ≤ 2,0mm, résid. ≤ 0,5mm, 0 craq., marge Ø5 ≥ 15mm.\n• Plan PT/Tv4 : charge à fixer (Tv4 portée 613 fléchit ≈ 2,5mm sous 120 kg centre). Corde A-GC5 : traction horizontale.\nColonnes : Point | Protocole/charge | Mesure/résid. | Craq. | OK/NOK | Date & sign.",
-         "Poids 120 kg\nRéglet / comparateur\nFiche imprimée",
+        ("Essais", "3 PROTOCOLES DISTINCTS (après collage + 24h, 2e pers. conseillée) :\n• Marches M1–M8 & E7/E8 : 120 kg au nez, flèche ≤ 2,0mm, résid. ≤ 0,5mm, 0 craq., marge Ø5 ≥ 15mm.\n• Plan PT/Tv4 : charge à fixer (Tv4 portée 613 fléchit ≈ 2,5mm sous 120 kg centre). Corde A-GC5 : traction horizontale.\n• Fiche imprimable à remplir : page 3/3 ci-après.",
+         "Poids 120 kg\nRéglet / comparateur\nFiche C:3.4 (3/3)",
          "C:1.7, C:1.9, C:3.3\nV1, V4, V15–V17"),
     ]
-    return _step_page("C:3.4", "Fiche pas à pas 4/4 : nez acier, aménagements et réception (Phases 10–13)", "Main courante après 10.1, point d'arrêt GC (13.1), mode route (13.2), 3 protocoles d'essai", n, steps, ast="C:3.4",
-                      fs=6.7, maxrows=5, widths=[.07, .50, .23, .20],
-                      note=("NE PAS OUBLIER", "Roulage INTERDIT sans les 5 push-locks, les butées frigo BFr1/BFr2 (4× 4×40) et les étagères E3–E5 vidées (13.2 ; C:1.9 p.2). Contrôler la tension après 100 km."))
+    out = _step_page("C:3.4", "Fiche pas à pas 4/4 : nez acier, aménagements et réception (Phases 10–13)", "Main courante après 10.1, point d'arrêt GC (13.1), mode route (13.2), 3 protocoles d'essai", n, steps, ast="C:3.4",
+                     fs=6.7, maxrows=5, widths=[.07, .50, .23, .20],
+                     note=("NE PAS OUBLIER", "Roulage INTERDIT sans les 5 push-locks, les butées frigo BFr1/BFr2 (4× 4×40) et les étagères E3–E5 vidées (13.2 ; C:1.9 p.2). Contrôler la tension après 100 km."))
+    # Page 3/3 : Fiche imprimable d'essai et de réception à cocher
+    p_ess = Page("Fiche d'essai et de réception (imprimable — à cocher)", "C:3.4", n + len(out),
+                 sub="Contrôles après collage + 24 h (10.1), essais charge/traction (C:1.7, C:3.3), pesée et contrôle 100 km")
+    ae = p_ess.fig.add_axes((0.04, 0.135, 0.92, 0.755)); ae.set_xlim(0, 1); ae.set_ylim(0, 1); ae.axis("off")
+    # Bandeau infos chantier à remplir
+    ae.add_patch(Rectangle((0, 0.915), 1, 0.075, fc="#f4f4f0", ec="#444", lw=0.6))
+    for x_, lbl in ((0.015, "Date essai : ____ / ____ / 20____"),
+                    (0.27, "2e pers. (sécurité) : ___________________"),
+                    (0.57, "Collage sec ≥ 24 h : ☐ OUI"),
+                    (0.77, "Étai CL2 déposé : ☐ OUI")):
+        p_ess.text(ae, x_, 0.952, lbl, fontsize=6.4, va="center", weight="bold", color="#222")
+    # Tableau imprimable avec colonnes demandées
+    cols_e = ["Point", "Protocole / charge", "Mesure / résid. (mm)", "Craq.", "OK / NOK", "Date & sign."]
+    ws_e = [0.16, 0.35, 0.15, 0.08, 0.11, 0.15]
+    xs_e = [sum(ws_e[:i]) for i in range(len(ws_e))]
+    rows_e = [
+        ("Marches M1–M4", "120 kg au nez · flèche ≤ 2,0 · résid. ≤ 0,5 · Ø5 ≥ 15 mm", "____ / ____", "☐0 ☐O", "☐OK ☐NOK", ""),
+        ("Plate-forme M5", "120 kg (FM1 / Tv3 / J5) · flèche ≤ 2,0 · résid. ≤ 0,5", "____ / ____", "☐0 ☐O", "☐OK ☐NOK", ""),
+        ("Marches M6–M7", "120 kg au nez · flèche ≤ 2,0 · résid. ≤ 0,5 (CL2 libre)", "____ / ____", "☐0 ☐O", "☐OK ☐NOK", ""),
+        ("Marche M8 / S1", "120 kg · TQ1 + PL1/PL2 (4× 4×30) · 0 jeu / 0 glissement", "____ / ____", "☐0 ☐O", "☐OK ☐NOK", ""),
+        ("Planchers E7 / E8", "Charge locale niche N1–N2 (V1) · flèche ≤ 2,0 mm", "____ / ____", "☐0 ☐O", "☐OK ☐NOK", ""),
+        ("Plan PT / Tv4", "Charge centre portée 613 (≈ 2,5 mm à 120 kg ; jeu frigo)", "____ / ____", "☐0 ☐O", "☐OK ☐NOK", ""),
+        ("Corde GC A-GC5", "Traction horizontale · 14 brins / 15 pitons · tension", "____ mm", "☐0 ☐O", "☐OK ☐NOK", ""),
+        ("Main cour. M-Cr", "Traction / appui latéral · A-GC3 (TR1) & A-GC4 (V1)", "____ mm", "☐0 ☐O", "☐OK ☐NOK", ""),
+        ("Mode route (13.2)", "5 push-locks + BFr1/BFr2 + E3–E5 vidées (opt. c)", "5/5 · BFr ☐", "—", "☐OK ☐NOK", ""),
+        ("Pesée essieux", "Ouvr. ≈ 70 kg + Beldeko 32 kg = 102 kg (roue G / D)", "G:____ D:____", "—", "☐OK ☐NOK", ""),
+        ("Contrôle 100 km", "Resserrage BFr1/BFr2, TQ1/S1, vis sol, corde, silicone", "0 jeu ☐", "☐0 ☐O", "☐OK ☐NOK", ""),
+    ]
+    hh_e = 0.068; y_top = 0.895
+    ae.add_patch(Rectangle((0, y_top - hh_e), 1, hh_e, fc="#222", ec="none"))
+    for x_, c_ in zip(xs_e, cols_e):
+        p_ess.text(ae, x_ + 0.008, y_top - hh_e / 2, c_, fontsize=6.5, color="white", weight="bold", va="center")
+    rh_e = (y_top - hh_e - 0.145) / len(rows_e)
+    for i, r_ in enumerate(rows_e):
+        y_ = y_top - hh_e - (i + 1) * rh_e
+        if i % 2 == 0:
+            ae.add_patch(Rectangle((0, y_), 1, rh_e, fc=lib.ALT, ec="none"))
+        ae.plot([0, 1], [y_, y_], color="#999", lw=0.45)
+        for xc in xs_e[1:]:
+            ae.plot([xc, xc], [y_, y_ + rh_e], color="#d0d0cb", lw=0.35)
+        for j_, (x_, v_) in enumerate(zip(xs_e, r_)):
+            p_ess.text(ae, x_ + 0.008, y_ + rh_e / 2, v_, fontsize=6.05 if j_ < 2 else 5.8,
+                       weight="bold" if j_ == 0 else "normal", va="center", color="#222")
+    # Zone décision & signatures
+    ae.add_patch(Rectangle((0, 0.005), 1, 0.115, fc="#fafaf7", ec="#444", lw=0.6))
+    p_ess.text(ae, 0.015, 0.088, "DÉCISION :   ☐ BON POUR SERVICE   ☐ BON POUR ROUTE (avec 5 push-locks, BFr1/BFr2 serrés et E3–E5 vidées)   ☐ RÉSERVES", fontsize=6.2, weight="bold", va="center", color="#111")
+    p_ess.text(ae, 0.015, 0.042, "Réserves / observations : ______________________________________________________________________   Signature : ___________________", fontsize=5.9, va="center", color="#333")
+    p_ess.note("INFO", "Conserver cette fiche remplie avec le dossier de bord. Aucun roulage avant validation des 2 lignes « Mode route (13.2) » et « Pesée essieux ».")
+    return out + [p_ess]
 
 def _short(s, n=300):
     s = s.replace("**", "").strip()

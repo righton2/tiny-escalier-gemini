@@ -463,7 +463,7 @@ chk("Audit v15.18 : SOL_TASSEAUX_DETAIL décalage ≥ 12 mm, lamage prof. 6 mm, 
     and "prof. 6 mm" in asm_map.get("M6-Tm6", ("", 0, ""))[2]
     and "fraisée à fleur" in fix_map.get("L1", ("", ""))[1]
     and "fraisée à fleur" in m.PIECES["Tp4a"].role
-    and m.VERSION == 15 and m.REVISION == 26
+    and m.VERSION == 15 and m.REVISION == 30
     and "Tp1a/Tp1b" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
     and "AVANT de poser M1 et E1" in pas[pas.find('("7.2"'):pas.find('("8.1"')])
 chk("Audit MOE v15.18–v15.26 : Tv6 4.1, CL2/étai 4.1/6.1, M4=PTa 7.1, route BFr1/BFr2 + 4× 3,5×16 + E3–E5 vidées, Beldeko 380 €, V21 opt. a, mémo D:1.1",
@@ -493,7 +493,8 @@ chk("Audit MOE v15.18–v15.26 : Tv6 4.1, CL2/étai 4.1/6.1, M4=PTa 7.1, route B
     and "butée et rebords" not in pas
     and "RÉGLÉ (lot C:1.9)" in cb_txt
     and "Mémo après fabrication" in cb_txt
-    and "v15.26" in open("README.md", encoding="utf-8").read()
+    and "v15.30" in open("README.md", encoding="utf-8").read()
+    and "Fiche d'essai et de réception" in cb_txt
     and "115 boîtes" not in open("README.md", encoding="utf-8").read()
     and "129 boîtes" in open("noyau/DECISIONS.md", encoding="utf-8").read().split("**D09 — Convention de comptage.**")[1][:220]
     and "115 boîtes" not in open("noyau/DECISIONS.md", encoding="utf-8").read().split("**D09 — Convention de comptage.**")[1][:220])
@@ -564,7 +565,7 @@ if os.path.isdir("public/pdfs"):
     cur_pdfs = [f for f in pdfs if f"{ed_tag}.pdf" in f]
     sync_ok = sync_ok and not stale_pdfs and len(cur_pdfs) == 4
     page_detail += f", PDFs={len(cur_pdfs)}/4" + (f", anciens={stale_pdfs}" if stale_pdfs else "")
-chk("Sync v15.26 : README, NOYAU, DECISIONS, pdf-manifest.json et public/pdfs alignés", sync_ok, page_detail)
+chk("Sync v15.30 : README, NOYAU, DECISIONS, pdf-manifest.json et public/pdfs alignés", sync_ok, page_detail)
 
 print(f"\n{len(fails)} échec(s)" if fails else "\nTous les contrôles passent.")
 print("LIMITES : ce script vérifie géométrie numérique, matériaux, appuis théoriques, jeux et synchro docs.")
