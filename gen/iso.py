@@ -203,12 +203,37 @@ def _order_boxes(cam, B):
         visit(k)
     return out
 
-def _stroke_joue_slice_edges(a, cam, b, all_j_boxes, ec, lw, z):
-    """Trace uniquement les arêtes EXTÉRIEURES d'une tranche de la joue unique J6 (y compris épaisseur 15 mm autour de N5) à sa vraie profondeur z."""
+def _overlap_1d(a, b):
+    lo, hi = max(a[0], b[0]), min(a[1], b[1])
+    return (lo, hi) if hi - lo > 0.5 else None
+
+def _stroke_joue_slice_edges(a, cam, b, all_j_boxes, ec, lw, z, fc_x=None, fc_top=None, alpha=1.0):
+    """Masque les coutures internes anti-aliasing entre tranches de J6 puis trace uniquement les arêtes EXTÉRIEURES."""
     x0, x1, y0, y1, z0, z1 = b
     fy = CAM[cam]["fy"]
     xf = x1  # face EST (+X) visible en SE et NE
     others = [ob for ob in all_j_boxes if ob != b]
+    # Couture interne sur la face EST (+X) et le dessus (+Z) : recouvrement exact couleur face (zéro débord)
+    if fc_x is not None:
+        for zc in (z0, z1):
+            for ob in others:
+                if (zc == z0 and abs(ob[5] - z0) < 0.5) or (zc == z1 and abs(ob[4] - z1) < 0.5):
+                    ov = _overlap_1d((y0, y1), (ob[2], ob[3]))
+                    if ov:
+                        p0, p1 = proj(cam, xf, ov[0], zc), proj(cam, xf, ov[1], zc)
+                        a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=fc_x, lw=1.05, alpha=alpha, zorder=z - 2e-4, solid_capstyle="butt")
+        for yc in (y0, y1):
+            for ob in others:
+                if (yc == y0 and abs(ob[3] - y0) < 0.5) or (yc == y1 and abs(ob[2] - y1) < 0.5):
+                    ov = _overlap_1d((z0, z1), (ob[4], ob[5]))
+                    if ov:
+                        p0, p1 = proj(cam, xf, yc, ov[0]), proj(cam, xf, yc, ov[1])
+                        a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=fc_x, lw=1.05, alpha=alpha, zorder=z - 2e-4, solid_capstyle="butt")
+    if fc_top is not None:
+        for yc in (y0, y1):
+            if any(abs(ob[5] - z1) < 0.5 and ((yc == y0 and abs(ob[3] - y0) < 0.5) or (yc == y1 and abs(ob[2] - y1) < 0.5)) for ob in others):
+                p0, p1 = proj(cam, x0, yc, z1), proj(cam, x1, yc, z1)
+                a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=fc_top, lw=1.05, alpha=alpha, zorder=z - 2e-4, solid_capstyle="butt")
     # Bas (z=z0) et haut (z=z1) sur la face EST
     for zc in (z0, z1):
         adj_holes = [(ob[2], ob[3]) for ob in others if (zc == z0 and abs(ob[5] - z0) < 0.5) or (zc == z1 and abs(ob[4] - z1) < 0.5)]
@@ -239,17 +264,73 @@ def _stroke_joue_slice_edges(a, cam, b, all_j_boxes, ec, lw, z):
                 p0, p1 = proj(cam, x0, yc, z1), proj(cam, x1, yc, z1)
                 a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
 
-def _stroke_m5_slice_edges(a, cam, vid, b, ec, lw, z):
-    """Trace les arêtes extérieures de M5 entaillée sans trait de couture entre M5#n et M5#s."""
+def _stroke_xz_stepped_edges(a, cam, b, all_boxes, ec, lw, z, fc_y=None, fc_x=None, alpha=1.0):
+    """Masque les coutures internes anti-aliasing des joues en gradins X–Z (J12s, J14n) et trace uniquement le contour extérieur."""
     x0, x1, y0, y1, z0, z1 = b
     fy = CAM[cam]["fy"]
+    yc = y1 if fy > 0 else y0
+    yb = y0 if fy > 0 else y1
+    others = [ob for ob in all_boxes if ob != b]
+    if fc_y is not None:
+        for xc in (x0, x1):
+            for ob in others:
+                if (xc == x0 and abs(ob[1] - x0) < 0.5) or (xc == x1 and abs(ob[0] - x1) < 0.5):
+                    ov = _overlap_1d((z0, z1), (ob[4], ob[5]))
+                    if ov:
+                        p0, p1 = proj(cam, xc, yc, ov[0]), proj(cam, xc, yc, ov[1])
+                        a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=fc_y, lw=1.05, alpha=alpha, zorder=z - 2e-4, solid_capstyle="butt")
+        for zc in (z0, z1):
+            for ob in others:
+                if (zc == z0 and abs(ob[5] - z0) < 0.5) or (zc == z1 and abs(ob[4] - z1) < 0.5):
+                    ov = _overlap_1d((x0, x1), (ob[0], ob[1]))
+                    if ov:
+                        p0, p1 = proj(cam, ov[0], yc, zc), proj(cam, ov[1], yc, zc)
+                        a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=fc_y, lw=1.05, alpha=alpha, zorder=z - 2e-4, solid_capstyle="butt")
+    if fc_x is not None:
+        for zc in (z0, z1):
+            for ob in others:
+                if abs(ob[0] - x1) < 0.5 and ((zc == z0 and abs(ob[5] - z0) < 0.5) or (zc == z1 and abs(ob[4] - z1) < 0.5)):
+                    p0, p1 = proj(cam, x1, y0, zc), proj(cam, x1, y1, zc)
+                    a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=fc_x, lw=1.05, alpha=alpha, zorder=z - 2e-4, solid_capstyle="butt")
+    for zc in (z0, z1):
+        adj_holes = [(ob[0], ob[1]) for ob in others if (zc == z0 and abs(ob[5] - z0) < 0.5) or (zc == z1 and abs(ob[4] - z1) < 0.5)]
+        for xa, xb in _subtract_intervals((x0, x1), adj_holes):
+            p0, p1 = proj(cam, xa, yc, zc), proj(cam, xb, yc, zc)
+            a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+            if zc == z1:
+                p0b, p1b = proj(cam, xa, yb, z1), proj(cam, xb, yb, z1)
+                a.plot([p0b[0], p1b[0]], [p0b[1], p1b[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+    for xc in (x0, x1):
+        adj_holes = [(ob[4], ob[5]) for ob in others if (xc == x0 and abs(ob[1] - x0) < 0.5) or (xc == x1 and abs(ob[0] - x1) < 0.5)]
+        for za, zb in _subtract_intervals((z0, z1), adj_holes):
+            p0, p1 = proj(cam, xc, yc, za), proj(cam, xc, yc, zb)
+            a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+            if xc == x1:
+                p0b, p1b = proj(cam, x1, yb, za), proj(cam, x1, yb, zb)
+                a.plot([p0b[0], p1b[0]], [p0b[1], p1b[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+                for zend in (za, zb):
+                    q0, q1 = proj(cam, x1, y0, zend), proj(cam, x1, y1, zend)
+                    a.plot([q0[0], q1[0]], [q0[1], q1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+    if not any(abs(ob[1] - x0) < 0.5 and ob[5] >= z1 - 0.5 for ob in others):
+        p0, p1 = proj(cam, x0, y0, z1), proj(cam, x0, y1, z1)
+        a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
+
+
+def _stroke_m5_slice_edges(a, cam, vid, b, ec, lw, z, fc_top=None, alpha=1.0):
+    """Masque la couture interne entre M5#n et M5#s sur la face haute puis trace les arêtes extérieures de M5 entaillée."""
+    x0, x1, y0, y1, z0, z1 = b
+    fy = CAM[cam]["fy"]
+    j6x0 = M.PIECES["J6"].box[0]
+    if fc_top is not None:
+        ys = y1 if vid == "M5#n" else y0
+        p0, p1 = proj(cam, x0, ys, z1), proj(cam, j6x0, ys, z1)
+        a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=fc_top, lw=1.05, alpha=alpha, zorder=z - 2e-4, solid_capstyle="butt")
     if vid == "M5#n":
         # Arêtes hautes de la partie nord (hors joint y=y1 avec M5#s)
         segs = [((x0, y0, z1), (x1, y0, z1)), ((x0, y0, z1), (x0, y1, z1)), ((x1, y0, z1), (x1, y1, z1))]
         if fy < 0:  # face nord (-Y) visible en NE
             segs += [((x0, y0, z0), (x1, y0, z0)), ((x0, y0, z0), (x0, y0, z1)), ((x1, y0, z0), (x1, y0, z1))]
     else:
-        j6x0 = M.PIECES["J6"].box[0]
         segs = [((x0, y1, z1), (x1, y1, z1)), ((x0, y0, z1), (x0, y1, z1)), ((x1, y0, z1), (x1, y1, z1)),
                 ((j6x0, y0, z1), (x1, y0, z1)),
                 # face EST (+X) visible en SE et NE
@@ -260,11 +341,27 @@ def _stroke_m5_slice_edges(a, cam, vid, b, ec, lw, z):
         p0, p1 = proj(cam, *p), proj(cam, *q)
         a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=ec, lw=lw, zorder=z, solid_capstyle="round")
 
-def _stroke_cl2_slice_edges(a, cam, vid, b, ec, lw, z):
-    """Trace les arêtes extérieures de CL2 ajourée sans trait de couture interne entre ses montants et linteaux."""
+def _stroke_cl2_slice_edges(a, cam, vid, b, ec, lw, z, fc_y=None, fc_x=None, alpha=1.0):
+    """Masque les coutures internes de CL2 ajourée puis trace ses arêtes extérieures sans trait parasite."""
     x0, x1, y0, y1, z0, z1 = b
     fy = CAM[cam]["fy"]
     yc = y1 if fy > 0 else y0
+    # Masquage exact des coutures entre CL2#b, #lw, #le, #mid, #top
+    if fc_y is not None:
+        seams_y = []
+        if vid == "CL2#b": seams_y += [((0, yc, z1), (45, yc, z1)), ((405, yc, z1), (435, yc, z1))]
+        elif vid == "CL2#lw": seams_y += [((x0, yc, z0), (x1, yc, z0)), ((x0, yc, z1), (x1, yc, z1)), ((x1, yc, 1314), (x1, yc, 1332))]
+        elif vid == "CL2#le": seams_y += [((x0, yc, z0), (x1, yc, z0)), ((x0, yc, z1), (x1, yc, z1)), ((x0, yc, 1314), (x0, yc, 1332))]
+        elif vid == "CL2#mid": seams_y += [((x0, yc, z0), (x0, yc, z1)), ((x1, yc, z0), (x1, yc, z1))]
+        elif vid == "CL2#top": seams_y += [((0, yc, z0), (45, yc, z0)), ((405, yc, z0), (435, yc, z0))]
+        for p, q in seams_y:
+            p0, p1 = proj(cam, *p), proj(cam, *q)
+            a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=fc_y, lw=1.05, alpha=alpha, zorder=z - 2e-4, solid_capstyle="butt")
+    if fc_x is not None and vid in ("CL2#b", "CL2#le", "CL2#top"):
+        seams_x = [((x1, y0, z1), (x1, y1, z1))] if vid == "CL2#b" else [((x1, y0, z0), (x1, y1, z0))] if vid == "CL2#top" else [((x1, y0, z0), (x1, y1, z0)), ((x1, y0, z1), (x1, y1, z1))]
+        for p, q in seams_x:
+            p0, p1 = proj(cam, *p), proj(cam, *q)
+            a.plot([p0[0], p1[0]], [p0[1], p1[1]], color=fc_x, lw=1.05, alpha=alpha, zorder=z - 2e-4, solid_capstyle="butt")
     segs = []
     if vid == "CL2#b":
         segs += [((x0, yc, z0), (x1, yc, z0)), ((45, yc, z1), (405, yc, z1)),
@@ -363,6 +460,8 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
     pal = PAL.get(color_mode); bp = pal is not None
     EC, LW = (pal["ec"], pal["lw"]) if bp else ("#333", 0.25)
     merge_j = all(j in keys for j in ("J5", "J6", "J7", "J8", "J9"))
+    merge_12s = all(j in keys for j in ("J12s", "J12s1", "J12s3"))
+    merge_14n = all(j in keys for j in ("J14n", "J14n1", "J14n2", "J14n3"))
     # sol (plancher Z=0) : bande de repère
     floor = [(0, ylim[0]), (1400, ylim[0]), (1400, ylim[1]), (0, ylim[1])]
     a.add_patch(Polygon([proj(cam, x, y, 0) for x, y in floor], fc=pal["sol"] if bp else "#e8e8e8" if color_mode == "gris" else "#efe9dc", ec=pal["bord"] if bp else "#aaa", lw=0.3, zorder=0.5))
@@ -388,6 +487,8 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
         vmap["EVIER#rob"] = ("EVIER", (rx - r_, rx + r_, ry - r_, ry + r_, 912, 900 + R["hauteur"]))
     B = {vid: bx for vid, (_, bx) in vmap.items()}
     all_j_boxes = [bx for vid, (orig, bx) in vmap.items() if orig in ("J5", "J6", "J7", "J8", "J9")] if merge_j else []
+    all_12s_boxes = [bx for vid, (orig, bx) in vmap.items() if orig in ("J12s", "J12s1", "J12s3")] if merge_12s else []
+    all_14n_boxes = [bx for vid, (orig, bx) in vmap.items() if orig in ("J14n", "J14n1", "J14n2", "J14n3")] if merge_14n else []
     for i, vid in enumerate(_order_boxes(cam, B)):
         k, bx = vmap[vid]
         zi = 2 + i * 1e-3
@@ -405,15 +506,23 @@ def draw_iso(pg, a, cam, keys=None, color_mode="gris", ossature=False, fenetres=
         elif merge_j and k in ("J5", "J6", "J7", "J8", "J9"):
             jpoly = [(bx[0], bx[2]), (bx[1], bx[2]), (bx[1], bx[3]), (bx[0], bx[3])]
             solid(a, cam, jpoly, bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
-            _stroke_joue_slice_edges(a, cam, bx, all_j_boxes, EC, LW, zi + 4e-4)
+            _stroke_joue_slice_edges(a, cam, bx, all_j_boxes, EC, LW, zi + 4e-4, fc_x=shade(col, CAM[cam]["shade"][1]), fc_top=shade(col, CAM[cam]["shade"][0]), alpha=alp)
+        elif merge_12s and k in ("J12s", "J12s1", "J12s3"):
+            jpoly = [(bx[0], bx[2]), (bx[1], bx[2]), (bx[1], bx[3]), (bx[0], bx[3])]
+            solid(a, cam, jpoly, bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
+            _stroke_xz_stepped_edges(a, cam, bx, all_12s_boxes, EC, LW, zi + 4e-4, fc_y=shade(col, CAM[cam]["shade"][2]), fc_x=shade(col, CAM[cam]["shade"][1]), alpha=alp)
+        elif merge_14n and k in ("J14n", "J14n1", "J14n2", "J14n3"):
+            jpoly = [(bx[0], bx[2]), (bx[1], bx[2]), (bx[1], bx[3]), (bx[0], bx[3])]
+            solid(a, cam, jpoly, bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
+            _stroke_xz_stepped_edges(a, cam, bx, all_14n_boxes, EC, LW, zi + 4e-4, fc_y=shade(col, CAM[cam]["shade"][2]), fc_x=shade(col, CAM[cam]["shade"][1]), alpha=alp)
         elif merge_j and k == "M5":
             mpoly = [(bx[0], bx[2]), (bx[1], bx[2]), (bx[1], bx[3]), (bx[0], bx[3])]
             solid(a, cam, mpoly, bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
-            _stroke_m5_slice_edges(a, cam, vid, bx, EC, LW, zi + 4e-4)
+            _stroke_m5_slice_edges(a, cam, vid, bx, EC, LW, zi + 4e-4, fc_top=shade(col, CAM[cam]["shade"][0]), alpha=alp)
         elif k == "CL2":
             cpoly = [(bx[0], bx[2]), (bx[1], bx[2]), (bx[1], bx[3]), (bx[0], bx[3])]
             solid(a, cam, cpoly, bx[4], bx[5], col, ec="none", lw=0, z=zi, alpha=alp)
-            _stroke_cl2_slice_edges(a, cam, vid, bx, EC, LW, zi + 4e-4)
+            _stroke_cl2_slice_edges(a, cam, vid, bx, EC, LW, zi + 4e-4, fc_y=shade(col, CAM[cam]["shade"][2]), fc_x=shade(col, CAM[cam]["shade"][1]), alpha=alp)
         elif k in ("E3", "E4"):
             if vid.endswith("#n"):
                 epoly = [(bx[0], M.pi(bx[0], 3)), (bx[1], M.pi(bx[1], 3)), (bx[1], bx[3]), (bx[0], bx[3])]

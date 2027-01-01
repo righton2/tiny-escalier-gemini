@@ -215,10 +215,39 @@ def style(grp):
     fc, hatch = M.GROUPES[grp]; return fc, hatch
 
 JOUE_IDS = ("J5", "J6", "J7", "J8", "J9")
+J12S_IDS = ("J12s", "J12s1", "J12s3")
+J14N_IDS = ("J14n", "J14n1", "J14n2", "J14n3")
+STEPPED_IDS = {"J6": JOUE_IDS, "J12s": J12S_IDS, "J14n": J14N_IDS}
 
 def joue_patch(vue, **kwargs):
     """Patch de la joue unique pleine J5+J6 (sans fenêtre N5)."""
     return Polygon(joue_poly(vue), **kwargs)
+
+def stepped_poly(parent, vue):
+    """Contour unifié d'une joue en gradins (J6 en Y–Z, J12s/J14n en X–Z)."""
+    if parent == "J6":
+        return joue_poly(vue)
+    bx = [M.PIECES[j].box for j in STEPPED_IDS[parent]]
+    if vue in ("SUD", "NORD"):
+        sgn = 1 if vue == "SUD" else -1
+        X = sorted({b[i] for b in bx for i in (0, 1)})
+        haut, bas = [], []
+        for xa, xb in zip(X, X[1:]):
+            act = [b for b in bx if b[0] <= xa and b[1] >= xb]
+            lo, hi = min(b[4] for b in act), max(b[5] for b in act)
+            bas += [(sgn * xa, lo), (sgn * xb, lo)]; haut += [(sgn * xa, hi), (sgn * xb, hi)]
+        return bas + haut[::-1]
+    if vue == "EST":
+        y0, y1 = min(b[2] for b in bx), max(b[3] for b in bx)
+        z0, z1 = min(b[4] for b in bx), max(b[5] for b in bx)
+        return [(-y1, z0), (-y0, z0), (-y0, z1), (-y1, z1)]
+    x0, x1 = min(b[0] for b in bx), max(b[1] for b in bx)
+    y0, y1 = min(b[2] for b in bx), max(b[3] for b in bx)
+    return [(x0, -y1), (x1, -y1), (x1, -y0), (x0, -y0)]
+
+def stepped_patch(parent, vue, **kwargs):
+    """Patch unifié d'une joue en gradins (J6, J12s ou J14n)."""
+    return Polygon(stepped_poly(parent, vue), **kwargs)
 
 def cl2_patch(vue, **kwargs):
     """Patch de CL2 ajourée (2 fenêtres X 45–405, Z 1110–1314 et 1332–1524) en vues SUD et NORD."""
@@ -330,6 +359,8 @@ def draw_vue(pg, a, vue, pieces=None, ossature=False, evier=False):
     """trace la vue ; l'évier est trié à sa vraie profondeur (jamais devant l'escalier en vue SUD)."""
     pcs = {k: p for k, p in M.PIECES.items() if pieces is None or k in pieces}
     merge_j = all(j in pcs for j in JOUE_IDS)
+    merge_12s = all(j in pcs for j in J12S_IDS)
+    merge_14n = all(j in pcs for j in J14N_IDS)
     for h0, h1, z0, z1 in mezzanine_rect(vue):
         a.add_patch(Rectangle((h0, z0), h1 - h0, z1 - z0, fc="#cfcfcf", ec="#555", lw=0.4, hatch="\\\\", zorder=1 if vue == "SUD" else 4, alpha=1 if vue == "SUD" else 0.8))
     items = [(k, p.box, p.grp, False) for k, p in pcs.items()]
@@ -343,9 +374,16 @@ def draw_vue(pg, a, vue, pieces=None, ossature=False, evier=False):
             continue
         if merge_j and k in ("J5", "J7", "J8", "J9"):
             continue
+        if merge_12s and k in ("J12s1", "J12s3"):
+            continue
+        if merge_14n and k in ("J14n1", "J14n2", "J14n3"):
+            continue
         fc, hatch = style(grp)
         if merge_j and k == "J6":
             a.add_patch(joue_patch(vue, fc=fc, ec="#222", lw=0.35, hatch=hatch or None, zorder=zi))
+            continue
+        if (merge_12s and k == "J12s") or (merge_14n and k == "J14n"):
+            a.add_patch(stepped_patch(k, vue, fc=fc, ec="#222", lw=0.35, hatch=hatch or None, zorder=zi))
             continue
         if k == "CL2" and vue in ("SUD", "NORD"):
             a.add_patch(cl2_patch(vue, fc=fc, ec="#222", lw=0.35, hatch=hatch or None, zorder=zi))
@@ -376,10 +414,10 @@ def draw_dessus(pg, a, evier=False):
         if is_ev:
             draw_evier(a, "DESSUS", zorder=zi)
             continue
-        if k in ("J5", "J7", "J8", "J9"): continue
+        if k in ("J5", "J7", "J8", "J9", "J12s1", "J12s3", "J14n1", "J14n2", "J14n3"): continue
         x0, x1, y0, y1, z0, z1 = bx; fc, hatch = style(grp)
-        if k == "J6":
-            a.add_patch(Polygon(joue_poly("DESSUS"), fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
+        if k in ("J6", "J12s", "J14n"):
+            a.add_patch(Polygon(stepped_poly(k, "DESSUS"), fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
         elif k in M.OBLIQUES:
             poly = e_poly(k)
             a.add_patch(Polygon([(x, -y) for x, y in poly], fc=fc, ec="#222", lw=0.3, hatch=hatch or None, zorder=zi))
@@ -495,6 +533,21 @@ def draw_cut(pg, a, axis, val, mode, label=True):
         if mode == "X" and k == "J6":
             if any(j in cut for j in JOUE_IDS): a.add_patch(joue_patch("EST", fc=M.GROUPES[p.grp][0], ec="#000", lw=0.7, hatch="////", zorder=3))
             else: a.add_patch(joue_patch("EST", fc="#f4f4f4", ec="#aaa", lw=0.3, zorder=1))
+            continue
+        if mode == "X" and k in ("J12s1", "J12s3", "J14n1", "J14n2", "J14n3") and k not in cut:
+            continue
+        if mode in ("Y", "YN") and k in ("J12s1", "J12s3", "J14n1", "J14n2", "J14n3"):
+            continue
+        if mode in ("Y", "YN") and k in ("J12s", "J14n"):
+            vue_k = "SUD" if mode == "Y" else "NORD"
+            if any(j in cut for j in STEPPED_IDS[k]): a.add_patch(stepped_patch(k, vue_k, fc=M.GROUPES[p.grp][0], ec="#000", lw=0.7, hatch="////", zorder=3))
+            else: a.add_patch(stepped_patch(k, vue_k, fc="#f4f4f4", ec="#aaa", lw=0.3, zorder=1))
+            continue
+        if mode == "Z" and k in ("J5", "J7", "J8", "J9", "J12s1", "J12s3", "J14n1", "J14n2", "J14n3"):
+            continue
+        if mode == "Z" and k in ("J6", "J12s", "J14n"):
+            if any(j in cut for j in STEPPED_IDS[k]): a.add_patch(stepped_patch(k, "DESSUS", fc=M.GROUPES[p.grp][0], ec="#000", lw=0.7, hatch="////", zorder=3))
+            else: a.add_patch(stepped_patch(k, "DESSUS", fc="#f4f4f4", ec="#aaa", lw=0.3, zorder=1))
             continue
         if k == "CL2":
             bx = p.box
@@ -671,7 +724,6 @@ def legend(pg, rect, entries, ref, page, note="", xn=0.20):
             ("CM1–CM8", "Contremarches / cloisons", lambda k: k in {f"CM{i}" for i in range(1, 9)}, 4),
             ("CT1–CT3", "Enveloppes de caisses (362,7mm)", lambda k: k in ("CT1", "CT2", "CT3"), 2),
             ("T1–T3", "Façades de tiroir (CP 15)", lambda k: k in ("T1", "T2", "T3"), 2),
-            ("N1–N4", "Niches sous marches (A:3.2)", lambda k: k in ("N1", "N2", "N3", "N4"), 3),
             ("E*", "Étagères et planchers (CP 12 [11,3])", lambda k: k in M.PIECES and M.PIECES[k].grp == "E", 3),
             ("Ta*", "Taquets de maintien (détail C:2.1)", lambda k: k in M.PIECES and M.PIECES[k].grp == "Ta", 2),
         ]
@@ -699,7 +751,7 @@ def legend(pg, rect, entries, ref, page, note="", xn=0.20):
             autres = sorted({p_ for m in members for p_ in CTX["vu"].get(m, set())} - {page})
         else:
             k, name = e[0], u(e[1])
-            tab = e[2] if len(e) > 2 else CTX["elem"].get({"J7": "J6", "J9": "J6", "J8": "J6"}.get(k, k))
+            tab = e[2] if len(e) > 2 else CTX["elem"].get({"J7": "J6", "J9": "J6", "J8": "J6", "J12s1": "J12s", "J12s3": "J12s", "J14n1": "J14n", "J14n2": "J14n", "J14n3": "J14n"}.get(k, k))
             autres = sorted(CTX["vu"].get(k, set()) - {page})
         raw.append((k, name, folio(tab, page) if tab else "—", renvois(autres[:2], page)))
     layout = None

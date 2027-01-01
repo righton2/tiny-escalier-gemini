@@ -501,10 +501,10 @@ function C17Sheet({
           <div className="mb-1 text-center text-[11.5px] font-bold text-[#111]">
             Élévation mur gauche (X = 0) : décroché Y 850, TR1 / V1
           </div>
-          <svg viewBox="-370 -2860 1630 2990" className="w-full flex-1" preserveAspectRatio="xMidYMid meet">
+          <svg viewBox="-370 -2960 1630 3090" className="w-full flex-1" preserveAspectRatio="xMidYMid meet">
             {yTicks2.map((y) => (
               <g key={`gy-${y}`}>
-                <line x1={y} y1={-2775} x2={y} y2={0} stroke="#e3e1da" strokeWidth="2" />
+                <line x1={y} y1={-2870} x2={y} y2={0} stroke="#e3e1da" strokeWidth="2" />
                 <text x={y} y={42} fontSize="34" textAnchor="middle" fill="#555">
                   {y}
                 </text>
@@ -519,9 +519,9 @@ function C17Sheet({
               </g>
             ))}
             <line x1={-300} y1={0} x2={1200} y2={0} stroke="#222" strokeWidth="4.5" />
-            <line x1={-300} y1={-2775} x2={850} y2={-2775} stroke="#777" strokeWidth="3" strokeDasharray="8 10" />
-            <text x={-260} y={-2725} fontSize="26" fill="#555">
-              Plafond mur Z 2775
+            <line x1={-300} y1={-2870} x2={850} y2={-2870} stroke="#777" strokeWidth="3" strokeDasharray="8 10" />
+            <text x={-260} y={-2820} fontSize="26" fill="#555">
+              Plafond mur Z 2870
             </text>
 
             {/* Ossature */}

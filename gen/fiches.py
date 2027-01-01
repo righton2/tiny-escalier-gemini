@@ -24,30 +24,30 @@ def _mat_col(mat):
 
 # ------------------------------------------------------------------ Document B, chap. 4.7 : Fiches par caisson C1 à C8
 CAISSON_SPECS = [
-    ("C1", "Niche N1 · marche M1 (Z 0–225)", "SUD", (820, 1280, -15, 255),
-     ["L1", "L2", "E7", "CM1", "CM2", "J3", "CI1", "Ta9a", "Ta9b", "Ta19a", "Ta19b", "M1"],
-     ["M1 (21) : coiffante (200 × 550 × 21mm)", "CM1 (11,3) : CP 12 stock (0 contrecoll.)", "CM2 (11,3) : cloison vers C2", "J3 (15) : fond penderie/tiroirs", "E7 (11,3) + CI1 (5) : fond niche N1"],
-     "M1 coiffe CM1 (11,3mm), CM2 (11,3mm) et J3 (15mm). CI1 collée sur 4 bords.",
-     "Ta9a/b + Ta19a/b : 3,5×25 → CM1/CM2 ; 4×30 sous M1 (fraisé 2mm) + colle D3.",
-     "Atelier 2.1 (taquets) → à blanc 7.1 → collage D3 + vissage M1 en 7.2."),
-    ("C2", "Niches N2/N3 · marche M2 (Z 0–450)", "SUD", (820, 1080, -15, 480),
-     ["L1", "L2", "E8", "E1", "CM2", "CM3", "CI2", "CI3", "Ta10a", "Ta10b", "Ta20a", "Ta20b", "M2"],
-     ["M2 (21) : coiffante (200 × 550 × 21mm)", "CM2 / CM3 (11,3) : montants C2", "E8 / E1 (11,3) : planchers N2/N3", "CI2 / CI3 (5) : fonds niches"],
-     "M2 coiffe CM2 et CM3 ; CM3 porte aussi les coulisses droites de CT1–CT3 (vis 3,5×10 OK dans 11,3mm).",
-     "Ta10a/b + Ta20a/b : 3,5×25 → CM2/CM3 ; 4×30 sous M2 (fraisé 2mm) + D3 ; E1/E8 collés D3.",
-     "Coulisses à plat 2.2 (CM3) → à blanc 7.1 → collage/vissage M2 en 7.2."),
+    ("C1", "Caisson fermé C1 · marche M1 (Z 0–225)", "SUD", (820, 1280, -15, 255),
+     ["L1", "L2", "J14n1", "J12s1", "CM1", "CM2", "Ta9", "Ta19", "Ta29a", "Ta29b", "Tp1a", "Tp1b", "Tp2a", "Tp2b", "M1"],
+     ["M1 (21) : coiffante (200 × 550 × 21mm)", "CM1 / CM2 (11,3) : CP 12 stock (0 contrecoll.)", "J12s (sud) / J14n (nord) (11,3) : filent à Z 0", "Tp1a–Tp2b + Ta29a/b (18×18) : devant L1/L2"],
+     "M1 coiffe CM1, CM2, J12s et J14n (C1 fermé 4 côtés, filant à Z 0 devant L1/L2). Option 1 : N1 supprimée.",
+     "Ta9/Ta19/Ta29 (3,5×25) + Tp1/2 (4×40 par haut ouvert) ; M1 par dessus 4×30 (lamage Ø10×6 + bouchons).",
+     "Atelier 2.1 (taquets) → à blanc 7.1 → Tp1–2 + D3 7.2 → pose M1 par dessus."),
+    ("C2", "Caisson fermé C2 · marche M2 (Z 0–450)", "SUD", (820, 1080, -15, 480),
+     ["L1", "L2", "J14n2", "J12s", "CM2", "CM3", "Ta10", "Ta20", "Ta30a", "Ta30b", "Tp3a", "Tp3b", "Tp7a", "Tp7b", "M2"],
+     ["M2 (21) : coiffante (200 × 550 × 21mm)", "CM2 / CM3 (11,3) : montants C2 (coulisses CM3)", "J12s (sud) / J14n (nord) (11,3) : filent à Z 0", "Tp3/Tp7 + Ta30a/b (18×18) : devant L1/L2"],
+     "M2 coiffe CM2, CM3, J12s et J14n (C2 fermé 4 côtés ; option trappe M2 vissée sans D3). N2–N3 supprimées.",
+     "Ta10/Ta20/Ta30 (3,5×25) + Tp3/Tp7 (4×40 haut ouvert) ; M2 par dessus 4×30 (lamage+bouchons ou trappe).",
+     "Coulisses CM3 (2.2) → à blanc 7.1 → Tp3/Tp7 + D3 7.2 → pose M2 par dessus."),
     ("C3", "Tiroirs T1–T3 · marche M3 (Z 0–675)", "SUD", (430, 880, -15, 705),
-     ["L1", "L2", "L5", "J5", "CM3", "Tv1", "Tv2", "Ta7", "Ta21", "CT1", "CT2", "CT3", "M3"],
-     ["M3 (21) : coiffante (200 × 550 × 21mm)", "Tv1 / Tv2 (27×45 plat) : cadre haut", "CM3 (11,3) / J5 (15) : joues tiroirs", "CT1–CT3 (362,7mm) + T1–T3 (15)"],
-     "M3 coiffe J5, CM3, Tv1 et Tv2 (27×45 plat, jeu CT3 = 6mm). M3 vissée dans Tv1/Tv2 par 4×40.",
+     ["L1", "L2", "L5", "J14n3", "J12s3", "J5", "CM3", "Tv1", "Tv2", "Ta7", "Ta21", "CT1", "CT2", "CT3", "M3"],
+     ["M3 (21) : coiffante (200 × 550 × 21mm)", "Tv1 / Tv2 (27×45 plat) : cadre haut", "CM3 / J12s3 (11,3) + J5 (15) : joues tiroirs", "CT1–CT3 (362,7mm) + T1–T3 (15)"],
+     "M3 coiffe J5, CM3, J12s, J14n, Tv1 et Tv2 (27×45 plat, jeu CT3 = 6mm). J12s ferme le bas sud jusqu'au sol Z 0.",
      "Ta7 (J6) + Ta21 (CM3) + Tv1/Tv2 (4×40 sous M3) + 36× 3,5×10 coulisses (2.2) + 4×50 Tv2→Tv1.",
      "J6 + CM3 (coulisses à plat 2.2) → cadre/M3 7.1–7.2 → CT1–CT3 en 11.1."),
-    ("C4", "Niche N4 · marche M4 (Z 0–900)", "SUD", (430, 680, -15, 930),
-     ["L1", "L2", "L5", "J5", "J6", "CM4", "E2", "FN4", "Ta8a", "Ta8b", "Ta14", "Ta22a", "Ta22b", "M4", "PTa"],
-     ["M4 (21) : 200 × 550 × 21mm (Z 900)", "CM4 (11,3) : CP 12 stock (0 contrecoll.)", "J6 unique (15) + FN4 (CP5) + E2 (11,3)", "Ta14 (18×18) : butée Tv4 (Y 300)"],
-     "M4 coiffe J6 et CM4 (11,3mm) et affleure PTa (Z 900). FN4 ferme N4 côté cuisine sous Ta14 (0 débord).",
-     "Ta8a/b + Ta22a/b (3,5×25/4×30) + W1/W2 (2× 4×50 à 17° PTa→M4 + PU) + arête M4–PTa.",
-     "J6 unique en 6.1 → N4 en 7.1 → collage M4 + liaison W1/W2 PTa en 7.2."),
+    ("C4", "Niche N4 (538,7mm) · marche M4 (Z 0–900)", "SUD", (430, 680, -15, 930),
+     ["L1", "L5", "J14n", "J5", "J6", "CM4", "E2", "Ta8", "Ta14", "Ta22", "M4", "PTa"],
+     ["M4 (21) : 200 × 550 × 21mm (Z 900)", "CM4 (11,3) : CP 12 stock (0 contrecoll.)", "J6 unique (15) + J14n fond (11,3) + E2 (11,3)", "Ta14 (18×18) : Y 311,3–329,3 sous M4"],
+     "M4 coiffe J6, CM4 et J14n (11,3mm) et affleure PTa (Z 900). N4 libre sur 538,7mm ; J14n ferme côté frigo.",
+     "Ta8 + Ta22 (3,5×25/4×30) + W1/W2 (2× 4×50 à 17° PTa→M4 + PU) + arête M4–PTa.",
+     "J6 unique en 6.1 → N4/J14n en 7.1 → collage M4 + liaison W1/W2 PTa en 7.2."),
     ("C5", "Penderie · plate-forme M5 (Z 0–1125)", "EST", (-15, 875, -15, 1155),
      ["LM", "L3", "L4", "PS", "PSb", "FPb", "FPh", "PP", "FM1", "FM3", "Tv3", "J6", "Ta12", "Ta13", "M5"],
      ["M5 (21) : 487 × 450 × 21mm (entaille J6)", "J5+J6 (15) : unique, entaille M5 15×199,5", "FPb/FPh (CP 5) : fond pare-vapeur X 0", "PS/PSb (11,3) + PP (15, jeu 3mm)"],
@@ -110,7 +110,7 @@ def _draw_caisson_card(pg, rect, spec):
         b = M.PIECES[k].box
         cx = (b[0] + b[1]) / 2 if vue == "SUD" else -(b[2] + b[3]) / 2
         cz = (b[4] + b[5]) / 2
-        if k.startswith(("M", "CM", "E", "J", "C", "T", "P", "F", "L")) and len(k) <= 4:
+        if k.startswith(("M", "CM", "E", "J", "C", "T", "P", "F", "L")) and (len(k) <= 4 or k in ("J12s1", "J12s3", "J14n1", "J14n2", "J14n3")):
             items.append((k, (cx, cz)))
     seen = set()
     labeled_keys = set()
@@ -119,9 +119,9 @@ def _draw_caisson_card(pg, rect, spec):
             continue
         seen.add(k)
         if (k.startswith(("M", "CT", "CL", "TQ", "PL"))
-            or k in ("J3", "J5", "J6", "J10", "J10h", "E1", "E2", "E3", "E4", "E5", "E7", "E8",
+            or k in ("J12s", "J12s1", "J12s3", "J14n", "J5", "J6", "J10", "J10h", "E2", "E3", "E4", "E5",
                      "CM1", "CM2", "CM3", "CM4", "CM6", "CM7", "CM8", "PP", "PTa", "PS",
-                     "Tv1", "Tv2", "Tv3", "FM1", "FM3", "Tm6", "FN4")):
+                     "Tv1", "Tv2", "Tv3", "FM1", "FM3", "Tm6")):
             offs = ([(-1.0, 0.0)] if k == "PL2" else
                     [(1.0, 0.0)] if k == "PL1" else
                     [(-1.1, 0.0), (-0.8, 0.7)] if k == "PTa" else
@@ -231,7 +231,7 @@ def c18_tracage(n):
     # Droite haut : sol Z = 0 (vue DESSUS : X horizontal, -Y vertical)
     as_ = pg.fig.add_axes((0.555, 0.34, 0.41, 0.53)); as_.set_aspect("equal", adjustable="box")
     as_.set_xlim(-90, 1340); as_.set_ylim(-990, 980)
-    for k in ("LM", "L1", "L2", "L3", "L4", "L5", "L6", "AP1", "AP2", "AP3", "AP4", "J5", "J6", "CL2"):
+    for k in ("LM", "L1", "L2", "L3", "L4", "L5", "AP1", "AP2", "AP3", "AP4", "J5", "J6", "CL2"):
         b = M.PIECES[k].box
         fc = "#cfa968" if M.PIECES[k].mat.startswith("Sapin") else "#d9d9d9"
         as_.add_patch(Rectangle((b[0], -b[3]), b[1] - b[0], b[3] - b[2], fc=fc, ec="#222", lw=0.7, alpha=0.88, zorder=2))
@@ -252,8 +252,8 @@ def c18_tracage(n):
         as_.plot([vx], [-vy], marker="o", ms=2.6, mfc="white", mec="#1f4fd8", mew=0.8, zorder=4)
     as_.axvline(0, color="#c0504d", lw=0.9, ls="--", zorder=1.5)
     as_.axhline(0, color="#c0504d", lw=0.8, ls=":", zorder=1.5)
-    dim(pg, as_, (1200, -850), (1240, -850), -95, "marge 40", fs=5.2)
-    pg.text(as_, 0.5, 1.02, "PLANCHER (Z = 0) : lisses LM/L1–L6, pieds AP1–AP4, BFr1/BFr2, J5/J6/CL2", transform=as_.transAxes, ha="center", fontsize=6.2, weight="bold")
+    dim(pg, as_, (1180, -850), (1238.7, -850), -95, "marge 58,7", fs=5.2)
+    pg.text(as_, 0.5, 1.02, "PLANCHER (Z = 0) : lisses LM/L1–L5, pieds AP1–AP4, BFr1/BFr2, J5/J6/CL2", transform=as_.transAxes, ha="center", fontsize=6.2, weight="bold")
     ticks(as_, [0, 45, 450, 585, 836, 1240], [-850, -562.5, -250, 0, 350, 920], "X depuis mur (mm)", "Y cumulé (mm)", yfmt=lambda v: f"{-v:g}")
     lib.positions(as_, [0, 45, 450, 585, 836, 1240], [-850, -562.5, -250, 0, 350, 920], fy=lambda v: f"{-v:g}", tol=125, tolx=140, rot=0)
     pg.triad(as_, None, [(1, 0, "X"), (0, 1, "−Y")], 0)
@@ -264,7 +264,7 @@ def c18_tracage(n):
     pg.text(ab, 0.022, 0.92, "TRACÉ NEZ OBLIQUE (7,68° — Y = 0,1348·X) & PROTOCOLE PERÇAGE", fontsize=5.8, weight="bold", color="#222", va="top")
     pg.text(ab, 0.022, 0.74, "• Nez depuis mur (X=0) : X 45 → Y 6,1 · X 225 → Y 30,3 · X 405 → Y 54,6 · X 450 → Y 60,7 mm", fontsize=4.85, color="#222", va="top")
     pg.text(ab, 0.022, 0.58, "• Trous tests Ø2 mm avant vis mur : MC2 (−950), MC1 (−195), V1 (417), V3 (855), TR2 (1033), TR3 (997)", fontsize=4.8, color="#222", va="top")
-    pg.text(ab, 0.022, 0.41, "• Symboles : ○ rouge = 5×80 (F1–F15 + 2 L7/MC1) · ○ bleu = 5×70 sol (26) · ○ violet = 4×40 BFr1/BFr2 (4)", fontsize=4.65, color="#1d2d44", weight="bold", va="top")
+    pg.text(ab, 0.022, 0.41, "• Symboles : ○ rouge = 5×80 (F1–F15 + 2 L7/MC1) · ○ bleu = 5×70 sol (23) · ○ violet = 4×40 BFr1/BFr2 (4)", fontsize=4.65, color="#1d2d44", weight="bold", va="top")
     pg.text(ab, 0.022, 0.25, "• Ancrages : ■ vert = A-GC3 (TR1) · ■ violet = A-GC4 (V1) · ▼ bleu = décroché toit (Y 850)", fontsize=4.65, color="#333", va="top")
     pg.text(ab, 0.022, 0.10, "• Pare-vapeur X=0 : bande Tescon sous FM1/FM2/FM3/L7 + patch sous chaque vis · Câbles avant 4.1", fontsize=4.65, color="#c0504d", weight="bold", va="top")
     return [pg]

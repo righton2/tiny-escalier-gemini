@@ -1,9 +1,9 @@
 {
-  "edition": "15.30",
+  "edition": "15.34",
   "version": 15,
   "totalPages": 81,
-  "boxesTotal": 129,
-  "boxesNoPlatines": 127,
+  "boxesTotal": 126,
+  "boxesNoPlatines": 124,
   "chapters": [
     {
       "ref": "0c",
@@ -124,7 +124,7 @@
     },
     {
       "ref": "A:3.2",
-      "title": "Niches et étagères",
+      "title": "Niche N4 et étagères",
       "docId": "A",
       "docName": "Plans et légendes",
       "page": 14,
@@ -576,6 +576,11 @@
       "planPages": [
         {
           "docId": "A",
+          "page": 2,
+          "ref": "A:1.1"
+        },
+        {
+          "docId": "A",
           "page": 3,
           "ref": "A:1.2"
         },
@@ -608,11 +613,6 @@
           "docId": "A",
           "page": 14,
           "ref": "A:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 11,
-          "ref": "B:3.1"
         }
       ]
     },
@@ -959,20 +959,30 @@
       ]
     },
     {
-      "id": "J3",
+      "id": "J14n",
       "grp": "J",
-      "mat": "CP peuplier 15",
-      "desc": "Joue",
-      "role": "Joue sous E2 et M3, côté Y 300",
-      "dims": "627 × 388.7 × 15 mm",
-      "x": "450–838.7",
-      "y": "300–315",
-      "z": "27–654",
+      "mat": "CP 12 (11,3)",
+      "desc": "Joue unique nord 4 gradins C1–C4 (cuisine)",
+      "role": "Pièce unique 4 gradins X 450–1250 × Y 300–311,3 × Z 0–879 (devant L1, ferme C1–C4 et N4 côté cuisine)",
+      "dims": "879 × 800 × 11.3 mm",
+      "x": "450–650",
+      "y": "300–311",
+      "z": "0–879",
       "tablePage": {
         "docId": "B",
         "page": 2
       },
       "planPages": [
+        {
+          "docId": "A",
+          "page": 2,
+          "ref": "A:1.1"
+        },
+        {
+          "docId": "A",
+          "page": 4,
+          "ref": "A:1.3"
+        },
         {
           "docId": "A",
           "page": 7,
@@ -984,8 +994,142 @@
           "ref": "A:3.1"
         },
         {
+          "docId": "A",
+          "page": 14,
+          "ref": "A:3.2"
+        },
+        {
           "docId": "B",
-          "page": 12,
+          "page": 4,
+          "ref": "B:2.1"
+        },
+        {
+          "docId": "B",
+          "page": 14,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "B",
+          "page": 27,
+          "ref": "B:4.4"
+        }
+      ]
+    },
+    {
+      "id": "J14n3",
+      "grp": "J",
+      "mat": "CP 12 (11,3)",
+      "desc": "Zone de J14n (boîte de contrôle)",
+      "role": "Zone C3 de la joue unique J14n (jusqu'au sol devant L1)",
+      "dims": "654 × 200 × 11.3 mm",
+      "x": "650–850",
+      "y": "300–311",
+      "z": "0–654",
+      "tablePage": null,
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 17,
+          "ref": "C:3.1"
+        }
+      ]
+    },
+    {
+      "id": "J14n2",
+      "grp": "J",
+      "mat": "CP 12 (11,3)",
+      "desc": "Zone de J14n (boîte de contrôle)",
+      "role": "Zone C2 de la joue unique J14n (jusqu'au sol devant L1)",
+      "dims": "429 × 200 × 11.3 mm",
+      "x": "850–1050",
+      "y": "300–311",
+      "z": "0–429",
+      "tablePage": null,
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 17,
+          "ref": "C:3.1"
+        }
+      ]
+    },
+    {
+      "id": "J14n1",
+      "grp": "J",
+      "mat": "CP 12 (11,3)",
+      "desc": "Zone de J14n (boîte de contrôle)",
+      "role": "Zone C1 de la joue unique J14n (jusqu'au sol devant L1)",
+      "dims": "204 × 200 × 11.3 mm",
+      "x": "1050–1250",
+      "y": "300–311",
+      "z": "0–204",
+      "tablePage": null,
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 17,
+          "ref": "C:3.1"
+        }
+      ]
+    },
+    {
+      "id": "J12s",
+      "grp": "J",
+      "mat": "CP 12 (11,3)",
+      "desc": "Joue unique sud C1–C2 + retour C3 (salon)",
+      "role": "Pièce unique 3 gradins X 838,7–1250 × Y 838,7–850 × Z 0–654 (devant L2, ferme C1–C2 + bout CM3 jusqu'au sol)",
+      "dims": "654 × 411.3 × 11.3 mm",
+      "x": "850–1050",
+      "y": "839–850",
+      "z": "0–429",
+      "tablePage": {
+        "docId": "B",
+        "page": 2
+      },
+      "planPages": [
+        {
+          "docId": "A",
+          "page": 2,
+          "ref": "A:1.1"
+        },
+        {
+          "docId": "A",
+          "page": 3,
+          "ref": "A:1.2"
+        },
+        {
+          "docId": "A",
+          "page": 5,
+          "ref": "A:1.4"
+        },
+        {
+          "docId": "A",
+          "page": 14,
+          "ref": "A:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 4,
+          "ref": "B:2.1"
+        },
+        {
+          "docId": "B",
+          "page": 13,
           "ref": "B:3.1"
         },
         {
@@ -995,23 +1139,56 @@
         },
         {
           "docId": "C",
-          "page": 6,
+          "page": 5,
           "ref": "C:1.4"
-        },
+        }
+      ]
+    },
+    {
+      "id": "J12s1",
+      "grp": "J",
+      "mat": "CP 12 (11,3)",
+      "desc": "Zone de J12s (boîte de contrôle)",
+      "role": "Zone C1 de la joue unique J12s (jusqu'au sol devant L2)",
+      "dims": "204 × 200 × 11.3 mm",
+      "x": "1050–1250",
+      "y": "839–850",
+      "z": "0–204",
+      "tablePage": null,
+      "planPages": [
         {
-          "docId": "C",
-          "page": 15,
-          "ref": "C:2.1"
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
         },
         {
           "docId": "C",
           "page": 17,
           "ref": "C:3.1"
+        }
+      ]
+    },
+    {
+      "id": "J12s3",
+      "grp": "J",
+      "mat": "CP 12 (11,3)",
+      "desc": "Zone de J12s (boîte de contrôle)",
+      "role": "Zone retour CM3 de la joue unique J12s (jusqu'au sol devant L2)",
+      "dims": "654 × 11.3 × 11.3 mm",
+      "x": "838.7–850",
+      "y": "839–850",
+      "z": "0–654",
+      "tablePage": null,
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
         },
         {
           "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
+          "page": 17,
+          "ref": "C:3.1"
         }
       ]
     },
@@ -1020,10 +1197,10 @@
       "grp": "CM",
       "mat": "CP 12 (11,3)",
       "desc": "Contremarche / cloison",
-      "role": "Contremarche / cloison CP 12 (11,3 mm)",
-      "dims": "550 × 204 × 11.3 mm",
+      "role": "Contremarche / cloison CP 12 (11,3 mm) entre J14n et J12s",
+      "dims": "527.4 × 204 × 11.3 mm",
       "x": "1238.7–1250",
-      "y": "300–850",
+      "y": "311–839",
       "z": "0–204",
       "tablePage": {
         "docId": "B",
@@ -1036,29 +1213,14 @@
           "ref": "A:1.2"
         },
         {
-          "docId": "A",
-          "page": 5,
-          "ref": "A:1.4"
-        },
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
           "docId": "B",
-          "page": 15,
+          "page": 13,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
           "page": 31,
           "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
         },
         {
           "docId": "C",
@@ -1069,6 +1231,21 @@
           "docId": "C",
           "page": 14,
           "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 15,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 16,
+          "ref": "C:2.2"
+        },
+        {
+          "docId": "C",
+          "page": 17,
+          "ref": "C:3.1"
         }
       ]
     },
@@ -1077,10 +1254,10 @@
       "grp": "CM",
       "mat": "CP 12 (11,3)",
       "desc": "Contremarche / cloison",
-      "role": "Contremarche / cloison CP 12 (11,3 mm)",
-      "dims": "550 × 402 × 11.3 mm",
+      "role": "Contremarche / cloison CP 12 (11,3 mm) entre J14n et J12s",
+      "dims": "527.4 × 402 × 11.3 mm",
       "x": "1038.7–1050",
-      "y": "300–850",
+      "y": "311–839",
       "z": "27–429",
       "tablePage": {
         "docId": "B",
@@ -1093,18 +1270,8 @@
           "ref": "A:1.2"
         },
         {
-          "docId": "A",
-          "page": 5,
-          "ref": "A:1.4"
-        },
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
           "docId": "B",
-          "page": 15,
+          "page": 13,
           "ref": "B:3.1"
         },
         {
@@ -1114,18 +1281,13 @@
         },
         {
           "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
           "page": 7,
           "ref": "C:1.5"
         },
         {
           "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
+          "page": 21,
+          "ref": "C:3.3"
         }
       ]
     },
@@ -1134,10 +1296,10 @@
       "grp": "CM",
       "mat": "CP 12 (11,3)",
       "desc": "Contremarche / cloison",
-      "role": "CP 12 (11,3 mm) ; vis coulisses ≤ 10mm",
-      "dims": "627 × 550 × 11.3 mm",
+      "role": "CP 12 (11,3 mm) entre J14n et J12s ; vis coulisses ≤ 10mm",
+      "dims": "627 × 527.4 × 11.3 mm",
       "x": "838.7–850",
-      "y": "300–850",
+      "y": "311–839",
       "z": "27–654",
       "tablePage": {
         "docId": "B",
@@ -1146,22 +1308,17 @@
       "planPages": [
         {
           "docId": "A",
+          "page": 2,
+          "ref": "A:1.1"
+        },
+        {
+          "docId": "A",
           "page": 3,
           "ref": "A:1.2"
         },
         {
-          "docId": "A",
-          "page": 5,
-          "ref": "A:1.4"
-        },
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
           "docId": "B",
-          "page": 14,
+          "page": 12,
           "ref": "B:3.1"
         },
         {
@@ -1176,13 +1333,18 @@
         },
         {
           "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
+          "page": 7,
+          "ref": "C:1.5"
         },
         {
           "docId": "C",
-          "page": 7,
-          "ref": "C:1.5"
+          "page": 14,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 15,
+          "ref": "C:2.1"
         }
       ]
     },
@@ -1191,10 +1353,10 @@
       "grp": "CM",
       "mat": "CP 12 (11,3)",
       "desc": "Contremarche / cloison",
-      "role": "Contremarche / cloison CP 12 (11,3 mm)",
-      "dims": "550 × 213.7 × 11.3 mm",
+      "role": "Contremarche / cloison CP 12 (11,3 mm) contre J14n",
+      "dims": "538.7 × 213.7 × 11.3 mm",
       "x": "638.7–650",
-      "y": "300–850",
+      "y": "311–850",
       "z": "665.3–879",
       "tablePage": {
         "docId": "B",
@@ -1218,7 +1380,7 @@
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 13,
           "ref": "B:3.1"
         },
         {
@@ -1244,71 +1406,14 @@
       ]
     },
     {
-      "id": "E1",
-      "grp": "E",
-      "mat": "CP 12 (11,3)",
-      "desc": "Étagère",
-      "role": "Plancher de niche N3 (toit de N2), CP 12 (11,3 mm)",
-      "dims": "550 × 188.7 × 11.3 mm",
-      "x": "850–1038.7",
-      "y": "300–850",
-      "z": "230–241.3",
-      "tablePage": {
-        "docId": "B",
-        "page": 2
-      },
-      "planPages": [
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 15,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 5,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 7,
-          "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 15,
-          "ref": "C:2.1"
-        }
-      ]
-    },
-    {
       "id": "E2",
       "grp": "E",
       "mat": "CP 12 (11,3)",
       "desc": "Étagère",
-      "role": "Plancher de niche N4, CP 12 (11,3 mm)",
-      "dims": "550 × 200 × 11.3 mm",
+      "role": "Plancher de niche N4 (contre J14n), CP 12 (11,3 mm)",
+      "dims": "538.7 × 200 × 11.3 mm",
       "x": "450–650",
-      "y": "300–850",
+      "y": "311–850",
       "z": "654–665.3",
       "tablePage": {
         "docId": "B",
@@ -1327,7 +1432,7 @@
         },
         {
           "docId": "B",
-          "page": 15,
+          "page": 13,
           "ref": "B:3.1"
         },
         {
@@ -1352,310 +1457,8 @@
         },
         {
           "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
-        }
-      ]
-    },
-    {
-      "id": "E7",
-      "grp": "E",
-      "mat": "CP 12 (11,3)",
-      "desc": "Plancher de niche",
-      "role": "Plancher N1, CP 12 (11,3 mm ; prolongé X 1238,7)",
-      "dims": "550 × 188.7 × 11.3 mm",
-      "x": "1050–1238.7",
-      "y": "300–850",
-      "z": "27–38.3",
-      "tablePage": {
-        "docId": "B",
-        "page": 2
-      },
-      "planPages": [
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 15,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 5,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 7,
-          "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 15,
-          "ref": "C:2.1"
-        }
-      ]
-    },
-    {
-      "id": "E8",
-      "grp": "E",
-      "mat": "CP 12 (11,3)",
-      "desc": "Plancher de niche",
-      "role": "Plancher N2, CP 12 (11,3 mm)",
-      "dims": "550 × 188.7 × 11.3 mm",
-      "x": "850–1038.7",
-      "y": "300–850",
-      "z": "27–38.3",
-      "tablePage": {
-        "docId": "B",
-        "page": 2
-      },
-      "planPages": [
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 15,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 5,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 7,
-          "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 15,
-          "ref": "C:2.1"
-        }
-      ]
-    },
-    {
-      "id": "CI1",
-      "grp": "CI",
-      "mat": "CP marine 5",
-      "desc": "Cloison intermédiaire de niche",
-      "role": "Une par niche — CP marine 5mm (prolongée X 1238,7)",
-      "dims": "188.7 × 165.7 × 5 mm",
-      "x": "1050–1238.7",
-      "y": "569–574",
-      "z": "38.3–204",
-      "tablePage": {
-        "docId": "B",
-        "page": 2
-      },
-      "planPages": [
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 19,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 13,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
           "page": 17,
           "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 19,
-          "ref": "C:3.2"
-        },
-        {
-          "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
-        }
-      ]
-    },
-    {
-      "id": "CI2",
-      "grp": "CI",
-      "mat": "CP marine 5",
-      "desc": "Cloison intermédiaire de niche",
-      "role": "Une par niche — CP marine 5mm",
-      "dims": "191.7 × 188.7 × 5 mm",
-      "x": "850–1038.7",
-      "y": "569–574",
-      "z": "38.3–230",
-      "tablePage": {
-        "docId": "B",
-        "page": 2
-      },
-      "planPages": [
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 18,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 13,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 19,
-          "ref": "C:3.2"
-        },
-        {
-          "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
-        }
-      ]
-    },
-    {
-      "id": "CI3",
-      "grp": "CI",
-      "mat": "CP marine 5",
-      "desc": "Cloison intermédiaire de niche",
-      "role": "Une par niche — CP marine 5mm",
-      "dims": "188.7 × 187.7 × 5 mm",
-      "x": "850–1038.7",
-      "y": "569–574",
-      "z": "241.3–429",
-      "tablePage": {
-        "docId": "B",
-        "page": 2
-      },
-      "planPages": [
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 19,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
-        }
-      ]
-    },
-    {
-      "id": "CI4",
-      "grp": "CI",
-      "mat": "CP marine 5",
-      "desc": "Cloison intermédiaire de niche",
-      "role": "Une par niche — CP marine 5mm (prolongée X 638,7)",
-      "dims": "213.7 × 188.7 × 5 mm",
-      "x": "450–638.7",
-      "y": "569–574",
-      "z": "665.3–879",
-      "tablePage": {
-        "docId": "B",
-        "page": 2
-      },
-      "planPages": [
-        {
-          "docId": "A",
-          "page": 13,
-          "ref": "A:3.1"
-        },
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 18,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 17,
-          "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
         }
       ]
     },
@@ -1706,12 +1509,12 @@
         },
         {
           "docId": "B",
-          "page": 13,
+          "page": 12,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 14,
+          "page": 13,
           "ref": "B:3.1"
         }
       ]
@@ -1753,23 +1556,23 @@
         },
         {
           "docId": "B",
+          "page": 14,
+          "ref": "B:3.1"
+        },
+        {
+          "docId": "B",
           "page": 15,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 17,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
-          "page": 18,
+          "page": 19,
           "ref": "B:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 11,
-          "ref": "C:1.9"
         }
       ]
     },
@@ -2069,7 +1872,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 14,
           "ref": "B:3.1"
         },
         {
@@ -2106,6 +1909,11 @@
       "planPages": [
         {
           "docId": "A",
+          "page": 2,
+          "ref": "A:1.1"
+        },
+        {
+          "docId": "A",
           "page": 3,
           "ref": "A:1.2"
         },
@@ -2116,7 +1924,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 14,
           "ref": "B:3.1"
         },
         {
@@ -2128,68 +1936,6 @@
           "docId": "C",
           "page": 8,
           "ref": "C:1.6"
-        },
-        {
-          "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 17,
-          "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 22,
-          "ref": "C:3.3"
-        }
-      ]
-    },
-    {
-      "id": "FN4",
-      "grp": "FN",
-      "mat": "CP marine 5",
-      "desc": "Fond de N4 (côté cuisine)",
-      "role": "CP marine 5mm collé D3 sur 4 bords (E2, J7, CM4, Ta14) ; ferme N4 côté frigo",
-      "dims": "195.7 × 188.7 × 5 mm",
-      "x": "450–638.7",
-      "y": "300–305",
-      "z": "665.3–861",
-      "tablePage": {
-        "docId": "B",
-        "page": 2
-      },
-      "planPages": [
-        {
-          "docId": "A",
-          "page": 7,
-          "ref": "A:1.6"
-        },
-        {
-          "docId": "A",
-          "page": 13,
-          "ref": "A:3.1"
-        },
-        {
-          "docId": "A",
-          "page": 14,
-          "ref": "A:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 18,
-          "ref": "B:3.1"
-        },
-        {
-          "docId": "B",
-          "page": 27,
-          "ref": "B:4.4"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
         },
         {
           "docId": "C",
@@ -2287,11 +2033,6 @@
         },
         {
           "docId": "B",
-          "page": 4,
-          "ref": "B:2.1"
-        },
-        {
-          "docId": "B",
           "page": 6,
           "ref": "B:2.3"
         },
@@ -2307,13 +2048,18 @@
         },
         {
           "docId": "B",
-          "page": 18,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
           "docId": "B",
           "page": 32,
           "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 7,
+          "ref": "C:1.5"
         }
       ]
     },
@@ -2364,7 +2110,7 @@
         },
         {
           "docId": "B",
-          "page": 13,
+          "page": 17,
           "ref": "B:3.1"
         },
         {
@@ -2401,7 +2147,7 @@
         },
         {
           "docId": "B",
-          "page": 14,
+          "page": 12,
           "ref": "B:3.1"
         },
         {
@@ -2571,7 +2317,7 @@
         },
         {
           "docId": "B",
-          "page": 18,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
@@ -2638,7 +2384,7 @@
         },
         {
           "docId": "B",
-          "page": 17,
+          "page": 18,
           "ref": "B:3.1"
         },
         {
@@ -2690,7 +2436,7 @@
         },
         {
           "docId": "B",
-          "page": 18,
+          "page": 19,
           "ref": "B:3.1"
         },
         {
@@ -2757,7 +2503,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 14,
           "ref": "B:3.1"
         },
         {
@@ -2809,7 +2555,7 @@
         },
         {
           "docId": "B",
-          "page": 14,
+          "page": 12,
           "ref": "B:3.1"
         },
         {
@@ -2871,7 +2617,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 14,
           "ref": "B:3.1"
         },
         {
@@ -2908,11 +2654,6 @@
         },
         {
           "docId": "A",
-          "page": 5,
-          "ref": "A:1.4"
-        },
-        {
-          "docId": "A",
           "page": 7,
           "ref": "A:1.6"
         },
@@ -2923,7 +2664,7 @@
         },
         {
           "docId": "B",
-          "page": 16,
+          "page": 14,
           "ref": "B:3.1"
         },
         {
@@ -2935,6 +2676,11 @@
           "docId": "B",
           "page": 32,
           "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 7,
+          "ref": "C:1.5"
         }
       ]
     },
@@ -2943,10 +2689,10 @@
       "grp": "L",
       "mat": "Sapin 27×45",
       "desc": "Lisse de sol",
-      "role": "Vis 5×70 dans le plancher (prolongée X 1238,7)",
+      "role": "Décalée +11,3mm (derrière J14n) ; vis 5×70 dans le plancher",
       "dims": "788.7 × 45 × 27 mm",
       "x": "450–1238.7",
-      "y": "300–345",
+      "y": "311–356",
       "z": "0–27",
       "tablePage": {
         "docId": "B",
@@ -2957,6 +2703,11 @@
           "docId": "A",
           "page": 13,
           "ref": "A:3.1"
+        },
+        {
+          "docId": "A",
+          "page": 14,
+          "ref": "A:3.2"
         },
         {
           "docId": "A",
@@ -2987,11 +2738,6 @@
           "docId": "C",
           "page": 5,
           "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
         }
       ]
     },
@@ -3000,16 +2746,21 @@
       "grp": "L",
       "mat": "Sapin 27×45",
       "desc": "Lisse de sol",
-      "role": "Un seul tronçon sous CM3 à CM1 (rien sous T1) ; vis 5×70 dans le plancher",
+      "role": "Décalée -11,3mm (derrière J12s) ; un seul tronçon sous CM3 à CM1 (vis 5×70)",
       "dims": "402.7 × 45 × 27 mm",
       "x": "836–1238.7",
-      "y": "805–850",
+      "y": "794–839",
       "z": "0–27",
       "tablePage": {
         "docId": "B",
         "page": 3
       },
       "planPages": [
+        {
+          "docId": "A",
+          "page": 14,
+          "ref": "A:3.2"
+        },
         {
           "docId": "A",
           "page": 15,
@@ -3044,11 +2795,6 @@
           "docId": "C",
           "page": 10,
           "ref": "C:1.8"
-        },
-        {
-          "docId": "C",
-          "page": 13,
-          "ref": "C:2.1"
         }
       ]
     },
@@ -3193,6 +2939,11 @@
         },
         {
           "docId": "B",
+          "page": 6,
+          "ref": "B:2.3"
+        },
+        {
+          "docId": "B",
           "page": 22,
           "ref": "B:3.2"
         },
@@ -3215,68 +2966,6 @@
           "docId": "C",
           "page": 7,
           "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 10,
-          "ref": "C:1.8"
-        }
-      ]
-    },
-    {
-      "id": "L6",
-      "grp": "L",
-      "mat": "Sapin 27×45",
-      "desc": "Lisse de sol centrale",
-      "role": "Centrée sous CI1/CI2 (Y 569–574) ; reprise portée E7/E8 ; vis 5×70 + MS",
-      "dims": "388.7 × 45 × 27 mm",
-      "x": "850–1238.7",
-      "y": "549–594",
-      "z": "0–27",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "A",
-          "page": 15,
-          "ref": "A:3.3"
-        },
-        {
-          "docId": "B",
-          "page": 6,
-          "ref": "B:2.3"
-        },
-        {
-          "docId": "B",
-          "page": 22,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "C",
-          "page": 5,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 10,
-          "ref": "C:1.8"
-        },
-        {
-          "docId": "C",
-          "page": 13,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 16,
-          "ref": "C:2.2"
-        },
-        {
-          "docId": "C",
-          "page": 17,
-          "ref": "C:3.1"
         }
       ]
     },
@@ -3399,10 +3088,10 @@
       "grp": "Tv",
       "mat": "Sapin 27×45",
       "desc": "Traverse de tiroir",
-      "role": "27×45 plat : bute sur Tv1 à Y 790",
-      "dims": "475 × 45 × 27 mm",
+      "role": "27×45 plat : bute sur J14n (Y 311,3) et Tv1 (Y 790)",
+      "dims": "478.7 × 45 × 27 mm",
       "x": "629–674",
-      "y": "315–790",
+      "y": "311–790",
       "z": "627–654",
       "tablePage": {
         "docId": "B",
@@ -3842,10 +3531,10 @@
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet",
-      "role": "Porte E2 (raccourci Y 790 contre Tv1 27×45 plat, §7c)",
-      "dims": "475 × 18 × 18 mm",
+      "role": "Porte E2 (contre J14n Y 311,3 et Tv1 Y 790, §7c)",
+      "dims": "478.7 × 18 × 18 mm",
       "x": "450–468",
-      "y": "315–790",
+      "y": "311–790",
       "z": "636–654",
       "tablePage": {
         "docId": "B",
@@ -3880,14 +3569,14 @@
       ]
     },
     {
-      "id": "Ta8a",
+      "id": "Ta8",
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet",
-      "role": "Porte M4",
-      "dims": "251 × 18 × 18 mm",
+      "role": "Porte M4 (derrière Ta14, N4 pleine prof.)",
+      "dims": "505.7 × 18 × 18 mm",
       "x": "450–468",
-      "y": "318–569",
+      "y": "329–835",
       "z": "861–879",
       "tablePage": {
         "docId": "B",
@@ -3896,44 +3585,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 23,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        }
-      ]
-    },
-    {
-      "id": "Ta8b",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Taquet",
-      "role": "Porte M4",
-      "dims": "254 × 18 × 18 mm",
-      "x": "450–468",
-      "y": "581–835",
-      "z": "861–879",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 23,
+          "page": 22,
           "ref": "B:3.2"
         },
         {
@@ -3948,20 +3600,25 @@
         },
         {
           "docId": "C",
+          "page": 14,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
           "page": 18,
           "ref": "C:3.1"
         }
       ]
     },
     {
-      "id": "Ta9a",
+      "id": "Ta9",
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet",
-      "role": "Porte M1",
-      "dims": "269 × 18 × 18 mm",
+      "role": "Porte M1 (entre J14n et J12s)",
+      "dims": "527.4 × 18 × 18 mm",
       "x": "1050–1068",
-      "y": "300–569",
+      "y": "311–839",
       "z": "186–204",
       "tablePage": {
         "docId": "B",
@@ -3977,6 +3634,11 @@
           "docId": "B",
           "page": 31,
           "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 7,
+          "ref": "C:1.5"
         },
         {
           "docId": "C",
@@ -3996,51 +3658,14 @@
       ]
     },
     {
-      "id": "Ta9b",
+      "id": "Ta10",
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet",
-      "role": "Porte M1",
-      "dims": "254 × 18 × 18 mm",
-      "x": "1050–1068",
-      "y": "581–835",
-      "z": "186–204",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 23,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 7,
-          "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        }
-      ]
-    },
-    {
-      "id": "Ta10a",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Taquet",
-      "role": "Porte M2",
-      "dims": "269 × 18 × 18 mm",
+      "role": "Porte M2 (entre J14n et J12s)",
+      "dims": "527.4 × 18 × 18 mm",
       "x": "850–868",
-      "y": "300–569",
+      "y": "311–839",
       "z": "411–429",
       "tablePage": {
         "docId": "B",
@@ -4059,45 +3684,13 @@
         },
         {
           "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        }
-      ]
-    },
-    {
-      "id": "Ta10b",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Taquet",
-      "role": "Porte M2",
-      "dims": "254 × 18 × 18 mm",
-      "x": "850–868",
-      "y": "581–835",
-      "z": "411–429",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 23,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
           "page": 7,
           "ref": "C:1.5"
+        },
+        {
+          "docId": "C",
+          "page": 14,
+          "ref": "C:2.1"
         },
         {
           "docId": "C",
@@ -4148,6 +3741,11 @@
         },
         {
           "docId": "C",
+          "page": 18,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
           "page": 22,
           "ref": "C:3.3"
         }
@@ -4175,7 +3773,7 @@
         },
         {
           "docId": "B",
-          "page": 23,
+          "page": 22,
           "ref": "B:3.2"
         },
         {
@@ -4247,10 +3845,10 @@
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet",
-      "role": "Cadrage de N4 (prolongé X 638,7) ; Tv4 bute dessus (positionnement), l'appui est AP2",
+      "role": "Porte M4 sur J14n (prolongé X 638,7 ; contre face int. J14n Y 311,3)",
       "dims": "188.7 × 18 × 18 mm",
       "x": "450–638.7",
-      "y": "300–318",
+      "y": "311–329",
       "z": "861–879",
       "tablePage": {
         "docId": "B",
@@ -4331,7 +3929,7 @@
         },
         {
           "docId": "B",
-          "page": 22,
+          "page": 23,
           "ref": "B:3.2"
         },
         {
@@ -4388,7 +3986,7 @@
         },
         {
           "docId": "B",
-          "page": 22,
+          "page": 23,
           "ref": "B:3.2"
         },
         {
@@ -4408,8 +4006,8 @@
         },
         {
           "docId": "C",
-          "page": 22,
-          "ref": "C:3.3"
+          "page": 18,
+          "ref": "C:3.1"
         }
       ]
     },
@@ -4528,14 +4126,14 @@
       ]
     },
     {
-      "id": "Ta19a",
+      "id": "Ta19",
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet nez",
       "role": "Porte nez M1 contre CM1 (P1.2)",
-      "dims": "269 × 18 × 18 mm",
+      "dims": "527.4 × 18 × 18 mm",
       "x": "1220.7–1238.7",
-      "y": "300–569",
+      "y": "311–839",
       "z": "186–204",
       "tablePage": {
         "docId": "B",
@@ -4551,6 +4149,11 @@
           "docId": "B",
           "page": 31,
           "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 7,
+          "ref": "C:1.5"
         },
         {
           "docId": "C",
@@ -4570,15 +4173,15 @@
       ]
     },
     {
-      "id": "Ta19b",
+      "id": "Ta20",
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet nez",
-      "role": "Porte nez M1 contre CM1 (P1.2)",
-      "dims": "261 × 18 × 18 mm",
-      "x": "1220.7–1238.7",
-      "y": "574–835",
-      "z": "186–204",
+      "role": "Porte nez M2 contre CM2 (P1.2)",
+      "dims": "527.4 × 18 × 18 mm",
+      "x": "1020.7–1038.7",
+      "y": "311–839",
+      "z": "411–429",
       "tablePage": {
         "docId": "B",
         "page": 3
@@ -4598,38 +4201,6 @@
           "docId": "C",
           "page": 7,
           "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        }
-      ]
-    },
-    {
-      "id": "Ta20a",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Taquet nez",
-      "role": "Porte nez M2 contre CM2 (P1.2)",
-      "dims": "269 × 18 × 18 mm",
-      "x": "1020.7–1038.7",
-      "y": "300–569",
-      "z": "411–429",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 22,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
         },
         {
           "docId": "C",
@@ -4644,51 +4215,14 @@
       ]
     },
     {
-      "id": "Ta20b",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Taquet nez",
-      "role": "Porte nez M2 contre CM2 (P1.2)",
-      "dims": "261 × 18 × 18 mm",
-      "x": "1020.7–1038.7",
-      "y": "574–835",
-      "z": "411–429",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 22,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 7,
-          "ref": "C:1.5"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        }
-      ]
-    },
-    {
       "id": "Ta21",
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet nez",
-      "role": "Porte nez M3 contre CM3 (P1.2, 15mm sur CT3 ; contre Tv1 à Y 790)",
-      "dims": "475 × 18 × 18 mm",
+      "role": "Porte nez M3 contre CM3 (P1.2, contre J14n Y 311,3 et Tv1 Y 790)",
+      "dims": "478.7 × 18 × 18 mm",
       "x": "820.7–838.7",
-      "y": "315–790",
+      "y": "311–790",
       "z": "636–654",
       "tablePage": {
         "docId": "B",
@@ -4723,14 +4257,14 @@
       ]
     },
     {
-      "id": "Ta22a",
+      "id": "Ta22",
       "grp": "Ta",
       "mat": "Sapin 18×18",
       "desc": "Taquet nez",
-      "role": "Porte nez M4 contre CM4 (P1.2)",
-      "dims": "251 × 18 × 18 mm",
+      "role": "Porte nez M4 contre CM4 (P1.2, derrière Ta14)",
+      "dims": "505.7 × 18 × 18 mm",
       "x": "620.7–638.7",
-      "y": "318–569",
+      "y": "329–835",
       "z": "861–879",
       "tablePage": {
         "docId": "B",
@@ -4739,44 +4273,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 23,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "B",
-          "page": 31,
-          "ref": "B:4.7"
-        },
-        {
-          "docId": "C",
-          "page": 14,
-          "ref": "C:2.1"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        }
-      ]
-    },
-    {
-      "id": "Ta22b",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Taquet nez",
-      "role": "Porte nez M4 contre CM4 (P1.2)",
-      "dims": "261 × 18 × 18 mm",
-      "x": "620.7–638.7",
-      "y": "574–835",
-      "z": "861–879",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 23,
+          "page": 22,
           "ref": "B:3.2"
         },
         {
@@ -4788,6 +4285,11 @@
           "docId": "C",
           "page": 7,
           "ref": "C:1.5"
+        },
+        {
+          "docId": "C",
+          "page": 14,
+          "ref": "C:2.1"
         },
         {
           "docId": "C",
@@ -4932,7 +4434,7 @@
         },
         {
           "docId": "B",
-          "page": 22,
+          "page": 23,
           "ref": "B:3.2"
         },
         {
@@ -5099,15 +4601,178 @@
       ]
     },
     {
+      "id": "Ta29a",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Taquet haut J14n (C1)",
+      "role": "Porte M1 contre J14n (pos. avant M1, 3,5×25)",
+      "dims": "152.7 × 18 × 18 mm",
+      "x": "1068–1220.7",
+      "y": "311–329",
+      "z": "186–204",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 14,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 17,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 18,
+          "ref": "C:3.1"
+        }
+      ]
+    },
+    {
+      "id": "Ta29b",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Taquet haut J12s (C1)",
+      "role": "Porte M1 contre J12s (pos. avant M1, 3,5×25)",
+      "dims": "152.7 × 18 × 18 mm",
+      "x": "1068–1220.7",
+      "y": "821–839",
+      "z": "186–204",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 17,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 18,
+          "ref": "C:3.1"
+        }
+      ]
+    },
+    {
+      "id": "Ta30a",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Taquet haut J14n (C2)",
+      "role": "Porte M2 contre J14n (pos. avant M2, 3,5×25)",
+      "dims": "152.7 × 18 × 18 mm",
+      "x": "868–1020.7",
+      "y": "311–329",
+      "z": "411–429",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 14,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 17,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 18,
+          "ref": "C:3.1"
+        }
+      ]
+    },
+    {
+      "id": "Ta30b",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Taquet haut J12s (C2)",
+      "role": "Porte M2 contre J12s (pos. avant M2, 3,5×25)",
+      "dims": "152.7 × 18 × 18 mm",
+      "x": "868–1020.7",
+      "y": "821–839",
+      "z": "411–429",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 17,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 18,
+          "ref": "C:3.1"
+        }
+      ]
+    },
+    {
       "id": "Tp1a",
       "grp": "Ta",
       "mat": "Sapin 18×18",
-      "desc": "Tasseau de pied CM1 (L1/E7)",
-      "role": "Prémonté établi (2.1) ; visible N1 bord cuisine (D-A) ; 4×50 vert. (20,7mm) + 3,5×25 horiz. décalée 12mm",
+      "desc": "Tasseau de pied C1 est (L1)",
+      "role": "Sur L1 contre J14n dans C1 fermé ; posé avant M1 ; 4×40 vert. + 3,5×25 horiz. décalée 14mm",
       "dims": "40 × 18 × 18 mm",
-      "x": "1220.7–1238.7",
-      "y": "302–342",
-      "z": "38.3–56.3",
+      "x": "1198.7–1238.7",
+      "y": "311–329",
+      "z": "27–45",
       "tablePage": {
         "docId": "B",
         "page": 3
@@ -5118,6 +4783,221 @@
           "page": 5,
           "ref": "B:2.2"
         },
+        {
+          "docId": "B",
+          "page": 22,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 5,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 6,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 15,
+          "ref": "C:2.1"
+        }
+      ]
+    },
+    {
+      "id": "Tp1b",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Tasseau de pied C1 est (L2)",
+      "role": "Sur L2 contre J12s dans C1 fermé ; posé avant M1 ; 4×40 vert. + 3,5×25 horiz. décalée 14mm",
+      "dims": "40 × 18 × 18 mm",
+      "x": "1198.7–1238.7",
+      "y": "821–839",
+      "z": "27–45",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "C",
+          "page": 5,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 6,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 13,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 21,
+          "ref": "C:3.3"
+        }
+      ]
+    },
+    {
+      "id": "Tp2a",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Tasseau de pied C1 ouest (L1)",
+      "role": "Sur L1 contre J14n dans C1 fermé ; posé avant M1 ; 4×40 vert. + 3,5×25 horiz. décalée 14mm",
+      "dims": "40 × 18 × 18 mm",
+      "x": "1050–1090",
+      "y": "311–329",
+      "z": "27–45",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "C",
+          "page": 5,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 6,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 21,
+          "ref": "C:3.3"
+        }
+      ]
+    },
+    {
+      "id": "Tp2b",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Tasseau de pied C1 ouest (L2)",
+      "role": "Sur L2 contre J12s dans C1 fermé ; posé avant M1 ; 4×40 vert. + 3,5×25 horiz. décalée 14mm",
+      "dims": "40 × 18 × 18 mm",
+      "x": "1050–1090",
+      "y": "821–839",
+      "z": "27–45",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 5,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 6,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 21,
+          "ref": "C:3.3"
+        }
+      ]
+    },
+    {
+      "id": "Tp3a",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Tasseau de pied C2 ouest (L1)",
+      "role": "Sur L1 contre J14n dans C2 fermé ; posé avant M2 ; 4×40 vert. + 3,5×25 horiz. décalée 14mm",
+      "dims": "40 × 18 × 18 mm",
+      "x": "850–890",
+      "y": "311–329",
+      "z": "27–45",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "B",
+          "page": 31,
+          "ref": "B:4.7"
+        },
+        {
+          "docId": "C",
+          "page": 5,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 6,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 21,
+          "ref": "C:3.3"
+        }
+      ]
+    },
+    {
+      "id": "Tp3b",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Tasseau de pied C2 ouest (L2)",
+      "role": "Sur L2 contre J12s dans C2 fermé ; posé avant M2 ; 4×40 vert. + 3,5×25 horiz. décalée 14mm",
+      "dims": "40 × 18 × 18 mm",
+      "x": "850–890",
+      "y": "821–839",
+      "z": "27–45",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
         {
           "docId": "B",
           "page": 23,
@@ -5151,224 +5031,14 @@
       ]
     },
     {
-      "id": "Tp1b",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Tasseau de pied CM1 (L2/E7)",
-      "role": "Prémonté établi (2.1) ; visible N1 bord salon (D-A) ; 4×50 vert. (20,7mm) + 3,5×25 horiz. décalée 12mm",
-      "dims": "40 × 18 × 18 mm",
-      "x": "1220.7–1238.7",
-      "y": "805–845",
-      "z": "38.3–56.3",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 23,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "C",
-          "page": 5,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
-        }
-      ]
-    },
-    {
-      "id": "Tp2a",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Tasseau de pied CM2 (L1/E7)",
-      "role": "Prémonté établi (2.1) ; visible N1 bord cuisine (D-A) ; 4×50 vert. (20,7mm) + 3,5×25 horiz. décalée 12mm",
-      "dims": "40 × 18 × 18 mm",
-      "x": "1050–1068",
-      "y": "302–342",
-      "z": "38.3–56.3",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 23,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "C",
-          "page": 5,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
-        }
-      ]
-    },
-    {
-      "id": "Tp2b",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Tasseau de pied CM2 (L2/E7)",
-      "role": "Prémonté établi (2.1) ; visible N1 bord salon (D-A) ; 4×50 vert. (20,7mm) + 3,5×25 horiz. décalée 12mm",
-      "dims": "40 × 18 × 18 mm",
-      "x": "1050–1068",
-      "y": "805–845",
-      "z": "38.3–56.3",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 23,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "C",
-          "page": 5,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
-        }
-      ]
-    },
-    {
-      "id": "Tp3a",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Tasseau de pied CM3 (L1/E8)",
-      "role": "Prémonté établi (2.1) ; face est N2 (0 conflit CT1, visible D-A) ; 4×50 vert. + 3,5×25 horiz. décalée 12mm",
-      "dims": "40 × 18 × 18 mm",
-      "x": "850–868",
-      "y": "302–342",
-      "z": "38.3–56.3",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 23,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "C",
-          "page": 5,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
-        }
-      ]
-    },
-    {
-      "id": "Tp3b",
-      "grp": "Ta",
-      "mat": "Sapin 18×18",
-      "desc": "Tasseau de pied CM3 (L2/E8)",
-      "role": "Prémonté établi (2.1) ; face est N2 (0 conflit CT1, visible D-A) ; 4×50 vert. + 3,5×25 horiz. décalée 12mm",
-      "dims": "40 × 18 × 18 mm",
-      "x": "850–868",
-      "y": "805–845",
-      "z": "38.3–56.3",
-      "tablePage": {
-        "docId": "B",
-        "page": 3
-      },
-      "planPages": [
-        {
-          "docId": "B",
-          "page": 23,
-          "ref": "B:3.2"
-        },
-        {
-          "docId": "C",
-          "page": 5,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 6,
-          "ref": "C:1.4"
-        },
-        {
-          "docId": "C",
-          "page": 18,
-          "ref": "C:3.1"
-        },
-        {
-          "docId": "C",
-          "page": 21,
-          "ref": "C:3.3"
-        }
-      ]
-    },
-    {
       "id": "Tp4a",
       "grp": "Ta",
       "mat": "Sapin 18×18",
-      "desc": "Tasseau de pied J3 (L1 nue)",
-      "role": "L1 nue (couvre 5×70 X 500 : tête fraisée à fleur) ; 2mm avant CT1 ; 4×40 vert. + 3,5×25 horiz. décalée",
+      "desc": "Tasseau de pied J14n C3–C4 (L1)",
+      "role": "Sur L1 contre J14n (5,7mm avant CT1 Y 335 ; 5×70 L1 X 580 dégagée) ; 4×40 vert. + 3,5×25 horiz. décalée",
       "dims": "80 × 18 × 18 mm",
       "x": "480–560",
-      "y": "315–333",
+      "y": "311–329",
       "z": "27–45",
       "tablePage": {
         "docId": "B",
@@ -5402,6 +5072,11 @@
         },
         {
           "docId": "C",
+          "page": 19,
+          "ref": "C:3.2"
+        },
+        {
+          "docId": "C",
           "page": 21,
           "ref": "C:3.3"
         }
@@ -5411,11 +5086,11 @@
       "id": "Tp4b",
       "grp": "Ta",
       "mat": "Sapin 18×18",
-      "desc": "Tasseau de pied J3 (L1 nue)",
-      "role": "Sur L1 nue (2mm avant CT1 Y 335) : 4×40 vert. (22mm prise) + 3,5×25 horiz. décalée ≥15mm",
+      "desc": "Tasseau de pied J14n C3–C4 (L1)",
+      "role": "Sur L1 contre J14n (5,7mm avant CT1 Y 335) : 4×40 vert. (22mm prise) + 3,5×25 horiz. décalée ≥15mm",
       "dims": "80 × 18 × 18 mm",
       "x": "710–790",
-      "y": "315–333",
+      "y": "311–329",
       "z": "27–45",
       "tablePage": {
         "docId": "B",
@@ -5439,7 +5114,7 @@
         },
         {
           "docId": "C",
-          "page": 15,
+          "page": 13,
           "ref": "C:2.1"
         },
         {
@@ -5466,7 +5141,7 @@
       "planPages": [
         {
           "docId": "B",
-          "page": 22,
+          "page": 23,
           "ref": "B:3.2"
         },
         {
@@ -5478,6 +5153,11 @@
           "docId": "C",
           "page": 6,
           "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 15,
+          "ref": "C:2.1"
         },
         {
           "docId": "C",
@@ -5587,6 +5267,95 @@
       "planPages": [
         {
           "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "C",
+          "page": 5,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 6,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 15,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 21,
+          "ref": "C:3.3"
+        }
+      ]
+    },
+    {
+      "id": "Tp7a",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Tasseau de pied C2 est (L1)",
+      "role": "Sur L1 contre J14n dans C2 fermé ; posé avant M2 ; 4×40 vert. + 3,5×25 horiz. décalée 14mm",
+      "dims": "40 × 18 × 18 mm",
+      "x": "998.7–1038.7",
+      "y": "311–329",
+      "z": "27–45",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
+        {
+          "docId": "B",
+          "page": 23,
+          "ref": "B:3.2"
+        },
+        {
+          "docId": "C",
+          "page": 5,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 6,
+          "ref": "C:1.4"
+        },
+        {
+          "docId": "C",
+          "page": 15,
+          "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 18,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 21,
+          "ref": "C:3.3"
+        }
+      ]
+    },
+    {
+      "id": "Tp7b",
+      "grp": "Ta",
+      "mat": "Sapin 18×18",
+      "desc": "Tasseau de pied C2 est (L2)",
+      "role": "Sur L2 contre J12s dans C2 fermé ; posé avant M2 ; 4×40 vert. + 3,5×25 horiz. décalée 14mm",
+      "dims": "40 × 18 × 18 mm",
+      "x": "998.7–1038.7",
+      "y": "821–839",
+      "z": "27–45",
+      "tablePage": {
+        "docId": "B",
+        "page": 3
+      },
+      "planPages": [
+        {
+          "docId": "B",
           "page": 5,
           "ref": "B:2.2"
         },
@@ -5609,6 +5378,16 @@
           "docId": "C",
           "page": 15,
           "ref": "C:2.1"
+        },
+        {
+          "docId": "C",
+          "page": 17,
+          "ref": "C:3.1"
+        },
+        {
+          "docId": "C",
+          "page": 18,
+          "ref": "C:3.1"
         },
         {
           "docId": "C",
@@ -5721,7 +5500,7 @@
         },
         {
           "docId": "B",
-          "page": 12,
+          "page": 16,
           "ref": "B:3.1"
         },
         {
@@ -6080,7 +5859,7 @@
         },
         {
           "docId": "B",
-          "page": 14,
+          "page": 12,
           "ref": "B:3.1"
         },
         {
@@ -6395,7 +6174,7 @@
       "grp": "Tv",
       "mat": "Sapin 27×45 sur chant",
       "desc": "Rail avant du plan",
-      "role": "Reculé 15mm (façade affleurante X 600) ; appui AP2 ; bute sur Ta14",
+      "role": "Reculé 15mm (façade affleurante X 600) ; appui AP2 ; bute sur J14n (Y 300)",
       "dims": "1220 × 45 × 27 mm",
       "x": "558–585",
       "y": "-920–300",
@@ -6888,7 +6667,7 @@
         },
         {
           "docId": "B",
-          "page": 13,
+          "page": 17,
           "ref": "B:3.1"
         },
         {
@@ -6945,12 +6724,12 @@
         },
         {
           "docId": "B",
-          "page": 13,
+          "page": 17,
           "ref": "B:3.1"
         },
         {
           "docId": "C",
-          "page": 15,
+          "page": 14,
           "ref": "C:2.1"
         },
         {
@@ -7002,7 +6781,7 @@
         },
         {
           "docId": "B",
-          "page": 17,
+          "page": 18,
           "ref": "B:3.1"
         },
         {
@@ -7059,7 +6838,7 @@
         },
         {
           "docId": "B",
-          "page": 17,
+          "page": 18,
           "ref": "B:3.1"
         },
         {
@@ -7121,7 +6900,7 @@
         },
         {
           "docId": "B",
-          "page": 14,
+          "page": 12,
           "ref": "B:3.1"
         },
         {
@@ -7183,7 +6962,7 @@
         },
         {
           "docId": "B",
-          "page": 17,
+          "page": 18,
           "ref": "B:3.1"
         }
       ]
@@ -7255,9 +7034,9 @@
   "vigilances": [
     {
       "code": "V1",
-      "titre": "fond des niches N1 et N2 (planchers E7, E8)",
+      "titre": "niches N1–N3 supprimées, C1–C2 fermés et fond de N4 par J14n/J12s",
       "statut": "RÉGLÉ",
-      "texte": "Réglé (P10) : planchers E7 (N1) et E8 (N2) en CP 12 (11,3 mm stock, Z 27–38,3) soutenus au centre par la lisse L6 (sapin 27×45, X 850–1238,7, Y 549–594, Z 0–27, sous CI1/CI2, 3 vis 5×70 + MS). Portée libre divisée par 2 (204/211 mm).",
+      "texte": "Réglé (J14n / J12s) : N1–N3 supprimées ; J14n (4 gradins nord, `X 450–1250 × Z 0–879`) et J12s (3 gradins sud, `X 838,7–1250 × Z 0–654`) filent jusqu'au sol devant `L1/L2` décalées de `11,3 mm`, en CP 12 stock. Seule N4 (sous M4) subsiste, fermée cuisine par `J14n` (`FN4` supprimée).",
       "astRef": {
         "docId": "A",
         "page": 14,
@@ -7267,9 +7046,9 @@
     },
     {
       "code": "V2",
-      "titre": "avancée du plan de travail et ouverture nord de N4 (17 mm)",
+      "titre": "avancée du plan de travail et fermeture nord de N4 par J14n",
       "statut": "RÉGLÉ",
-      "texte": "Réglé : l'ouverture nord de N4 côté cuisine est fermée au nu Y = 300 par FN4 en CP marine 5 (188,7 × 195,7 × 5 mm, X 450–638,7, Z 665,3–861 sous Ta14, collé D3 sur E2, J7, CM4 11,3 mm et Ta14).",
+      "texte": "Réglé : le fond nord de N4 côté cuisine est assuré d'un seul tenant au nu `Y = 300` par le gradin C4 de J14n (CP 12 [11,3 mm] jusqu'au sol ; `FN4` supprimée).",
       "astRef": {
         "docId": "A",
         "page": 14,
@@ -7294,18 +7073,15 @@
     },
     {
       "code": "V4",
-      "titre": "rigidité de la volée 1 sans les joues J1, J2, J4",
-      "statut": "À VÉRIFIER",
-      "texte": "Problème : J1, J2 et J4 contribuaient à la rigidité de la volée 1 ; aucun calcul de structure. Compensation : CI1 à CI4 collées sur 4 bords (chaque niche = petit caisson fermé), J3 conservée. À faire : contrôle à la main (poussée latérale en X) avant le collage définitif de M1 à M4. Repli : joue nord partielle sur la niche la plus faible.",
+      "titre": "rigidité de la volée 1 (joues continues J14n et J12s jusqu'au sol)",
+      "statut": "RÉGLÉ",
+      "texte": "Réglé : contreventement continu par J14n (nord C1–C4, `Z 0–879`) et J12s (sud C1–C2 + retour CM3, `Z 0–654`) en CP 12 stock filant devant `L1/L2` jusqu'au sol (`CI1–CI4` supprimées).",
       "astRef": {
         "docId": "A",
         "page": 14,
         "ref": "A:3.2"
       },
-      "ch7Page": {
-        "docId": "D",
-        "page": 4
-      }
+      "ch7Page": null
     },
     {
       "code": "V5",
@@ -7419,7 +7195,7 @@
       "code": "V13",
       "titre": "fixation au sol des lisses (réglé 4:C)",
       "statut": "RÉGLÉ",
-      "texte": "Réglé (P9) : lisses LM et L1–L6 collées MS-polymère + vissées 5×70 dans le plancher peuplier 24 mm (laine de bois confirmée dessous : dépassement 19 mm sans risque, meilleure tenue route). Vis d’extrémité L1/L2 reculées à X 1200 (40 mm du bout).",
+      "texte": "Réglé (P9) : lisses LM et L1–L5 collées MS-polymère + vissées 5×70 (23 vis, L6 supprimée) dans le plancher peuplier 24 mm (laine de bois dessous : dépassement 19 mm sans risque, meilleure tenue route). Vis d’extrémité L1/L2 reculées à X 1180.",
       "astRef": {
         "docId": "C",
         "page": 5,
@@ -7446,7 +7222,7 @@
       "code": "V15",
       "titre": "garde-corps sud corde tissée / support haut & main courante",
       "statut": "OUVERT",
-      "texte": "POINT D'ARRÊT avant perçage : corde Ø10–12 tissée en V (14 brins, 15 pitons, C:1.7) + main courante volée 2. Manquent : relevé chevrons, coupe/section/vis lisse haute, réf./charge pitons, système de tension/arrêt. Volée 1 et côté est ouverts : à trancher avant fermeture caissons.",
+      "texte": "POINT D'ARRÊT avant perçage : corde Ø10–12 tissée en V (14 brins, 15 pitons, 1er toit X 32 hors lambris 16, C:1.7) + M-Cr déportée X 60 (6×90). Manquent : relevé chevrons, coupe lisse/membrane, réf. pitons, tension/arrêt ; volée 1 et est ouverts.",
       "astRef": {
         "docId": "C",
         "page": 23,
@@ -7576,9 +7352,9 @@
     },
     {
       "code": "V24",
-      "titre": "relevé d'ossature et crédence KC6",
-      "statut": "OUVERT",
-      "texte": "Ossature consolidée (MC2 −950→−915, MC1 −195→−160, V1 400→435, V3 838→873 ; Fen-C/Fen-S calées). Plancher peuplier 24 sur solives non localisées. KC6 : à trancher avant 4.1 (rec. : au-dessus du plan, hors L7). À faire : trous tests Ø2 (C:3.2).",
+      "titre": "relevé d'ossature, crédence 5 mm (KC6 RÉGLÉE) et lambris 16 mm",
+      "statut": "À VÉRIFIER",
+      "texte": "KC6 RÉGLÉE (5 mm au-dessus PT) + lambris peuplier 16 mm posé APRÈS l'escalier autour (0 derrière escalier, frigo ni L7 ; Fen-C/Fen-S vérifiées OK). Plancher peuplier 24 sur solives non localisées. À faire : trous tests Ø2 (C:3.2) ; après fab. (D:1.1) : ressaut 11 mm mi-hauteur Fen-C, chant J10/J10h et décaissé 2 mm dos lambris sur EQ1–EQ4.",
       "astRef": {
         "docId": "A",
         "page": 9,
@@ -7591,7 +7367,7 @@
     },
     {
       "code": "V25",
-      "titre": "tiroir T1 (bas), lisse L2 et coulisses 45 kg sur J6 continue",
+      "titre": "tiroir T1 (bas), lisse L2 décalée et coulisses 45 kg sur J6 continue",
       "statut": "À VÉRIFIER",
       "texte": "P6 Option B + J5+J6 unifiée : caisses CT1–CT3 (L 362,7 mm, jeu 13,0/13,0) à 5 faces (+3 avants pleins CP 12 `340,1×170/140`, vis façade `3,5×20`) ; 0 éclisse (`Ecl1–Ecl3` supprimées) : coulisses 500 mm 45 kg posées directement sur `J6` continue (fiche éclatée B:4.4 p.2). À vérifier sur fiche coulisses avant débit.",
       "astRef": {
@@ -7606,9 +7382,9 @@
     },
     {
       "code": "V26",
-      "titre": "meuble cuisine : points ouverts, charnières & KC6",
+      "titre": "meuble cuisine : points ouverts, charnières (KC6 réglée)",
       "statut": "OUVERT",
-      "texte": "POINT D'ARRÊT : acheter/tester charnières Ø35 (recouv. 28 mm rare : sinon tasseau-support) AVANT perçage 2.1 ; jeu haut PEv 2 → viser 3–4 mm. Ouverts : robinet, poubelle, KC6 (à trancher avant 4.1 ; rec. : au-dessus de PT, hors L7). *(Évier inox 0,6 mm : 4 languettes 20×2 tranche PT, sans rainure U.)*",
+      "texte": "POINT D'ARRÊT : acheter/tester charnières Ø35 (recouv. 28 mm rare : sinon tasseau-support) AVANT perçage 2.1 ; jeu haut PEv 3–4 mm. Ouverts : robinet, poubelle. KC6 RÉGLÉE : crédence 5 mm au-dessus PT (Z 900→~1479, hors L7, Fen-C OK).",
       "astRef": {
         "docId": "D",
         "page": 2,

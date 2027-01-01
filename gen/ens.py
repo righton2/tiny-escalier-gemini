@@ -5,30 +5,40 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "model"))
 import model as M
 
 # ---- pièces particulières ------------------------------------------------------------------------------
-ZONES = ("J5", "J7", "J8", "J9")              # boîtes de contrôle : zones de la joue unique J5+J6
-JOUE = ("J6",) + ZONES                        # une seule pièce, J6 : J5/J7/J8/J9 ne sont que ses zones
+ZONES_J6 = ("J5", "J7", "J8", "J9")           # boîtes de contrôle : zones de la joue unique J5+J6
+ZONES_J12S = ("J12s1", "J12s3")               # boîtes de contrôle : zones de la joue sud J12s (M1+M2+M3)
+ZONES_J14N = ("J14n1", "J14n2", "J14n3")      # boîtes de contrôle : zones de la joue nord J14n (M1..M4 + N4)
+ZONES = ZONES_J6 + ZONES_J12S + ZONES_J14N
+JOUE = ("J6",) + ZONES_J6
+STEPPED = {
+    "J6": JOUE,
+    "J12s": ("J12s",) + ZONES_J12S,
+    "J14n": ("J14n",) + ZONES_J14N,
+}
 REELLES = {"TQ1": (393, 40, 40), "PL1": (250, 40, 3), "PL2": (250, 40, 3)}      # dimensions réelles (TQ1 = cornière 40×40×3)
 
-def joue_emprise():
-    bx = [M.PIECES[k].box for k in JOUE]
-    return (max(b[5] for b in bx) - min(b[4] for b in bx), max(b[3] for b in bx) - min(b[2] for b in bx), bx[0][1] - bx[0][0])
+def joue_emprise(k="J6"):
+    bx = [M.PIECES[j].box for j in STEPPED[k]]
+    return tuple(sorted((max(b[1] for b in bx) - min(b[0] for b in bx),
+                         max(b[3] for b in bx) - min(b[2] for b in bx),
+                         max(b[5] for b in bx) - min(b[4] for b in bx)), reverse=True))
 
 def dims3(k):
     if k in REELLES: return list(REELLES[k])
-    if k == "J6": return list(joue_emprise())
+    if k in STEPPED: return list(joue_emprise(k))
     b = M.PIECES[k].box; return sorted((b[1] - b[0], b[3] - b[2], b[5] - b[4]), reverse=True)
 
 # ---- ensembles du tableau des éléments (maquette lot D) -----------------------------------------------------
 TIROIRS = {k: (mat, desc, d) for k, mat, desc, d in M.tiroirs()}          # pièces de caisse, indicatives
 ENSEMBLES = [
     ("Marches", "marches, contremarches et joues",
-     [f"M{i}" for i in range(1, 9)] + [f"CM{i}" for i in range(1, 5)] + ["J3", "J6"]),
+     [f"M{i}" for i in range(1, 9)] + [f"CM{i}" for i in range(1, 5)] + ["J12s", "J14n", "J6"]),
     ("Penderie", "plancher, fond pare-vapeur, porte et traverse", ["PS", "PSb", "FPb", "FPh", "PP", "Tv3"]),
-    ("Niches", "N1 à N4 : planchers, cloisons et fond", ["E7", "E8", "E1", "E2", "CI1", "CI2", "CI3", "CI4", "CM6", "FN4"]),
+    ("Niches", "niche N4 et cloison CM6", ["E2", "CM6"]),
     ("Tiroirs", "façades, traverses et caisses", ["T1", "T2", "T3", "Tv1", "Tv2", "CT1", "CT2", "CT3"] + list(TIROIRS)),
     ("C7-C8", "caissons autoporteurs", ["CL2", "J10b", "J10", "J10h", "CM7", "CM8", "E3", "E4", "E5"]),
     ("Renforts et fixations", "lisses, tasseaux, taquets et platines",
-     ["L1", "L2", "L3", "L4", "L5", "L6", "LM", "Tm6"] + [k for k, p in M.PIECES.items() if p.grp == "Ta" and k != "Ta14"] + ["FM1", "FM2", "FM3", "TQ1", "PL1", "PL2"]),
+     ["L1", "L2", "L3", "L4", "L5", "LM", "Tm6"] + [k for k, p in M.PIECES.items() if p.grp == "Ta" and k != "Ta14"] + ["FM1", "FM2", "FM3", "TQ1", "PL1", "PL2"]),
     ("Plan de travail", "plan, appuis, façade/meuble évier et frigo", ["PT", "PTa", "L7", "Tv4", "Tv5", "Tv6", "AP1", "AP2", "AP3", "AP4", "PEv", "BTv", "FAP2", "JEv", "FTk", "PlEv", "Plth", "Ta14", "FRIGO"]),
 ]
 ENS_DE = {}
@@ -57,12 +67,12 @@ def _poly(k):
     return [(x0, M.pi(x0, lo)), (x1, M.pi(x1, lo)), (x1, M.pi(x1, o[2])), (x0, M.pi(x0, o[2]))]
 
 def volume(k):
-    """volume (mm³) : boîte du modèle ; forme réelle pour les pièces obliques ; J6 = somme de ses 5 boîtes (pleine, sans N5) ;
+    """volume (mm³) : boîte du modèle ; forme réelle pour les pièces obliques ; J6/J12s/J14n = somme de leurs boîtes ;
     CL2 déduite des 2 fenêtres 360 mm et de l'entaille FM2"""
     if k in TIROIRS: a, b, c = TIROIRS[k][2]; return a * b * c
     if k in ZONES: return 0.0
-    if k == "J6":
-        return sum((b[1] - b[0]) * (b[3] - b[2]) * (b[5] - b[4]) for b in (M.PIECES[j].box for j in JOUE))
+    if k in STEPPED:
+        return sum((b[1] - b[0]) * (b[3] - b[2]) * (b[5] - b[4]) for b in (M.PIECES[j].box for j in STEPPED[k]))
     if k == "CL2":
         b = M.PIECES["CL2"].box; ep = b[3] - b[2]
         v = (b[1] - b[0]) * ep * (b[5] - b[4])

@@ -247,8 +247,8 @@ def main():
             "Fen-S": (0, 1140, 1460),
             "Fen-C": (0, -560, 1480),
             "A-GC5": (313, 845, 1680),
-            "A-GC3": (25, 568, 2128),
-            "A-GC4": (25, 417, 2310),
+            "A-GC3": (M.GARDE_CORPS["main_courante_volee2"]["x"], 568, 2128),
+            "A-GC4": (M.GARDE_CORPS["main_courante_volee2"]["x"], 417, 2310),
         }
         if cam == "NE":
             lbl_pts.update({"CL2": (220, 250, 960), "J10": (5, 130, 1250), "PEv": (600, -640, 470)})
@@ -316,7 +316,7 @@ def main():
                 "y0": M.OSSATURE[ok][1],
                 "y1": M.OSSATURE[ok][2],
                 "z0": M.OSSATURE[ok][3],
-                "z1": min(M.OSSATURE[ok][4], 2775),
+                "z1": min(M.OSSATURE[ok][4], M.PLAFOND_Z),
             }
             for ok in ("V1", "V3", "TR1", "TR2", "TR3", "R1")
         ],
