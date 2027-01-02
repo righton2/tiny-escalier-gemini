@@ -68,9 +68,9 @@ CAISSON_SPECS = [
      "J10+Ta18 (2.1/9.1) → Ta3/Ta4/Ta16+E4+CM7 (9.1) → collage M7 (9.2) ; essai 120 kg après 24h."),
     ("C8", "Marche oblique M8 · TQ1+PL1/PL2 (Z 1300–2030)", "EST", (-10, 270, 1300, 2050),
      ["J6", "J10h", "E5", "CM8", "Ta5", "Ta6", "Ta25", "M8", "TQ1", "PL1", "PL2"],
-     ["M8 (21) : oblique 7,68° (brut 450×184,5)", "TQ1 (40×40×3) : 390 X / 393,5mm réel", "PL1/PL2 (40×3) : soudées TQ1", "E5 (11,3) + CM8 (11,3mm CP 12)"],
-     "M8 repose sur Ta25 (CM8→E5→Ta5/Ta6) + TQ1 (aile sous M8, soudée PL1/PL2 fixées sur S1).",
-     "4× 4×20 (TQ1→M8, prise 17mm) + 4× 4×30 (PL1/PL2→S1 Z 1955/1980) + 3× 4×30 (Ta25→M8).",
+     ["M8 (21) : oblique 7,68° (brut 450×184,5)", "TQ1 (40×40×3) : 390 X / 393,5mm réel", "PL1/PL2 (40×3, L 260) : soudées TQ1", "E5 (11,3) + CM8 (11,3mm CP 12)"],
+     "M8 repose sur Ta25 (CM8→E5→Ta5/Ta6) + TQ1 (aile sous M8, soudée PL1/PL2 fixées sur S1 + capots V5 CP 12).",
+     "4× 4×20 (TQ1→M8, prise 17mm) + 4× 5×30 (PL1/PL2→S1 Z 1965/1990, Ø5,5/Ø3,2) + 3× 4×30 (Ta25→M8).",
      "À blanc → percer/fixer S1 → coller + 24h → déposer étai CL2 → ESSAI 120 kg (10.1)."),
 ]
 
@@ -88,28 +88,25 @@ def _draw_caisson_card(pg, rect, spec):
     ad = pg.fig.add_axes((x + 0.012, y + 0.025, w * 0.37, h * 0.82))
     ad.set_aspect("equal", adjustable="box")
     h0, h1, z0, z1 = win
+    if vue != "SUD":
+        h0, h1 = -win[1], -win[0]
     for k in keys:
         p = M.PIECES[k]
         b = p.box
-        if vue == "SUD":
-            u0, u1, v0, v1 = b[0], b[1], b[4], b[5]
-        else:
-            u0, u1, v0, v1 = -b[3], -b[2], b[4], b[5]
-            h0, h1 = -win[1], -win[0]
-        if vue == "EST":
-            u0, u1 = -b[3], -b[2]
+        u0, u1, v0, v1 = (b[0], b[1], b[4], b[5]) if vue == "SUD" else (-b[3], -b[2], b[4], b[5])
         ad.add_patch(Rectangle((u0, v0), u1 - u0, v1 - v0, fc=_mat_col(p.mat), ec="#222", lw=0.55, alpha=0.92, zorder=2))
-    if vue == "SUD":
-        ad.set_xlim(win[0], win[1]); ad.set_ylim(win[2], win[3])
-    else:
-        ad.set_xlim(-win[1], -win[0]); ad.set_ylim(win[2], win[3])
+    ad.set_xlim(h0, h1); ad.set_ylim(z0, z1)
     ad.axis("off")
-    # Étiquettes compactes sans collision sur les pièces majeures du schéma
+    # Étiquettes compactes sans collision sur les pièces majeures du schéma (centroïde recadré dans win)
     items = []
     for k in keys:
         b = M.PIECES[k].box
-        cx = (b[0] + b[1]) / 2 if vue == "SUD" else -(b[2] + b[3]) / 2
-        cz = (b[4] + b[5]) / 2
+        u0, u1, v0, v1 = (b[0], b[1], b[4], b[5]) if vue == "SUD" else (-b[3], -b[2], b[4], b[5])
+        ch0, ch1 = max(u0, h0), min(u1, h1)
+        cv0, cv1 = max(v0, z0), min(v1, z1)
+        if ch0 >= ch1 or cv0 >= cv1:
+            continue
+        cx, cz = (ch0 + ch1) / 2, (cv0 + cv1) / 2
         if k.startswith(("M", "CM", "E", "J", "C", "T", "P", "F", "L")) and (len(k) <= 4 or k in ("J12s1", "J12s3", "J14n1", "J14n2", "J14n3")):
             items.append((k, (cx, cz)))
     seen = set()
@@ -126,7 +123,7 @@ def _draw_caisson_card(pg, rect, spec):
                     [(1.0, 0.0)] if k == "PL1" else
                     [(-1.1, 0.0), (-0.8, 0.7)] if k == "PTa" else
                     [(0.9, 0.0), (0.0, 0.7)] if k == "M4" else
-                    [(0.0, 0.0), (0.0, 0.7), (0.8, 0.0), (-0.8, 0.0), (0.0, -0.7)])
+                    [(0.0, 0.0), (0.0, 0.7), (0.8, 0.0), (-0.8, 0.0), (0.0, -0.7), (-0.9, 0.7), (0.9, -0.7)])
             if auto_label(pg, ad, k, (px, pz), fs=4.4, offs=offs):
                 labeled_keys.add(k)
     # Mention compacte des pièces dessinées sans étiquette (taquets 18×18, lisses/fonds)
@@ -188,6 +185,18 @@ def c18_tracage(n):
 
     # Gauche : mur X = 0 (vue EST : -Y horizontal, Z vertical)
     am = pg.fig.add_axes((0.055, 0.15, 0.43, 0.72)); am.set_aspect("equal", adjustable="box")
+    # Parements muraux X = 0 : crédence KC6 5 mm (Z 900→~1479 sous Fen-C & gauche) + lambris peuplier 16 mm autour après pose
+    am.add_patch(Polygon([(920, 900), (195, 900), (195, 1222), (920, 1222)], fc="#d6f0f5", ec="#1a6f8a", lw=0.55, hatch="..", alpha=0.55, zorder=0.7))
+    am.add_patch(Polygon([(195, 900), (-6, 900), (-6, 1479), (195, 1479)], fc="#d6f0f5", ec="#1a6f8a", lw=0.55, hatch="..", alpha=0.55, zorder=0.7))
+    am.plot([-6, 195], [1479, 1479], color="#c0504d", lw=0.8, ls="--", zorder=2.3)
+    pg.text(am, 580, 1085, "KC6 5 mm", fontsize=4.1, ha="center", va="center", color="#12556b", weight="bold",
+            bbox=dict(fc="white", ec="none", alpha=0.75, pad=0.25), zorder=2.4)
+    pg.text(am, 95, 1492, "ressaut 11", fontsize=3.8, ha="center", va="bottom", color="#c0504d", weight="bold", zorder=2.4)
+    am.add_patch(Rectangle((-1060, 15), 187, 1207, fc="#efe2c8", ec="#8c6d3f", lw=0.4, hatch="...", alpha=0.35, zorder=0.6))
+    am.add_patch(Rectangle((-1060, 1695), 187, 2320 - 1695, fc="#efe2c8", ec="#8c6d3f", lw=0.4, hatch="...", alpha=0.35, zorder=0.6))
+    am.add_patch(Rectangle((-873, 1736), 873 + 920, 2320 - 1736, fc="#efe2c8", ec="#8c6d3f", lw=0.4, hatch="...", alpha=0.35, zorder=0.6))
+    pg.text(am, -966, 2005, "Lambris\n16 mm", fontsize=4.0, ha="center", va="center", color="#6d4c1d", weight="bold",
+            bbox=dict(fc="white", ec="none", alpha=0.78, pad=0.25), zorder=2.4)
     for k, (d, y0, y1, z0, z1, sec, role) in M.OSSATURE.items():
         if y0 > 1050 or y1 < -980:
             continue
@@ -222,9 +231,10 @@ def c18_tracage(n):
     am.plot([-M.GARDE_CORPS["ancrages"]["A-GC4"]["y"]], [M.GARDE_CORPS["ancrages"]["A-GC4"]["z"][0]], marker="s", ms=3.2, mfc="#7b1fa2", mec="white", mew=0.5, zorder=5)
     am.axvline(0, color="#c0504d", lw=0.9, ls="--", zorder=2.2)
     am.axhline(0, color="#111", lw=1.0, zorder=2.2)
-    pg.text(am, 0.5, 1.02, "MUR GAUCHE (X = 0) : montants, traverses, tasseaux & ancrages", transform=am.transAxes, ha="center", fontsize=6.7, weight="bold")
-    ticks(am, [-850, -417, -205, 0, 195, 950], [0, 855, 975, 1033, 1104, 1329, 2025], "Y cumulé depuis 0 (mm)", "Z (mm)", xfmt=lambda v: f"{-v:g}")
-    lib.positions(am, [-850, -805, -417, -205, 0, 195, 950], [0, 855, 975, 1033, 1104, 1329, 2025], fx=lambda v: f"{-v:g}", tol=65, tolx=115, rot=0)
+    pg.text(am, 0.5, 1.02, "MUR GAUCHE (X = 0) : ossature, tasseaux, ancrages & parements", transform=am.transAxes, ha="center", fontsize=6.5, weight="bold")
+    mz_top = M.MEZZANINE["plancher_z"][1]
+    ticks(am, [-850, -417, -205, 0, 195, 950], [0, 855, 975, 1033, 1104, 1329, mz_top], "Y cumulé depuis 0 (mm)", "Z (mm)", xfmt=lambda v: f"{-v:g}")
+    lib.positions(am, [-850, -805, -417, -205, 0, 195, 950], [0, 855, 975, 1033, 1104, 1329, mz_top], fx=lambda v: f"{-v:g}", tol=65, tolx=115, rot=0)
     am.set_xlim(-1060, 1020); am.set_ylim(-60, 2360)
     pg.triad(am, None, [(-1, 0, "Y"), (0, 1, "Z")], 0, cote="gauche")
 
@@ -259,14 +269,14 @@ def c18_tracage(n):
     pg.triad(as_, None, [(1, 0, "X"), (0, 1, "−Y")], 0)
 
     # Droite bas : cartouche traçage nez oblique & légende symboles
-    ab = pg.fig.add_axes((0.545, 0.125, 0.425, 0.175)); ab.set_xlim(0, 1); ab.set_ylim(0, 1); ab.axis("off")
+    ab = pg.fig.add_axes((0.545, 0.125, 0.425, 0.18)); ab.set_xlim(0, 1); ab.set_ylim(0, 1); ab.axis("off")
     ab.add_patch(Rectangle((0, 0), 1, 1, fc="#f7f7f7", ec="#444", lw=0.7))
-    pg.text(ab, 0.022, 0.92, "TRACÉ NEZ OBLIQUE (7,68° — Y = 0,1348·X) & PROTOCOLE PERÇAGE", fontsize=5.8, weight="bold", color="#222", va="top")
-    pg.text(ab, 0.022, 0.74, "• Nez depuis mur (X=0) : X 45 → Y 6,1 · X 225 → Y 30,3 · X 405 → Y 54,6 · X 450 → Y 60,7 mm", fontsize=4.85, color="#222", va="top")
-    pg.text(ab, 0.022, 0.58, "• Trous tests Ø2 mm avant vis mur : MC2 (−950), MC1 (−195), V1 (417), V3 (855), TR2 (1033), TR3 (997)", fontsize=4.8, color="#222", va="top")
-    pg.text(ab, 0.022, 0.41, "• Symboles : ○ rouge = 5×80 (F1–F15 + 2 L7/MC1) · ○ bleu = 5×70 sol (23) · ○ violet = 4×40 BFr1/BFr2 (4)", fontsize=4.65, color="#1d2d44", weight="bold", va="top")
-    pg.text(ab, 0.022, 0.25, "• Ancrages : ■ vert = A-GC3 (TR1) · ■ violet = A-GC4 (V1) · ▼ bleu = décroché toit (Y 850)", fontsize=4.65, color="#333", va="top")
-    pg.text(ab, 0.022, 0.10, "• Pare-vapeur X=0 : bande Tescon sous FM1/FM2/FM3/L7 + patch sous chaque vis · Câbles avant 4.1", fontsize=4.65, color="#c0504d", weight="bold", va="top")
+    pg.text(ab, 0.022, 0.94, "TRACÉ NEZ OBLIQUE (7,68° — Y = 0,1348·X), PERÇAGE & PAREMENTS", fontsize=5.6, weight="bold", color="#222", va="top")
+    pg.text(ab, 0.022, 0.78, "• Nez depuis mur (X=0) : X 45 → Y 6,1 · X 225 → Y 30,3 · X 405 → Y 54,6 · X 450 → Y 60,7 mm", fontsize=4.65, color="#222", va="top")
+    pg.text(ab, 0.022, 0.62, "• Trous tests Ø2 mm avant vis mur : MC2 (−950), MC1 (−195), V1 (417), V3 (855), TR2 (1033), TR3 (997)", fontsize=4.65, color="#222", va="top")
+    pg.text(ab, 0.022, 0.46, "• Symboles : ○ rouge = 5×80 (F1–F15 + 2 L7/MC1) · ○ bleu = 5×70 sol (23) · ○ violet = 4×40 BFr1/BFr2 (4)", fontsize=4.55, color="#1d2d44", weight="bold", va="top")
+    pg.text(ab, 0.022, 0.30, "• Ancrages : ■ vert = A-GC3 (TR1) + M-Cr X 60 (3× 6×90) · ■ violet = A-GC4 (V1) · ▼ bleu = toit X 32 (Y 850)", fontsize=4.5, color="#333", va="top")
+    pg.text(ab, 0.022, 0.14, "• Pare-vapeur X=0 : Tescon + patch vis · KC6 5 mm & lambris 16 mm autour posés APRÈS escalier (0 derrière frigo/L7)", fontsize=4.45, color="#c0504d", weight="bold", va="top")
     return [pg]
 
 

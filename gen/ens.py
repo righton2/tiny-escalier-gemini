@@ -15,7 +15,7 @@ STEPPED = {
     "J12s": ("J12s",) + ZONES_J12S,
     "J14n": ("J14n",) + ZONES_J14N,
 }
-REELLES = {"TQ1": (393, 40, 40), "PL1": (250, 40, 3), "PL2": (250, 40, 3)}      # dimensions réelles (TQ1 = cornière 40×40×3)
+REELLES = {"TQ1": (393, 40, 40), "PL1": (260, 40, 3), "PL2": (260, 40, 3)}      # dimensions réelles (TQ1 = cornière 40×40×3)
 
 def joue_emprise(k="J6"):
     bx = [M.PIECES[j].box for j in STEPPED[k]]

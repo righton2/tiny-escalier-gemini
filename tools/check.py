@@ -272,8 +272,8 @@ chk("ossature : sections cohérentes (y0<y1, z0<z1)", all(v[1] < v[2] and v[3] <
 # vis
 tot = collections.Counter()
 for f in m.FIXATIONS: tot[f[1]] += f[2]
-att = {"5×80": 13, "5×70": 23, "4×50": 3, "4×40": 3, "4×20": 4, "4×30": 4, "équerre L 25×20×2": 5, "soudure": 2, "paumelle de surface": 3}
-chk("vis et fixations conformes aux comptes validés (v15.33 : -L6, 23 vis 5×70)", dict(tot) == att, f"{dict(tot)}")
+att = {"5×80": 13, "5×70": 23, "4×50": 3, "4×40": 3, "4×20": 4, "5×30": 4, "équerre L 25×20×2": 5, "soudure": 2, "paumelle de surface": 3}
+chk("vis et fixations conformes aux comptes validés (v15.37 : 4× 5×30 PL1/PL2→S1)", dict(tot) == att, f"{dict(tot)}")
 
 # vigilances
 vp = os.path.join(os.path.dirname(__file__), "..", "model", "vigilances.json")
@@ -282,8 +282,8 @@ if os.path.exists(vp):
     codes = [v["code"] for v in V]
     chk("vigilances V1…V26 uniques et complètes", codes == [f"V{i}" for i in range(1, 27)], str(codes))
     chk("chaque vigilance a un texte (problème, solution ou décision)", all(v.get("probleme") and v.get("texte") for v in V))
-    chk("V1, V2, V4 (J12s+J14n au sol) et V7 (N5 supprimée) marqués RÉGLÉ",
-        all(next(v for v in V if v["code"] == c)["statut"] == "RÉGLÉ" for c in ("V1", "V2", "V4", "V7")))
+    chk("V1, V2, V4, V5, V7 et V22 marqués RÉGLÉ",
+        all(next(v for v in V if v["code"] == c)["statut"] == "RÉGLÉ" for c in ("V1", "V2", "V4", "V5", "V7", "V22")))
 
 # ancrage des astérisques : chaque V a exactement un chapitre d'ancrage
 chk("ANCRES : V1…V26 chacune une fois", sorted(m.ANCRES, key=lambda v: int(v[1:])) == [f"V{i}" for i in range(1, 27)], str(sorted(set(f"V{i}" for i in range(1, 27)) - set(m.ANCRES))))
@@ -397,9 +397,10 @@ chk("P1.1 : MODE_ROUTE complet (5 loquets, AP1–AP4, BFr1/BFr2 opt. a 18×18×1
 sec = m.SECURITE_ESCALIER
 cap, ad, bm = sec["capotage_platines"], sec["antiderapant_finition"], sec["butee_m4_pt"]
 v5 = next(v for v in V if v["code"] == "V5")
-chk("P1.3b / P4 (V5) : platines PL1/PL2 (Z 1800–1990) et V5 marqué différé après chantier",
+chk("P1.3b / P4 (V5) : platines PL1/PL2 (Z 1800–2000) et 2 capots U CP 12 validés (V5 RÉGLÉ)",
     cap["obligatoire"] is True and set(cap["pieces"]) == {"PL1", "PL2"}
-    and cap["z"] == (B["M8"][5], B["PL1"][5]) and "CHANTIER TERMIN" in v5["texte"].upper(),
+    and cap["z"] == (B["M8"][5], B["PL1"][5]) and B["PL1"][5] == 2000
+    and "CP 12" in v5["texte"] and v5["statut"] == "RÉGLÉ",
     f"Z={cap['z']} (+{cap['z'][1]-cap['z'][0]} mm)")
 chk("P1.3c : antidérapant et finition définis pour M1–M8",
     set(ad["marches"]) == {f"M{i}" for i in range(1, 9)})
@@ -479,7 +480,13 @@ chk("Audit v15.33 : SOL_TASSEAUX_DETAIL 14 tasseaux ≥ 12 mm, lamage prof. 6 mm
     and "prof. 6 mm" in asm_map.get("M5-Tv3", ("", 0, ""))[2]
     and "prof. 6 mm" in asm_map.get("M6-Tm6", ("", 0, ""))[2]
     and l1_tp4_free and l1_tp4_clear >= 10.0
-    and m.VERSION == 15 and m.REVISION == 34
+    and m.VERSION == 15 and m.REVISION == 37
+    and m.PL_VIS_Z == (1965, 1990)
+    and B["PL1"][5] == B["PL2"][5] == 2000
+    and fix_map.get("PL-haut", ("", ""))[0] == "5×30"
+    and asm_map.get("EQ-L7-h", ("", 0))[0] == "4×25" and asm_map.get("EQ-L7-h", ("", 0))[1] == 4
+    and asm_map.get("EQ-L7-v", ("", 0))[0] == "4×30" and asm_map.get("EQ-L7-v", ("", 0))[1] == 2
+    and asm_map.get("V5-capot", ("", 0))[0] == "3,5×20" and asm_map.get("V5-capot", ("", 0))[1] == 4
     and "6×90" in cb_txt and "6×70" not in cb_txt
     and "Tp1a–Tp3b" in pas[pas.find('("2.1"'):pas.find('("2.2"')]
     and "DEPUIS LE HAUT OUVERT avant M1/M2" in pas[pas.find('("7.2"'):pas.find('("8.1"')])
@@ -510,7 +517,7 @@ chk("Audit MOE v15.18–v15.26 : Tv6 4.1, CL2/étai 4.1/6.1, M4=PTa 7.1, route B
     and "butée et rebords" not in pas
     and "RÉGLÉ (lot C:1.9)" in cb_txt
     and "Mémo après fabrication" in cb_txt
-    and "v15.34" in open("README.md", encoding="utf-8").read()
+    and f"v{m.VERSION}.{m.REVISION}" in open("README.md", encoding="utf-8").read()
     and "Fiche d'essai et de réception" in cb_txt
     and "115 boîtes" not in open("README.md", encoding="utf-8").read()
     and "126 boîtes" in open("noyau/DECISIONS.md", encoding="utf-8").read().split("**D09 — Convention de comptage.**")[1][:220]
@@ -538,6 +545,15 @@ if os.path.exists("gen/reg.py") and os.path.exists("gen/fiches.py"):
         chk("Lisibilité v15.26 : table_pages + lot mode route C:1.9 (2 p., BFr1/BFr2, vue NORD M5/M8/E3–E5)",
             "_wrap_cell" in lib_txt and "maxrows=3" in pas and "maxrows=5" in pas and "\\n• " in repr(pas)
             and "BFr1" in fi_txt and "BFr2" in fi_txt and "3,5×16" in fi_txt and "à détailler" not in fi_txt)
+        ca_txt = open("gen/chapters_a.py", encoding="utf-8").read()
+        chk("Correctifs v15.36–v15.37 : A:1.1, B:1.1, TQ1 Y=Π+21,5, EQ-L7 opt. A, 5×30 S1 Z 1965/1990, V5 CP 12, V22 opt. A",
+            abs(m.TQ1_VIS_Y_OFF - 21.5) < 0.01
+            and "M.TQ1_VIS_Y_OFF" in ca_txt and "M.TQ1_VIS_Y_OFF" in cb_txt and "16.5" not in ca_txt and "16.5" not in cb_txt
+            and "15 pièces (3×5)" in cb_txt and "12 pièces (3×4)" not in cb_txt
+            and "EQ-L7 (Ta26, L7/Tv6→CL2)" in cb_txt and "L7/AP4" not in cb_txt
+            and "Resoltech 1010" in cb_txt and "M.PL_VIS_Z" in cb_txt
+            and "h4_min" in cb_txt and "h5_min" in cb_txt
+            and 'M.MEZZANINE["plancher_z"][1]' in fi_txt)
 
     # §9 : suppression/condensation, zéro code atelier résiduel dans gen/*.py, nettoyage dépôt
     suppr = ("0s", "0l", "A:4.4", "C:2.3", "C:3.5", "D:1.2")
@@ -587,5 +603,5 @@ chk(f"Sync {ed_tag} : README, NOYAU, DECISIONS, pdf-manifest.json et public/pdfs
 print(f"\n{len(fails)} échec(s)" if fails else "\nTous les contrôles passent.")
 print("LIMITES : ce script vérifie géométrie numérique, matériaux, appuis théoriques, jeux et synchro docs.")
 print("          Il NE vérifie PAS : épaisseur réelle des stocks au pied à coulisse (0.1), densités/pesée (0.1/13.2),")
-print("          aplomb mur/sol sur place (3.1), ferrures réelles en main, ni les lots encore OUVERTS (V15 est, charnières/V22).")
+print("          aplomb mur/sol sur place (3.1), ferrures réelles en main, ni les lots encore OUVERTS (V15 est, charnières Ø35).")
 sys.exit(1 if fails else 0)

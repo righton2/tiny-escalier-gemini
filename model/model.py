@@ -8,7 +8,7 @@ Une décision n'existe que si elle est dans ce fichier. Modifier ici, puis lance
 """
 from collections import namedtuple
 VERSION = 15                      # version majeure du modèle (jalon)
-REVISION = 34                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
+REVISION = 37                     # sous-version incrémentée à chaque modification (v15.1, v15.2, …)
 K = 0.1348
 def pi(x, off=0): return K * x + off
 P = namedtuple("P", "grp mat desc box role")   # groupe, matériau, désignation, boîte, rôle
@@ -130,8 +130,8 @@ PIECES = {
     'CT2': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463,825.7,335,835,258,433), 'Largeur 362,7mm, jeu 13,0mm/côté (coulisse 45kg ép. 12,7mm)'),
     'CT3': P('ENV', '—', 'Enveloppe de caisse de tiroir', (463,825.7,335,835,476,621), 'Largeur 362,7mm, jeu 13,0mm/côté (coulisse 45kg ép. 12,7mm)'),
     'PSb': P('PS', 'CP 12 (11,3)', 'Plancher de penderie', (27,435,805,835,27,38.3), 'Échancrure pour FM3 (PS + PSb), CP 12 (11,3 mm)'),
-    'PL1': P('PL', 'Acier 40×3', 'Platine droite (soudée TQ1)', (35,75,pi(35),pi(75,3),1740,1990), 'Alignée dans TQ1 (0 débord X) ; soudée en bas'),
-    'PL2': P('PL', 'Acier 40×3', 'Platine droite (soudée TQ1)', (375,415,pi(375),pi(415,3),1740,1990), 'Alignée dans TQ1 (0 débord X) ; soudée en bas'),
+    'PL1': P('PL', 'Acier 40×3', 'Platine droite (soudée TQ1)', (35,75,pi(35),pi(75,3),1740,2000), 'Alignée dans TQ1 (0 débord X) ; soudée en bas'),
+    'PL2': P('PL', 'Acier 40×3', 'Platine droite (soudée TQ1)', (375,415,pi(375),pi(415,3),1740,2000), 'Alignée dans TQ1 (0 débord X) ; soudée en bas'),
     'PT': P('PT', 'CP Twin Okoumé CTBX 18', 'Plan de travail', (0,600,-920,250,882,900), 'Une pièce en L avec PTa'),
     'PTa': P('PT', 'CP Twin Okoumé CTBX 18', 'Avancée du plan', (450,600,250,300,882,900), 'Contre le chant de M4 (W1/W2)'),
     'L7': P('LL', 'Sapin 45×27 plat', 'Lisse arrière du plan', (0,45,-950,205,855,882), 'Vis dans MC1 et MC2 ; encoche cloison SDB ; bute sur Tv6 Y 205'),
@@ -262,9 +262,9 @@ FRIGO_FICHE = dict(
 SECURITE_ESCALIER = dict(
     capotage_platines=dict(
         pieces=("PL1", "PL2"),
-        z=(1800, 1990),                   # dépassement 190 mm au-dessus de M8 (Z 1800), 134 mm ouverts sous S1 (Z 1934)
+        z=(1800, 2000),                   # dépassement 200 mm au-dessus de M8 (Z 1800), 134 mm ouverts sous S1 (Z 1934), 16 mm sous plancher (Z 2016)
         obligatoire=True,
-        solution="À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ (P4 différé ; options : capots U CP 12/chêne ou gaine silicone ≥ 5 mm, accès vis S1 Z 1955/1980)",
+        solution="VALIDÉ (CP 12 complet, 0 € chutes) : 2 capots U amovibles CP 12 (65×200×15,3 mm, fente 42 mm, joues en L 25/15,3 mm, chapeau haut, R 3 mm) verrouillés sous S1 par barre arrière CP 12 (65×30×11,3 Z 1840) + 2× 3,5×20 : accès vis S1 5×30 (Z 1965/1990) libre",
     ),
     antiderapant_finition=dict(
         marches=("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8"),
@@ -353,7 +353,7 @@ FIXATIONS = [
  ("L7", "5×80", 2, "L7", "MC1", "Opt. a (V21 RÉGLÉ) : 2 vis 5×80 dans MC1 (Y −195→−160) + Tescon ; bout SDB sur AP4 (0 vis MC2 / 0 trappe SDB) ; pos. X/Y avant 4.1"),
  ("M5-FM1", "4×40", 3, "M5", "FM1", "Y 600, 700, 790 ; par dessus + lamage Ø10 prof. 6 mm / bouchon bouleau + retouche R10 + D3"),
  ("TQ1-M8", "4×20", 4, "TQ1 (cornière)", "M8", "X 100, 190, 280, 350 ; par dessous dans bouleau 21 (17 mm de prise, marge 4 mm)"),
- ("PL-haut", "4×30", 4, "PL1, PL2", "S1", "Z 1955 et 1980 ; 2 par platine"),
+ ("PL-haut", "5×30", 4, "PL1, PL2", "S1", "Z 1965 et 1990 ; 2/platine (tête large plate/TX25 charpente ou inox A2, acier Ø5,5 / S1 Ø3,2, réserve 8mm, EC5 ~345–430 kg)"),
  ("PL-bas", "soudure", 2, "PL1, PL2", "TQ1 (cornière)", "cordons soudés définitifs sur cornière 40×40×3 (soudeur pro)"),
  ("AP2-haut", "équerre L 25×20×2", 1, "AP2", "Tv4", "liaison haute sous Tv4 sur chant (4 vis 4×20, impossible en 4×40 traversant 45 mm)"),
  ("W1-W2", "4×50", 2, "PTa", "M4", "retenu (P11-5b / D04) : biais ≈ 17°, X 500 et 560, Y ≈ 280 ; + PU (sans dominos)"),
@@ -403,10 +403,12 @@ ASSEMBLAGES = [
  ("Sol-parois-h", "3,5×25", 20, "Tp1a–Tp7b", "CM1–CM3, J12s, J14n, J5+J6, CL2", "horiz. décalées ≥12mm des vert. (C:1.4 p.2 ; avant-trou Ø2, prise 7mm) + D3"),
  ("Sol-parois-nu", "4×40", 12, "Tp1a–Tp3b, Tp4a/b, Tp7a/b (18×18)", "L1, L2 nues (27mm)", "vert. lisses nues (22mm prise ; Tp1–3,7 posés depuis le haut ouvert avant M1/M2)"),
  ("Sol-parois-ps", "4×50", 8, "Tp5a–Tp6b (18×18)", "PS (11,3) + L4/L5", "vert. penderie (embout long léger biais ; 29,3mm trav. → 20,7mm prise)"),
- ("EQ-L7", "4×30", 6, "Ta26 + équerre EQ-L7", "L7/Tv6 → CL2", "reprise porte-à-faux 365mm de L7 sur CL2 (P1.4, +19mm sur FRIGO)"),
+ ("EQ-L7-h", "4×25", 4, "équerre EQ-L7 (40×40×3 L 42)", "L7/Tv6 (aile horiz.)", "Opt. A validée (chute TQ1 0 €) : 4× 4×25 + avant-trou Ø2,5 bout L7 Y 197 (+19mm FRIGO)"),
+ ("EQ-L7-v", "4×30", 2, "Ta26 + équerre EQ-L7", "CL2 (aile vert.)", "Opt. A validée : 2× 4×30 Z 815–855 (9mm prise CL2 11,3 ; L7/Tv6→CL2)"),
  ("PlEv-Ta", "3,5×20", 10, "Ta27, Ta28", "PlEv + AP3/JEv", "support plancher sous évier + colle D4/PU + 2 cales sol Z 0–37 (0 dépassement côté frigo)"),
  ("BFr-sol", "4×40", 4, "BFr1, BFr2 (butées frigo)", "plancher peuplier 24mm", "mode route opt. a : 2× Sapin 18×18×120 dans retrait socle 80–100mm (Y −330 à −210 & 120 à 240), démontables"),
  ("Evier-lang", "3,5×16", 4, "4 languettes évier (20×2mm)", "tranche PT 18mm", "inox 0,6mm, pose tranche verticale (avant-trou Ø2,0 ; paillasse à plat au silicone, 0 rainure U)"),
+ ("V5-capot", "3,5×20", 4, "2 barres arr. capots U CP 12", "capots V5 sous S1", "V5 RÉGLÉ (0 € chutes CP 12) : verrouillage 65×30×11,3 à Z 1840 (accès vis S1 5×30 libre)"),
 ]
 
 # Pièces obliques (vue de dessus) : bord bas = Π + off0 ; bord haut = constante y1 de la boîte ('const')
@@ -452,6 +454,8 @@ SOL_TASSEAUX_DETAIL = [
     ("Tp7b", "J12s / L2", "X", [(1026.7, 829.7, "4×40")], [(1012.7, 838.7, "3,5×25")], "C2 fermé (posé avant M2) ; 22mm prise L2"),
 ]
 TQ1_VIS_X = (100, 190, 280, 350)           # 4×20 par le dessous (cornière 40×40×3 → M8 bouleau 21, prise 17 mm)
+TQ1_VIS_Y_OFF = (OBLIQUES["TQ1"][1] + OBLIQUES["TQ1"][2]) / 2  # axe cornière TQ1 : Π + 21,5 mm (18,5 mm de PL1/PL2)
+PL_VIS_Z = (1965, 1990)                           # 4× 5×30 PL1/PL2 → S1 (31 mm = 6,2·d du bord bas 1934, ΔZ = 25 mm, 10 mm du haut 2000)
 M5_VIS = [(13.5, y) for y in (600, 700, 790)]     # 4×40 dans FM1, à l'axe du tasseau (X, Y)
 W_VIS = [(500, 280), (560, 280)]                  # 4×50 en biais W1/W2 (X, Y ≈)
 # Caissons (h, l, p) : C1…C8

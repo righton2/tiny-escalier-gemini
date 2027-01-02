@@ -33,18 +33,18 @@
  },
  {
   "code": "V5",
-  "titre": "platines dépassant au-dessus de M8 — capotage obligatoire (P1.3b)",
-  "probleme": "PL1/PL2 dépassent de 190 mm au-dessus de M8 (Z 1800 → 1990) sur la marche de passage vers la mezzanine ; ≈ 134 mm restent ouverts sous S1 (Z 1934).",
-  "solution": "**P1.3b / P4 différé :** **à décider une fois le chantier terminé** (Henri). Les platines dépassent de 190 mm au-dessus de M8 (Z 1800 → 1990) ; capotage U amovible ou gaine silicone dense ≥ 5 mm à choisir au moment opportun, en gardant l'accès aux vis S1 (Z 1955/1980).",
-  "texte": "**P1.3b / P4 — À DÉCIDER UNE FOIS LE CHANTIER TERMINÉ :** PL1/PL2 dépassent de 190 mm au-dessus de M8 (Z 1800 → 1990, 134 mm ouverts sous S1). Choix de capotage/coffrage amovible reporté à la fin du chantier (accès vis S1 Z 1955/1980 à préserver).",
-  "statut": "OUVERT"
+  "titre": "platines dépassant au-dessus de M8 — 2 capots en U CP 12 (P1.3b)",
+  "probleme": "PL1/PL2 dépassent de 200 mm au-dessus de M8 (Z 1800 → 2000, 16 mm sous plancher 2016) sur la marche de passage vers la mezzanine ; ≈ 134 mm restent ouverts sous S1 (Z 1934).",
+  "solution": "**VALIDÉ (CP 12 complet, 0 € sur chutes) :** 2 capots en U amovibles en stock CP 12 (11,3 mm, 4/8 plaques dispos), largeur 65 mm, H 200 mm (Z 1800 → 2000), fente 42 mm, saillie 15,3 mm sur M8, joues découpées en L (25 mm sous S1 Z 1800–1930, 15,3 mm devant S1 Z 1930–2000) + chapeau haut 65×15,3×11,3, arêtes chanfreinées R 3 mm. Maintien sans vis visible par barre arrière CP 12 (65×30×11,3 à Z 1840) + 2× 3,5×20 : démontage en 15 s, accès vis S1 5×30 (Z 1965/1990) préservé.",
+  "texte": "**Réglé (2 capots U CP 12 complets, 0 € chutes) :** capots amovibles 65×200×15,3 mm (Z 1800→2000, joues en L sous/devant S1, chapeau haut, R 3 mm) verrouillés à l'arrière sous S1 par barre CP 12 (65×30 + 2× 3,5×20) : accès vis S1 5×30 (Z 1965/1990) libre en 15 s.",
+  "statut": "RÉGLÉ"
  },
  {
   "code": "V6",
   "titre": "fixation basse des platines PL1/PL2 (soudée sur TQ1)",
-  "probleme": "Choix 16:C appliqué : les platines acier PL1/PL2 (40×3, alignées dans TQ1 à X 35–75 et 375–415, 0 mm débord) sont soudées sur la cornière acier TQ1 40×40×3.",
-  "solution": "Cordons de soudure définitifs sur cornière TQ1 (meulés proprement ; Henri est soudeur pro, aucun boulonnage nécessaire) ; en haut, 2 vis 4×30 par platine dans S1 (Z 1955, 1980).",
-  "texte": "**Décision définitive (soudeur pro) :** PL1/PL2 alignées à l’intérieur de TQ1 (X 35–75 et 375–415, 0 mm débord) et **soudées** sur la cornière acier 40×40×3 ; fixation haute inchangée (4×30 dans S1 à Z 1955 et 1980).",
+  "probleme": "Choix 16:C appliqué : les platines acier PL1/PL2 (40×3, L 260 mm Z 1740–2000, alignées dans TQ1 à X 35–75 et 375–415, 0 mm débord) sont soudées sur la cornière acier TQ1 40×40×3.",
+  "solution": "Cordons de soudure définitifs sur cornière TQ1 (meulés proprement ; Henri est soudeur pro, aucun boulonnage nécessaire) ; en haut, 2 vis 5×30 (tête large plate/TX25 charpente ou inox A2) par platine dans S1 à Z 1965 et 1990.",
+  "texte": "**Décision définitive (soudeur pro) :** PL1/PL2 (L 260 mm) alignées à l’intérieur de TQ1 (X 35–75 et 375–415, 0 mm débord) et **soudées** sur la cornière acier 40×40×3 ; fixation haute par 4× 5×30 dans S1 à Z 1965 et 1990 (Ø5,5 acier / Ø3,2 S1).",
   "statut": "RÉGLÉ"
  },
  {
@@ -57,10 +57,10 @@
  },
  {
   "code": "V8",
-  "titre": "serrage PL1/PL2 dans S1 (ép. 35 mm) et cotes mezzanine",
-  "probleme": "**Relevé au mètre (Henri, 16/12) :** dessus du plancher **2030**, CP **14**, dessous de S1 **1934**, épaisseur de S1 en Y **35**, rive au mur **1905**. **Conséquences :** dernière contremarche (M8 → plancher) **230** ; espace M8 → dessous de S1 ≈ 134 ; vis hautes des platines (Z 1955, 1980) à 21 du bord bas de S1. **Reste à vérifier :** les vis hautes 4×30 des platines entrent dans S1 de 35 d'épaisseur en Y : 4×30 moins 3 de platine = 27 dans le bois, réserve ≈ 8 mm : 4×30 conservées, à contrôler au montage.",
-  "solution": "",
-  "texte": "**Relevé au mètre :** dessus plancher **2030**, CP **14**, dessous S1 **1934**, ép. S1 en Y **35**, rive mur **1905** ; dernière contremarche **230**. **À contrôler au montage :** vis hautes 4×30 PL1/PL2 dans S1 de 35 mm (27 mm dans bois, réserve ≈ 8 mm).",
+  "titre": "serrage PL1/PL2 5×30 dans S1 (ép. 35 mm) et cotes mezzanine",
+  "probleme": "**Relevé au mètre (Henri, 16/12) :** dessus du plancher **2030**, CP **14**, dessous de S1 **1934**, épaisseur de S1 en Y **35**, rive au mur **1905**. **Conséquences :** dernière contremarche **230** ; espace M8 → dessous de S1 ≈ 134. **Validé avant perçage/soudure :** PL1/PL2 allongées à **L 260 mm (Z 1740–2000)**, **4× 5×30** (tête large plate/TX25 charpente/inox A2, jamais vis placo ; perçage acier Ø5,5, avant-trou S1 Ø3,2 obligatoire, réserve 8 mm dans S1 35 mm, résistance calcul EC5 ~345–430 kg = 2,8×–3,6× sur 120 kg) posées à **Z 1965** (31 mm = 6,2·d du bord bas S1 1934) et **Z 1990** (ΔZ = 25 mm, 10 mm = 1,8·d₀ du haut 2000), à contrôler au montage.",
+  "solution": "Pré-percer S1 Ø3,2 mm et PL1/PL2 Ø5,5 mm avant soudure ; poser 4× 5×30 charpente/inox A2 à Z 1965/1990 et contrôler serrage + contremarche 230 mm en phase 10.1.",
+  "texte": "**Relevé au mètre :** plancher **2030**, CP **14**, S1 **1934** (ép. **35**), rive **1905**, contremarche **230**. **Validé pré-soudure :** PL1/PL2 L 260 (Z 1740–2000), **4× 5×30** charpente/inox A2 (Z 1965/1990, Ø5,5 acier / Ø3,2 S1, réserve 8 mm, EC5 ~345–430 kg) — à contrôler au montage.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -123,8 +123,8 @@
   "code": "V16",
   "titre": "descente de charges de J8/J9 et appuis cuisine (3:A, P1.4)",
   "probleme": "J8/J9 et E3–E5 reposent sur le plan au-dessus du frigo ; L7 présentait un porte-à-faux de 365 mm depuis MC1 (§7c, ex 383 mm) ; Tv5 n'a aucun appui au sol et ne doit PAS être compté comme appui porteur.",
-  "solution": "Tv5 = **raidisseur seul** (P1.4). Reprise du bout de L7 sur CL2 via Tv6 (27×45 plat §7c) + **Ta26 + équerre EQ-L7** (Z 837–855, +19 mm sur frigo). Fixations sol/haut définies : **AP1–AP3** (pion Ø8 + MS au sol, **1 équerre L 25×20×2 + 4× 4×20** sous Tv4) et **AP4** (MS au sol + 2× 4×40 sous L7, 0 vis pare-vapeur). **Essai de charge du plan avec C7–C8 posés + mesure de flèche avant collage.**",
-  "texte": "**P1.1/P1.4 / §7c :** **Tv5** = raidisseur seul. Bout de **L7** (365 mm) repris sur CL2 via **Ta26 + EQ-L7** (Z 837–855). **AP1–AP3** : pion + MS + équerre L 25×20×2 (`4× 4×20`) sous Tv4 ; **AP4** : 2× 4×40 sous L7 (0 vis mur). **À faire :** essai de charge du plan avant collage.",
+  "solution": "Tv5 = **raidisseur seul** (P1.4). Reprise du bout de L7 sur CL2 via Tv6 (27×45 plat §7c) + **Ta26 + équerre EQ-L7 Option A validée** (cornière acier 40×40×3 L 42 mm X 2–44 coupée dans chute TQ1 0 € : aile horiz. sous L7/Tv6 `4× 4×25` + Ø2,5 bout L7 Y 197 ; aile vert. `Y 229–232, Z 815–855` 11 mm devant FRIGO sur Ta26/CL2 `2× 4×30`). **AP1–AP3** : pion Ø8 + MS + équerre L 25×20×2 (`4× 4×20`) sous Tv4 ; **AP4** : MS + 2× 4×40 sous L7. **Essai de charge du plan avec C7–C8 posés + mesure de flèche avant collage.**",
+  "texte": "**P1.1/P1.4 / §7c :** **Tv5** = raidisseur seul. **EQ-L7 opt. A validée :** cornière 40×40×3 L 42 mm (chute TQ1 0 €), `4× 4×25` L7/Tv6 (Ø2,5 Y 197) + `2× 4×30` Ta26/CL2. **AP1–AP3** : pion + MS + équerre L (`4× 4×20`) ; **AP4** : 2× 4×40 sous L7. **À faire :** essai charge plan.",
   "statut": "À VÉRIFIER"
  },
  {
@@ -169,11 +169,11 @@
  },
  {
   "code": "V22",
-  "titre": "finition du plan non choisie",
-  "probleme": "**Problème :** décision de Henri attendue entre A (primaire époxy + polyuréthane bi-composant, recommandée), B (stratifié compact collé) et C (vernis marine).",
-  "solution": "",
-  "texte": "**Problème :** décision de Henri attendue entre A (primaire époxy + polyuréthane bi-composant, recommandée), B (stratifié compact collé) et C (vernis marine).",
-  "statut": "OUVERT"
+  "titre": "finition du plan de travail (Option A : Resoltech 1010 + Blanchon Révélation-2K)",
+  "probleme": "Le noyau en peuplier du plan CP Twin Okoumé CTBX 18 craint l'eau au droit de la découpe bac, du perçage robinet et des chants.",
+  "solution": "**Option A validée :** primaire époxy sans solvant **Resoltech 1010 + durcisseur 1014** (kit 1 kg, ~62–64 € TTC chez Quai West Composites / Intership) + finition polyuréthane bi-composant **Blanchon Révélation-2K** (kit 1 L = 0,9+0,1 L, ~42–50 € TTC chez Deschaumes / BoisFamily / Tecnomat, classement A+ contact alimentaire), soit ~104–114 € TTC au total. Imprégner à cœur découpe bac, perçage robinet et chants avant pose 12.2.",
+  "texte": "**Option A RÉGLÉE (~104–114 € TTC) :** primaire époxy **Resoltech 1010 + 1014** (kit 1 kg, ~62–64 €) + finition PU 2K **Blanchon Révélation-2K** (kit 1 L, ~42–50 €, contact alim. A+). Imprégner à cœur découpe bac, robinet et chants (1.4).",
+  "statut": "RÉGLÉ"
  },
  {
   "code": "V23",
@@ -202,9 +202,9 @@
  {
   "code": "V26",
   "titre": "meuble cuisine : points ouverts, charnières (KC6 réglée)",
-  "probleme": "Meuble évier affleurant X 600, fixation évier (inox 0,6 mm, 4 languettes 20×2 mm + 4× 3,5×16 tranche PT, sans rainure U) et **crédence KC6 réglée** (5 mm posée sur ossature au-dessus PT, sous Fen-C et à gauche Z 900→~1479, hors L7 ; Fen-C vérifiée OK) définis. Restent : référence robinet, poubelle coulissante et **charnière Ø35 recouvrement 28 mm** (standard ≤ 20 mm : à acheter et tester AVANT perçage Ø35 en 2.1 ; sinon tasseau-support ; jeu haut PEv 2 mm → viser 3–4 mm).",
-  "solution": "Acheter charnières, robinet, poubelle, frigo Beldeko et coulisses AVANT perçages/découpes. Crédence KC6 5 mm posée après chantier au-dessus du plan (hors L7, affleure J10/J10b, ressaut 11 mm au raccord lambris 16 à mi-hauteur Fen-C en mémo D:1.1).",
-  "texte": "**POINT D'ARRÊT :** acheter/tester charnières Ø35 (recouv. 28 mm rare : sinon tasseau-support) AVANT perçage 2.1 ; jeu haut PEv 3–4 mm. **Ouverts :** robinet, poubelle. **KC6 RÉGLÉE :** crédence 5 mm au-dessus PT (Z 900→~1479, hors L7, Fen-C OK).",
+  "probleme": "Meuble évier affleurant X 600, fixation évier (inox 0,6 mm, 4 languettes 20×2 mm + 4× 3,5×16 tranche PT, sans rainure U) et **crédence KC6 réglée** (5 mm posée sur ossature au-dessus PT, sous Fen-C et à gauche Z 900→~1479, hors L7 ; Fen-C vérifiée OK) définis. Restent : référence robinet, poubelle coulissante et **charnière Ø35 recouvrement 28 mm** (Henri vérifie son stock dispo ; sinon réf. 110° vérifiées : Salice Série 200 cuvette 11 mm ~2,70–4,90 € ou Blum 71B3550 + 175H3100 ~5,40–7 € + opt. α entaille JEv 2 mm ou opt. β PEv 558 mm ; tester avant perçage Ø35 en 2.1 ; jeu haut PEv 3–4 mm).",
+  "solution": "Vérifier stock charnières (sinon commander Salice/Blum), acheter robinet, poubelle, frigo Beldeko et coulisses AVANT perçages/découpes. Crédence KC6 5 mm posée après chantier au-dessus du plan (hors L7, affleure J10/J10b, ressaut 11 mm au raccord lambris 16 à mi-hauteur Fen-C en mémo D:1.1).",
+  "texte": "**POINT D'ARRÊT :** Henri vérifie son stock de charnières Ø35 (sinon Salice Série 200 / Blum 71B3550+175H3100, ~3–7 €/pce) ; tester avant perçage 2.1, jeu haut PEv 3–4 mm. **Ouverts :** robinet, poubelle. **KC6 RÉGLÉE :** 5 mm au-dessus PT (Fen-C OK).",
   "statut": "OUVERT"
  }
 ]

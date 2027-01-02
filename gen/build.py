@@ -48,6 +48,7 @@ def main():
     plan = [("", a.only.split(","))] if a.only else [(v, l.split(",")) for v, (_, l) in VOLS.items()]
     pages = run(plan)                                # les quatre sont toujours construits : renvois entre documents
     debut = {(v, r): g for v, r, g, _ in reversed(pages)}
+    lib.DROPPED_LABELS.clear()
     for (v, r), g in debut.items():                  # 2e passe : chapitres dépendant de la pagination
         if not CH[r][2]: continue
         CTX["vol"] = v
@@ -69,6 +70,9 @@ def main():
                     for m in re.findall(r"\*V\d+", t.get_text()): ast[m] = ast.get(m, 0) + 1
                 if ecrire: pdf.savefig(pg.fig)
         if ecrire: print(f"{len(lot)} page(s) -> {sortie}")
+    if lib.DROPPED_LABELS:
+        print("étiquettes écartées (auto_label) :", lib.DROPPED_LABELS)
+        bad += len(lib.DROPPED_LABELS)
     if not a.only:
         miss = [f"V{i}" for i in range(1, 27) if ast.get(f"*V{i}", 0) != 1]
         print("astérisques : ", "OK (V1 à V26 une fois chacune)" if not miss else f"à corriger : {miss} {[(m, ast.get(f'*{m}', 0)) for m in miss]}")
